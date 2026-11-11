@@ -132,7 +132,7 @@ course:
             - {id: C19-D02, title: IAM evaluation with deny and allow policies, kind: flow}
           job_market: [gcp, iam]
           deprecations: []
-          owner_links: [C16-L16, C11]
+          owner_links: [C16-L16, C11-L19]
         - id: C19-L03
           title: Organisation policies, audit logs and governance
           level: intermediate
@@ -167,7 +167,7 @@ course:
           diagrams: []
           job_market: [gcp, governance, security]
           deprecations: [DEP-14]
-          owner_links: [C21, C13]
+          owner_links: [C21-L27, C13-L18]
         - id: C19-L04
           title: "Troubleshooting: PERMISSION_DENIED"
           level: intermediate
@@ -240,7 +240,7 @@ course:
             - {id: C19-D03, title: Brewbase VPC with Cloud NAT IAP and Private Google Access, kind: topology}
           job_market: [gcp, networking]
           deprecations: []
-          owner_links: [C16-L08, C20]
+          owner_links: [C16-L08, C20-L06]
         - id: C19-L06
           title: Cloud Load Balancing and Cloud DNS
           level: intermediate
@@ -275,7 +275,7 @@ course:
             - {id: C19-D04, title: Global Application Load Balancer components, kind: architecture}
           job_market: [gcp, load-balancing, dns]
           deprecations: []
-          owner_links: [C04, C16-L21]
+          owner_links: [C04-L12, C04-L18, C16-L21]
         - id: C19-L07
           title: "Troubleshooting: the VPC that drops traffic"
           level: intermediate
@@ -347,7 +347,7 @@ course:
           diagrams: []
           job_market: [gcp, linux]
           deprecations: []
-          owner_links: [C16-L05, C27]
+          owner_links: [C16-L05, C27-L12, C27-L13]
         - id: C19-L09
           title: Cloud Storage for Brewbase
           level: intermediate
@@ -459,7 +459,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 135
-          prerequisites: [C19-L02, C12]
+          prerequisites: [C19-L02, C12-L07]
           objectives:
             - Create Docker repositories in Artifact Registry with cleanup policies and vulnerability scanning
             - Write a cloudbuild.yaml that builds, tests and pushes Brewbase images using a dedicated build service account
@@ -486,7 +486,7 @@ course:
           diagrams: []
           job_market: [gcp, ci-cd, containers]
           deprecations: [DEP-12, DEP-13]
-          owner_links: [C11, C12]
+          owner_links: [C11-L01, C12-L16]
         - id: C19-L13
           title: Cloud Run services for Brewbase
           level: intermediate
@@ -522,7 +522,7 @@ course:
             - {id: C19-D06, title: Cloud Run revisions and traffic splitting, kind: flow}
           job_market: [gcp, serverless, containers]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L21]
         - id: C19-L14
           title: Pub/Sub and Cloud Run functions
           level: intermediate
@@ -556,7 +556,7 @@ course:
             - {id: C19-D07, title: Order event flow through Pub/Sub and a Cloud Run function, kind: flow}
           job_market: [gcp, serverless, python]
           deprecations: [DEP-68]
-          owner_links: [C26, C05]
+          owner_links: [C26-L11, C05-L14]
         - id: C19-L15
           title: Provisioning GKE for Brewbase
           level: advanced
@@ -668,7 +668,7 @@ course:
           diagrams: []
           job_market: [gcp, observability]
           deprecations: []
-          owner_links: [C25, C16-L19]
+          owner_links: [C25-L03, C25-L13, C16-L19]
         - id: C19-L18
           title: BigQuery for operations and billing data
           level: intermediate
@@ -700,7 +700,7 @@ course:
           diagrams: []
           job_market: [gcp, data, cost]
           deprecations: []
-          owner_links: [C27]
+          owner_links: [C27-L03]
         - id: C19-L19
           title: Security Command Center, Secret Manager and Cloud KMS
           level: intermediate
@@ -736,7 +736,7 @@ course:
           diagrams: []
           job_market: [gcp, security]
           deprecations: []
-          owner_links: [C21, C16-L17]
+          owner_links: [C21-L22, C16-L17]
         - id: C19-L20
           title: "Troubleshooting: a bad release and an unexplained IAM change"
           level: advanced
@@ -769,7 +769,7 @@ course:
           diagrams: []
           job_market: [gcp, observability, troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L11]
     - id: C19-M6
       title: Cost, architecture and the Brewbase capstone
       summary: >-
@@ -809,7 +809,7 @@ course:
           diagrams: []
           job_market: [gcp, cost, finops]
           deprecations: []
-          owner_links: [C27, C16-L24]
+          owner_links: [C27-L12, C16-L24]
         - id: C19-L22
           title: Designing Brewbase on Google Cloud for availability and recovery
           level: advanced
@@ -842,7 +842,7 @@ course:
             - {id: C19-D09, title: Brewbase regional reference architecture on Google Cloud, kind: architecture}
           job_market: [gcp, architecture, disaster-recovery]
           deprecations: [DEP-25]
-          owner_links: [C16-L22, C16-L27, C26]
+          owner_links: [C16-L22, C16-L27, C26-L16]
         - id: C19-L23
           title: "Capstone: Brewbase from one VM to highly available, monitored and cost-controlled"
           level: advanced
@@ -880,7 +880,7 @@ course:
             - {id: C19-D10, title: Brewbase capstone deployment on Google Cloud, kind: architecture}
           job_market: [gcp, architecture, terraform]
           deprecations: [DEP-14]
-          owner_links: [C13]
+          owner_links: [C13-L11]
         - id: C19-L24
           title: "Capstone game day: three faults in production"
           level: advanced
@@ -909,7 +909,7 @@ course:
           diagrams: []
           job_market: [gcp, troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L19]
   assessments:
     knowledge: >-
       Each lesson has 10-15 questions (scenario, IAM and firewall reading, load balancer component ordering, cost and

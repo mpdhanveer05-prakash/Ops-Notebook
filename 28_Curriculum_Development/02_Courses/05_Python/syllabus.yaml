@@ -57,7 +57,7 @@ course:
             runtime: python
             mode: full
             summary: "Write and run your first automation script in the in-browser Python"
-          prerequisites: [C02]
+          prerequisites: [C02-L03, C02-L09]
           objectives:
             - Explain where Python fits beside Bash and Go in day-to-day infrastructure automation
             - Install a supported CPython version and confirm which interpreter a command will run
@@ -284,7 +284,7 @@ course:
           diagrams: []
           job_market: [python, linux]
           deprecations: []
-          owner_links: [C02]
+          owner_links: [C02-L04, C02-L07]
         - id: C05-L07
           title: Parsing logs with regular expressions
           level: beginner
@@ -323,7 +323,7 @@ course:
             - {id: C05-D03, title: From raw log line to report (parse, aggregate, render), kind: flow}
           job_market: [python, troubleshooting]
           deprecations: []
-          owner_links: [C06]
+          owner_links: [C06-L09]
         - id: C05-L08
           title: Exceptions, logging and debugging
           level: beginner
@@ -400,7 +400,7 @@ course:
           diagrams: []
           job_market: [python, linux]
           deprecations: []
-          owner_links: [C02]
+          owner_links: [C02-L10, C02-L11]
     - id: C05-M3
       title: Structured data and configuration
       summary: >-
@@ -445,7 +445,7 @@ course:
           diagrams: []
           job_market: [python, yaml-json]
           deprecations: []
-          owner_links: [C06]
+          owner_links: [C06-L14]
         - id: C05-L11
           title: Generating and comparing configuration
           level: intermediate
@@ -485,7 +485,7 @@ course:
           diagrams: []
           job_market: [python, yaml-json]
           deprecations: []
-          owner_links: [C14]
+          owner_links: [C14-L06]
     - id: C05-M4
       title: HTTP, REST APIs and webhooks
       summary: >-
@@ -501,7 +501,7 @@ course:
             runtime: python
             mode: practice
             summary: "Call a mock REST API built into the page; real HTTP clients stay in the local lab"
-          prerequisites: [C05-L10, C04]
+          prerequisites: [C05-L10, C01-L11]
           objectives:
             - Make GET, POST, PUT and DELETE requests with requests and httpx, sending and parsing JSON bodies
             - Interpret status codes and error bodies and turn them into clear exceptions
@@ -530,7 +530,7 @@ course:
             - {id: C05-D04, title: Anatomy of an API call (client, session, TLS, server, retry decision), kind: sequence}
           job_market: [python, rest-apis]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L14, C04-L15]
         - id: C05-L13
           title: Robust API clients - pagination, rate limits and retries
           level: intermediate
@@ -723,7 +723,7 @@ course:
             - {id: C05-D06, title: How Python resolves an import (sys.path and environments), kind: flow}
           job_market: [python, troubleshooting]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L09]
         - id: C05-L18
           title: Packaging and distributing internal tools
           level: intermediate
@@ -757,7 +757,7 @@ course:
           diagrams: []
           job_market: [python]
           deprecations: []
-          owner_links: [C09, C11]
+          owner_links: [C09-L10, C11-L06]
     - id: C05-M6
       title: Automating infrastructure and the cloud
       summary: >-
@@ -838,7 +838,7 @@ course:
             - {id: C05-D07, title: Credential provider chain (where the SDK looks for credentials), kind: flow}
           job_market: [python, aws, azure, gcp]
           deprecations: [DEP-17, DEP-18]
-          owner_links: [C16, C17, C18, C19]
+          owner_links: [C16-L16, C17-L02, C18-L03, C19-L02]
         - id: C05-L21
           title: Running automation unattended and safely
           level: intermediate
@@ -874,7 +874,7 @@ course:
           diagrams: []
           job_market: [python, linux, troubleshooting]
           deprecations: []
-          owner_links: [C02, C06, C21]
+          owner_links: [C02-L11, C06-L18, C21-L22]
         - id: C05-L22
           title: Putting it together - an operations toolkit for Brewbase
           level: intermediate
@@ -910,7 +910,7 @@ course:
             - {id: C05-D08, title: brewops toolkit architecture, kind: architecture}
           job_market: [python, troubleshooting]
           deprecations: []
-          owner_links: [C12]
+          owner_links: [C12-L07]
   assessments:
     knowledge: >-
       Every lesson ends with a short knowledge check (multiple choice, predict-the-output and read-this-traceback questions)
@@ -974,7 +974,6 @@ course:
   further_reading: [python_tutorial, automate_boring, py4e, exercism, boto3_docs, github_webhooks, postman_learning, regex101, mdn_http, learnxinyminutes, fcc_python, ms_api_guidelines, missing_semester, jq_manual]
   deprecations: [DEP-17, DEP-18, DEP-20, DEP-40a]
   open_questions:
-    - "Regex syntax and the YAML/JSON primer are owned by C06, which C05 only recommends. C05-L07 and C05-L10 carry short refreshers so learners can take C05 first. Should C06 become a required prerequisite instead, or should C06 lesson IDs be referenced once its syllabus exists?"
     - "Brewbase deliverable request: C05 labs before C05-L22 need single-file Python mocks of orders-api (with slow, paginated, rate-limited and failing endpoints) runnable without Docker, plus a generated 50,000-line NGINX log and orders-api JSON log with published checksums."
     - "P02 is owned by C06 (Bash automation toolkit). C05 co-prepares it (Python CLI with tests, webhook alerting). P02's acceptance criteria should name brewops/brewctl from C05-L15 to C05-L22 as the Python half."
     - "C05-L18 stretch publishes to a private package index; C11-L06 (Nexus CE) provides the PyPI hosted repository. Confirm C11 keeps a PyPI format in its Nexus lab."

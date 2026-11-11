@@ -59,7 +59,7 @@ course:
           level: beginner
           type: mixed
           minutes: 90
-          prerequisites: [C02, C04]
+          prerequisites: [C02-L09, C02-L10, C04-L11]
           objectives:
             - Explain the dependency, drift and density problems that containers solve compared with installing applications directly on hosts or VMs
             - Compare containers and virtual machines in terms of kernel sharing, isolation boundary, start-up time and resource overhead
@@ -89,13 +89,13 @@ course:
             - {id: C12-D01, title: Containers vs virtual machines on one host, kind: architecture}
           job_market: [docker, containers]
           deprecations: [DEP-54]
-          owner_links: [C01]
+          owner_links: [C01-L04]
         - id: C12-L02
           title: Building a container by hand with namespaces, cgroups and overlayfs
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C12-L01, C02]
+          prerequisites: [C12-L01, C02-L10, C02-L14]
           objectives:
             - Create isolated PID, mount, UTS, network and user namespaces with unshare and enter them with nsenter
             - Limit a process's memory and CPU with cgroup v2 controllers and observe the kernel enforcing the limit
@@ -419,7 +419,7 @@ course:
           diagrams: []
           job_market: [docker, troubleshooting]
           deprecations: []
-          owner_links: [C09]
+          owner_links: [C09-L01]
     # ------------------------------------------------------------------ M4
     - id: C12-M4
       title: Networking and data
@@ -866,7 +866,6 @@ course:
   deprecations: [DEP-02, DEP-06, DEP-25, DEP-27, DEP-29, DEP-42, DEP-50, DEP-52, DEP-53, DEP-54]
   open_questions:
     - "C02 teaches cgroup v2 through systemd resource controls but not namespaces or overlayfs; C12-L02 therefore teaches namespaces and overlayfs from scratch. Confirm C02 does not plan a namespaces lesson that would duplicate it."
-    - "C12-L09 and C12-L18 link forward to C21-L11, C21-L14, C21-L15 and C21-L16 for image security depth, SBOMs, signing and provenance; C21-L11 should treat C12-L18 as its starting point."
     - "Brewbase code must provide a Dockerfile-free source tree, a test suite that runs against real PostgreSQL/RabbitMQ (C12-L14) and the documented failure switches (C12-L15)."
     - "Docker Swarm is mentioned only as a niche option in C12-L20; confirm no course is expected to teach it."
     - "The resource catalogue has no entry for Quadlet/Podman systemd docs or Compose Watch; consider adding keys if those should be further reading."

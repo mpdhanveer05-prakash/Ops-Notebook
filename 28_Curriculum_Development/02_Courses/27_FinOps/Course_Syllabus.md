@@ -28,7 +28,7 @@ Why cost is an engineering concern, how the FinOps Framework organises the work,
 
 ### C27-L01 Why cloud cost is an engineering problem
 
-*Intermediate · concept · ~90 min* · *Prerequisites: C16*
+*Intermediate · concept · ~90 min* · *Prerequisites: C16-L24*
 
 **Objectives**
 
@@ -41,7 +41,7 @@ Why cost is an engineering concern, how the FinOps Framework organises the work,
 
 **Diagrams:** C27-D01 FinOps lifecycle and personas around Brewbase
 
-**Refreshes (taught elsewhere):** C16
+**Refreshes (taught elsewhere):** C16-L24
 
 ### C27-L02 Reading a cloud bill
 
@@ -63,13 +63,13 @@ Load the provided 12-month FOCUS dataset into DuckDB and answer ten questions (t
 
 **Diagrams:** C27-D02 From usage to invoice through FOCUS columns
 
-**Refreshes (taught elsewhere):** C17, C18, C19
+**Refreshes (taught elsewhere):** C17-L30, C18-L25, C19-L21
 
 **What changed:** DEP-17 AWS Free Tier (new accounts) (Changed)
 
 ### C27-L03 A FOCUS cost-data pipeline and dashboard
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C27-L02, C05*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C27-L02, C05-L10*
 
 **Objectives**
 
@@ -83,7 +83,7 @@ Load the provided 12-month FOCUS dataset into DuckDB and answer ten questions (t
 **Lab C27-LAB03: Brewbase cost data from three providers** (local-containers, Free)  
 Convert provided AWS-, Azure- and Google-shaped extracts to FOCUS with Python, load them into PostgreSQL, re-run the job after a restated month arrives without double counting, and build Grafana dashboards for engineering and finance. Success is totals that reconcile to the provided invoice summaries.
 
-**Refreshes (taught elsewhere):** C05
+**Refreshes (taught elsewhere):** C05-L10
 
 
 ## C27-M2 Allocation and accountability
@@ -92,7 +92,7 @@ Makes every cost somebody's cost: tagging and labelling strategy and enforcement
 
 ### C27-L04 Tagging and labelling strategy and enforcement
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C27-L02, C13*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C27-L02, C13-L04*
 
 **Objectives**
 
@@ -106,7 +106,7 @@ Makes every cost somebody's cost: tagging and labelling strategy and enforcement
 **Lab C27-LAB04: How much of Brewbase's cost has an owner?** (local, Free)  
 Measure tag coverage by cost in the sample data, propose a taxonomy, add default tags to the provided Brewbase Terraform and a policy check that fails a pull request with a missing team tag. Success is a coverage report and a failing then passing policy run.
 
-**Refreshes (taught elsewhere):** C21, C13, C17, C18, C19
+**Refreshes (taught elsewhere):** C21-L18, C13-L15, C17-L04, C18-L04, C19-L03
 
 ### C27-L05 Showback, chargeback and shared costs
 
@@ -164,7 +164,7 @@ Looks forward and watches for surprises: budgets, forecasts and pre-deployment c
 **Lab C27-LAB07: Forecast next quarter and price a pull request** (local, Free. Infracost CLI needs a free API key (registration); an offline price-sheet alternative is provided. Optional extension: create a budget with alerts in your own cloud account, which is free when no resources are created.)  
 Forecast Brewbase cost for the next quarter from 12 months of sample data and order volumes, compare trend and driver forecasts, and add an Infracost comment to a pull request that doubles the worker node pool. Success is a forecast with stated assumptions and a pull request showing the monthly cost delta.
 
-**Refreshes (taught elsewhere):** C17, C18, C19
+**Refreshes (taught elsewhere):** C17-L30, C18-L25, C19-L21
 
 **What changed:** DEP-17 AWS Free Tier (new accounts) (Changed); DEP-69 Microsoft Learn free Azure sandboxes (Retired)
 
@@ -188,7 +188,7 @@ Starts from an alert and the sample billing data for a broken week: a worker cha
 
 **Diagrams:** C27-D04 Cost anomaly triage drill-down
 
-**Refreshes (taught elsewhere):** C25
+**Refreshes (taught elsewhere):** C25-L06
 
 
 ## C27-M4 Optimising usage
@@ -213,11 +213,11 @@ Using provided utilisation metrics and billing data, produce rightsizing and was
 
 **In the browser** (python: practice in the browser; the full lab runs locally): Identify rightsizing candidates from sample utilisation data
 
-**Refreshes (taught elsewhere):** C17, C18, C19
+**Refreshes (taught elsewhere):** C17-L30, C18-L25, C19-L21
 
 ### C27-L10 Storage, data-transfer and network costs
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C27-L09, C04*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C27-L09, C04-L25*
 
 **Objectives**
 
@@ -233,7 +233,7 @@ Model the monthly data paths of Brewbase (images, API traffic, logs, backups) wi
 
 **Diagrams:** C27-D05 Brewbase data-transfer paths and their prices
 
-**Refreshes (taught elsewhere):** C25, C24
+**Refreshes (taught elsewhere):** C25-L20, C24-L13
 
 ### C27-L11 Troubleshooting: the savings that never appeared
 
@@ -275,11 +275,11 @@ From 12 months of sample hourly compute usage, compute the stable baseline, simu
 
 **Diagrams:** C27-D06 Commitment coverage and utilisation over time
 
-**Refreshes (taught elsewhere):** C17, C18, C19
+**Refreshes (taught elsewhere):** C17-L30, C18-L25, C19-L21
 
 ### C27-L13 Spot and preemptible capacity
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C27-L12, C15*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C27-L12, C15-L25*
 
 **Objectives**
 
@@ -293,7 +293,7 @@ From 12 months of sample hourly compute usage, compute the stable baseline, simu
 **Lab C27-LAB13: The worker that dropped orders on interruption** (local-k8s, Free · 🔧 starts from a broken environment)  
 A kind cluster has a node labelled as spot running the Brewbase worker. A provided script simulates an interruption by draining the node; orders are lost. Diagnose missing graceful shutdown, termination grace and disruption budget, fix them, repeat the interruption with no lost orders, and write the cost and risk estimate for a spot worker pool.
 
-**Refreshes (taught elsewhere):** C15, C26
+**Refreshes (taught elsewhere):** C15-L25, C26-L08
 
 
 ## C27-M6 Kubernetes cost engineering
@@ -302,7 +302,7 @@ Allocates and reduces shared-cluster cost: how cost flows from nodes to pods, Op
 
 ### C27-L14 How Kubernetes cost is allocated
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C27-L05, C15*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C27-L05, C15-L07*
 
 **Objectives**
 
@@ -318,7 +318,7 @@ Install Prometheus and OpenCost on kind with a custom price sheet that mimics a 
 
 **Diagrams:** C27-D07 Kubernetes cost allocation from nodes to teams
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L07
 
 **What changed:** DEP-37 Kubecost / OpenCost (Changed)
 
@@ -338,7 +338,7 @@ Install Prometheus and OpenCost on kind with a custom price sheet that mimics a 
 **Lab C27-LAB15: Cut Brewbase's requested CPU by a third without slowing orders** (local-k8s, Free)  
 Use VPA recommendations and OpenCost data to rightsize Brewbase requests, re-run a provided load test and check order latency stays within the target, then add a sleep schedule for a dev namespace. Success is a lower OpenCost total and a passing latency check.
 
-**Refreshes (taught elsewhere):** C15, C22
+**Refreshes (taught elsewhere):** C15-L24, C15-L25, C22-L04
 
 ### C27-L16 Troubleshooting: OpenCost shows zero
 
@@ -355,7 +355,7 @@ Use VPA recommendations and OpenCost data to rightsize Brewbase requests, re-run
 **Lab C27-LAB16: Every namespace costs nothing** (local-k8s, Free · 🔧 starts from a broken environment)  
 A setup script breaks the cost stack: OpenCost points at the wrong Prometheus service, kube-state-metrics label export is disabled and the price file has the wrong units. Restore correct cost per namespace, add an alert for missing cost data and write an incident note.
 
-**Refreshes (taught elsewhere):** C25
+**Refreshes (taught elsewhere):** C25-L03
 
 
 ## C27-M7 Unit economics, architecture and automation
@@ -382,7 +382,7 @@ Combine OpenCost namespace cost from kind, the provided share of cloud costs fro
 
 **Diagrams:** C27-D08 Cost per order calculation pipeline
 
-**Refreshes (taught elsewhere):** C25
+**Refreshes (taught elsewhere):** C25-L04
 
 ### C27-L18 Cost-aware architecture
 
@@ -400,7 +400,7 @@ Combine OpenCost namespace cost from kind, the provided share of cloud costs fro
 **Lab C27-LAB18: Three ways to run Brewbase, priced** (local, Free)  
 Build a cost model in Python for three Brewbase deployment options (VMs, managed Kubernetes, serverless functions with a managed database) from the provided price sheet across load levels, find break-even points and write an ADR recommending one for a given growth forecast.
 
-**Refreshes (taught elsewhere):** C16, C28
+**Refreshes (taught elsewhere):** C16-L22, C28-L11
 
 ### C27-L19 Automating cost controls and running the FinOps practice
 
@@ -418,7 +418,7 @@ Build a cost model in Python for three Brewbase deployment options (VMs, managed
 **Lab C27-LAB19: The cleanup that stopped cleaning** (local-k8s, Free · 🔧 starts from a broken environment)  
 Starts broken: preview namespaces on kind are no longer deleted after their expiry label and the weekly cost report job fails. Diagnose the cleanup controller's missing permissions and the report job's expired data path, fix both, add an alert for automation failure, and write the weekly FinOps review template.
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L18
 
 ## Assessment
 
@@ -480,8 +480,6 @@ Install and configure OpenCost, allocate Brewbase cost by team including idle co
 ## Open questions
 
 - Datasets: this course depends on course-provided sample data (12 months of FOCUS-formatted billing for a fictional multi-cloud Brewbase estate, raw provider-shaped extracts, hourly utilisation metrics, a price sheet, invoice summaries, order volumes, and seeded scenarios for LAB06, LAB08, LAB11, SV2). Who produces it, and where is it stored (suggest 03_Practical_Labs/_datasets/finops)? Prices must be illustrative and labelled as such.
-- C17, C18, C19: confirm lesson IDs for native budgets, cost explorers, anomaly detection, rightsizing recommenders and tag policies; C27 refreshes them only.
-- C15: confirm lesson IDs for requests and limits, ResourceQuota, VPA, HPA and cluster autoscaling (Karpenter concepts); C27-L13 to C27-L15 refresh them.
 - C25: confirm the Prometheus counter that Brewbase exposes for placed orders (C27-L17 needs a stable metric name, e.g. orders_placed_total) and the lesson on observability data cost.
 - C16: courses.yaml requires one of C17-C19 for C27 (requires_one_of). C27 labs need no specific cloud; consider dropping requires_one_of to recommended so FinOps is reachable earlier.
 - Reference application: Brewbase Terraform for at least one cloud is needed as an input to C27-LAB04 and LAB07 (static code is enough; no apply).

@@ -64,7 +64,7 @@ course:
           level: specialist
           type: hands-on
           minutes: 150
-          prerequisites: [C15]
+          prerequisites: [C15-L37]
           objectives:
             - Justify single-cluster versus multi-cluster topologies using blast radius, tenancy, region and compliance requirements
             - Deploy one application to several clusters with Argo CD ApplicationSets and cluster generators
@@ -93,13 +93,13 @@ course:
             - {id: C28-D01, title: GitOps fan-out to a cluster fleet, kind: topology}
           job_market: [kubernetes, gitops]
           deprecations: [DEP-44, DEP-30b]
-          owner_links: [C15, C23]
+          owner_links: [C15-L34, C23-L19]
         - id: C28-L02
           title: eBPF and Cilium for cluster networking and security
           level: specialist
           type: hands-on
           minutes: 170
-          prerequisites: [C28-L01, C04]
+          prerequisites: [C28-L01, C04-L10]
           objectives:
             - Explain eBPF programs, maps, the verifier and the main kernel hook points
             - Deploy Cilium as the CNI with kube-proxy replacement on a kind cluster
@@ -128,7 +128,7 @@ course:
             - {id: C28-D02, title: Packet path with iptables kube-proxy versus eBPF, kind: flow}
           job_market: [ebpf, kubernetes, networking]
           deprecations: [DEP-49, DEP-06]
-          owner_links: [C15, C26-L15]
+          owner_links: [C15-L10, C15-L22, C26-L15]
         - id: C28-L03
           title: eBPF-based observability and deep troubleshooting
           level: specialist
@@ -160,7 +160,7 @@ course:
           diagrams: []
           job_market: [ebpf, observability]
           deprecations: []
-          owner_links: [C25-L21, C02]
+          owner_links: [C25-L21, C02-L22]
     - id: C28-M2
       title: Modern platform architecture and cloud-native security advances (established specialist track)
       summary: >-
@@ -173,7 +173,7 @@ course:
           level: specialist
           type: hands-on
           minutes: 150
-          prerequisites: [C28-L01, C23]
+          prerequisites: [C28-L01, C23-L25]
           objectives:
             - Compare platform architecture patterns (shared cluster, cluster-per-team, virtual clusters, cells) for tenancy and cost
             - Deploy Knative Serving for scale-to-zero workloads and vCluster for tenant isolation on kind
@@ -201,13 +201,13 @@ course:
             - {id: C28-D03, title: Tenancy patterns from shared cluster to virtual cluster, kind: concept}
           job_market: [platform-engineering, kubernetes]
           deprecations: [DEP-44]
-          owner_links: [C23]
+          owner_links: [C23-L25]
         - id: C28-L05
           title: Cloud-native security advances
           level: specialist
           type: hands-on
           minutes: 160
-          prerequisites: [C28-L02, C21]
+          prerequisites: [C28-L02, C15-L21]
           objectives:
             - Issue and verify workload identities with SPIFFE/SPIRE and explain how they replace network-location trust
             - Write ValidatingAdmissionPolicy rules in CEL and compare them with webhook-based policy engines
@@ -236,7 +236,7 @@ course:
             - {id: C28-D04, title: SPIRE attestation and SVID issuance, kind: sequence}
           job_market: [security, kubernetes]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L15, C21-L16, C21-L20]
     - id: C28-M3
       title: MLOps foundations (emerging track)
       summary: >-
@@ -249,7 +249,7 @@ course:
           level: advanced
           type: mixed
           minutes: 110
-          prerequisites: [C05]
+          prerequisites: [C05-L17]
           objectives:
             - Describe each stage of the ML lifecycle and the infrastructure and artefacts it needs
             - Explain how ML systems differ from conventional software (data dependence, non-determinism, silent degradation)
@@ -276,7 +276,7 @@ course:
             - {id: C28-D05, title: ML lifecycle and the infrastructure behind each stage, kind: flow}
           job_market: [mlops]
           deprecations: []
-          owner_links: [C10]
+          owner_links: [C10-L06]
         - id: C28-L07
           title: Experiment tracking and model registry with MLflow
           level: specialist
@@ -315,7 +315,7 @@ course:
           level: specialist
           type: hands-on
           minutes: 170
-          prerequisites: [C28-L07, C15]
+          prerequisites: [C28-L07, C15-L08]
           objectives:
             - Compare Kubeflow components, Argo Workflows and Kubernetes Jobs for ML pipelines and training
             - Run a multi-step training pipeline on kind that logs to MLflow
@@ -344,7 +344,7 @@ course:
             - {id: C28-D06, title: Training pipeline with Kueue admission, kind: flow}
           job_market: [mlops, kubernetes]
           deprecations: [DEP-44]
-          owner_links: [C15]
+          owner_links: [C15-L08]
     - id: C28-M4
       title: Model serving on Kubernetes (emerging track)
       summary: >-
@@ -455,7 +455,7 @@ course:
             - {id: C28-D08, title: GPU software stack from hardware to pod, kind: architecture}
           job_market: [gpu]
           deprecations: []
-          owner_links: [C25]
+          owner_links: [C25-L05]
         - id: C28-L12
           title: GPUs on Kubernetes - device plugins, the GPU Operator and DRA
           level: specialist
@@ -490,7 +490,7 @@ course:
             - {id: C28-D09, title: Device plugin versus DRA allocation flow, kind: sequence}
           job_market: [gpu, kubernetes]
           deprecations: [DEP-37]
-          owner_links: [C15, C27]
+          owner_links: [C15-L23, C27-L14]
     - id: C28-M6
       title: LLM serving and LLMOps (emerging track)
       summary: >-
@@ -532,7 +532,7 @@ course:
             - {id: C28-D10, title: Prefill and decode with the KV cache, kind: sequence}
           job_market: [genai, gpu]
           deprecations: []
-          owner_links: [C25]
+          owner_links: [C25-L03]
         - id: C28-L14
           title: LLM serving on Kubernetes at scale
           level: specialist
@@ -571,7 +571,7 @@ course:
             - {id: C28-D11, title: LLM serving platform with inference-aware gateway, kind: architecture}
           job_market: [genai, gpu, kubernetes]
           deprecations: []
-          owner_links: [C17, C18, C19, C27]
+          owner_links: [C17-L23, C18-L19, C19-L15, C27-L17]
         - id: C28-L15
           title: Operating LLM applications - evaluation, retrieval and guardrails
           level: specialist
@@ -606,7 +606,7 @@ course:
             - {id: C28-D12, title: RAG pipeline with evaluation gate, kind: flow}
           job_market: [genai, mlops]
           deprecations: []
-          owner_links: [C25-L13, C11]
+          owner_links: [C25-L13, C11-L05]
     - id: C28-M7
       title: Model monitoring and data platform infrastructure (emerging track)
       summary: >-
@@ -646,7 +646,7 @@ course:
           diagrams: []
           job_market: [mlops, observability]
           deprecations: []
-          owner_links: [C25, C22]
+          owner_links: [C25-L06, C22-L07]
         - id: C28-L17
           title: Data platform infrastructure
           level: specialist
@@ -723,7 +723,7 @@ course:
             - {id: C28-D14, title: Guarded operations agent with approval and audit, kind: flow}
           job_market: [genai, automation]
           deprecations: []
-          owner_links: [C22-L21, C21]
+          owner_links: [C22-L21, C21-L24]
         - id: C28-L19
           title: Evaluating and adopting emerging technology
           level: specialist
@@ -749,7 +749,7 @@ course:
             - {id: C28-D15, title: Emerging technology adoption decision flow, kind: flow}
           job_market: [architecture]
           deprecations: [DEP-44, DEP-24, DEP-25, DEP-55]
-          owner_links: [C23]
+          owner_links: [C23-L03]
   assessments:
     knowledge: >-
       Each lesson has a knowledge check of 8-12 questions. Emerging-track checks include calculation questions (GPU and

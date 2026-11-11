@@ -97,7 +97,7 @@ course:
             - {id: C18-D01, title: Azure scope hierarchy from tenant to resource, kind: concept}
           job_market: [azure]
           deprecations: [DEP-69, DEP-64]
-          owner_links: [C16-L04, C07]
+          owner_links: [C16-L04, C07-L18]
         - id: C18-L02
           title: Microsoft Entra ID for engineers
           level: beginner
@@ -133,7 +133,7 @@ course:
             - {id: C18-D02, title: App registration service principal and managed identity, kind: concept}
           job_market: [azure, iam]
           deprecations: [DEP-18]
-          owner_links: [C11, C03]
+          owner_links: [C11-L19, C03-L08]
         - id: C18-L03
           title: Azure RBAC and least privilege
           level: intermediate
@@ -203,7 +203,7 @@ course:
           diagrams: []
           job_market: [azure, governance]
           deprecations: [DEP-67]
-          owner_links: [C13, C21]
+          owner_links: [C13-L18, C21-L18]
         - id: C18-L05
           title: "Troubleshooting: authorization and policy failures"
           level: intermediate
@@ -275,7 +275,7 @@ course:
             - {id: C18-D04, title: Brewbase VNet with tier subnets and NSGs, kind: topology}
           job_market: [azure, networking]
           deprecations: []
-          owner_links: [C16-L08, C13]
+          owner_links: [C16-L08, C13-L11]
         - id: C18-L07
           title: Routing, outbound access, peering and hub-and-spoke
           level: intermediate
@@ -310,7 +310,7 @@ course:
             - {id: C18-D05, title: Hub-and-spoke with peering and UDRs, kind: topology}
           job_market: [azure, networking]
           deprecations: []
-          owner_links: [C16-L10, C20]
+          owner_links: [C16-L10, C20-L06]
         - id: C18-L08
           title: Private Link, private endpoints and private DNS
           level: intermediate
@@ -377,7 +377,7 @@ course:
             - {id: C18-D07, title: Choosing among Azure load-balancing services, kind: flow}
           job_market: [azure, load-balancing]
           deprecations: [DEP-66]
-          owner_links: [C04, C16-L21]
+          owner_links: [C04-L18, C16-L21]
         - id: C18-L10
           title: "Troubleshooting: Brewbase cannot reach its database"
           level: intermediate
@@ -487,7 +487,7 @@ course:
           diagrams: []
           job_market: [azure, storage, security]
           deprecations: []
-          owner_links: [C16-L13, C24]
+          owner_links: [C16-L13, C24-L13]
         - id: C18-L13
           title: Key Vault and managed identities
           level: intermediate
@@ -520,7 +520,7 @@ course:
           diagrams: []
           job_market: [azure, security, secrets]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L22]
         - id: C18-L14
           title: Azure SQL Database and Azure Database for PostgreSQL
           level: intermediate
@@ -630,7 +630,7 @@ course:
             - {id: C18-D09, title: App Service plan app slot and identity, kind: architecture}
           job_market: [azure, dotnet, paas]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L16]
         - id: C18-L17
           title: Azure Functions for event-driven notifications
           level: intermediate
@@ -664,13 +664,13 @@ course:
           diagrams: []
           job_market: [azure, serverless, python]
           deprecations: []
-          owner_links: [C26, C05]
+          owner_links: [C26-L11, C05-L14]
         - id: C18-L18
           title: Container Registry and Container Apps
           level: intermediate
           type: hands-on
           minutes: 135
-          prerequisites: [C18-L16, C12]
+          prerequisites: [C18-L16, C12-L16]
           objectives:
             - Build and store Brewbase images in Azure Container Registry using ACR Tasks and pull them with a managed identity
             - Deploy orders-api to Azure Container Apps with secrets, ingress, revisions and scale rules
@@ -697,7 +697,7 @@ course:
             - {id: C18-D10, title: Choosing an Azure compute platform for each Brewbase component, kind: flow}
           job_market: [azure, containers, docker]
           deprecations: []
-          owner_links: [C12]
+          owner_links: [C12-L16]
         - id: C18-L19
           title: Provisioning AKS for Brewbase
           level: advanced
@@ -811,7 +811,7 @@ course:
           diagrams: []
           job_market: [azure, observability]
           deprecations: [DEP-65]
-          owner_links: [C25, C16-L19]
+          owner_links: [C25-L13, C16-L19]
         - id: C18-L22
           title: Defender for Cloud and security posture
           level: intermediate
@@ -844,7 +844,7 @@ course:
           diagrams: []
           job_market: [azure, security]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L27]
         - id: C18-L23
           title: Azure DevOps and delivering to Azure
           level: intermediate
@@ -910,7 +910,7 @@ course:
           diagrams: []
           job_market: [azure, observability, troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L11]
     - id: C18-M6
       title: Cost management and the Brewbase capstone
       summary: >-
@@ -951,7 +951,7 @@ course:
           diagrams: []
           job_market: [azure, cost, finops]
           deprecations: []
-          owner_links: [C27, C16-L24]
+          owner_links: [C27-L03, C27-L08, C16-L24]
         - id: C18-L26
           title: Designing Brewbase on Azure for availability and recovery
           level: advanced
@@ -986,7 +986,7 @@ course:
             - {id: C18-D12, title: Brewbase zone-redundant reference architecture on Azure, kind: architecture}
           job_market: [azure, architecture, disaster-recovery]
           deprecations: [DEP-25]
-          owner_links: [C16-L22, C16-L27, C26]
+          owner_links: [C16-L22, C16-L27, C26-L16]
         - id: C18-L27
           title: "Capstone: Brewbase from one VM to zone-redundant, monitored and cost-controlled"
           level: advanced
@@ -1023,7 +1023,7 @@ course:
             - {id: C18-D13, title: Brewbase capstone deployment on Azure, kind: architecture}
           job_market: [azure, architecture, bicep]
           deprecations: [DEP-67]
-          owner_links: [C13]
+          owner_links: [C13-L18]
         - id: C18-L28
           title: "Capstone game day: three faults in production"
           level: advanced
@@ -1053,7 +1053,7 @@ course:
           diagrams: []
           job_market: [azure, troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L19]
   assessments:
     knowledge: >-
       Each lesson has 10-15 questions (scenario, role and policy reading, KQL reading, platform choice and cost questions)

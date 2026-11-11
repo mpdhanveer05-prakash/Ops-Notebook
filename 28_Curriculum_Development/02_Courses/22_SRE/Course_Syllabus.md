@@ -29,7 +29,7 @@ What SRE is, how it relates to DevOps and platform engineering, and the first SR
 
 ### C22-L01 What SRE is and how it implements DevOps
 
-*Intermediate · concept · ~80 min* · *Prerequisites: C10*
+*Intermediate · concept · ~80 min* · *Prerequisites: C10-L08*
 
 **Objectives**
 
@@ -41,11 +41,11 @@ What SRE is, how it relates to DevOps and platform engineering, and the first SR
 
 **Diagrams:** C22-D01 SRE practices as a feedback loop from SLOs to engineering work
 
-**Refreshes (taught elsewhere):** C10
+**Refreshes (taught elsewhere):** C10-L03, C10-L09
 
 ### C22-L02 Measuring and eliminating toil
 
-*Intermediate · mixed · ~130 min* · *Prerequisites: C22-L01, C05*
+*Intermediate · mixed · ~130 min* · *Prerequisites: C22-L01, C05-L21*
 
 **Objectives**
 
@@ -59,7 +59,7 @@ What SRE is, how it relates to DevOps and platform engineering, and the first SR
 **Lab C22-LAB02: A week of Brewbase tickets - audit the toil and automate the worst of it** (local, Free)  
 Analyse a provided CSV of one month of operations tickets with Python, compute the toil percentage and rank candidates, then write a guarded script that performs the top task (re-queueing stuck orders) with a dry-run mode. Success is a toil report and a script that passes provided tests.
 
-**Refreshes (taught elsewhere):** C05, C06
+**Refreshes (taught elsewhere):** C05-L21, C06-L08
 
 
 ## C22-M2 SLIs, SLOs and error budgets
@@ -106,7 +106,7 @@ Work through a Python notebook of graded SLO exercises (budgets, composites, bur
 
 **Diagrams:** C22-D03 Composite availability of the Brewbase order path
 
-**Refreshes (taught elsewhere):** C16
+**Refreshes (taught elsewhere):** C16-L21
 
 ### C22-L05 Error-budget policies and SLOs as a product decision
 
@@ -195,7 +195,7 @@ A facilitated tabletop exercise with role cards and timed injects (customer comp
 
 **Diagrams:** C22-D06 Incident lifecycle and roles
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L28
 
 ### C22-L09 Systematic troubleshooting under pressure
 
@@ -217,7 +217,7 @@ A scenario runner breaks Brewbase three times with an undisclosed fault (FAIL_DB
 
 **Diagrams:** C22-D07 Hypothesis-driven troubleshooting loop
 
-**Refreshes (taught elsewhere):** C02, C15
+**Refreshes (taught elsewhere):** C02-L22, C15-L27
 
 ### C22-L10 Full incident simulation with roles and communications
 
@@ -273,7 +273,7 @@ Most incidents follow a change. This module covers production readiness reviews 
 **Lab C22-LAB12: Review the Brewbase loyalty-points launch** (local, Free)  
 Run a PRR on a provided design document for a new loyalty-points service that calls a third-party API. Produce findings ranked by risk with mitigations. Assessed against a hidden list of seeded risks.
 
-**Refreshes (taught elsewhere):** C26
+**Refreshes (taught elsewhere):** C26-L07
 
 ### C22-L13 SLO-driven release safety and automated rollback
 
@@ -292,7 +292,7 @@ A bad orders-api canary was promoted by Argo Rollouts. Find why the analysis pas
 
 **Diagrams:** C22-D09 Canary analysis gate using SLI queries
 
-**Refreshes (taught elsewhere):** C11, C15
+**Refreshes (taught elsewhere):** C11-L22, C11-L23, C15-L31
 
 
 ## C22-M6 Performance and capacity engineering
@@ -319,7 +319,7 @@ inventory-api has tight CPU limits and a small DB pool. Using the USE checklist 
 
 **Diagrams:** C22-D10 Utilisation versus latency for a queue
 
-**Refreshes (taught elsewhere):** C02
+**Refreshes (taught elsewhere):** C02-L22
 
 ### C22-L15 Load testing with k6
 
@@ -355,7 +355,7 @@ With six months of synthetic Brewbase traffic and the L15 results, forecast a fe
 
 **In the browser** (drill, DRILL-CAPACITY: practice in the browser; the full lab runs locally): Forecast capacity from sample growth data
 
-**Refreshes (taught elsewhere):** C15, C27
+**Refreshes (taught elsewhere):** C15-L24, C27-L09
 
 
 ## C22-M7 Resilience - disaster recovery, chaos and game days
@@ -364,7 +364,7 @@ Proving that recovery works: DR restore tests with measured RTO and RPO, chaos e
 
 ### C22-L17 Disaster recovery testing
 
-*Advanced · hands-on · ~160 min* · *Prerequisites: C22-L08, C16*
+*Advanced · hands-on · ~160 min* · *Prerequisites: C22-L08, C16-L22*
 
 **Objectives**
 
@@ -380,7 +380,7 @@ Delete the Brewbase namespace and database volume on kind, then restore from Vel
 
 **Diagrams:** C22-D11 Backup and restore flow with RTO and RPO marked
 
-**Refreshes (taught elsewhere):** C16, C24
+**Refreshes (taught elsewhere):** C16-L22, C24-L15
 
 **What changed:** DEP-55 MinIO community edition (Archived)
 
@@ -401,7 +401,7 @@ Install Chaos Mesh on kind, write experiment designs, then inject worker pod kil
 
 **Diagrams:** C22-D12 Chaos experiment loop from hypothesis to finding
 
-**Refreshes (taught elsewhere):** C26
+**Refreshes (taught elsewhere):** C26-L07
 
 ### C22-L19 Running a game day
 
@@ -425,7 +425,7 @@ Reliability-focused design reviews with numbers (NALSD practice), automating inc
 
 ### C22-L20 Reliability design reviews with non-abstract large system design
 
-*Advanced · mixed · ~150 min* · *Prerequisites: C22-L16, C26*
+*Advanced · mixed · ~150 min* · *Prerequisites: C22-L16, C26-L19*
 
 **Objectives**
 
@@ -440,11 +440,11 @@ Produce a concrete design for the order pipeline at 20x today's peak, with estim
 
 **In the browser** (drill, DRILL-ESTIMATE: practice in the browser; the full lab runs locally): Back-of-the-envelope estimates for a large system
 
-**Refreshes (taught elsewhere):** C26
+**Refreshes (taught elsewhere):** C26-L07, C26-L19
 
 ### C22-L21 Automating incident response safely
 
-*Advanced · hands-on · ~160 min* · *Prerequisites: C22-L19, C05*
+*Advanced · hands-on · ~160 min* · *Prerequisites: C22-L19, C05-L14*
 
 **Objectives**
 
@@ -460,7 +460,7 @@ A provided remediation bot restarts the worker on every queue-backlog alert, mak
 
 **Diagrams:** C22-D13 Guarded auto-remediation flow
 
-**Refreshes (taught elsewhere):** C25-L06, C28
+**Refreshes (taught elsewhere):** C25-L06, C28-L18
 
 ### C22-L22 Building and running an SRE practice
 
@@ -474,7 +474,7 @@ A provided remediation bot restarts the worker on every queue-backlog alert, mak
 
 **Topics:** SRE charter and engagement criteria; onboarding and handing back services; SLO adoption across many teams; reliability reporting to leadership; measuring SRE work (toil percentage, SLO coverage, repeat incidents); hiring and growing SREs; SRE interview formats (troubleshooting, incident, NALSD rounds); reliability culture and avoiding the "SRE as ops team" trap
 
-**Refreshes (taught elsewhere):** C23
+**Refreshes (taught elsewhere):** C23-L02
 
 ## Assessment
 
@@ -539,7 +539,6 @@ Submit a blameless postmortem for the SV3 incident and a capacity plan for a fes
 - Reference_Application.md: C22 labs need a scenario runner that enables failure switches without revealing them, a 'bad release' image tag of orders-api (with BAD_CONFIG_KEY) for canary labs, and a loyalty-points design document for the PRR lab (C22-L12).
 - Reference_Application.md: an async SLI (time from order placed to CONFIRMED) needs orders-api or worker to expose an order-confirmation latency histogram.
 - Local S3-compatible object storage for Velero (C22-L17): MinIO community edition is archived (DEP-55). A curriculum-wide choice (e.g. a maintained S3-compatible store or AIStor Free) is needed; shared with C25.
-- C26 owns system design and back-of-the-envelope estimation; C22-L20 refreshes it. Please confirm the C26 lesson IDs (this author's C26 draft uses C26-L19 to C26-L21).
 - C15 must cover Argo Rollouts analysis basics, HPA and PodDisruptionBudgets so that C22-L13, L16 and L19 can refresh rather than teach them.
 - C16 owns RTO/RPO and DR strategy concepts and C24 owns backup engineering; C22-L17 assumes both and only teaches DR testing.
 - Incident tool landscape changes quickly (DEP-56, DEP-57). Labs avoid any paid paging tool; a local webhook receiver and chat mock are needed as shared lab assets.

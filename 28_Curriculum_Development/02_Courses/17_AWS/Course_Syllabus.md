@@ -104,7 +104,7 @@ The learner designs the Brewbase OU structure as a diagram and writes three SCPs
 
 **Diagrams:** C17-D03 Brewbase AWS organisation and OU layout
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L24
 
 **What changed:** DEP-17 AWS Free Tier (new accounts) (Changed)
 
@@ -148,7 +148,7 @@ With the AWS CLI the learner creates the VPC, six subnets (public and private in
 
 **Diagrams:** C17-D04 Brewbase VPC across three AZs
 
-**Refreshes (taught elsewhere):** C16-L08, C13
+**Refreshes (taught elsewhere):** C16-L08, C13-L11
 
 ### C17-L07 Security groups, network ACLs, endpoints and egress
 
@@ -186,7 +186,7 @@ The learner creates tiered security groups and a network ACL for the private sub
 **Lab C17-LAB08: Private DNS for Brewbase services** (cloud-paid, About USD 0 if the hosted zones are deleted within 12 hours of creation (Route 53 does not bill zones deleted that quickly; verify current pricing); otherwise about USD 0.50 per zone per month plus queries. Registering a domain is optional and costs about USD 3-15 per year.)  
 The learner creates a private hosted zone brewbase.internal associated with the VPC, adds records for the database and API tiers, resolves them from a private instance via Session Manager, and (with an owned domain) creates a weighted record pair. Success: dig from the instance resolves the private names; both zones deleted and aws route53 list-hosted-zones shows none.
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L12
 
 ### C17-L09 Connecting VPCs and on-premises networks
 
@@ -205,7 +205,7 @@ The learner creates a small shared-services VPC, peers it with the Brewbase VPC,
 
 **Diagrams:** C17-D06 Peering versus Transit Gateway
 
-**Refreshes (taught elsewhere):** C16-L10, C20
+**Refreshes (taught elsewhere):** C16-L10, C20-L06
 
 **What changed:** DEP-61 AWS App Mesh (Retired)
 
@@ -247,7 +247,7 @@ Brewbase moves from the back office onto EC2: instance choice, bootstrapping, bl
 **Lab C17-LAB11: Brewbase web on EC2 with a launch template** (cloud-free, No charge within Free plan credits or free-tier eligible usage for a few hours (one small instance, 8-30 GB gp3, one public IPv4 address about USD 0.005 per hour). Verify current pricing.)  
 The learner creates a launch template (AL2023 or Ubuntu 24.04, instance role from C17-LAB03, IMDSv2 required, C16 cloud-init user data) and launches Brewbase web in a public subnet behind a web security group. Success: curl returns the Brewbase page, aws ec2 describe-instances shows HttpTokens required, and Session Manager works. Instance kept for C17-LAB12, then terminated.
 
-**Refreshes (taught elsewhere):** C16-L05, C27
+**Refreshes (taught elsewhere):** C16-L05, C27-L12, C27-L13
 
 **What changed:** DEP-58 Amazon Linux 2 (and EKS AL2 AMIs) (Retired)
 
@@ -266,7 +266,7 @@ The learner creates a launch template (AL2023 or Ubuntu 24.04, instance role fro
 **Lab C17-LAB12: Move a data volume to another AZ with a snapshot** (cloud-free, Under USD 0.10 if cleaned up the same day: a 10 GB gp3 volume and its snapshot for a few hours (verify current pricing). Orphaned snapshots and volumes are a common hidden cost.)  
 The learner attaches a gp3 volume, writes test data, snapshots it, restores it as a new volume in another AZ, attaches it to a second instance and verifies the data, then creates an AMI and deletes everything including the AMI's snapshot. Success: checksum matches on the restored volume; final listing shows no lab volumes, snapshots or AMIs.
 
-**Refreshes (taught elsewhere):** C13
+**Refreshes (taught elsewhere):** C13-L13
 
 ### C17-L13 S3 for Brewbase assets, logs and backups
 
@@ -303,7 +303,7 @@ The learner creates the brewbase-menu bucket with encryption, versioning and a p
 **Lab C17-LAB14: Back up and restore Brewbase's data volume on a schedule** (cloud-free, Under USD 0.20: backup storage for a 10 GB volume for a day and one optional cross-region copy (verify current pricing).)  
 The learner creates a vault and a plan that selects resources tagged Backup=daily, runs an on-demand job, restores the volume, attaches it and verifies data, and records restore time. Success: restored data matches the checksum and the measured RTO is recorded; recovery points, vault and plan deleted.
 
-**Refreshes (taught elsewhere):** C24, C16-L22
+**Refreshes (taught elsewhere):** C24-L13, C16-L22
 
 ### C17-L15 Troubleshooting: the instance that will not start or connect
 
@@ -344,7 +344,7 @@ The learner launches two instances from the C17-LAB11 launch template in two AZs
 
 **Diagrams:** C17-D08 ALB request flow and health checks
 
-**Refreshes (taught elsewhere):** C04, C16-L21
+**Refreshes (taught elsewhere):** C04-L18, C16-L21
 
 ### C17-L17 Auto Scaling groups and safe instance replacement
 
@@ -402,7 +402,7 @@ The learner extends the C16 capstone design to AWS services, calculates composit
 
 **Diagrams:** C17-D10 Brewbase multi-AZ reference architecture on AWS; C17-D11 Warm-standby DR across two regions
 
-**Refreshes (taught elsewhere):** C16-L22, C26
+**Refreshes (taught elsewhere):** C16-L22, C26-L16
 
 **What changed:** DEP-25 Redis licensing / Valkey fork (Licence change)
 
@@ -430,7 +430,7 @@ Brewbase's APIs move into containers and its notifications into functions: ECR, 
 
 ### C17-L21 ECR and ECS on Fargate
 
-*Intermediate · hands-on · ~165 min* · *Prerequisites: C17-L16, C12*
+*Intermediate · hands-on · ~165 min* · *Prerequisites: C17-L16, C12-L16*
 
 **Objectives**
 
@@ -446,7 +446,7 @@ The learner builds and pushes the orders-api image, writes the task definition w
 
 **Diagrams:** C17-D12 ECS on Fargate request and image-pull paths
 
-**Refreshes (taught elsewhere):** C12, C11
+**Refreshes (taught elsewhere):** C12-L16, C11-L22
 
 **What changed:** DEP-61 AWS App Mesh (Retired); DEP-62 AWS services moved to maintenance in 2026 (App Runner, CloudTrail Lake, Audit Manager, others) (Deprecated)
 
@@ -468,7 +468,7 @@ The learner creates an SQS queue with a DLQ, a Lambda function (Python) that rec
 
 **Diagrams:** C17-D13 SQS to Lambda to DynamoDB with DLQ
 
-**Refreshes (taught elsewhere):** C05, C26
+**Refreshes (taught elsewhere):** C05-L14, C26-L11
 
 ### C17-L23 Provisioning EKS for Brewbase
 
@@ -528,7 +528,7 @@ Watching, auditing, patching and protecting what has been built: CloudWatch metr
 **Lab C17-LAB25: Watch Brewbase with CloudWatch** (cloud-free, Within CloudWatch free-tier allowances at lab volumes if log retention is set to 1-3 days and the agent uses default metrics (verify current terms); instances as in C17-LAB11.)  
 The learner installs the CloudWatch agent through Systems Manager on two Brewbase instances, ships NGINX and app logs, creates a metric filter for 5xx responses, alarms on 5xx rate and CPU with SNS email, a composite alarm, and a Logs Insights query that finds the slowest orders. Success: injecting errors with the Brewbase failure switch triggers the alarm email; resources deleted and log groups removed.
 
-**Refreshes (taught elsewhere):** C25, C16-L19
+**Refreshes (taught elsewhere):** C25-L14, C16-L19
 
 ### C17-L26 CloudTrail, AWS Config and auditing changes
 
@@ -545,7 +545,7 @@ The learner installs the CloudWatch agent through Systems Manager on two Brewbas
 **Lab C17-LAB26: Who opened port 22? Answer it with CloudTrail and Athena** (cloud-free, Under USD 0.20: the first copy of management events in a trail is free; S3 storage and Athena scanning a few MB are cents; optional AWS Config rule for one hour is charged per item and evaluation (verify current pricing).)  
 The learner creates a trail to a dedicated bucket, performs a series of changes (including opening SSH to the world on a security group), queries the logs in Athena to identify the actor, time and source IP, and adds an EventBridge rule that notifies on security-group changes. Success: the Athena query returns the change; trail, bucket, Athena workgroup results and rule deleted.
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L27
 
 **What changed:** DEP-62 AWS services moved to maintenance in 2026 (App Runner, CloudTrail Lake, Audit Manager, others) (Deprecated)
 
@@ -565,7 +565,7 @@ The learner creates a trail to a dedicated bucket, performs a series of changes 
 **Lab C17-LAB27: Patch and reconfigure the Brewbase fleet without SSH** (cloud-free, No charge for Run Command, Patch Manager and standard parameters (verify current terms); instances as in C17-LAB11 for one to two hours.)  
 The learner tags three instances, scans them with Patch Manager, patches them in a maintenance window, pushes a new Brewbase config value through Parameter Store and restarts the service with Run Command at 50 percent concurrency. Success: compliance report shows compliant instances and the app serves the new value; instances and maintenance window deleted.
 
-**Refreshes (taught elsewhere):** C14
+**Refreshes (taught elsewhere):** C14-L16
 
 **What changed:** DEP-59 AWS OpsWorks Stacks (Retired); DEP-62 AWS services moved to maintenance in 2026 (App Runner, CloudTrail Lake, Audit Manager, others) (Deprecated)
 
@@ -585,7 +585,7 @@ The learner tags three instances, scans them with Patch Manager, patches them in
 **Lab C17-LAB28: Find and fix Brewbase's security gaps** (cloud-free, Under USD 1 if the services are disabled at the end: GuardDuty and Security Hub CSPM offer 30-day trials, one customer managed KMS key is prorated (schedule deletion), one secret for a day costs cents. Verify current pricing and trial terms.)  
 The learner enables GuardDuty and Security Hub CSPM, generates GuardDuty sample findings, runs Prowler from CloudShell or locally, then fixes three real issues in the lab account (for example an unencrypted bucket, an IAM user without MFA, a security group open to the world), and moves the RDS password to a rotated secret. Success: the three checks pass on rescan; services disabled, key scheduled for deletion and secret deleted.
 
-**Refreshes (taught elsewhere):** C21, C16-L17
+**Refreshes (taught elsewhere):** C21-L22, C16-L17
 
 ### C17-L29 Troubleshooting: the alarm that never fired and the change nobody admits
 
@@ -602,7 +602,7 @@ The learner enables GuardDuty and Security Hub CSPM, generates GuardDuty sample 
 **Lab C17-LAB29: Brewbase was down for 40 minutes and nobody was paged** (cloud-free, Under USD 0.30: small instances for two hours, CloudWatch alarms, a trail. Verify current pricing. · 🔧 starts from a broken environment)  
 A setup script deploys Brewbase with an alarm that watches the wrong load balancer dimension, treats missing data as not breaching, and notifies an unconfirmed SNS subscription; it then makes an unannounced security group change from a second role that breaks the app. The learner explains why no page was sent, identifies the change and actor, restores service and fixes the alarm. Success: the fixed alarm fires on a repeat of the fault; incident note has an evidence-based timeline; cleanup verified.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L11
 
 
 ## C17-M7 Cost control and the Brewbase capstone
@@ -625,7 +625,7 @@ AWS's native cost tools and the traps that create surprise bills, then the capst
 **Lab C17-LAB30: Brewbase cost guardrails and an orphan hunter** (cloud-free, No charge for tags, budgets (at this count), anomaly detection and Cost Explorer console use; Cost Explorer API calls are charged per request (verify current pricing).)  
 The learner activates Project and Env tags, creates an anomaly monitor and a budget action that applies a deny policy to the lab role at 100 percent, and writes a Bash or Python script using the Resource Groups Tagging API and EC2 describe calls that lists untagged resources, unattached volumes, unassociated Elastic IPs and old snapshots. Success: the script finds the planted orphans from the provided setup and the budget action is shown in describe-budget-actions; planted resources deleted.
 
-**Refreshes (taught elsewhere):** C27, C16-L24
+**Refreshes (taught elsewhere):** C27-L03, C27-L12, C16-L24
 
 **What changed:** DEP-17 AWS Free Tier (new accounts) (Changed)
 
@@ -647,7 +647,7 @@ Following staged acceptance criteria, the learner builds the Brewbase architectu
 
 **Diagrams:** C17-D15 Brewbase capstone deployment on AWS
 
-**Refreshes (taught elsewhere):** C13, C26
+**Refreshes (taught elsewhere):** C13-L11, C26-L16
 
 ### C17-L32 Capstone game day: three faults in production
 
@@ -664,7 +664,7 @@ Following staged acceptance criteria, the learner builds the Brewbase architectu
 **Lab C17-LAB32: Brewbase game day on AWS** (cloud-paid, About USD 1-3 for a two-to-three-hour session on the capstone environment, which must be destroyed afterwards. Optional; verify current pricing. · 🔧 starts from a broken environment)  
 A facilitator script (or a study partner) injects three hidden faults into the capstone environment: a removed private-subnet route, a detached policy on the Fargate task role, and an RDS parameter that limits connections. The learner restores order placement and writes the incident report. Success: all faults fixed within 90 minutes, report reviewed against the rubric, environment destroyed and verified.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L19
 
 ## Assessment
 

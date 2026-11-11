@@ -28,7 +28,7 @@ The problem Brewbase has today (one ageing server, outages at peak, no recovery 
 
 ### C16-L01 From a back-office server to the cloud: the problem cloud solves
 
-*Beginner · concept · ~75 min* · *Prerequisites: C01, C04*
+*Beginner · concept · ~75 min* · *Prerequisites: C01-L04, C01-L17, C04-L01*
 
 **Objectives**
 
@@ -41,7 +41,7 @@ The problem Brewbase has today (one ageing server, outages at peak, no recovery 
 
 **Diagrams:** C16-D01 Brewbase on a single back-office server
 
-**Refreshes (taught elsewhere):** C01
+**Refreshes (taught elsewhere):** C01-L04
 
 ### C16-L02 Service models and the shared-responsibility line
 
@@ -79,7 +79,7 @@ The learner times HTTPS requests from their machine to published regional endpoi
 
 **Diagrams:** C16-D03 Region availability zone and edge hierarchy
 
-**Refreshes (taught elsewhere):** C20
+**Refreshes (taught elsewhere):** C20-L01
 
 ### C16-L04 Your first cloud account, safely
 
@@ -106,7 +106,7 @@ How cloud VMs are sized, imaged, bootstrapped and billed, and how to choose betw
 
 ### C16-L05 Cloud virtual machines and cloud-init bootstrapping
 
-*Beginner · hands-on · ~120 min* · *Prerequisites: C16-L04, C02*
+*Beginner · hands-on · ~120 min* · *Prerequisites: C16-L04, C02-L19*
 
 **Objectives**
 
@@ -122,7 +122,7 @@ Using Multipass (or an Ubuntu 24.04 VM with a NoCloud seed), the learner launche
 
 **Diagrams:** C16-D04 Cloud VM first boot with cloud-init
 
-**Refreshes (taught elsewhere):** C02
+**Refreshes (taught elsewhere):** C02-L19, C02-L11
 
 **What changed:** DEP-58 Amazon Linux 2 (and EKS AL2 AMIs) (Retired); DEP-40a Ubuntu 20.04 LTS (Focal Fossa) (Retired)
 
@@ -143,7 +143,7 @@ The learner runs the Brewbase orders-api as a process on the LAB05 VM and as a c
 
 **Diagrams:** C16-D05 Compute model decision tree
 
-**Refreshes (taught elsewhere):** C12, C15
+**Refreshes (taught elsewhere):** C12-L01, C15-L01
 
 ### C16-L07 Troubleshooting: the VM that never came up
 
@@ -167,7 +167,7 @@ Virtual networks from first principles: address planning, subnets, routing, egre
 
 ### C16-L08 Virtual networks, subnets and routing from first principles
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C16-L05, C04*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C16-L05, C04-L24*
 
 **Objectives**
 
@@ -185,7 +185,7 @@ On an Ubuntu 24.04 VM, a guided script helps the learner create namespaces for a
 
 **Diagrams:** C16-D06 Three-tier virtual network with public and private subnets; C16-D07 Packet path from private subnet through NAT
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L05, C04-L24
 
 ### C16-L09 Cloud firewalls, stateful and stateless
 
@@ -207,7 +207,7 @@ In the LAB08 network the learner implements a stateful rule set (conntrack) on t
 
 **Diagrams:** C16-D08 Stateful versus stateless filtering of a request and reply
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L10, C04-L24
 
 ### C16-L10 Connecting networks, private service access, DNS and load balancing
 
@@ -227,7 +227,7 @@ The learner produces a Mermaid network diagram for Brewbase production (two zone
 
 **Diagrams:** C16-D09 Hub-and-spoke with peering and private endpoints
 
-**Refreshes (taught elsewhere):** C04, C20
+**Refreshes (taught elsewhere):** C04-L18, C04-L21, C04-L25, C20-L06
 
 ### C16-L11 Troubleshooting: orders-api cannot reach the database
 
@@ -263,7 +263,7 @@ In the learner's chosen provider, launch one small VM with the LAB05 cloud-init 
 
 **Diagrams:** C16-D10 Single-VM Brewbase web deployment with DNS and TLS
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L12, C04-L15
 
 **What changed:** DEP-73 Let's Encrypt service changes (Changed); DEP-17 AWS Free Tier (new accounts) (Changed)
 
@@ -290,7 +290,7 @@ The learner runs a maintained open-source S3-compatible server in a container (c
 
 **Diagrams:** C16-D11 Block file and object storage compared
 
-**Refreshes (taught elsewhere):** C24
+**Refreshes (taught elsewhere):** C24-L07, C24-L09
 
 **What changed:** DEP-55 MinIO community edition (Archived)
 
@@ -312,7 +312,7 @@ With Compose the learner runs a PostgreSQL primary and a streaming replica, writ
 
 **Diagrams:** C16-D12 Primary standby and read replica topologies
 
-**Refreshes (taught elsewhere):** C26
+**Refreshes (taught elsewhere):** C26-L03
 
 **What changed:** DEP-25 Redis licensing / Valkey fork (Licence change)
 
@@ -354,7 +354,7 @@ Using a small Python policy evaluator provided with the course (our own, provide
 
 **Diagrams:** C16-D13 Policy evaluation flow with explicit deny
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L24
 
 **What changed:** DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -376,7 +376,7 @@ The learner receives a diagram plus provider-neutral configuration files for a B
 
 **Diagrams:** C16-D14 Envelope encryption with a key management service
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L24
 
 ### C16-L18 Troubleshooting: access denied
 
@@ -415,7 +415,7 @@ What to observe in a cloud workload, how elasticity works, how to calculate and 
 **Lab C16-LAB19: Health checks, a metric alarm and a log query for Brewbase** (local-containers, Free)  
 With the Brewbase Compose stack and a minimal Prometheus provided by the course, the learner wires readiness checks into the load balancer, adds one alert on orders-api error rate and finds a failing request in JSON logs with jq. Success: stopping inventory-api fires the alert and removes nothing from rotation that is still healthy.
 
-**Refreshes (taught elsewhere):** C25
+**Refreshes (taught elsewhere):** C25-L01
 
 ### C16-L20 Scalability and elasticity
 
@@ -437,7 +437,7 @@ The learner runs orders-api behind a load balancer with Compose, generates load,
 
 **Diagrams:** C16-D15 Autoscaling control loop
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L15, C22-L16
 
 ### C16-L21 Designing for high availability
 
@@ -459,7 +459,7 @@ Two Compose projects represent zones A and B behind one load balancer, with the 
 
 **Diagrams:** C16-D16 Brewbase across two availability zones
 
-**Refreshes (taught elsewhere):** C26
+**Refreshes (taught elsewhere):** C26-L16
 
 ### C16-L22 Disaster recovery, RTO and RPO
 
@@ -481,7 +481,7 @@ The learner schedules PostgreSQL dumps and WAL archiving to the local object sto
 
 **Diagrams:** C16-D17 DR strategies on the RTO RPO and cost axes
 
-**Refreshes (taught elsewhere):** C24, C22
+**Refreshes (taught elsewhere):** C24-L13, C22-L17
 
 ### C16-L23 Troubleshooting: the failover that did not happen
 
@@ -521,7 +521,7 @@ The learner prices the single-VM and the two-zone Brewbase designs in the AWS, A
 
 **In the browser** (drill, DRILL-COST: complete the lab in the browser): Estimate monthly cost for a design with the pricing calculator drill
 
-**Refreshes (taught elsewhere):** C27
+**Refreshes (taught elsewhere):** C27-L12, C27-L13, C27-L17
 
 **What changed:** DEP-17 AWS Free Tier (new accounts) (Changed)
 
@@ -542,7 +542,7 @@ The learner analyses a synthetic three-month billing export (CSV, our own data) 
 
 **In the browser** (drill, DRILL-COST: practice in the browser; the full lab runs locally): Find what caused a surprising bill in sample billing data
 
-**Refreshes (taught elsewhere):** C27
+**Refreshes (taught elsewhere):** C27-L02, C27-L08
 
 ### C16-L26 Well-architected reviews and architecture decisions
 
@@ -561,7 +561,7 @@ The learner reviews the C16-LAB12 single-VM design against all six pillars, reco
 
 **Diagrams:** C16-D18 Well-architected review loop
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L12
 
 ### C16-L27 Choosing a provider and the Brewbase capstone design
 
@@ -581,7 +581,7 @@ The learner produces a vendor-neutral architecture package for Brewbase producti
 
 **Diagrams:** C16-D19 Brewbase target architecture vendor-neutral; C16-D20 Service name mapping across AWS Azure and Google Cloud
 
-**Refreshes (taught elsewhere):** C20, C17, C18, C19
+**Refreshes (taught elsewhere):** C20-L13, C17-L31, C18-L27, C19-L23
 
 **What changed:** DEP-68 Google Cloud Functions -> Cloud Run functions (Renamed); DEP-12 Google Container Registry (gcr.io) (Replaced); DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 

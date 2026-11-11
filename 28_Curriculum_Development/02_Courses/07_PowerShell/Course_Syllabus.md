@@ -28,7 +28,7 @@ Two PowerShells, how to discover anything, and why objects instead of text chang
 
 ### C07-L01 Two PowerShells and a cross-platform setup
 
-*Beginner · hands-on · ~120 min* · *Prerequisites: C01*
+*Beginner · hands-on · ~120 min* · *Prerequisites: C01-L03*
 
 **Objectives**
 
@@ -186,7 +186,7 @@ Structured data, text parsing, REST APIs and handling secrets: what automation s
 **Lab C07-LAB09: Reconcile Brewbase inventory exports** (local, Free)  
 Combine a CSV stock export, a JSON API dump and an XML supplier file into one object set, find mismatches, parse a text log for reservation failures with named captures, and produce an HTML report. Tests check the mismatch list and report content.
 
-**Refreshes (taught elsewhere):** C06
+**Refreshes (taught elsewhere):** C06-L09, C06-L14
 
 ### C07-L10 REST APIs and web requests
 
@@ -206,7 +206,7 @@ Write a script that places test orders on the Brewbase orders-api and builds a d
 
 **Diagrams:** C07-D04 Resilient API call with pagination and retry
 
-**Refreshes (taught elsewhere):** C04-L14, C05
+**Refreshes (taught elsewhere):** C04-L14, C05-L12
 
 ### C07-L11 Credentials and secrets
 
@@ -224,7 +224,7 @@ Write a script that places test orders on the Brewbase orders-api and builds a d
 **Lab C07-LAB11: Remove the token from the report script** (local, Free)  
 Register a SecretStore vault, move the orders-api token out of the LAB10 script into it, and make the script work interactively and unattended. A scanner check confirms no secret remains in the script or its history.
 
-**Refreshes (taught elsewhere):** C11, C21
+**Refreshes (taught elsewhere):** C11-L19, C21-L04
 
 
 ## C07-M4 Modules, packaging and testing
@@ -265,7 +265,7 @@ Package the functions written so far into a BrewOps module with a manifest and v
 **Lab C07-LAB13: BrewOps passes on Windows and fails on Linux** (local-vm, Free · 🔧 starts from a broken environment)  
 Write Pester tests for BrewOps with mocks for web calls. Then run a provided version of the module on the Ubuntu VM where five tests fail because of hard-coded backslashes, aliases, a Windows-only cmdlet and a case-mismatched file name. Diagnose and fix so the whole suite passes on both platforms.
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L02
 
 
 ## C07-M5 Remote and scheduled automation
@@ -326,7 +326,7 @@ Configure SSH remoting to the Ubuntu VM and a Windows Server VM and run one inve
 **Lab C07-LAB16: Nightly health report on two platforms** (local-vm, Free)  
 Schedule the BrewOps health report nightly on Windows (scheduled task under a gMSA or local service account) and on Ubuntu (systemd timer), with JSON logs and a lock. Trigger both manually, then simulate an overlapping run. Validation reads task history, the journal and the report output.
 
-**Refreshes (taught elsewhere):** C06
+**Refreshes (taught elsewhere):** C06-L17, C06-L18
 
 
 ## C07-M6 Configuration and cloud automation
@@ -351,7 +351,7 @@ Write a configuration that ensures IIS, a site folder and a site binding exist o
 
 **Diagrams:** C07-D07 Get-Test-Set convergence loop
 
-**Refreshes (taught elsewhere):** C14, C03-L20
+**Refreshes (taught elsewhere):** C14-L14, C14-L16, C03-L20
 
 ### C07-L18 Automating Azure with the Az module
 
@@ -371,7 +371,7 @@ Start from a provided legacy script using AzureRM cmdlets and a hard-coded subsc
 
 **Diagrams:** C07-D08 Az module authentication options
 
-**Refreshes (taught elsewhere):** C18, C13
+**Refreshes (taught elsewhere):** C18-L01, C13-L18
 
 **What changed:** DEP-64 AzureRM PowerShell module (Retired); DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -418,7 +418,7 @@ Bring BrewOps to 1.0 - health checks, report, user onboarding and cleanup comman
 
 **Diagrams:** C07-D10 BrewOps toolkit structure and release flow
 
-**Refreshes (taught elsewhere):** C11, C09
+**Refreshes (taught elsewhere):** C11-L02, C09-L10
 
 ## Assessment
 
@@ -471,6 +471,4 @@ A scheduled cross-platform remoting job has stopped working. Find and fix the fa
 - courses.yaml lists no projects for C07 and the schema requires at least one. This syllabus lists P02 (automation toolkit; a PowerShell variant of the toolkit is a natural option) and P09 (Ansible automation with Windows targets). Please confirm or define a PowerShell project stage.
 - deprecations.json lacks entries for: PowerShell 7.4 LTS end of support (November 2026), PowerShellGet v2 superseded by PSResourceGet, PowerShell 2.0 engine removal, Azure Automation State Configuration retirement (Azure Machine Configuration), Windows PowerShell ISE no longer developed. Request research to verify and add DEP ids.
 - resources.json has no keys for Pester, PSScriptAnalyzer, PSResourceGet, SecretManagement or DSC v3 documentation; request additions after URL verification.
-- C07-L09 relies on C06 for regex and YAML syntax primers and C07-L16 on C06 for systemd timers and cron; the C06 lesson IDs should be added as owner_links once C06's syllabus exists.
-- C07-L18 uses a minimal Azure free-account lab; C18 owns Azure services and identity. Confirm that C18 links to C07-L18 for Az PowerShell rather than re-teaching it.
 - C07-L20 includes a minimal CI workflow; C11 owns CI/CD. Confirm this is acceptable as a usage example.

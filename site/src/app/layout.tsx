@@ -5,6 +5,7 @@ import "./globals.css"
 import "@/styles/site.css"
 
 import { AppShell, type ShellZone } from "@/components/site/app-shell"
+import { PARTS, courses, lessonsOf } from "@/lib/curriculum"
 import { moduleById, zones } from "@/lib/data"
 import { themeInitScript } from "@/lib/settings"
 import { SITE } from "@/lib/site"
@@ -22,14 +23,25 @@ export const metadata: Metadata = {
   description: SITE.tagline,
 }
 
-const shellZones: ShellZone[] = zones.map((z) => ({
-  id: z.id,
-  title: z.title,
-  modules: z.modules.map((id) => {
-    const m = moduleById.get(id)!
-    return { id: m.id, slug: m.slug, title: m.title, resources: m.resources }
-  }),
-}))
+const shellZones: ShellZone[] = [
+  ...Object.entries(PARTS).map(([part, title]) => ({
+    id: `part-${part}`,
+    title: `${part}. ${title}`,
+    modules: courses
+      .filter((c) => c.part === part)
+      .map((c) => ({ id: c.id, title: c.syllabus.title, href: `/courses/${c.slug}/`, ids: lessonsOf(c).map((l) => l.id), kind: "lessons" as const })),
+  })),
+  {
+    id: "library",
+    title: "Resource library (research)",
+    modules: zones.flatMap((z) =>
+      z.modules.map((id) => {
+        const m = moduleById.get(id)!
+        return { id: `R${m.id}`, title: m.title, href: `/modules/${m.slug}/`, ids: m.resources, kind: "resources" as const }
+      })
+    ),
+  },
+]
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

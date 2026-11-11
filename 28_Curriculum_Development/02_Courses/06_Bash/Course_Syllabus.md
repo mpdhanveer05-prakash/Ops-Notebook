@@ -257,7 +257,7 @@ Write a redaction filter that masks emails, bearer tokens and card-like numbers 
 
 **In the browser** (linux: complete the lab in the browser): Stream editing with sed
 
-**Refreshes (taught elsewhere):** C14
+**Refreshes (taught elsewhere):** C14-L01
 
 ### C06-L12 Reports with awk
 
@@ -342,7 +342,7 @@ Using JSON from a local stub of the Brewbase inventory and orders APIs (and save
 
 **In the browser** (linux: complete the lab in the browser): Query and transform JSON with jq
 
-**Refreshes (taught elsewhere):** C05
+**Refreshes (taught elsewhere):** C05-L10
 
 ### C06-L16 Editing YAML safely with yq
 
@@ -362,7 +362,7 @@ A provided directory holds Compose files, Kubernetes-style manifests and GitHub 
 
 **In the browser** (linux: complete the lab in the browser): Edit YAML safely with yq
 
-**Refreshes (taught elsewhere):** C11, C12
+**Refreshes (taught elsewhere):** C11-L02, C12-L13
 
 **What changed:** DEP-29 Docker Compose v1 (docker-compose) (Retired); DEP-38 GitHub Actions JavaScript runtimes and workflow commands (Deprecated)
 
@@ -448,7 +448,7 @@ Linting, formatting and testing shell code, and packaging scripts as a toolkit t
 **Lab C06-LAB20: Bring a legacy script to zero warnings** (local-vm, Free)  
 A provided 300-line legacy provisioning script produces about 40 ShellCheck findings. Fix them all (one justified suppression allowed), format with shfmt, and add a pre-commit hook. Success: shellcheck and shfmt -d report nothing, the provided behaviour tests still pass, and committing a bad script is blocked.
 
-**Refreshes (taught elsewhere):** C09-L14, C11
+**Refreshes (taught elsewhere):** C09-L14, C11-L05
 
 ### C06-L21 Testing scripts with bats
 
@@ -468,7 +468,7 @@ Write at least 20 bats tests for bb-logs and check-orders.sh covering option par
 
 **In the browser** (linux: complete the lab in the browser): Test scripts with bats
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L05
 
 ### C06-L22 Shipping an automation toolkit
 
@@ -488,7 +488,7 @@ Assemble bb-logs, check-orders, switch-release and the timers into a brewbase-op
 
 **Diagrams:** C06-D08 brewbase-ops toolkit structure and delivery
 
-**Refreshes (taught elsewhere):** C05, C09-L10
+**Refreshes (taught elsewhere):** C05-L01, C09-L10
 
 ## Assessment
 
@@ -551,5 +551,4 @@ Package a provided half-finished script as an installable tool with a Makefile, 
 - Several labs need small original artefacts: a stub HTTP server serving Brewbase-like JSON and health endpoints, a synthetic Brewbase log generator (app and access logs), fault-injection harnesses and the C06 scenario bank used by C06-SV2. Request these in the lab-authoring phase alongside the C02 scenario bank.
 - bats-core plugins (bats-support, bats-assert, bats-file) are installed from Git releases rather than distribution packages on Ubuntu 24.04 and Rocky 9; confirm that installing pinned versions from their GitHub releases meets the project's 'trusted sources' rule.
 - Project P02 is listed for both C05 and C06 in courses.yaml (projects list says owner C06). C06 prepares the Bash half; the seed brief B2 also asks for a Python CLI. Coordinator to confirm that P02 acceptance tests will cover the Python CLI from C05 and the Bash toolkit from C06 separately.
-- C06-L16 updates GitHub Actions references and C06-L14 repairs a CI workflow file as syntax exercises only; C11 owns workflow semantics. C11 should link its YAML refreshers to C06-L14.
 - C06-L20 uses a pre-commit hook and links to C09-L14 for Git hooks; C06 is recommended to follow C09 but does not require it, so the hook step must include a short refresher for learners who have not taken C09.

@@ -142,7 +142,7 @@ courses:
     part: B
     entry_level: beginner
     requires: [C05]
-    recommends: [C09]
+    recommends: [C09, C15]
     research_modules: ["04"]
     scope: >-
       Go for engineers who already program a little: toolchain and modules, types, structs, interfaces, errors, testing,
@@ -256,7 +256,7 @@ courses:
     part: C
     entry_level: intermediate
     requires: [C12, C04, C02]
-    recommends: [C06, C09]
+    recommends: [C06, C09, C11]
     research_modules: ["08"]
     scope: >-
       Beginner to advanced Kubernetes: why orchestration; architecture (control plane, nodes, etcd, reconciliation); Pods,
@@ -343,7 +343,7 @@ courses:
     entry_level: advanced
     requires: [C13, C16]
     requires_one_of: [C17, C18, C19]
-    recommends: [C15]
+    recommends: [C15, C11]
     research_modules: ["10", "11", "12"]
     scope: >-
       Why (and why not) multi-cloud; hybrid infrastructure; cloud migration strategies (the "R" strategies) and execution;
@@ -376,7 +376,7 @@ courses:
     part: E
     entry_level: intermediate
     requires: [C15, C25]
-    recommends: [C05, C26]
+    recommends: [C05, C26, C10]
     research_modules: ["15", "20"]
     scope: >-
       SRE principles and how SRE relates to DevOps; SLIs, SLOs, SLAs; error budgets and policies; toil and its reduction;

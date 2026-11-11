@@ -29,7 +29,7 @@ The vocabulary and mental model for everything that follows: layers, encapsulati
 
 ### C04-L01 Layers, packets and the journey of a request
 
-*Foundation · concept · ~90 min* · *Prerequisites: C01*
+*Foundation · concept · ~90 min* · *Prerequisites: C01-L10*
 
 **Objectives**
 
@@ -47,7 +47,7 @@ Open a provided capture of a single HTTP request in Wireshark, label each header
 
 **Diagrams:** C04-D01 Encapsulation across the TCP/IP layers; C04-D02 The journey of a web request from browser to server
 
-**Refreshes (taught elsewhere):** C01
+**Refreshes (taught elsewhere):** C01-L10
 
 ### C04-L02 The lab network and configuring interfaces on Linux and Windows
 
@@ -67,7 +67,7 @@ Give the VM a static address with netplan and verify it survives a reboot, then 
 
 **Diagrams:** C04-D03 The netlab namespace toolkit on one VM
 
-**Refreshes (taught elsewhere):** C02
+**Refreshes (taught elsewhere):** C02-L03, C02-L06
 
 **What changed:** DEP-40a Ubuntu 20.04 LTS (Focal Fossa) (Retired)
 
@@ -331,7 +331,7 @@ Start the Brewbase orders-api and NGINX web containers with Compose, place and r
 
 **Diagrams:** C04-D15 HTTP/1.1 versus HTTP/2 versus HTTP/3 on the wire
 
-**Refreshes (taught elsewhere):** C12
+**Refreshes (taught elsewhere):** C12-L04
 
 ### C04-L15 TLS, certificates and HTTPS
 
@@ -375,7 +375,7 @@ In a namespace topology with a public bastion and a private PostgreSQL host, con
 
 **Diagrams:** C04-D18 Bastion host with local port forward
 
-**Refreshes (taught elsewhere):** C02
+**Refreshes (taught elsewhere):** C02-L19
 
 ### C04-L17 VPNs and encrypted overlays
 
@@ -433,7 +433,7 @@ With Compose, run three orders-api replicas and the web front end behind NGINX w
 
 **Diagrams:** C04-D21 Brewbase behind an NGINX reverse proxy
 
-**Refreshes (taught elsewhere):** C12
+**Refreshes (taught elsewhere):** C12-L13
 
 **What changed:** DEP-04 ingress-nginx (kubernetes/ingress-nginx community controller) (Retired)
 
@@ -518,7 +518,7 @@ A setup script builds the full Brewbase lab network and injects one of eight ran
 
 **Diagrams:** C04-D25 Layered troubleshooting decision flow
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L11
 
 
 ## C04-M8 Cloud networking concepts
@@ -543,7 +543,7 @@ Use netlab to build a 'VPC' with public and private subnets in two 'zones', a NA
 
 **Diagrams:** C04-D26 Generic VPC with public and private subnets across two zones
 
-**Refreshes (taught elsewhere):** C16, C15
+**Refreshes (taught elsewhere):** C16-L08, C15-L10
 
 ### C04-L25 Connecting networks - peering, hub-and-spoke, private endpoints and hybrid links
 
@@ -563,7 +563,7 @@ The fault script builds a hub-and-spoke namespace model where spokes are peered 
 
 **Diagrams:** C04-D27 Hub-and-spoke with hybrid VPN and DNS forwarding
 
-**Refreshes (taught elsewhere):** C16, C20
+**Refreshes (taught elsewhere):** C16-L10, C20-L06
 
 ## Assessment
 
@@ -624,8 +624,6 @@ Identify what the client attempted, where it failed and why, using Wireshark or 
 
 ## Open questions
 
-- Boundary with C16: C04-L24/L25 teach cloud networking concepts mapped to primitives; C16 owns cloud network architecture and design exercises. Please confirm C16 links back to C04-L24/L25 rather than re-teaching VPC fundamentals.
-- Boundary with C02: C04-L02 teaches iproute2 interface configuration and C04-L16 the SSH protocol and tunnelling; C02 owns sshd administration and hardening. C02's 'networking commands' lesson should refresh and link to C04-L02 (or the coordinator should decide which course owns ip/ss basics).
 - deprecations.json lacks entries for net-tools deprecation (ifconfig/netstat), ISC DHCP server end of life (Kea successor) and iptables-legacy to nftables; request DEP ids so lessons C04-L02, C04-L10 and C04-L13 can cite them.
 - resources.json has no keys for tcpdump, FRRouting, Kea, BIND 9, Unbound or keepalived documentation; request catalogue additions after URL verification.
 - The netlab namespace scripts and the fault-injection scripts for eight gauntlet faults are a build dependency for the lab phase; they need an owner in 03_Practical_Labs.

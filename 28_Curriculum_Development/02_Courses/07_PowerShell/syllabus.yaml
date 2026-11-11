@@ -56,7 +56,7 @@ course:
           level: beginner
           type: hands-on
           minutes: 120
-          prerequisites: [C01]
+          prerequisites: [C01-L03]
           objectives:
             - Explain the differences between Windows PowerShell 5.1 and PowerShell 7 (runtime, platform, compatibility, support)
             - Install PowerShell 7 on Windows with winget and on Ubuntu from the Microsoft package repository
@@ -361,7 +361,7 @@ course:
           diagrams: []
           job_market: [powershell, automation]
           deprecations: []
-          owner_links: [C06]
+          owner_links: [C06-L09, C06-L14]
         - id: C07-L10
           title: REST APIs and web requests
           level: intermediate
@@ -396,7 +396,7 @@ course:
             - {id: C07-D04, title: Resilient API call with pagination and retry, kind: flow}
           job_market: [powershell, automation, troubleshooting]
           deprecations: []
-          owner_links: [C04-L14, C05]
+          owner_links: [C04-L14, C05-L12]
         - id: C07-L11
           title: Credentials and secrets
           level: intermediate
@@ -427,7 +427,7 @@ course:
           diagrams: []
           job_market: [powershell, security]
           deprecations: []
-          owner_links: [C11, C21]
+          owner_links: [C11-L19, C21-L04]
 
     - id: C07-M4
       title: Modules, packaging and testing
@@ -501,7 +501,7 @@ course:
           diagrams: []
           job_market: [powershell, testing, troubleshooting]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L02]
 
     - id: C07-M5
       title: Remote and scheduled automation
@@ -605,7 +605,7 @@ course:
           diagrams: []
           job_market: [powershell, automation]
           deprecations: []
-          owner_links: [C06]
+          owner_links: [C06-L17, C06-L18]
 
     - id: C07-M6
       title: Configuration and cloud automation
@@ -644,7 +644,7 @@ course:
             - {id: C07-D07, title: Get-Test-Set convergence loop, kind: flow}
           job_market: [powershell, configuration-management]
           deprecations: []
-          owner_links: [C14, C03-L20]
+          owner_links: [C14-L14, C14-L16, C03-L20]
         - id: C07-L18
           title: Automating Azure with the Az module
           level: intermediate
@@ -680,7 +680,7 @@ course:
             - {id: C07-D08, title: Az module authentication options, kind: concept}
           job_market: [powershell, azure]
           deprecations: [DEP-64, DEP-18]
-          owner_links: [C18, C13]
+          owner_links: [C18-L01, C13-L18]
 
     - id: C07-M7
       title: Secure, ship and operate automation
@@ -754,7 +754,7 @@ course:
             - {id: C07-D10, title: BrewOps toolkit structure and release flow, kind: architecture}
           job_market: [powershell, automation, testing]
           deprecations: []
-          owner_links: [C11, C09]
+          owner_links: [C11-L02, C09-L10]
   assessments:
     knowledge: >-
       Each lesson has 8-12 questions, many asking learners to predict the output of a short snippet, with explained answers.
@@ -812,6 +812,4 @@ course:
     - "courses.yaml lists no projects for C07 and the schema requires at least one. This syllabus lists P02 (automation toolkit; a PowerShell variant of the toolkit is a natural option) and P09 (Ansible automation with Windows targets). Please confirm or define a PowerShell project stage."
     - "deprecations.json lacks entries for: PowerShell 7.4 LTS end of support (November 2026), PowerShellGet v2 superseded by PSResourceGet, PowerShell 2.0 engine removal, Azure Automation State Configuration retirement (Azure Machine Configuration), Windows PowerShell ISE no longer developed. Request research to verify and add DEP ids."
     - "resources.json has no keys for Pester, PSScriptAnalyzer, PSResourceGet, SecretManagement or DSC v3 documentation; request additions after URL verification."
-    - "C07-L09 relies on C06 for regex and YAML syntax primers and C07-L16 on C06 for systemd timers and cron; the C06 lesson IDs should be added as owner_links once C06's syllabus exists."
-    - "C07-L18 uses a minimal Azure free-account lab; C18 owns Azure services and identity. Confirm that C18 links to C07-L18 for Az PowerShell rather than re-teaching it."
     - "C07-L20 includes a minimal CI workflow; C11 owns CI/CD. Confirm this is acceptable as a usage example."

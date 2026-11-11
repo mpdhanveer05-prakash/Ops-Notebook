@@ -27,7 +27,7 @@ From an empty terminal to small, readable scripts that check a machine. Learners
 
 ### C05-L01 Why Python for automation, and your first script
 
-*Foundation · hands-on · ~90 min* · *Prerequisites: C02*
+*Foundation · hands-on · ~90 min* · *Prerequisites: C02-L03, C02-L09*
 
 **Objectives**
 
@@ -146,7 +146,7 @@ Write archive_logs.py that compresses Brewbase service logs older than N days in
 
 **In the browser** (python: complete the lab in the browser): Work with files, paths and directories in the browser's virtual filesystem
 
-**Refreshes (taught elsewhere):** C02
+**Refreshes (taught elsewhere):** C02-L04, C02-L07
 
 ### C05-L07 Parsing logs with regular expressions
 
@@ -168,7 +168,7 @@ Parse a provided 50,000-line NGINX access log and the orders-api JSON log, then 
 
 **Diagrams:** C05-D03 From raw log line to report (parse
 
-**Refreshes (taught elsewhere):** C06
+**Refreshes (taught elsewhere):** C06-L09
 
 ### C05-L08 Exceptions, logging and debugging
 
@@ -206,7 +206,7 @@ Build svc_health.py that, for a list of systemd units, reports active state, rec
 
 **In the browser** (linux: complete the lab in the browser): Run system commands with subprocess using Python inside the browser Linux VM
 
-**Refreshes (taught elsewhere):** C02
+**Refreshes (taught elsewhere):** C02-L10, C02-L11
 
 
 ## C05-M3 Structured data and configuration
@@ -231,7 +231,7 @@ Read a folder of Brewbase Compose and Kubernetes-style YAML files, validate them
 
 **In the browser** (python: complete the lab in the browser): Read, validate and write JSON and YAML
 
-**Refreshes (taught elsewhere):** C06
+**Refreshes (taught elsewhere):** C06-L14
 
 ### C05-L11 Generating and comparing configuration
 
@@ -251,7 +251,7 @@ A provided generator renders NGINX upstream and orders-api settings from YAML va
 
 **In the browser** (python: complete the lab in the browser): Generate configuration from templates and compare versions
 
-**Refreshes (taught elsewhere):** C14
+**Refreshes (taught elsewhere):** C14-L06
 
 
 ## C05-M4 HTTP, REST APIs and webhooks
@@ -260,7 +260,7 @@ Most modern infrastructure is controlled through HTTP APIs. Learners build clien
 
 ### C05-L12 Calling REST APIs from Python
 
-*Intermediate · hands-on · ~120 min* · *Prerequisites: C05-L10, C04*
+*Intermediate · hands-on · ~120 min* · *Prerequisites: C05-L10, C01-L11*
 
 **Objectives**
 
@@ -278,7 +278,7 @@ Run the provided Brewbase orders-api mock (a single Python file, no containers n
 
 **Diagrams:** C05-D04 Anatomy of an API call (client
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L14, C04-L15
 
 ### C05-L13 Robust API clients - pagination, rate limits and retries
 
@@ -375,7 +375,7 @@ Start from a repository and a colleague's report: brewctl fails with ModuleNotFo
 
 **Diagrams:** C05-D06 How Python resolves an import (sys.path and environments)
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L09
 
 ### C05-L18 Packaging and distributing internal tools
 
@@ -393,7 +393,7 @@ Start from a repository and a colleague's report: brewctl fails with ModuleNotFo
 **Lab C05-LAB18: Ship brewctl as an installable package** (local, Free)  
 Package brewctl, build a wheel, install it with pipx into a clean environment and run brewctl --version. Stretch: publish to a local package index container. Success: the wheel installs on a fresh machine without the source tree and the reported version matches the Git tag.
 
-**Refreshes (taught elsewhere):** C09, C11
+**Refreshes (taught elsewhere):** C09-L10, C11-L06
 
 
 ## C05-M6 Automating infrastructure and the cloud
@@ -436,7 +436,7 @@ Seed a moto server with EC2 instances, EBS volumes and S3 buckets, then write a 
 
 **Diagrams:** C05-D07 Credential provider chain (where the SDK looks for credentials)
 
-**Refreshes (taught elsewhere):** C16, C17, C18, C19
+**Refreshes (taught elsewhere):** C16-L16, C17-L02, C18-L03, C19-L02
 
 **What changed:** DEP-17 AWS Free Tier (new accounts) (Changed); DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -456,7 +456,7 @@ Seed a moto server with EC2 instances, EBS volumes and S3 buckets, then write a 
 **Lab C05-LAB21: Fine in my terminal, broken at 02:00** (local-vm, Free · 🔧 starts from a broken environment)  
 On a provided Ubuntu 24.04 VM, a nightly brewctl report job runs from a systemd timer and fails every night but works when run by hand. Learners use systemctl status, journalctl and systemd-run to find the wrong interpreter, a relative path, a missing environment variable and an unreadable secrets file, then add locking and a dry-run switch. Success: systemctl start on the service exits 0, the timer's next run is listed, and two overlapping runs do not both execute.
 
-**Refreshes (taught elsewhere):** C02, C06, C21
+**Refreshes (taught elsewhere):** C02-L11, C06-L18, C21-L22
 
 ### C05-L22 Putting it together - an operations toolkit for Brewbase
 
@@ -476,7 +476,7 @@ Against Brewbase running locally (Compose provided; or the single-file mocks for
 
 **Diagrams:** C05-D08 brewops toolkit architecture
 
-**Refreshes (taught elsewhere):** C12
+**Refreshes (taught elsewhere):** C12-L07
 
 ## Assessment
 
@@ -541,7 +541,6 @@ Write a tool that inventories compute and storage resources across two regions, 
 
 ## Open questions
 
-- Regex syntax and the YAML/JSON primer are owned by C06, which C05 only recommends. C05-L07 and C05-L10 carry short refreshers so learners can take C05 first. Should C06 become a required prerequisite instead, or should C06 lesson IDs be referenced once its syllabus exists?
 - Brewbase deliverable request: C05 labs before C05-L22 need single-file Python mocks of orders-api (with slow, paginated, rate-limited and failing endpoints) runnable without Docker, plus a generated 50,000-line NGINX log and orders-api JSON log with published checksums.
 - P02 is owned by C06 (Bash automation toolkit). C05 co-prepares it (Python CLI with tests, webhook alerting). P02's acceptance criteria should name brewops/brewctl from C05-L15 to C05-L22 as the Python half.
 - C05-L18 stretch publishes to a private package index; C11-L06 (Nexus CE) provides the PyPI hosted repository. Confirm C11 keeps a PyPI format in its Nexus lab.

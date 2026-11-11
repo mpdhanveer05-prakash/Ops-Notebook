@@ -28,7 +28,7 @@ Why hand-built infrastructure fails, what declarative tools change, and a first 
 
 ### C13-L01 Why infrastructure as code
 
-*Intermediate · mixed · ~90 min* · *Prerequisites: C16-L05, C09*
+*Intermediate · mixed · ~90 min* · *Prerequisites: C16-L05, C09-L02*
 
 **Objectives**
 
@@ -46,13 +46,13 @@ Create the same three local resources (a directory tree, a config file, a Docker
 
 **Diagrams:** C13-D01 Provisioning configuration images and GitOps - who does what
 
-**Refreshes (taught elsewhere):** C10
+**Refreshes (taught elsewhere):** C10-L07
 
 **What changed:** DEP-09 HashiCorp products (Terraform, Vault, Consul, Nomad, Packer, Vagrant) licensing; OpenTofu; IBM acquisition (Licence change); DEP-10 Terraform Cloud -> HCP Terraform (Renamed)
 
 ### C13-L02 First configuration with Terraform and OpenTofu
 
-*Intermediate · hands-on · ~120 min* · *Prerequisites: C13-L01, C12*
+*Intermediate · hands-on · ~120 min* · *Prerequisites: C13-L01, C12-L04*
 
 **Objectives**
 
@@ -278,7 +278,7 @@ A single configuration creates a kind cluster and installs add-ons with the Helm
 
 **Diagrams:** C13-D09 Layered stacks - cluster platform and applications
 
-**Refreshes (taught elsewhere):** C15-L29, C27
+**Refreshes (taught elsewhere):** C15-L29, C27-L07
 
 ### C13-L13 Building machine images with Packer
 
@@ -298,7 +298,7 @@ Write a Packer template that builds a hardened Ubuntu-based image for the Python
 
 **Diagrams:** C13-D10 Golden image pipeline from template to running instance
 
-**Refreshes (taught elsewhere):** C14
+**Refreshes (taught elsewhere):** C14-L15
 
 **What changed:** DEP-09 HashiCorp products (Terraform, Vault, Consul, Nomad, Packer, Vagrant) licensing; OpenTofu; IBM acquisition (Licence change)
 
@@ -339,7 +339,7 @@ Add TFLint, plan-mode tests with a mock provider (naming, labels, validation fai
 **Lab C13-LAB15: Break the gate: the pull request blocked by policy** (local, Free · 🔧 starts from a broken environment)  
 A pull request to the Brewbase cloud configuration fails CI with Trivy, Checkov and Conftest findings (public storage, open SSH, unencrypted volume, missing cost-centre tag, a blanket skip hiding a real issue). The learner fixes the real issues, justifies one acceptable suppression and adds a Rego policy for tags. Validation: all three tools pass on the final plan JSON.
 
-**Refreshes (taught elsewhere):** C21-L12, C21-L18, C27
+**Refreshes (taught elsewhere):** C21-L12, C21-L18, C27-L07
 
 **What changed:** DEP-11a tfsec (Replaced); DEP-11c Terrascan (Tenable) (Archived); DEP-35 Styra / Open Policy Agent (OPA) / Styra Academy (Changed)
 
@@ -361,7 +361,7 @@ Build a GitHub Actions workflow that runs fmt, validate, TFLint, tests, Trivy, C
 
 **Diagrams:** C13-D11 Pull-request driven IaC pipeline with drift detection
 
-**Refreshes (taught elsewhere):** C11-L19, C11-L17, C23
+**Refreshes (taught elsewhere):** C11-L19, C11-L17, C23-L13
 
 **What changed:** DEP-10 Terraform Cloud -> HCP Terraform (Renamed)
 
@@ -372,7 +372,7 @@ Comparative lessons on Pulumi, CloudFormation/CDK and Bicep, and a practical dec
 
 ### C13-L17 Pulumi - infrastructure in a general-purpose language
 
-*Intermediate · hands-on · ~105 min* · *Prerequisites: C13-L09, C05*
+*Intermediate · hands-on · ~105 min* · *Prerequisites: C13-L09, C05-L05*
 
 **Objectives**
 
@@ -385,7 +385,7 @@ Comparative lessons on Pulumi, CloudFormation/CDK and Bicep, and a practical dec
 **Lab C13-LAB17: Brewbase containers in Pulumi Python** (local-containers, Free)  
 Re-implement the LAB04 stack in Python with Pulumi's Docker provider and a local backend, add a component resource and a unit test with mocks, and write a one-page comparison with the HCL version. Success: pulumi preview shows no changes on a second run and the unit test passes.
 
-**Refreshes (taught elsewhere):** C05
+**Refreshes (taught elsewhere):** C05-L05, C05-L17
 
 **What changed:** DEP-74 CDK for Terraform (CDKTF) (Archived)
 
@@ -405,7 +405,7 @@ Re-implement the LAB04 stack in Python with Pulumi's Docker provider and a local
 **Lab C13-LAB18: One design, three languages** (local, Free (local synth and lint only; optional deploy uses free-tier resources and must be deleted the same day))  
 Express the LAB11 network-and-VM design as a CloudFormation template, an AWS CDK app and a Bicep file, validate them with cfn-lint, cdk synth and bicep build, and compare them in a table with the HCL version. Optional stretch: deploy one with a change set or what-if, then delete. Success: all three validate with no errors.
 
-**Refreshes (taught elsewhere):** C17, C18
+**Refreshes (taught elsewhere):** C17-L04, C18-L04
 
 **What changed:** DEP-67 Azure Blueprints (Deprecated); DEP-14 Google Cloud Deployment Manager (Deprecated)
 
@@ -427,7 +427,7 @@ A repository half-migrated to OpenTofu: state encryption enabled with the key mi
 
 **Diagrams:** C13-D12 IaC tool decision map
 
-**Refreshes (taught elsewhere):** C14, C23
+**Refreshes (taught elsewhere):** C14-L15, C23-L12
 
 **What changed:** DEP-09 HashiCorp products (Terraform, Vault, Consul, Nomad, Packer, Vagrant) licensing; OpenTofu; IBM acquisition (Licence change); DEP-10 Terraform Cloud -> HCP Terraform (Renamed); DEP-74 CDK for Terraform (CDKTF) (Archived)
 
@@ -483,7 +483,6 @@ Deliver a CI pipeline for a provided infrastructure repository that tests, scans
 
 ## Open questions
 
-- C21-L12 also teaches Checkov and Trivy for IaC. Proposed split: C13-L15 owns the first scan, plan-JSON scanning, suppressions and a Conftest introduction; C21-L12 and C21-L18 own custom policies and org-wide policy. Please confirm C21 treats C13-L15 as its prerequisite.
 - courses.yaml lists C13 entry as intermediate with C16 required, but C13-L02/L03 rely on Docker for local providers; consider adding C12 to C13's recommends in courses.yaml (shared file, not edited).
 - C11 owns P13 and pipeline OIDC; C13-L10 and L16 link to C11-L17, C11-L18 and C11-L19. C11 has no IaC pipeline lesson, so C13-L16 is the IaC pipeline owner; confirm C11 agrees.
 - C17-C19 should reuse C13's module and pipeline patterns in their labs rather than re-teach Terraform basics; C13-L11 links C17-L06. Azure and GCP equivalents are tabulated in C13-L11 but not separate labs.

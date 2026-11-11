@@ -26,14 +26,16 @@ import {
 } from "@/components/ui/sidebar"
 import { SearchButton } from "@/components/site/search"
 import { SettingsMenu } from "@/components/site/settings-menu"
-import { countDone, useProgress } from "@/lib/progress"
+import { countDone, countLessonsDone, useProgress } from "@/lib/progress"
 import { NAV, SITE } from "@/lib/site"
 
 export interface ShellModule {
   id: string
-  slug: string
   title: string
-  resources: string[]
+  href: string
+  /** lesson IDs (kind "lessons") or research resource keys (kind "resources") used for the progress badge */
+  ids: string[]
+  kind: "lessons" | "resources"
 }
 export interface ShellZone {
   id: string
@@ -43,12 +45,12 @@ export interface ShellZone {
 
 const norm = (p: string) => (p.endsWith("/") ? p : `${p}/`)
 
-function ModuleProgress({ keys }: { keys: string[] }) {
+function ModuleProgress({ ids, kind }: { ids: string[]; kind: ShellModule["kind"] }) {
   const progress = useProgress()
-  const done = countDone(progress, keys)
+  const done = kind === "lessons" ? countLessonsDone(progress, ids) : countDone(progress, ids)
   return (
-    <SidebarMenuBadge aria-label={`${done} of ${keys.length} resources done`}>
-      {done}/{keys.length}
+    <SidebarMenuBadge aria-label={`${done} of ${ids.length} ${kind} done`}>
+      {done}/{ids.length}
     </SidebarMenuBadge>
   )
 }
@@ -73,10 +75,10 @@ function AppSidebar({ zones }: { zones: ShellZone[] }) {
       </SidebarHeader>
       <SidebarContent>
         {zones.map((z) => {
-          const open = z.modules.some((m) => pathname.startsWith(`/modules/${m.slug}/`))
+          const open = z.modules.some((m) => pathname.startsWith(m.href))
           return (
             <SidebarGroup key={z.id}>
-              <Collapsible defaultOpen={open || z.id === "foundations"} className="group/zone">
+              <Collapsible defaultOpen={open || z.id === "part-A" || z.id === "part-B"} className="group/zone">
                 <SidebarGroupLabel asChild>
                   <CollapsibleTrigger className="w-full justify-between">
                     {z.title}
@@ -87,7 +89,7 @@ function AppSidebar({ zones }: { zones: ShellZone[] }) {
                   <SidebarGroupContent>
                     <SidebarMenu>
                       {z.modules.map((m) => {
-                        const href = `/modules/${m.slug}/`
+                        const href = m.href
                         return (
                           <SidebarMenuItem key={m.id}>
                             <SidebarMenuButton asChild isActive={pathname === href} tooltip={m.title} className="pe-12">
@@ -96,7 +98,7 @@ function AppSidebar({ zones }: { zones: ShellZone[] }) {
                                 <span className="truncate">{m.title}</span>
                               </Link>
                             </SidebarMenuButton>
-                            <ModuleProgress keys={m.resources} />
+                            <ModuleProgress ids={m.ids} kind={m.kind} />
                           </SidebarMenuItem>
                         )
                       })}

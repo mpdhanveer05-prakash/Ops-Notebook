@@ -1,0 +1,57 @@
+# Execute every automatable lab (lab.yaml: automation: full) on a clean Ubuntu 24.04 runner.
+# See 28_Curriculum_Development/03_Practical_Labs/Lab_Automation_Standard.md.
+# Runs when lab files change, and on demand. Results are uploaded as JSON reports; content is never edited by CI.
+name: Validate labs
+
+on:
+  push:
+    paths: ["28_Curriculum_Development/02_Courses/**/labs/**", "28_Curriculum_Development/_tools/run_lab.sh"]
+  pull_request:
+    paths: ["28_Curriculum_Development/02_Courses/**/labs/**"]
+  workflow_dispatch:
+    inputs:
+      filter:
+        description: "Only labs whose path contains this text (e.g. 01_IT_Fundamentals)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    outputs:
+      labs: ${{ steps.find.outputs.labs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        run: |
+          labs=$(grep -l '^automation:[[:space:]]*full' 28_Curriculum_Development/02_Courses/*/labs/*/lab.yaml 2>/dev/null \
+            | xargs -r -n1 dirname | grep -F -- "${{ github.event.inputs.filter }}" | jq -R . | jq -cs .)
+          echo "labs=${labs:-[]}" >> "$GITHUB_OUTPUT"
+          echo "Found: $labs"
+
+  run:
+    needs: discover
+    if: needs.discover.outputs.labs != '[]'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lab: ${{ fromJSON(needs.discover.outputs.labs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run lab
+        timeout-minutes: 20
+        run: |
+          name=$(basename "${{ matrix.lab }}")
+          echo "REPORT_NAME=$name" >> "$GITHUB_ENV"
+          bash 28_Curriculum_Development/_tools/run_lab.sh "${{ matrix.lab }}" "report-$name.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab-report-${{ env.REPORT_NAME }}
+          path: report-*.json
+          if-no-files-found: ignore

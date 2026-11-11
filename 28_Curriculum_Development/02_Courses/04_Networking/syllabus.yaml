@@ -63,7 +63,7 @@ course:
             mode: practice
             engine: SIM-NET
             summary: "Watch encapsulation layer by layer as a request leaves and arrives"
-          prerequisites: [C01]
+          prerequisites: [C01-L10]
           objectives:
             - Describe the role of each layer in the OSI and TCP/IP models and name one protocol and one device per layer
             - Explain encapsulation and decapsulation using the correct PDU names (frame, packet, segment, datagram)
@@ -94,7 +94,7 @@ course:
             - {id: C04-D02, title: The journey of a web request from browser to server, kind: sequence}
           job_market: [networking]
           deprecations: []
-          owner_links: [C01]
+          owner_links: [C01-L10]
         - id: C04-L02
           title: The lab network and configuring interfaces on Linux and Windows
           level: foundation
@@ -130,7 +130,7 @@ course:
             - {id: C04-D03, title: The netlab namespace toolkit on one VM, kind: architecture}
           job_market: [networking, linux]
           deprecations: [DEP-40a]
-          owner_links: [C02]
+          owner_links: [C02-L03, C02-L06]
         - id: C04-L03
           title: Ethernet, MAC addresses, switching and ARP
           level: beginner
@@ -633,7 +633,7 @@ course:
             - {id: C04-D15, title: HTTP/1.1 versus HTTP/2 versus HTTP/3 on the wire, kind: concept}
           job_market: [networking]
           deprecations: []
-          owner_links: [C12]
+          owner_links: [C12-L04]
         - id: C04-L15
           title: TLS, certificates and HTTPS
           level: intermediate
@@ -714,7 +714,7 @@ course:
             - {id: C04-D18, title: Bastion host with local port forward, kind: topology}
           job_market: [networking, linux]
           deprecations: []
-          owner_links: [C02]
+          owner_links: [C02-L19]
         - id: C04-L17
           title: VPNs and encrypted overlays
           level: intermediate
@@ -820,7 +820,7 @@ course:
             - {id: C04-D21, title: Brewbase behind an NGINX reverse proxy, kind: architecture}
           job_market: [networking, nginx]
           deprecations: [DEP-04]
-          owner_links: [C12]
+          owner_links: [C12-L13]
         - id: C04-L20
           title: HAProxy for layer 4 and layer 7 balancing
           level: intermediate
@@ -976,7 +976,7 @@ course:
             - {id: C04-D25, title: Layered troubleshooting decision flow, kind: flow}
           job_market: [networking, troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L11]
 
     - id: C04-M8
       title: Cloud networking concepts
@@ -1019,7 +1019,7 @@ course:
             - {id: C04-D26, title: Generic VPC with public and private subnets across two zones, kind: architecture}
           job_market: [networking, cloud]
           deprecations: []
-          owner_links: [C16, C15]
+          owner_links: [C16-L08, C15-L10]
         - id: C04-L25
           title: Connecting networks - peering, hub-and-spoke, private endpoints and hybrid links
           level: intermediate
@@ -1054,7 +1054,7 @@ course:
             - {id: C04-D27, title: Hub-and-spoke with hybrid VPN and DNS forwarding, kind: topology}
           job_market: [networking, cloud, troubleshooting]
           deprecations: []
-          owner_links: [C16, C20]
+          owner_links: [C16-L10, C20-L06]
   assessments:
     knowledge: >-
       Every lesson ends with 8-12 questions mixing calculation (subnets, TTLs, window sizes), capture-reading and scenario
@@ -1131,8 +1131,6 @@ course:
     - cloudflare_blog
   deprecations: [DEP-04, DEP-40a, DEP-73]
   open_questions:
-    - "Boundary with C16: C04-L24/L25 teach cloud networking concepts mapped to primitives; C16 owns cloud network architecture and design exercises. Please confirm C16 links back to C04-L24/L25 rather than re-teaching VPC fundamentals."
-    - "Boundary with C02: C04-L02 teaches iproute2 interface configuration and C04-L16 the SSH protocol and tunnelling; C02 owns sshd administration and hardening. C02's 'networking commands' lesson should refresh and link to C04-L02 (or the coordinator should decide which course owns ip/ss basics)."
     - "deprecations.json lacks entries for net-tools deprecation (ifconfig/netstat), ISC DHCP server end of life (Kea successor) and iptables-legacy to nftables; request DEP ids so lessons C04-L02, C04-L10 and C04-L13 can cite them."
     - "resources.json has no keys for tcpdump, FRRouting, Kea, BIND 9, Unbound or keepalived documentation; request catalogue additions after URL verification."
     - "The netlab namespace scripts and the fault-injection scripts for eight gauntlet faults are a build dependency for the lab phase; they need an owner in 03_Practical_Labs."

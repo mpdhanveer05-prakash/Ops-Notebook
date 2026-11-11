@@ -68,7 +68,7 @@ course:
             mode: practice
             engine: SIM-CLOUD
             summary: "See configuration drift appear and get corrected by declarative code"
-          prerequisites: [C16-L05, C09]
+          prerequisites: [C16-L05, C09-L02]
           objectives:
             - Explain the failure modes of hand-built infrastructure (snowflakes, drift, undocumented changes, slow recovery)
             - Contrast declarative and imperative approaches and demonstrate idempotence by re-running both
@@ -97,13 +97,13 @@ course:
             - {id: C13-D01, title: Provisioning configuration images and GitOps - who does what, kind: concept}
           job_market: [terraform, iac]
           deprecations: [DEP-09, DEP-10]
-          owner_links: [C10]
+          owner_links: [C10-L07]
         - id: C13-L02
           title: First configuration with Terraform and OpenTofu
           level: intermediate
           type: hands-on
           minutes: 120
-          prerequisites: [C13-L01, C12]
+          prerequisites: [C13-L01, C12-L04]
           objectives:
             - Install Terraform and OpenTofu side by side and switch versions with a version manager
             - Write a configuration with terraform and required_providers blocks, a provider and resources in HCL
@@ -509,7 +509,7 @@ course:
             - {id: C13-D09, title: Layered stacks - cluster platform and applications, kind: architecture}
           job_market: [terraform, kubernetes, troubleshooting]
           deprecations: []
-          owner_links: [C15-L29, C27]
+          owner_links: [C15-L29, C27-L07]
         - id: C13-L13
           title: Building machine images with Packer
           level: intermediate
@@ -544,7 +544,7 @@ course:
             - {id: C13-D10, title: Golden image pipeline from template to running instance, kind: flow}
           job_market: [packer, iac]
           deprecations: [DEP-09]
-          owner_links: [C14]
+          owner_links: [C14-L15]
     # ================================================================== M6
     - id: C13-M6
       title: Quality, safety and delivery
@@ -620,7 +620,7 @@ course:
           diagrams: []
           job_market: [terraform, security, devsecops]
           deprecations: [DEP-11a, DEP-11c, DEP-35]
-          owner_links: [C21-L12, C21-L18, C27]
+          owner_links: [C21-L12, C21-L18, C27-L07]
         - id: C13-L16
           title: IaC pipelines and GitOps for infrastructure
           level: advanced
@@ -655,7 +655,7 @@ course:
             - {id: C13-D11, title: Pull-request driven IaC pipeline with drift detection, kind: flow}
           job_market: [terraform, ci-cd, gitops]
           deprecations: [DEP-10]
-          owner_links: [C11-L19, C11-L17, C23]
+          owner_links: [C11-L19, C11-L17, C23-L13]
     # ================================================================== M7
     - id: C13-M7
       title: Other IaC tools and choosing well
@@ -668,7 +668,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 105
-          prerequisites: [C13-L09, C05]
+          prerequisites: [C13-L09, C05-L05]
           objectives:
             - Explain Pulumi's model (projects, stacks, state backends, preview and up) and how it maps to Terraform concepts
             - Build the Brewbase container stack in Python with Pulumi using a local state backend
@@ -694,7 +694,7 @@ course:
           diagrams: []
           job_market: [pulumi, iac]
           deprecations: [DEP-74]
-          owner_links: [C05]
+          owner_links: [C05-L05, C05-L17]
         - id: C13-L18
           title: Cloud-native IaC - CloudFormation, CDK and Bicep
           level: intermediate
@@ -727,7 +727,7 @@ course:
           diagrams: []
           job_market: [cloudformation, bicep, iac]
           deprecations: [DEP-67, DEP-14]
-          owner_links: [C17, C18]
+          owner_links: [C17-L04, C18-L04]
         - id: C13-L19
           title: Choosing and migrating - Terraform, OpenTofu and the rest
           level: advanced
@@ -760,7 +760,7 @@ course:
             - {id: C13-D12, title: IaC tool decision map, kind: concept}
           job_market: [terraform, opentofu, troubleshooting]
           deprecations: [DEP-09, DEP-10, DEP-74]
-          owner_links: [C14, C23]
+          owner_links: [C14-L15, C23-L12]
   assessments:
     knowledge: >-
       Each lesson has a knowledge check (8-12 questions, many asking learners to predict a plan's output) and a practical
@@ -831,7 +831,6 @@ course:
     - gcp_terraform_foundation
   deprecations: [DEP-09, DEP-10, DEP-11a, DEP-11b, DEP-11c, DEP-14, DEP-17, DEP-35, DEP-67, DEP-74]
   open_questions:
-    - "C21-L12 also teaches Checkov and Trivy for IaC. Proposed split: C13-L15 owns the first scan, plan-JSON scanning, suppressions and a Conftest introduction; C21-L12 and C21-L18 own custom policies and org-wide policy. Please confirm C21 treats C13-L15 as its prerequisite."
     - "courses.yaml lists C13 entry as intermediate with C16 required, but C13-L02/L03 rely on Docker for local providers; consider adding C12 to C13's recommends in courses.yaml (shared file, not edited)."
     - "C11 owns P13 and pipeline OIDC; C13-L10 and L16 link to C11-L17, C11-L18 and C11-L19. C11 has no IaC pipeline lesson, so C13-L16 is the IaC pipeline owner; confirm C11 agrees."
     - "C17-C19 should reuse C13's module and pipeline patterns in their labs rather than re-teach Terraform basics; C13-L11 links C17-L06. Azure and GCP equivalents are tabulated in C13-L11 but not separate labs."

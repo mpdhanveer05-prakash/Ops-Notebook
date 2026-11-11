@@ -53,7 +53,7 @@ course:
           level: advanced
           type: concept
           minutes: 120
-          prerequisites: [C16, C13]
+          prerequisites: [C16-L27, C13-L01]
           objectives:
             - Define multi-cloud, hybrid cloud, distributed cloud and sovereign cloud precisely and classify real estates
             - Separate legitimate drivers (regulation, acquisitions, data residency, capability gaps, exit planning) from weak ones
@@ -75,7 +75,7 @@ course:
             - {id: C20-D01, title: Multi-cloud and hybrid estate types, kind: concept}
           job_market: [cloud, multi-cloud]
           deprecations: []
-          owner_links: [C16]
+          owner_links: [C16-L03, C16-L27]
         - id: C20-L02
           title: Architecture patterns and decision records
           level: specialist
@@ -153,13 +153,13 @@ course:
             - {id: C20-D03, title: Migration decision flow across the R strategies, kind: flow}
           job_market: [cloud, migration]
           deprecations: [DEP-62]
-          owner_links: [C27]
+          owner_links: [C27-L07]
         - id: C20-L04
           title: Executing a migration with data, cutover and rollback
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C20-L03, C12]
+          prerequisites: [C20-L03, C12-L13]
           objectives:
             - Choose a data migration method (dump and restore, logical replication, change data capture) from downtime and size constraints
             - Migrate the Brewbase PostgreSQL database from an on-premises environment to a cloud-like environment with logical replication
@@ -231,7 +231,7 @@ course:
           level: specialist
           type: hands-on
           minutes: 180
-          prerequisites: [C20-L01, C04]
+          prerequisites: [C20-L01, C04-L17]
           objectives:
             - Design a non-overlapping address plan for on-premises and two cloud environments with room for growth
             - Build a site-to-site IPsec tunnel with BGP route exchange between two simulated sites
@@ -261,7 +261,7 @@ course:
             - {id: C20-D05, title: Hybrid connectivity with redundant tunnels and BGP, kind: topology}
           job_market: [networking, cloud]
           deprecations: []
-          owner_links: [C04, C17, C18, C19]
+          owner_links: [C04-L07, C04-L17, C17-L09, C18-L07, C19-L05]
         - id: C20-L07
           title: Hybrid DNS and service discovery
           level: advanced
@@ -294,13 +294,13 @@ course:
           diagrams: []
           job_market: [networking, dns]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L12]
         - id: C20-L08
           title: A real cross-cloud VPN with Terraform (optional cloud lesson)
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C20-L07, C13]
+          prerequisites: [C20-L07, C13-L11]
           objectives:
             - Provision a highly available VPN between two cloud providers with Terraform, including BGP
             - Verify connectivity and route propagation between workloads in each cloud
@@ -325,7 +325,7 @@ course:
           diagrams: []
           job_market: [aws, gcp, terraform, networking]
           deprecations: [DEP-17, DEP-09]
-          owner_links: [C17, C19]
+          owner_links: [C17-L09, C19-L05]
         - id: C20-L09
           title: "Troubleshooting: hybrid connectivity failures"
           level: advanced
@@ -397,13 +397,13 @@ course:
             - {id: C20-D06, title: OIDC and SAML login flows side by side, kind: sequence}
           job_market: [iam, cloud]
           deprecations: [DEP-18]
-          owner_links: [C17, C18, C19]
+          owner_links: [C17-L03, C18-L02, C19-L02]
         - id: C20-L11
           title: Workload identity federation across clouds
           level: specialist
           type: hands-on
           minutes: 180
-          prerequisites: [C20-L10, C11]
+          prerequisites: [C20-L10, C11-L19]
           objectives:
             - Explain how a workload exchanges an OIDC token for short-lived credentials in AWS, Azure and Google Cloud
             - Configure a pipeline to obtain credentials in two clouds without any stored secret
@@ -434,7 +434,7 @@ course:
             - {id: C20-D07, title: Workload identity federation token exchange, kind: sequence}
           job_market: [iam, cloud, github-actions]
           deprecations: [DEP-63, DEP-48]
-          owner_links: [C11, C21]
+          owner_links: [C11-L19, C21-L24]
         - id: C20-L12
           title: "Troubleshooting: federation that denies everyone, or admits anyone"
           level: advanced
@@ -479,7 +479,7 @@ course:
           level: specialist
           type: hands-on
           minutes: 180
-          prerequisites: [C20-L02, C15]
+          prerequisites: [C20-L02, C15-L03]
           objectives:
             - Classify each Brewbase dependency as portable, portable with effort or provider-bound, with evidence
             - Design a Terraform or OpenTofu module structure with a common interface and provider-specific implementations
@@ -509,7 +509,7 @@ course:
             - {id: C20-D08, title: Portability layers from container to managed service, kind: concept}
           job_market: [kubernetes, terraform, multi-cloud]
           deprecations: [DEP-14, DEP-74, DEP-09]
-          owner_links: [C23, C13]
+          owner_links: [C23-L13, C13-L09, C15-L16]
         - id: C20-L14
           title: Multi-cluster management and federation
           level: advanced
@@ -544,7 +544,7 @@ course:
             - {id: C20-D09, title: Federated fleet with Karmada, kind: architecture}
           job_market: [kubernetes, multi-cloud]
           deprecations: [DEP-44]
-          owner_links: [C23, C26]
+          owner_links: [C23-L19, C26-L14]
         - id: C20-L15
           title: "Troubleshooting: same manifest, different cluster"
           level: advanced
@@ -588,7 +588,7 @@ course:
           level: specialist
           type: hands-on
           minutes: 150
-          prerequisites: [C20-L11, C13]
+          prerequisites: [C20-L11, C13-L15]
           objectives:
             - Map resource hierarchies and guardrail mechanisms across AWS, Azure and Google Cloud
             - Design a common governance model (account vending, naming, tagging, guardrails, identity) that each provider implements natively
@@ -618,7 +618,7 @@ course:
             - {id: C20-D10, title: Governance hierarchies compared across providers, kind: concept}
           job_market: [cloud, governance]
           deprecations: [DEP-67, DEP-18]
-          owner_links: [C21, C17, C18, C19]
+          owner_links: [C21-L18, C17-L04, C18-L04, C19-L03]
         - id: C20-L17
           title: Multi-cloud observability and operations
           level: advanced
@@ -650,7 +650,7 @@ course:
           diagrams: []
           job_market: [observability, multi-cloud]
           deprecations: [DEP-21a, DEP-21b]
-          owner_links: [C25, C22]
+          owner_links: [C25-L14, C22-L07]
         - id: C20-L18
           title: The cost of more than one cloud
           level: advanced
@@ -681,7 +681,7 @@ course:
           diagrams: []
           job_market: [finops, multi-cloud]
           deprecations: []
-          owner_links: [C27]
+          owner_links: [C27-L03]
 
     - id: C20-M7
       title: Resilience and DNS failover
@@ -694,7 +694,7 @@ course:
           level: specialist
           type: concept
           minutes: 120
-          prerequisites: [C20-L02, C16]
+          prerequisites: [C20-L02, C16-L22]
           objectives:
             - Compare multi-zone, multi-region and multi-provider resilience on cost, complexity and the failures each covers
             - Select a disaster recovery strategy (backup and restore, pilot light, warm standby, active-active) that meets stated RTO and RPO
@@ -715,7 +715,7 @@ course:
             - {id: C20-D11, title: Resilience options and the failures they cover, kind: concept}
           job_market: [reliability, cloud]
           deprecations: []
-          owner_links: [C16, C22, C26]
+          owner_links: [C16-L22, C22-L17, C26-L03]
         - id: C20-L20
           title: Health-checked DNS failover
           level: advanced
@@ -749,13 +749,13 @@ course:
             - {id: C20-D12, title: Health-checked DNS failover sequence, kind: sequence}
           job_market: [dns, reliability]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L12]
         - id: C20-L21
           title: Cross-cloud DNS failover and a DR test (optional cloud lesson)
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C20-L20, C13]
+          prerequisites: [C20-L20, C13-L11]
           objectives:
             - Deploy the Brewbase web tier on two cloud providers from one Terraform or OpenTofu codebase
             - Configure health-checked failover DNS records across the providers
@@ -781,7 +781,7 @@ course:
           diagrams: []
           job_market: [aws, gcp, terraform, dns]
           deprecations: [DEP-62, DEP-17, DEP-12]
-          owner_links: [C17, C19]
+          owner_links: [C17-L08, C19-L06]
         - id: C20-L22
           title: "Troubleshooting: the failover that did not fail over"
           level: advanced
@@ -811,7 +811,7 @@ course:
           diagrams: []
           job_market: [reliability, dns, troubleshooting]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L17, C22-L19]
   assessments:
     knowledge: >-
       Each lesson has scenario questions (which R strategy, which connectivity option, is this trust condition safe,
@@ -871,10 +871,6 @@ course:
   deprecations: [DEP-62, DEP-17, DEP-18, DEP-63, DEP-48, DEP-09, DEP-14, DEP-74, DEP-44, DEP-12, DEP-67, DEP-04, DEP-03, DEP-21a, DEP-21b]
   open_questions:
     - "courses.yaml lists C20 as requiring C13, C16 and one of C17-C19 (requires_one_of). The syllabus records C17-C19 as recommended in the schema because the field has no 'one of' form; please confirm the generator shows the requires_one_of rule from courses.yaml."
-    - "C04: confirm lesson IDs for IPsec/VPN, BGP basics and DNS; C20-L06, L07 and L20 refresh them. If C04 does not teach BGP, C20-L06 must add a short BGP primer."
-    - "C11: confirm the pipeline OIDC lesson ID that C20-L11 refreshes; C20 owns cross-cloud workload identity federation design only."
-    - "C15 and C23: confirm ApplicationSet coverage (C23-L19) and Kustomize overlays (C15) for refreshers in C20-L13 and C20-L14."
-    - "C22 and C16: confirm DR strategy (C16) and DR testing/game day (C22) lesson IDs; C20-L19 and C20-L22 refresh them."
     - "C27: C20-LAB18 reuses the C27 FOCUS sample dataset and price sheet; the dataset must include a second-provider scenario."
     - "Tool currency to verify before lesson writing: k8gb maintenance status (CNCF sandbox), Karmada version after graduation, provider cross-cloud interconnect offerings, vendor hybrid control-plane names (Azure Arc, Google fleet management, AWS hybrid options), and AWS service closures (DEP-62) that affect LAB21 choices."
     - "Resource catalogue gaps: Karmada docs, containerlab docs, Keycloak docs, k8gb docs, PostgreSQL logical replication docs, provider workload identity federation docs, AWS migration strategies (7 Rs) guidance, Google Cloud adoption framework, EU Data Act guidance. Please add verified entries."

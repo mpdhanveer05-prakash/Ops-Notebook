@@ -388,7 +388,7 @@ course:
             - {id: C09-D08, title: "Concept map across GitHub, GitLab and Bitbucket Cloud", kind: concept}
           job_market: [git]
           deprecations: [DEP-75, DEP-15, DEP-13]
-          owner_links: [C11]
+          owner_links: [C11-L02, C11-L08, C11-L09]
         - id: C09-L09
           title: Pull requests, merge requests and code review
           level: intermediate
@@ -427,7 +427,7 @@ course:
             - {id: C09-D09, title: "Pull request lifecycle", kind: state}
           job_market: [git, ci-cd]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L03]
     - id: C09-M4
       title: Releases and repairing history
       summary: >-
@@ -472,7 +472,7 @@ course:
             - {id: C09-D10, title: "Release branch and hotfix flow with tags", kind: flow}
           job_market: [git, ci-cd]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L20]
         - id: C09-L11
           title: Undoing mistakes - restore, revert, reset, reflog and bisect
           level: intermediate
@@ -514,7 +514,7 @@ course:
             - {id: C09-D11, title: "Which undo command? A decision guide", kind: flow}
           job_market: [git, troubleshooting, security]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L04]
     - id: C09-M5
       title: Team workflows and repository management
       summary: >-
@@ -563,7 +563,7 @@ course:
             - {id: C09-D12, title: "Trunk-based, GitHub flow and Gitflow compared", kind: concept}
           job_market: [git, ci-cd]
           deprecations: []
-          owner_links: [C10]
+          owner_links: [C10-L06, C10-L09]
         - id: C09-L13
           title: Protecting repositories - rules, owners, templates and signed commits
           level: intermediate
@@ -600,7 +600,7 @@ course:
           diagrams: []
           job_market: [git, security]
           deprecations: []
-          owner_links: [C21, C11]
+          owner_links: [C21-L04, C21-L09, C11-L03]
         - id: C09-L14
           title: Repository structure at scale - monorepos, large files and hooks
           level: intermediate
@@ -677,7 +677,7 @@ course:
           diagrams: []
           job_market: [git, troubleshooting, ci-cd]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L03]
   assessments:
     knowledge: >-
       Each lesson's knowledge check includes graph-reading questions ("draw the graph after these commands", "which commit
@@ -746,5 +746,4 @@ course:
     - "C09-LAB09 and C09-LAB15 need a second identity for reviews. We propose a second free account or a study partner plus a locally run teammate-bot script that uses the learner's own token; the bot is an original artefact for the lab-authoring phase. Confirm that asking learners to create a second account is acceptable under the platforms' terms (GitHub allows one free personal account per person plus machine accounts; this needs checking before the lab is written)."
     - "Free-plan feature availability (GitHub rulesets on private repositories, GitLab approval rules, Bitbucket Cloud merge checks and branch restrictions) changes over time and is not recorded in the research data; each platform lab must check current plan limits when written and record the date."
     - "Bitbucket Cloud's support for a CODEOWNERS-style file and a release page is not confirmed in our research; C09-L13 and C09-L10 phrase these as 'closest equivalent' until verified against bitbucket_docs."
-    - "C11 builds pipelines on C09's repositories; C11 should reference C09-L09 (status checks), C09-L10 (tags and semantic versioning) and C09-L13 (required checks) rather than re-teaching them. C10 should reference C09-L12 for branching strategy and delivery performance."
     - "Git 3.0 is planned to change some defaults (for example the default branch name and SHA-256 object format); the research data has no DEP entry for it. Add one if it ships before the lessons are written so C09-L01 and C09-L03 can cite it."

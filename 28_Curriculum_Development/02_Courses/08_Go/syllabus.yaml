@@ -219,7 +219,7 @@ course:
           diagrams: []
           job_market: [go]
           deprecations: []
-          owner_links: [C09]
+          owner_links: [C09-L10]
         - id: C08-L06
           title: Testing Go code
           level: intermediate
@@ -328,7 +328,7 @@ course:
           diagrams: []
           job_market: [go, yaml-json, troubleshooting]
           deprecations: []
-          owner_links: [C06]
+          owner_links: [C06-L14]
     - id: C08-M4
       title: Concurrency for operations tools
       summary: >-
@@ -443,7 +443,7 @@ course:
           diagrams: []
           job_market: [go, rest-apis, troubleshooting]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L14, C04-L15]
         - id: C08-L12
           title: HTTP services, webhooks and metrics
           level: intermediate
@@ -478,7 +478,7 @@ course:
             - {id: C08-D04, title: Request path through middleware, handler and graceful shutdown, kind: sequence}
           job_market: [go, rest-apis, prometheus]
           deprecations: []
-          owner_links: [C05-L14, C25]
+          owner_links: [C05-L14, C25-L02, C25-L03]
     - id: C08-M6
       title: Kubernetes clients, releases and performance
       summary: >-
@@ -490,7 +490,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 180
-          prerequisites: [C08-L10, C15]
+          prerequisites: [C08-L10, C15-L03]
           objectives:
             - Load kubeconfig and in-cluster configuration and create a typed clientset
             - List, get and watch Kubernetes resources with label and field selectors
@@ -520,7 +520,7 @@ course:
             - {id: C08-D05, title: client-go talking to the API server (kubeconfig, clientset, watch, informer cache), kind: architecture}
           job_market: [go, kubernetes]
           deprecations: [DEP-05, DEP-48]
-          owner_links: [C15]
+          owner_links: [C15-L03, C15-L32]
         - id: C08-L14
           title: Building and releasing static binaries
           level: intermediate
@@ -553,7 +553,7 @@ course:
           diagrams: []
           job_market: [go, docker]
           deprecations: []
-          owner_links: [C11, C12, C21]
+          owner_links: [C11-L20, C12-L17, C12-L18, C21-L15]
         - id: C08-L15
           title: Profiling and performance tuning
           level: advanced
@@ -652,5 +652,4 @@ course:
     - "C08-L13 (client-go) needs basic Kubernetes knowledge, but C08 only requires C05 and C15 comes later in most paths. The lesson lists C15 as its prerequisite; learners can defer it. Should courses.yaml add C15 to C08's recommends, or should C15 name the minimum lessons needed for C08-L13 once its syllabus exists?"
     - "Research gap: the original gopkg.in/yaml.v3 repository was marked unmaintained in 2025 and the YAML organisation now maintains its successor module. This is not in deprecations.json. Verify the current module path and add a DEP record so C08-L08 can cite it."
     - "Go version currency (supported releases, Go 1.25 container-aware GOMAXPROCS, Go 1.24 b.Loop benchmarks, Go 1.25 WaitGroup.Go) should be re-verified when lessons are written; there is no Go release tracking in deprecations.json."
-    - "C08-L14 builds a container image; it depends on C12 image basics (non-root, distroless). C12 lesson IDs should be added as owner_links once the C12 syllabus exists."
     - "Brewbase deliverable request: reuse the C05 single-file mocks (paginated, slow and failing endpoints) and provide kind manifests for orders-api, inventory-api and worker for C08-LAB13."

@@ -28,7 +28,7 @@ What infrastructure engineers own, how an estate is designed and documented, and
 
 ### C24-L01 The enterprise infrastructure landscape
 
-*Intermediate · concept · ~120 min* · *Prerequisites: C02, C03, C04*
+*Intermediate · concept · ~120 min* · *Prerequisites: C02-L25, C03-L01, C04-L01*
 
 **Objectives**
 
@@ -41,7 +41,7 @@ What infrastructure engineers own, how an estate is designed and documented, and
 
 **Diagrams:** C24-D01 Layers of an enterprise estate and their owners; C24-D02 Brewbase Coffee Co. sites and services
 
-**Refreshes (taught elsewhere):** C01
+**Refreshes (taught elsewhere):** C01-L02, C01-L17
 
 ### C24-L02 Designing and building the lab estate
 
@@ -85,7 +85,7 @@ How hypervisors work and how the three platform families seen in enterprises (Hy
 
 **Diagrams:** C24-D04 Type 1 hypervisor architectures compared
 
-**Refreshes (taught elsewhere):** C01, C12
+**Refreshes (taught elsewhere):** C01-L04, C12-L01
 
 ### C24-L04 Hyper-V in operation
 
@@ -166,7 +166,7 @@ Build RAID 1 and RAID 5 arrays from virtual disks, measure them with fio, and se
 
 **Diagrams:** C24-D07 RAID levels compared
 
-**Refreshes (taught elsewhere):** C02
+**Refreshes (taught elsewhere):** C02-L14
 
 ### C24-L08 Volume management on Linux and Windows
 
@@ -184,7 +184,7 @@ Build RAID 1 and RAID 5 arrays from virtual disks, measure them with fio, and se
 **Lab C24-LAB08: Grow the database volume without stopping Brewbase** (local-vm, Free)  
 While a load script writes to PostgreSQL on an LVM volume, add a disk, extend the volume online and migrate data off an old disk with pvmove. On Windows Server, build a mirrored Storage Spaces pool and extend its volume. Validation confirms no write errors during the operation and the new sizes.
 
-**Refreshes (taught elsewhere):** C02, C03-L06
+**Refreshes (taught elsewhere):** C02-L15, C03-L06
 
 ### C24-L09 Networked storage - iSCSI, NFS, SMB and object stores
 
@@ -229,7 +229,7 @@ Extend the C03 domain to two sites (head office and North region) with a site li
 
 **Diagrams:** C24-D09 Multi-site AD replication topology; C24-D10 Tiered administration model
 
-**Refreshes (taught elsewhere):** C03-L08, C03-L09, C03-L11, C18
+**Refreshes (taught elsewhere):** C03-L08, C03-L09, C03-L11, C18-L02
 
 **What changed:** DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -294,7 +294,7 @@ From a service catalogue with RPO and RTO targets, produce a backup policy and s
 
 **Diagrams:** C24-D12 3-2-1-1-0 backup architecture
 
-**Refreshes (taught elsewhere):** C16
+**Refreshes (taught elsewhere):** C16-L22
 
 ### C24-L14 Backup tools in practice
 
@@ -312,7 +312,7 @@ From a service catalogue with RPO and RTO targets, produce a backup policy and s
 **Lab C24-LAB14: Back up the whole Brewbase stack** (local-vm, Free)  
 Schedule restic backups of configuration and files, nightly pg_dump plus WAL archiving for PostgreSQL, a DC system-state backup and a VM-level backup on Hyper-V or Proxmox. Produce a backup report listing every job, its last success and size. Validation checks snapshots, WAL archive continuity and the report.
 
-**Refreshes (taught elsewhere):** C15, C02
+**Refreshes (taught elsewhere):** C15-L15, C02-L11
 
 ### C24-L15 Restore testing and backup automation
 
@@ -332,7 +332,7 @@ The fault script creates a backup setup whose jobs all report success but whose 
 
 **Diagrams:** C24-D13 Automated restore test pipeline
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L17
 
 
 ## C24-M6 High availability and disaster recovery
@@ -357,7 +357,7 @@ Build two HAProxy nodes in front of the Brewbase orders-api with keepalived mana
 
 **Diagrams:** C24-D14 Active/passive load balancers with a floating VIP
 
-**Refreshes (taught elsewhere):** C04-L18, C26
+**Refreshes (taught elsewhere):** C04-L18, C26-L03
 
 ### C24-L17 Clustering with Pacemaker and Windows Server Failover Clustering
 
@@ -395,7 +395,7 @@ Replicate key VMs to a second host or nested hypervisor acting as the secondary 
 
 **Diagrams:** C24-D16 DR recovery sequence for Brewbase
 
-**Refreshes (taught elsewhere):** C16, C22
+**Refreshes (taught elsewhere):** C16-L22, C22-L17, C22-L19
 
 
 ## C24-M7 Fleet security, patching and enterprise operations
@@ -420,7 +420,7 @@ Scan the Rocky Linux fleet with OpenSCAP's CIS level 1 profile, remediate a sele
 
 **Diagrams:** C24-D17 Scan
 
-**Refreshes (taught elsewhere):** C02, C03-L19, C14, C21
+**Refreshes (taught elsewhere):** C02-L21, C03-L19, C14-L09, C21-L27
 
 ### C24-L20 Patch management at scale
 
@@ -440,13 +440,13 @@ Write an Ansible playbook that patches the Linux fleet in rings with serial batc
 
 **Diagrams:** C24-D18 Ring-based patch rollout
 
-**Refreshes (taught elsewhere):** C14, C03-L18, C21
+**Refreshes (taught elsewhere):** C14-L07, C03-L18, C21-L10
 
 **What changed:** DEP-19 Windows Server Update Services (WSUS) (Deprecated); DEP-65 Azure Log Analytics agent (MMA/OMS) and Automation Update Management (Retired); DEP-40b Windows Server 2012 / 2012 R2 (Retired)
 
 ### C24-L21 Infrastructure automation for hybrid estates
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C24-L20*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C24-L20, C14-L09, C14-L11*
 
 **Objectives**
 
@@ -462,7 +462,7 @@ Add a new shop application server to the source-of-truth file in Git, then run a
 
 **Diagrams:** C24-D19 Source-of-truth-driven provisioning pipeline
 
-**Refreshes (taught elsewhere):** C13, C14, C07-L17
+**Refreshes (taught elsewhere):** C13-L13, C14-L14, C07-L17
 
 **What changed:** DEP-31 Puppet open source (Perforce) / OpenVox (Changed); DEP-77 Salt Project package repositories (Replaced); DEP-76 AWX (Ansible upstream UI/API) (Changed)
 
@@ -484,7 +484,7 @@ A fault script injects linked faults across the estate - a thin pool near full p
 
 **Diagrams:** C24-D20 Change
 
-**Refreshes (taught elsewhere):** C22, C25
+**Refreshes (taught elsewhere):** C22-L11, C22-L16, C25-L05
 
 ## Assessment
 

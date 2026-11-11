@@ -61,7 +61,7 @@ course:
           level: intermediate
           type: concept
           minutes: 120
-          prerequisites: [C02, C03, C04]
+          prerequisites: [C02-L25, C03-L01, C04-L01]
           objectives:
             - Describe the layers of an enterprise estate (facilities, network, compute, storage, identity, platforms, operations) and who owns each
             - Compare on-premises, colocation, hybrid and cloud hosting models on cost, control, risk and lead time
@@ -84,7 +84,7 @@ course:
             - {id: C24-D02, title: Brewbase Coffee Co. sites and services, kind: topology}
           job_market: [infrastructure]
           deprecations: []
-          owner_links: [C01]
+          owner_links: [C01-L02, C01-L17]
         - id: C24-L02
           title: Designing and building the lab estate
           level: intermediate
@@ -154,7 +154,7 @@ course:
             - {id: C24-D04, title: Type 1 hypervisor architectures compared, kind: architecture}
           job_market: [virtualization]
           deprecations: []
-          owner_links: [C01, C12]
+          owner_links: [C01-L04, C12-L01]
         - id: C24-L04
           title: Hyper-V in operation
           level: intermediate
@@ -301,7 +301,7 @@ course:
             - {id: C24-D07, title: RAID levels compared, kind: concept}
           job_market: [storage, linux, troubleshooting]
           deprecations: []
-          owner_links: [C02]
+          owner_links: [C02-L14]
         - id: C24-L08
           title: Volume management on Linux and Windows
           level: intermediate
@@ -333,7 +333,7 @@ course:
           diagrams: []
           job_market: [storage, linux, windows]
           deprecations: []
-          owner_links: [C02, C03-L06]
+          owner_links: [C02-L15, C03-L06]
         - id: C24-L09
           title: Networked storage - iSCSI, NFS, SMB and object stores
           level: intermediate
@@ -413,7 +413,7 @@ course:
             - {id: C24-D10, title: Tiered administration model, kind: concept}
           job_market: [active-directory, windows, troubleshooting]
           deprecations: [DEP-18]
-          owner_links: [C03-L08, C03-L09, C03-L11, C18]
+          owner_links: [C03-L08, C03-L09, C03-L11, C18-L02]
         - id: C24-L11
           title: Enterprise DNS and DHCP, and Linux in the domain
           level: advanced
@@ -522,7 +522,7 @@ course:
             - {id: C24-D12, title: 3-2-1-1-0 backup architecture, kind: architecture}
           job_market: [backup, security]
           deprecations: []
-          owner_links: [C16]
+          owner_links: [C16-L22]
         - id: C24-L14
           title: Backup tools in practice
           level: advanced
@@ -555,7 +555,7 @@ course:
           diagrams: []
           job_market: [backup, linux, windows]
           deprecations: []
-          owner_links: [C15, C02]
+          owner_links: [C15-L15, C02-L11]
         - id: C24-L15
           title: Restore testing and backup automation
           level: advanced
@@ -590,7 +590,7 @@ course:
             - {id: C24-D13, title: Automated restore test pipeline, kind: flow}
           job_market: [backup, automation, troubleshooting]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L17]
 
     - id: C24-M6
       title: High availability and disaster recovery
@@ -630,7 +630,7 @@ course:
             - {id: C24-D14, title: Active/passive load balancers with a floating VIP, kind: architecture}
           job_market: [high-availability, networking]
           deprecations: []
-          owner_links: [C04-L18, C26]
+          owner_links: [C04-L18, C26-L03]
         - id: C24-L17
           title: Clustering with Pacemaker and Windows Server Failover Clustering
           level: advanced
@@ -700,7 +700,7 @@ course:
             - {id: C24-D16, title: DR recovery sequence for Brewbase, kind: sequence}
           job_market: [disaster-recovery, high-availability]
           deprecations: []
-          owner_links: [C16, C22]
+          owner_links: [C16-L22, C22-L17, C22-L19]
 
     - id: C24-M7
       title: Fleet security, patching and enterprise operations
@@ -743,7 +743,7 @@ course:
             - {id: C24-D17, title: Scan, remediate, verify and report loop, kind: flow}
           job_market: [security, linux, windows, ansible, troubleshooting]
           deprecations: []
-          owner_links: [C02, C03-L19, C14, C21]
+          owner_links: [C02-L21, C03-L19, C14-L09, C21-L27]
         - id: C24-L20
           title: Patch management at scale
           level: advanced
@@ -778,13 +778,13 @@ course:
             - {id: C24-D18, title: Ring-based patch rollout, kind: flow}
           job_market: [ansible, linux, windows, automation]
           deprecations: [DEP-19, DEP-65, DEP-40b]
-          owner_links: [C14, C03-L18, C21]
+          owner_links: [C14-L07, C03-L18, C21-L10]
         - id: C24-L21
           title: Infrastructure automation for hybrid estates
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C24-L20]
+          prerequisites: [C24-L20, C14-L09, C14-L11]
           objectives:
             - Build golden images and templates and provision VMs from them with cloud-init or unattended setup
             - Drive provisioning and configuration from a single source of truth (inventory or NetBox)
@@ -812,7 +812,7 @@ course:
             - {id: C24-D19, title: Source-of-truth-driven provisioning pipeline, kind: flow}
           job_market: [automation, ansible, infrastructure]
           deprecations: [DEP-31, DEP-77, DEP-76]
-          owner_links: [C13, C14, C07-L17]
+          owner_links: [C13-L13, C14-L14, C07-L17]
         - id: C24-L22
           title: Enterprise operations
           level: advanced
@@ -847,7 +847,7 @@ course:
             - {id: C24-D20, title: Change, incident and problem flow, kind: flow}
           job_market: [incident-response, infrastructure, troubleshooting]
           deprecations: []
-          owner_links: [C22, C25]
+          owner_links: [C22-L11, C22-L16, C25-L05]
   assessments:
     knowledge: >-
       Each lesson has 8-12 scenario-heavy questions (design trade-offs, failure-mode reasoning, reading repadmin, mdstat,

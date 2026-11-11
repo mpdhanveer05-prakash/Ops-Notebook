@@ -43,7 +43,7 @@ The learner activates a free or student subscription, enables MFA, creates a USD
 
 **Diagrams:** C18-D01 Azure scope hierarchy from tenant to resource
 
-**Refreshes (taught elsewhere):** C16-L04, C07
+**Refreshes (taught elsewhere):** C16-L04, C07-L18
 
 **What changed:** DEP-69 Microsoft Learn free Azure sandboxes (Retired); DEP-64 AzureRM PowerShell module (Retired)
 
@@ -65,7 +65,7 @@ The learner creates the Brewbase developers and operators groups and two test us
 
 **Diagrams:** C18-D02 App registration service principal and managed identity
 
-**Refreshes (taught elsewhere):** C11, C03
+**Refreshes (taught elsewhere):** C11-L19, C03-L08
 
 **What changed:** DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -105,7 +105,7 @@ The learner assigns Reader at subscription scope and Contributor only on the Bre
 **Lab C18-LAB04: Guardrails for Brewbase subscriptions** (cloud-free, No charge: Azure Policy (for Azure resources), tags and locks are free.)  
 The learner assigns an initiative at subscription scope that allows only two regions, denies public IP addresses on NICs in the prod resource group, requires a Project tag and inherits Env from the resource group, then tries to violate each rule and remediates an existing untagged resource. Success: denied deployments show RequestDisallowedByPolicy, compliance shows 100 percent after remediation; assignments removed at the end.
 
-**Refreshes (taught elsewhere):** C13, C21
+**Refreshes (taught elsewhere):** C13-L18, C21-L18
 
 **What changed:** DEP-67 Azure Blueprints (Deprecated)
 
@@ -148,7 +148,7 @@ With Azure CLI or Bicep the learner creates vnet-brewbase with web, app, data an
 
 **Diagrams:** C18-D04 Brewbase VNet with tier subnets and NSGs
 
-**Refreshes (taught elsewhere):** C16-L08, C13
+**Refreshes (taught elsewhere):** C16-L08, C13-L11
 
 ### C18-L07 Routing, outbound access, peering and hub-and-spoke
 
@@ -168,7 +168,7 @@ The learner creates a hub VNet and peers it with the Brewbase spoke, adds a UDR 
 
 **Diagrams:** C18-D05 Hub-and-spoke with peering and UDRs
 
-**Refreshes (taught elsewhere):** C16-L10, C20
+**Refreshes (taught elsewhere):** C16-L10, C20-L06
 
 ### C18-L08 Private Link, private endpoints and private DNS
 
@@ -207,7 +207,7 @@ The learner deploys two VMs in different zones with the C16 cloud-init file, a S
 
 **Diagrams:** C18-D07 Choosing among Azure load-balancing services
 
-**Refreshes (taught elsewhere):** C04, C16-L21
+**Refreshes (taught elsewhere):** C04-L18, C16-L21
 
 **What changed:** DEP-66 Azure Basic Load Balancer (Retired)
 
@@ -269,7 +269,7 @@ The learner deploys a B-series Ubuntu VM with the C16 cloud-init file, a user-as
 **Lab C18-LAB12: A secure, versioned menu-images container** (cloud-free, Cents at most: a few MB in a standard storage account for a day (12-month free storage allowances may apply; verify).)  
 The learner creates a storage account with shared-key access disabled, a private container, versioning, soft delete and a lifecycle rule; grants the VM's managed identity Storage Blob Data Contributor; uploads from the VM with az storage --auth-mode login; restores an overwritten blob version; issues a user-delegation SAS. Success: anonymous access fails, the SAS works until expiry and the old version is restored; resource group deleted.
 
-**Refreshes (taught elsewhere):** C16-L13, C24
+**Refreshes (taught elsewhere):** C16-L13, C24-L13
 
 ### C18-L13 Key Vault and managed identities
 
@@ -286,7 +286,7 @@ The learner creates a storage account with shared-key access disabled, a private
 **Lab C18-LAB13: The Brewbase database password lives in Key Vault** (cloud-free, Cents: a standard vault with a few hundred operations. Purge-protected vaults remain soft-deleted for the retention period; the lab uses a 7-day retention. Verify current pricing.)  
 The learner creates a vault with RBAC, stores the Brewbase database password, grants the VM's user-assigned identity Key Vault Secrets User, and reads the secret from the VM with az login --identity. Success: the secret is read with no credentials on disk; vault deleted (and listed under deleted vaults).
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L22
 
 ### C18-L14 Azure SQL Database and Azure Database for PostgreSQL
 
@@ -348,7 +348,7 @@ The learner deploys the inventory-api to an F1 plan with a managed identity and 
 
 **Diagrams:** C18-D09 App Service plan app slot and identity
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L16
 
 ### C18-L17 Azure Functions for event-driven notifications
 
@@ -366,11 +366,11 @@ The learner deploys the inventory-api to an F1 plan with a managed identity and 
 **Lab C18-LAB17: Order notifications with a queue-triggered function** (cloud-free, Within the Functions free grant and storage-queue costs of cents at lab volume (verify current terms).)  
 The learner creates a Python function triggered by a Storage queue using a managed identity, writes a notification record to Table storage, sends 500 messages including malformed ones and inspects the poison queue and Application Insights. Success: valid messages processed exactly once, malformed ones in the poison queue; resource group deleted.
 
-**Refreshes (taught elsewhere):** C26, C05
+**Refreshes (taught elsewhere):** C26-L11, C05-L14
 
 ### C18-L18 Container Registry and Container Apps
 
-*Intermediate · hands-on · ~135 min* · *Prerequisites: C18-L16, C12*
+*Intermediate · hands-on · ~135 min* · *Prerequisites: C18-L16, C12-L16*
 
 **Objectives**
 
@@ -385,7 +385,7 @@ The learner builds the orders-api image with az acr build, deploys it to Contain
 
 **Diagrams:** C18-D10 Choosing an Azure compute platform for each Brewbase component
 
-**Refreshes (taught elsewhere):** C12
+**Refreshes (taught elsewhere):** C12-L16
 
 ### C18-L19 Provisioning AKS for Brewbase
 
@@ -445,7 +445,7 @@ Operating Brewbase on Azure: Azure Monitor, Log Analytics and Application Insigh
 **Lab C18-LAB21: See, query and alert on Brewbase** (cloud-free, Within the monthly free Log Analytics ingestion at lab volume and 7-31 day retention (verify current terms); compute as in earlier labs.)  
 The learner sends App Service and VM data to one workspace, enables Application Insights on the inventory-api, writes KQL queries for error rate and slowest requests, creates a log alert on 5xx rate with an email action group, and triggers it with the Brewbase failure switch. Success: the alert email arrives and the KQL query shows the injected errors; resource group deleted.
 
-**Refreshes (taught elsewhere):** C25, C16-L19
+**Refreshes (taught elsewhere):** C25-L13, C16-L19
 
 **What changed:** DEP-65 Azure Log Analytics agent (MMA/OMS) and Automation Update Management (Retired)
 
@@ -465,7 +465,7 @@ The learner sends App Service and VM data to one workspace, enables Application 
 **Lab C18-LAB22: Raise Brewbase's secure score** (cloud-free, No charge for foundational CSPM; do not enable paid plans, or enable a trial and disable it within the lab. Verify current terms.)  
 With a deliberately weak resource group deployed by a setup script (public blob access allowed, NSG open to the internet on 22, Key Vault without purge protection), the learner reads Defender recommendations, fixes them, runs Prowler as a second opinion and records the score change (recommendations can take hours to refresh). Success: the three recommendations show healthy on re-evaluation or in Prowler; resource group deleted.
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L27
 
 ### C18-L23 Azure DevOps and delivering to Azure
 
@@ -500,7 +500,7 @@ The learner creates an Azure DevOps project, a workload-identity service connect
 **Lab C18-LAB24: Inventory API errors after an unannounced change** (cloud-free, About USD 0.10-0.20 of credit for a two-hour lab (F1 App Service, Azure SQL free offer, Log Analytics within free allowance). Verify current pricing. · 🔧 starts from a broken environment)  
 A setup script deploys the inventory-api with an alert scoped to the wrong resource and an action group with no receivers, then a second identity changes an app setting that breaks the database connection. The learner finds the change and who made it, restores service and fixes the alert so a repeat fires. Success: incident note with timeline; repeat fault fires the alert; resource group deleted.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L11
 
 
 ## C18-M6 Cost management and the Brewbase capstone
@@ -523,7 +523,7 @@ Azure Cost Management, Advisor and Microsoft licensing levers; the Brewbase refe
 **Lab C18-LAB25: Brewbase cost guardrails and an orphan hunter** (cloud-free, No charge: Cost Management, budgets, anomaly alerts, Advisor and Resource Graph are free.)  
 The learner groups spend by Project tag, creates an anomaly alert and a budget wired to an action group, and writes a Resource Graph query (CLI or PowerShell) that lists untagged resources, unattached managed disks, unassociated public IPs and App Service plans with no apps, run against resources planted by a setup script. Success: all planted orphans found; planted resources deleted.
 
-**Refreshes (taught elsewhere):** C27, C16-L24
+**Refreshes (taught elsewhere):** C27-L03, C27-L08, C16-L24
 
 ### C18-L26 Designing Brewbase on Azure for availability and recovery
 
@@ -542,7 +542,7 @@ The learner maps the C16 capstone design to Azure services, calculates composite
 
 **Diagrams:** C18-D12 Brewbase zone-redundant reference architecture on Azure
 
-**Refreshes (taught elsewhere):** C16-L22, C16-L27, C26
+**Refreshes (taught elsewhere):** C16-L22, C16-L27, C26-L16
 
 **What changed:** DEP-25 Redis licensing / Valkey fork (Licence change)
 
@@ -564,7 +564,7 @@ Following staged acceptance criteria, the learner builds the architecture, prove
 
 **Diagrams:** C18-D13 Brewbase capstone deployment on Azure
 
-**Refreshes (taught elsewhere):** C13
+**Refreshes (taught elsewhere):** C13-L18
 
 **What changed:** DEP-67 Azure Blueprints (Deprecated)
 
@@ -583,7 +583,7 @@ Following staged acceptance criteria, the learner builds the architecture, prove
 **Lab C18-LAB28: Brewbase game day on Azure** (cloud-paid, About USD 1-3 for a two-to-three-hour session on the capstone environment, which must be deleted afterwards. Optional; verify current pricing. · 🔧 starts from a broken environment)  
 A facilitator script (or study partner) injects three hidden faults into the capstone: the Container Apps identity loses its Key Vault role, an NSG rule blocks the data subnet, and the PostgreSQL private DNS link is removed. The learner restores order placement and writes the incident report. Success: all faults fixed within 90 minutes, report reviewed with the rubric, resource groups deleted and verified.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L19
 
 ## Assessment
 

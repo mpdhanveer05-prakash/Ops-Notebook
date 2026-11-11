@@ -12,9 +12,11 @@ export interface ProgressState {
   /** keyed by stable resource key, never by display ID */
   resources: Record<string, { done: boolean; at: string }>
   modules: Record<string, { checkpoints: boolean[]; at: string }>
+  /** keyed by curriculum lesson ID, e.g. C01-L07 */
+  lessons: Record<string, { done: boolean; at: string }>
 }
 
-const empty = (): ProgressState => ({ version: 1, updatedAt: new Date(0).toISOString(), resources: {}, modules: {} })
+const empty = (): ProgressState => ({ version: 1, updatedAt: new Date(0).toISOString(), resources: {}, modules: {}, lessons: {} })
 
 let state: ProgressState = empty()
 let loaded = false
@@ -83,6 +85,17 @@ export function setResourceDone(key: string, done: boolean) {
   set({ ...state, updatedAt: at, resources: { ...state.resources, [key]: { done, at } } })
 }
 
+export function setLessonDone(id: string, done: boolean) {
+  const at = new Date().toISOString()
+  set({ ...state, updatedAt: at, lessons: { ...state.lessons, [id]: { done, at } } })
+}
+
+export function countLessonsDone(p: ProgressState, ids: readonly string[]) {
+  let n = 0
+  for (const id of ids) if (p.lessons?.[id]?.done) n++
+  return n
+}
+
 export function setCheckpoint(moduleId: string, index: number, value: boolean, total = 5) {
   const at = new Date().toISOString()
   const cur = state.modules[moduleId]?.checkpoints ?? Array(total).fill(false)
@@ -104,7 +117,9 @@ export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState
   for (const k of new Set([...Object.keys(a.resources), ...Object.keys(b.resources)])) resources[k] = newer(a.resources[k], b.resources[k])!
   const modules: ProgressState["modules"] = {}
   for (const k of new Set([...Object.keys(a.modules), ...Object.keys(b.modules)])) modules[k] = newer(a.modules[k], b.modules[k])!
-  return { version: 1, updatedAt: a.updatedAt >= b.updatedAt ? a.updatedAt : b.updatedAt, resources, modules }
+  const lessons: ProgressState["lessons"] = {}
+  for (const k of new Set([...Object.keys(a.lessons || {}), ...Object.keys(b.lessons || {})])) lessons[k] = newer(a.lessons?.[k], b.lessons?.[k])!
+  return { version: 1, updatedAt: a.updatedAt >= b.updatedAt ? a.updatedAt : b.updatedAt, resources, modules, lessons }
 }
 
 export function exportProgress(): string {

@@ -605,7 +605,7 @@ course:
             - {id: C15-D12, title: StatefulSet identity and per-pod volumes, kind: architecture}
           job_market: [kubernetes, storage, databases]
           deprecations: [DEP-27]
-          owner_links: [C26]
+          owner_links: [C26-L03, C26-L13]
         - id: C15-L15
           title: Stateful failure modes - diagnosing storage and protecting data
           level: advanced
@@ -995,7 +995,7 @@ course:
             - {id: C15-D18, title: Autoscaling layers - pods nodes and events, kind: concept}
           job_market: [kubernetes, autoscaling]
           deprecations: []
-          owner_links: [C26]
+          owner_links: [C26-L09]
         - id: C15-L25
           title: Node autoscaling and managing disruption
           level: advanced
@@ -1240,7 +1240,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C15-L30, C15-L26, C15-L11]
+          prerequisites: [C15-L30, C15-L26, C15-L11, C11-L23]
           objectives:
             - Replace a Deployment with an Argo Rollouts Rollout using canary and blue-green strategies
             - Shift traffic in steps through Gateway API using the Argo Rollouts traffic-routing plugin
@@ -1310,7 +1310,7 @@ course:
             - {id: C15-D24, title: Operator reconcile loop with custom resources, kind: flow}
           job_market: [kubernetes, operators, go]
           deprecations: []
-          owner_links: [C08]
+          owner_links: [C08-L13]
         - id: C15-L33
           title: Building a cluster with kubeadm
           level: advanced
@@ -1458,7 +1458,7 @@ course:
             - {id: C15-D28, title: Responsibility split - self-managed vs managed vs autopilot modes, kind: concept}
           job_market: [kubernetes, eks, aks, gke]
           deprecations: [DEP-63, DEP-58, DEP-47]
-          owner_links: [C17-L23, C18, C19]
+          owner_links: [C17-L23, C18-L19, C19-L15]
         - id: C15-L37
           title: A production-style Kubernetes environment and readiness review
           level: advanced
@@ -1494,7 +1494,7 @@ course:
             - {id: C15-D29, title: Production-style Brewbase platform on Kubernetes, kind: architecture}
           job_market: [kubernetes, gitops, sre, platform]
           deprecations: [DEP-37, DEP-04]
-          owner_links: [C22-L12, C23, C27, C21-L15]
+          owner_links: [C22-L12, C23-L16, C27-L14, C21-L15]
   assessments:
     knowledge: >-
       Each lesson ends with a knowledge check of 8-12 questions, including "read this kubectl output" and "predict what
@@ -1594,8 +1594,6 @@ course:
     - velero_docs
   deprecations: [DEP-02, DEP-03, DEP-04, DEP-05, DEP-06, DEP-07, DEP-08, DEP-21a, DEP-21b, DEP-27, DEP-30a, DEP-30b, DEP-37, DEP-42, DEP-43, DEP-44, DEP-45, DEP-46, DEP-47, DEP-48, DEP-49, DEP-50, DEP-55, DEP-58, DEP-63, DEP-71]
   open_questions:
-    - "C21 owns Kyverno/OPA Gatekeeper, Vault/OpenBao, image signing and admission verification; C15-L21, L22, L30 and L37 now link to C21-L15, L19, L20, L22 and L23. C21-L19/L20 should list C15-L21 (Pod Security Admission, ValidatingAdmissionPolicy) as a prerequisite, and C21-L23 should build on the SOPS/Sealed Secrets/ESO overview in C15-L22 and L30 rather than repeat it."
-    - "Overlap: C25-L16 (Monitoring Kubernetes with the Prometheus Operator) and C15-L26 both install an operator-based monitoring stack. Proposed split: C15-L26 installs kube-prometheus-stack, adds ServiceMonitors and one alert; C25-L16 lists C15-L26 as a prerequisite and goes deep on rules, dashboards and scaling."
     - "C22 owns incident management, postmortems, DR testing and game days; C15-L28 and L35 refresh them. C24 owns backup engineering (Velero depth?); confirm whether Velero hands-on belongs to C24 or stays a concept in C15-L15."
     - "C23 owns multi-tenancy and GitOps at platform scale; C15-L37 only covers namespace quotas. Confirm C23 builds on C15-L29/L30."
     - "C11-L23 (canary with automated analysis) and C15-L31 (Argo Rollouts) both do metric-gated canaries; C15-L31 should be the Kubernetes-native follow-on and C11-L23 should stay on VMs/containers. Please confirm C11-L23 does not use Argo Rollouts."
@@ -1603,5 +1601,4 @@ course:
     - "C15-L32 uses Kubebuilder (Go). C08 is not required on the Kubernetes paths; a read-along path is planned. Decide whether a Python operator framework alternative should be offered."
     - "Velero labs need an S3-compatible object store; MinIO community binaries are archived (DEP-55). A course-wide choice of a maintained local S3-compatible store is needed (shared with C24, C25)."
     - "Brewbase needs Kubernetes-ready manifests or a reference chart only after learners write their own (C15-L18); the reference solution must not be published before the lab."
-    - "Lesson-level links to C02, C04, C16, C17 and C21 use lesson IDs; links to C18, C19, C23 and C27 use course IDs until those syllabuses publish lesson IDs; all other links use lesson IDs."
     - "Hours are high (about 112). Learners on the Cloud path (C15 recommended) could stop after module 8; consider marking M9-M11 as an 'advanced track' in path views."

@@ -85,7 +85,7 @@ On the host, record OS name, version, build and support end date; list the drive
 
 **Diagrams:** C01-D03 Hardware, kernel, user space and applications
 
-**Refreshes (taught elsewhere):** C02-L01, C03
+**Refreshes (taught elsewhere):** C02-L01, C03-L01
 
 **What changed:** DEP-40c Windows 10 (Retired)
 
@@ -109,7 +109,7 @@ Every later course needs a safe place to experiment. Learners understand how hyp
 
 **Diagrams:** C01-D04 Type 1 vs type 2 hypervisors and containers
 
-**Refreshes (taught elsewhere):** C12, C16, C24
+**Refreshes (taught elsewhere):** C12-L01, C16-L05, C24-L03
 
 **What changed:** DEP-28a VMware ESXi free edition (vSphere Hypervisor) (Changed); DEP-28b VMware Workstation Pro / Fusion Pro (Changed)
 
@@ -243,7 +243,7 @@ Open browser developer tools on a news site and on a simple static site, record 
 
 **Diagrams:** C01-D08 Journey of a web request through tiers
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L01, C04-L12, C04-L18
 
 ### C01-L11 How applications communicate - APIs and data exchange
 
@@ -263,7 +263,7 @@ In the VM, install curl and call a public no-key test API and a local JSON file 
 
 **Diagrams:** C01-D09 Synchronous API call vs message queue
 
-**Refreshes (taught elsewhere):** C04, C05, C06-L14
+**Refreshes (taught elsewhere):** C04-L14, C05-L12, C05-L14, C06-L14
 
 ### C01-L12 Build a tiny client-server application
 
@@ -285,7 +285,7 @@ Start the provided brewbase-mini server in the VM, request /menu and POST an ord
 
 **Diagrams:** C01-D10 brewbase-mini client and server across the VM boundary
 
-**Refreshes (taught elsewhere):** C04, C05
+**Refreshes (taught elsewhere):** C04-L11, C04-L14, C05-L14
 
 
 ## C01-M5 Data and databases
@@ -352,7 +352,7 @@ Install PostgreSQL in the VM with copy-and-run apt commands, create a brewbase d
 
 **Diagrams:** C01-D12 Embedded database vs database server
 
-**Refreshes (taught elsewhere):** C26
+**Refreshes (taught elsewhere):** C26-L03, C26-L13
 
 **What changed:** DEP-25 Redis licensing / Valkey fork (Licence change)
 
@@ -376,7 +376,7 @@ Where engineering work happens. Learners follow software from idea to production
 
 **Diagrams:** C01-D13 The software development lifecycle as a loop
 
-**Refreshes (taught elsewhere):** C09, C10
+**Refreshes (taught elsewhere):** C09-L01, C10-L02
 
 ### C01-L17 A tour of enterprise IT infrastructure
 
@@ -393,7 +393,7 @@ Where engineering work happens. Learners follow software from idea to production
 
 **Diagrams:** C01-D14 Brewbase Coffee Co. infrastructure map
 
-**Refreshes (taught elsewhere):** C03, C04, C16, C24
+**Refreshes (taught elsewhere):** C03-L08, C04-L01, C16-L03, C24-L01
 
 **What changed:** DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -417,7 +417,7 @@ Install brewbase-mini v2 as a service with the provided installer, confirm it wo
 
 **Diagrams:** C01-D15 Layered troubleshooting checklist
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L09, C22-L11
 
 ## Assessment
 

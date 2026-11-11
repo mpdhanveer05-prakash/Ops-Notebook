@@ -58,7 +58,7 @@ course:
           level: intermediate
           type: concept
           minutes: 90
-          prerequisites: [C11, C12]
+          prerequisites: [C11-L25, C12-L18]
           objectives:
             - Explain how the cost and probability of a security defect change between design, build, deploy and run
             - Map the four NIST SSDF practice groups to concrete activities in a Brewbase pipeline
@@ -80,13 +80,13 @@ course:
             - {id: C21-D01, title: Security controls across the Brewbase delivery lifecycle, kind: flow}
           job_market: [devsecops, iam]
           deprecations: []
-          owner_links: [C10]
+          owner_links: [C10-L08]
         - id: C21-L02
           title: OWASP Top 10:2025 and API risks on a live target
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C21-L01, C04]
+          prerequisites: [C21-L01, C04-L14]
           objectives:
             - Explain each OWASP Top 10:2025 category with a Brewbase-shaped example, including the two new categories
             - Exploit broken access control, injection and security misconfiguration flaws in a deliberately vulnerable local application
@@ -165,7 +165,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 120
-          prerequisites: [C21-L01, C09]
+          prerequisites: [C21-L01, C09-L11]
           objectives:
             - Configure Gitleaks as a pre-commit hook and as a CI job that scans full history
             - Write a custom Gitleaks rule and a justified allowlist entry for a Brewbase test fixture
@@ -194,13 +194,13 @@ course:
           diagrams: []
           job_market: [devsecops]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L26]
         - id: C21-L05
           title: Static analysis with Semgrep Community Edition and Opengrep
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C21-L04, C05]
+          prerequisites: [C21-L04, C05-L05]
           objectives:
             - Explain how pattern-based and taint-based SAST engines find flaws and why they produce false positives
             - Run Semgrep CE or Opengrep against the Brewbase Node.js and Python services and triage the results
@@ -373,7 +373,7 @@ course:
           diagrams: []
           job_market: [devsecops, snyk]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L06]
         - id: C21-L10
           title: "Vulnerability management: triage, exceptions and VEX"
           level: advanced
@@ -424,7 +424,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C12, C21-L09]
+          prerequisites: [C12-L18, C21-L09]
           objectives:
             - Reduce the vulnerability and package count of a Brewbase image by changing base image strategy and build stages
             - Scan images with Trivy for vulnerabilities, misconfigurations, secrets and licences, and compare with Grype
@@ -453,13 +453,13 @@ course:
           diagrams: []
           job_market: [devsecops, docker]
           deprecations: [DEP-42, DEP-27]
-          owner_links: [C12]
+          owner_links: [C12-L18]
         - id: C21-L12
           title: IaC security with Checkov and Trivy
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C13, C21-L11]
+          prerequisites: [C13-L15, C21-L11]
           objectives:
             - Scan Terraform, Kubernetes manifests, Helm charts and Dockerfiles with Checkov and Trivy config scanning
             - Write custom Checkov policies in YAML and Python for Brewbase tagging and encryption rules
@@ -487,7 +487,7 @@ course:
           diagrams: []
           job_market: [devsecops, terraform]
           deprecations: [DEP-11a, DEP-11c]
-          owner_links: [C13]
+          owner_links: [C13-L15]
         - id: C21-L13
           title: "Troubleshooting: the misconfiguration nobody saw"
           level: advanced
@@ -602,7 +602,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C21-L15, C11]
+          prerequisites: [C21-L15, C11-L19]
           objectives:
             - Explain the SLSA build track levels and what each level protects against
             - Generate and verify build provenance for a Brewbase image with GitHub artifact attestations or the SLSA generator
@@ -635,7 +635,7 @@ course:
             - {id: C21-D05, title: SLSA build provenance from commit to cluster, kind: flow}
           job_market: [devsecops, github-actions]
           deprecations: [DEP-38, DEP-51]
-          owner_links: [C11]
+          owner_links: [C11-L19, C11-L25]
         - id: C21-L17
           title: "Troubleshooting: an attack on the pipeline"
           level: advanced
@@ -680,7 +680,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C21-L12, C06]
+          prerequisites: [C21-L12, C06-L15]
           objectives:
             - Write Rego rules that evaluate JSON and YAML input and explain their evaluation model
             - Unit-test policies with opa test and lint them with Regal
@@ -708,13 +708,13 @@ course:
           diagrams: []
           job_market: [devsecops, policy-as-code]
           deprecations: [DEP-35]
-          owner_links: [C13]
+          owner_links: [C13-L15]
         - id: C21-L19
           title: Admission control with OPA Gatekeeper
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C21-L18, C15]
+          prerequisites: [C21-L18, C15-L21]
           objectives:
             - Explain the Kubernetes admission chain and where validating and mutating webhooks and ValidatingAdmissionPolicy sit
             - Install Gatekeeper on kind and write ConstraintTemplates and Constraints for Brewbase rules
@@ -744,13 +744,13 @@ course:
             - {id: C21-D06, title: Kubernetes admission chain with policy engines, kind: sequence}
           job_market: [devsecops, kubernetes, policy-as-code]
           deprecations: [DEP-03]
-          owner_links: [C15]
+          owner_links: [C15-L21]
         - id: C21-L20
           title: Kyverno policies and signed-images-only
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C21-L19, C21-L15]
+          prerequisites: [C21-L19, C21-L15, C15-L21]
           objectives:
             - Write Kyverno validate, mutate and generate policies for Brewbase namespaces
             - Enforce that only images signed by the Brewbase pipeline identity, referenced by digest, can run
@@ -862,7 +862,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C21-L22, C15]
+          prerequisites: [C21-L22, C15-L06]
           objectives:
             - Configure Kubernetes auth so that Brewbase pods authenticate with their ServiceAccount tokens
             - Compare the agent injector, Vault Secrets Operator, External Secrets Operator and Secrets Store CSI driver and choose one for a scenario
@@ -890,7 +890,7 @@ course:
           diagrams: []
           job_market: [devsecops, vault, kubernetes]
           deprecations: [DEP-48]
-          owner_links: [C15]
+          owner_links: [C15-L06, C15-L22, C15-L30]
         - id: C21-L24
           title: Least privilege and Zero Trust for people, pipelines and workloads
           level: advanced
@@ -927,7 +927,7 @@ course:
             - {id: C21-D08, title: Zero Trust decision points around Brewbase, kind: architecture}
           job_market: [iam, devsecops]
           deprecations: [DEP-48]
-          owner_links: [C15, C11, C26]
+          owner_links: [C15-L20, C11-L19, C26-L14]
         - id: C21-L25
           title: "Troubleshooting: the secrets outage"
           level: advanced
@@ -971,7 +971,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C21-L20, C15]
+          prerequisites: [C21-L20, C15-L08]
           objectives:
             - Explain how Falco observes system calls through its eBPF driver and evaluates rules
             - Install Falco on kind and trigger detections for shell-in-container, sensitive file reads and unexpected outbound connections
@@ -1038,7 +1038,7 @@ course:
           diagrams: []
           job_market: [devsecops, compliance]
           deprecations: []
-          owner_links: [C24]
+          owner_links: [C24-L19]
         - id: C21-L28
           title: Security incident response for cloud-native systems
           level: advanced
@@ -1080,13 +1080,13 @@ course:
             - {id: C21-D10, title: Container compromise response timeline, kind: flow}
           job_market: [incident-response, devsecops]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L08, C22-L11]
         - id: C21-L29
           title: Assembling the end-to-end DevSecOps pipeline
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C21-L28, C21-L27, C21-L16]
+          prerequisites: [C21-L28, C21-L27, C21-L16, C11-L26]
           objectives:
             - Design a secure delivery pipeline for Brewbase that places each control at the stage where it is cheapest and hardest to bypass
             - Implement the pipeline from commit to admission and runtime with documented gate policies (block, warn, report)
@@ -1178,7 +1178,6 @@ course:
   open_questions:
     - "C11: confirm which scanners the C11 'automated security checks' lab uses (suggest Gitleaks and Trivy only, with no tuning) so C21-L04 to C21-L09 add depth instead of repeating it; also confirm C11 teaches pipeline OIDC and secrets, which C21-L16 and C21-L24 only refresh."
     - "C12: confirm the C12 first-scan lesson uses Trivy with default settings and teaches non-root, minimal bases and capabilities, so C21-L11 can refresh rather than re-teach."
-    - "C13: confirm the lesson ID that introduces Conftest and Trivy/Checkov scanning so C21-L12 and C21-L18 can link to it; C21 assumes C13 teaches plan JSON export."
     - "C15: confirm lesson IDs for RBAC, Pod Security Admission and NetworkPolicy; C21-L19, C21-L23 and C21-L24 depend on them. Modules 6-8 need C15 although C15 is only recommended in courses.yaml; consider making C15 required for C21 or marking modules 6-8 as needing it."
     - "C22 owns incident management; C21-L28 hands over to it. Agree the boundary: security incident specifics in C21, roles, comms and postmortem format in C22."
     - "Reference application: labs need a seeded-vulnerable Brewbase build (an IDOR in orders-api, string-built SQL in the orders repository layer, a historic leaked secret, an outdated transitive dependency, a privileged Helm value). Please add a 'security training' variant to Reference_Application.md."

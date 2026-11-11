@@ -63,7 +63,7 @@ course:
             mode: practice
             engine: SIM-DIST
             summary: "Inject partial failures and watch requests time out"
-          prerequisites: [C04, C12]
+          prerequisites: [C04-L11, C12-L13]
           objectives:
             - Explain why partial failure makes distributed systems fundamentally harder than single-process programs
             - Classify failures using crash-stop, crash-recovery, omission, timing and Byzantine models
@@ -91,7 +91,7 @@ course:
             - {id: C26-D01, title: Unknown outcome when a response is lost, kind: sequence}
           job_market: [distributed-systems]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L11]
         - id: C26-L02
           title: Time, clocks and ordering
           level: advanced
@@ -165,7 +165,7 @@ course:
             - {id: C26-D03, title: Consistency models from strongest to weakest, kind: concept}
           job_market: [distributed-systems, databases]
           deprecations: []
-          owner_links: [C01]
+          owner_links: [C01-L15]
         - id: C26-L04
           title: Consensus, quorums and coordination
           level: specialist
@@ -204,7 +204,7 @@ course:
             - {id: C26-D04, title: Raft leader election and log replication, kind: sequence}
           job_market: [distributed-systems, kubernetes]
           deprecations: []
-          owner_links: [C15]
+          owner_links: [C15-L02, C15-L35]
     - id: C26-M2
       title: Services, edges and resilience
       summary: >-
@@ -249,7 +249,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C26-L05, C15]
+          prerequisites: [C26-L05, C15-L11]
           objectives:
             - Explain gateway responsibilities (routing, authentication, rate limiting, aggregation) and where they belong
             - Configure Envoy Gateway on kind with Gateway API routes and global rate limits backed by a shared counter store
@@ -277,7 +277,7 @@ course:
             - {id: C26-D06, title: Edge request path through gateway, rate limiter and services, kind: flow}
           job_market: [api-gateway, kubernetes]
           deprecations: [DEP-04]
-          owner_links: [C15, C04]
+          owner_links: [C15-L11, C04-L19]
         - id: C26-L07
           title: Timeouts, retries, circuit breakers and load shedding
           level: specialist
@@ -504,7 +504,7 @@ course:
             - {id: C26-D13, title: Cache stampede and request coalescing, kind: sequence}
           job_market: [caching]
           deprecations: [DEP-25, DEP-27]
-          owner_links: [C04]
+          owner_links: [C04-L14, C04-L21]
         - id: C26-L13
           title: Databases under load - pooling, partitioning and state on Kubernetes
           level: specialist
@@ -540,7 +540,7 @@ course:
             - {id: C26-D14, title: Consistent hashing ring with virtual nodes, kind: concept}
           job_market: [databases, kubernetes]
           deprecations: [DEP-27]
-          owner_links: [C15]
+          owner_links: [C15-L14]
     - id: C26-M5
       title: Service mesh
       summary: >-
@@ -552,7 +552,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 170
-          prerequisites: [C26-L07, C15]
+          prerequisites: [C26-L07, C15-L11]
           objectives:
             - Explain the mesh data plane and control plane and compare sidecar and ambient (ztunnel and waypoint) architectures
             - Deploy Istio in ambient mode on kind and enforce strict mTLS and authorisation policy between Brewbase services
@@ -583,7 +583,7 @@ course:
             - {id: C26-D15, title: Sidecar versus ambient mesh data paths, kind: architecture}
           job_market: [service-mesh, kubernetes]
           deprecations: [DEP-61, DEP-44]
-          owner_links: [C21]
+          owner_links: [C21-L24]
         - id: C26-L15
           title: Linkerd and choosing whether to adopt a mesh
           level: specialist
@@ -616,7 +616,7 @@ course:
           diagrams: []
           job_market: [service-mesh]
           deprecations: [DEP-24]
-          owner_links: [C28]
+          owner_links: [C28-L02]
     - id: C26-M6
       title: Availability, scalability and production operations
       summary: >-
@@ -657,7 +657,7 @@ course:
             - {id: C26-D16, title: Failure domains from process to region, kind: topology}
           job_market: [high-availability, kubernetes]
           deprecations: []
-          owner_links: [C15, C16]
+          owner_links: [C15-L23, C15-L25, C16-L21]
         - id: C26-L17
           title: Scalability and performance models
           level: advanced
@@ -722,7 +722,7 @@ course:
           diagrams: []
           job_market: [production-operations]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L07]
     - id: C26-M7
       title: System design practice
       summary: >-
@@ -837,7 +837,7 @@ course:
             - {id: C26-D19, title: Brewbase national-scale reference design, kind: architecture}
           job_market: [system-design, kafka]
           deprecations: []
-          owner_links: [C22, C27]
+          owner_links: [C22-L04, C27-L18]
   assessments:
     knowledge: >-
       Each lesson has a knowledge check of 8-12 questions. Theory lessons emphasise scenario questions ("a client times out -
@@ -897,7 +897,6 @@ course:
   open_questions:
     - "Reference_Application.md: C26 labs need (a) Toxiproxy wiring in the Compose file, (b) an optional Kafka event backbone (EVENT_BACKBONE=rabbitmq|kafka), (c) an outbox mode in orders-api and an idempotency-key header, (d) a menu cache in Valkey with a flush hook, (e) a read-replica routing option, and (f) configurable retry/timeout settings in worker and orders-api with an 'aggressive retries' default for C26-LAB07."
     - "Kafka 4.x is KRaft-only (ZooKeeper removed). No DEP entry exists for the ZooKeeper removal; consider adding one to the deprecations data so tutorials using ZooKeeper are flagged."
-    - "C04 owns HTTP caching and CDN concepts; C15 owns Gateway API, PodDisruptionBudgets and topology spread. C26 lessons refresh them; lesson IDs to be linked when those syllabuses are final."
     - "C22 owns load testing and capacity planning (C22-L15, C22-L16) and NALSD practice uses C26-L19 to C26-L21; please confirm the cross-links."
     - "resources.json lacks Valkey, Envoy Gateway, Toxiproxy, CloudNativePG, Debezium and Kubernetes topology-spread docs. Candidates for verify_urls.py."
     - "Service mesh demand is low (service mesh 6.7 percent India, 8.0 percent international). Module 5 is kept to two lessons; coordinator may wish to mark it optional for non-SRE paths."

@@ -116,7 +116,7 @@ Organising code so it can grow, managing third-party modules safely, and testing
 **Lab C08-LAB05: Restructure and audit the health-check module** (local, Free)  
 Split the engine into internal/check and cmd/healthcheck, add a third-party dependency, pin a vulnerable older version of a dependency provided in the lab, find it with govulncheck and upgrade it. Success: go mod tidy is a no-op, govulncheck reports no reachable vulnerabilities and the public API is documented with go doc.
 
-**Refreshes (taught elsewhere):** C09
+**Refreshes (taught elsewhere):** C09-L10
 
 ### C08-L06 Testing Go code
 
@@ -173,7 +173,7 @@ Build brewctl-go with health, orders list and logs report subcommands against th
 **Lab C08-LAB08: The config that is read but ignored** (local, Free · 🔧 starts from a broken environment)  
 A provided checker loads targets from YAML, but changes to timeouts and two new targets have no effect. Symptom: the on-call engineer edited the config and nothing changed. Learners find unexported struct fields, a misspelled tag, a duration given as a bare number and a scanner hitting its line-length limit, then add strict decoding and validation. Success: every edit in the provided change list takes effect, and an invalid config fails at start-up with a message naming the field.
 
-**Refreshes (taught elsewhere):** C06
+**Refreshes (taught elsewhere):** C06-L14
 
 
 ## C08-M4 Concurrency for operations tools
@@ -237,7 +237,7 @@ Infrastructure tools talk HTTP. Learners build clients that do not hang and serv
 **Lab C08-LAB11: The client that exhausts its sockets** (local, Free · 🔧 starts from a broken environment)  
 A provided Go client for the Brewbase orders API slows down and then fails with "too many open files" after a few thousand calls, and sometimes hangs forever. Learners find unclosed bodies, a zero-value client with no timeout and a per-request transport, using ss, lsof and httptrace. Success: 10,000 calls complete with a stable socket count, and a slow endpoint fails at the configured timeout.
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L14, C04-L15
 
 ### C08-L12 HTTP services, webhooks and metrics
 
@@ -257,7 +257,7 @@ Build a service that receives signed deployment webhooks, records events in memo
 
 **Diagrams:** C08-D04 Request path through middleware
 
-**Refreshes (taught elsewhere):** C05-L14, C25
+**Refreshes (taught elsewhere):** C05-L14, C25-L02, C25-L03
 
 
 ## C08-M6 Kubernetes clients, releases and performance
@@ -266,7 +266,7 @@ The infrastructure-specific finish: talking to the Kubernetes API with client-go
 
 ### C08-L13 Talking to Kubernetes with client-go
 
-*Intermediate · hands-on · ~180 min* · *Prerequisites: C08-L10, C15*
+*Intermediate · hands-on · ~180 min* · *Prerequisites: C08-L10, C15-L03*
 
 **Objectives**
 
@@ -282,7 +282,7 @@ On a kind cluster running a few Brewbase services (manifests provided), build po
 
 **Diagrams:** C08-D05 client-go talking to the API server (kubeconfig
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L03, C15-L32
 
 **What changed:** DEP-05 Kubernetes Endpoints API (core/v1) (Deprecated); DEP-48 Kubernetes ServiceAccount token Secrets (Changed)
 
@@ -302,7 +302,7 @@ On a kind cluster running a few Brewbase services (manifests provided), build po
 **Lab C08-LAB14: Release the webhook service for four platforms** (local-containers, Free)  
 Configure GoReleaser to build the C08-LAB12 service for linux/amd64, linux/arm64, darwin/arm64 and windows/amd64 plus a multi-architecture distroless image, all as a local snapshot. Success: each binary prints the injected version, the image runs as non-root and is under the stated size budget, and checksums verify.
 
-**Refreshes (taught elsewhere):** C11, C12, C21
+**Refreshes (taught elsewhere):** C11-L20, C12-L17, C12-L18, C21-L15
 
 ### C08-L15 Profiling and performance tuning
 
@@ -388,5 +388,4 @@ Build an in-cluster tool that watches Deployments in one namespace and reports r
 - C08-L13 (client-go) needs basic Kubernetes knowledge, but C08 only requires C05 and C15 comes later in most paths. The lesson lists C15 as its prerequisite; learners can defer it. Should courses.yaml add C15 to C08's recommends, or should C15 name the minimum lessons needed for C08-L13 once its syllabus exists?
 - Research gap: the original gopkg.in/yaml.v3 repository was marked unmaintained in 2025 and the YAML organisation now maintains its successor module. This is not in deprecations.json. Verify the current module path and add a DEP record so C08-L08 can cite it.
 - Go version currency (supported releases, Go 1.25 container-aware GOMAXPROCS, Go 1.24 b.Loop benchmarks, Go 1.25 WaitGroup.Go) should be re-verified when lessons are written; there is no Go release tracking in deprecations.json.
-- C08-L14 builds a container image; it depends on C12 image basics (non-root, distroless). C12 lesson IDs should be added as owner_links once the C12 syllabus exists.
 - Brewbase deliverable request: reuse the C05 single-file mocks (paginated, slow and failing endpoints) and provide kind manifests for orders-api, inventory-api and worker for C08-LAB13.

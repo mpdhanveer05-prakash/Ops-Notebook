@@ -28,7 +28,7 @@ The theory every later lab relies on - partial failure, unreliable clocks, repli
 
 ### C26-L01 Partial failure and the fallacies of distributed computing
 
-*Advanced · mixed · ~120 min* · *Prerequisites: C04, C12*
+*Advanced · mixed · ~120 min* · *Prerequisites: C04-L11, C12-L13*
 
 **Objectives**
 
@@ -46,7 +46,7 @@ Put Toxiproxy between the worker, inventory-api and PostgreSQL, then inject late
 
 **Diagrams:** C26-D01 Unknown outcome when a response is lost
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L11
 
 ### C26-L02 Time, clocks and ordering
 
@@ -86,7 +86,7 @@ Run PostgreSQL with a streaming replica, route Brewbase order reads to the repli
 
 **Diagrams:** C26-D03 Consistency models from strongest to weakest
 
-**Refreshes (taught elsewhere):** C01
+**Refreshes (taught elsewhere):** C01-L15
 
 ### C26-L04 Consensus, quorums and coordination
 
@@ -108,7 +108,7 @@ Run a three-node etcd cluster, watch elections with etcdctl, kill the leader, pa
 
 **Diagrams:** C26-D04 Raft leader election and log replication
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L02, C15-L35
 
 
 ## C26-M2 Services, edges and resilience
@@ -137,7 +137,7 @@ Generate a service graph from Brewbase traces (C25 stack), compare it with the i
 
 ### C26-L06 API gateways, rate limiting and edge traffic
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C26-L05, C15*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C26-L05, C15-L11*
 
 **Objectives**
 
@@ -153,7 +153,7 @@ A provided Envoy Gateway setup sends menu traffic to the wrong port and has a ra
 
 **Diagrams:** C26-D06 Edge request path through gateway
 
-**Refreshes (taught elsewhere):** C15, C04
+**Refreshes (taught elsewhere):** C15-L11, C04-L19
 
 **What changed:** DEP-04 ingress-nginx (kubernetes/ingress-nginx community controller) (Retired)
 
@@ -277,7 +277,7 @@ Brewbase's menu cache is flushed during peak load and PostgreSQL connections exh
 
 **Diagrams:** C26-D13 Cache stampede and request coalescing
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L14, C04-L21
 
 **What changed:** DEP-25 Redis licensing / Valkey fork (Licence change); DEP-27 Bitnami container images and Helm charts (Broadcom) (Changed)
 
@@ -299,7 +299,7 @@ On kind, run PostgreSQL with an operator (one primary, two replicas) behind PgBo
 
 **Diagrams:** C26-D14 Consistent hashing ring with virtual nodes
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L14
 
 **What changed:** DEP-27 Bitnami container images and Helm charts (Broadcom) (Changed)
 
@@ -310,7 +310,7 @@ What a mesh adds and what it costs. Istio in ambient mode and Linkerd edge relea
 
 ### C26-L14 Service mesh concepts and Istio
 
-*Advanced · hands-on · ~170 min* · *Prerequisites: C26-L07, C15*
+*Advanced · hands-on · ~170 min* · *Prerequisites: C26-L07, C15-L11*
 
 **Objectives**
 
@@ -326,7 +326,7 @@ Install Istio ambient on kind, enrol Brewbase, enforce strict mTLS and an author
 
 **Diagrams:** C26-D15 Sidecar versus ambient mesh data paths
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L24
 
 **What changed:** DEP-61 AWS App Mesh (Retired); DEP-44 CNCF project lifecycle changes 2025-2026 (Changed)
 
@@ -346,7 +346,7 @@ Install Istio ambient on kind, enrol Brewbase, enforce strict mTLS and an author
 **Lab C26-LAB15: Meshed and broken - Linkerd cannot reach PostgreSQL** (local-k8s, Free · 🔧 starts from a broken environment)  
 After meshing Brewbase with Linkerd, orders-api hangs on database and RabbitMQ connections. Diagnose with linkerd viz and proxy logs, fix protocol detection with opaque ports, add route timeouts, and write a mesh decision record.
 
-**Refreshes (taught elsewhere):** C28
+**Refreshes (taught elsewhere):** C28-L02
 
 **What changed:** DEP-24 Linkerd stable releases (Changed)
 
@@ -373,7 +373,7 @@ A kind cluster with zone-labelled nodes runs Brewbase "highly available", but lo
 
 **Diagrams:** C26-D16 Failure domains from process to region
 
-**Refreshes (taught elsewhere):** C15, C16
+**Refreshes (taught elsewhere):** C15-L23, C15-L25, C16-L21
 
 ### C26-L17 Scalability and performance models
 
@@ -410,7 +410,7 @@ Measure Brewbase worker throughput at 1-8 replicas, fit a Universal Scalability 
 **Lab C26-LAB18: Change the orders schema under load** (local-k8s, Free)  
 Under k6 load, rename a column in the orders schema using expand-and-contract and a backfill, then roll a three-node RabbitMQ cluster one node at a time. Success is zero failed orders and a runbook for each change.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L07
 
 
 ## C26-M7 System design practice
@@ -471,7 +471,7 @@ A provided proof of concept of the scaled order pipeline (Kafka keyed by store, 
 
 **Diagrams:** C26-D19 Brewbase national-scale reference design
 
-**Refreshes (taught elsewhere):** C22, C27
+**Refreshes (taught elsewhere):** C22-L04, C27-L18
 
 ## Assessment
 
@@ -535,7 +535,6 @@ Design an unseen system (for example a ride-booking dispatch service or a stock-
 
 - Reference_Application.md: C26 labs need (a) Toxiproxy wiring in the Compose file, (b) an optional Kafka event backbone (EVENT_BACKBONE=rabbitmq|kafka), (c) an outbox mode in orders-api and an idempotency-key header, (d) a menu cache in Valkey with a flush hook, (e) a read-replica routing option, and (f) configurable retry/timeout settings in worker and orders-api with an 'aggressive retries' default for C26-LAB07.
 - Kafka 4.x is KRaft-only (ZooKeeper removed). No DEP entry exists for the ZooKeeper removal; consider adding one to the deprecations data so tutorials using ZooKeeper are flagged.
-- C04 owns HTTP caching and CDN concepts; C15 owns Gateway API, PodDisruptionBudgets and topology spread. C26 lessons refresh them; lesson IDs to be linked when those syllabuses are final.
 - C22 owns load testing and capacity planning (C22-L15, C22-L16) and NALSD practice uses C26-L19 to C26-L21; please confirm the cross-links.
 - resources.json lacks Valkey, Envoy Gateway, Toxiproxy, CloudNativePG, Debezium and Kubernetes topology-spread docs. Candidates for verify_urls.py.
 - Service mesh demand is low (service mesh 6.7 percent India, 8.0 percent international). Module 5 is kept to two lessons; coordinator may wish to mark it optional for non-SRE paths.

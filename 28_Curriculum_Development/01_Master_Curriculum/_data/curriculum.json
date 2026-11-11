@@ -449,7 +449,7 @@
         ],
         "owner_links": [
          "C02-L01",
-         "C03"
+         "C03-L01"
         ]
        }
       ]
@@ -500,9 +500,9 @@
          "DEP-28b"
         ],
         "owner_links": [
-         "C12",
-         "C16",
-         "C24"
+         "C12-L01",
+         "C16-L05",
+         "C24-L03"
         ]
        },
        {
@@ -822,7 +822,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L01",
+         "C04-L12",
+         "C04-L18"
         ]
        },
        {
@@ -869,8 +871,9 @@
         "job_market": [],
         "deprecations": [],
         "owner_links": [
-         "C04",
-         "C05",
+         "C04-L14",
+         "C05-L12",
+         "C05-L14",
          "C06-L14"
         ]
        },
@@ -924,8 +927,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04",
-         "C05"
+         "C04-L11",
+         "C04-L14",
+         "C05-L14"
         ]
        }
       ]
@@ -1082,7 +1086,8 @@
          "DEP-25"
         ],
         "owner_links": [
-         "C26"
+         "C26-L03",
+         "C26-L13"
         ]
        }
       ]
@@ -1132,8 +1137,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C09",
-         "C10"
+         "C09-L01",
+         "C10-L02"
         ]
        },
        {
@@ -1176,10 +1181,10 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C03",
-         "C04",
-         "C16",
-         "C24"
+         "C03-L08",
+         "C04-L01",
+         "C16-L03",
+         "C24-L01"
         ]
        },
        {
@@ -1235,7 +1240,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L09",
+         "C22-L11"
         ]
        }
       ]
@@ -2086,7 +2092,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25"
+         "C25-L09"
         ]
        },
        {
@@ -2239,7 +2245,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C24"
+         "C24-L07",
+         "C24-L08"
         ]
        },
        {
@@ -2395,7 +2402,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L02",
+         "C04-L22"
         ]
        },
        {
@@ -2452,7 +2460,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L16"
         ]
        },
        {
@@ -2506,7 +2514,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L10",
+         "C04-L23"
         ]
        }
       ]
@@ -2564,9 +2573,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04",
-         "C24",
-         "C21"
+         "C04-L10",
+         "C24-L19",
+         "C21-L03"
         ]
        },
        {
@@ -2617,8 +2626,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22",
-         "C25"
+         "C22-L14",
+         "C25-L05"
         ]
        },
        {
@@ -2724,7 +2733,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C06"
+         "C06-L02",
+         "C06-L04",
+         "C06-L20"
         ]
        },
        {
@@ -2768,8 +2779,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C14",
-         "C22"
+         "C14-L01",
+         "C22-L07"
         ]
        }
       ]
@@ -2860,9 +2871,7 @@
     "open_questions": [
      "All troubleshooting labs (C02-LAB05, 08, 13, 17, 20, 23, 25) need original break and check scripts, written once for Ubuntu 24.04 and Rocky Linux 9; these should live in a shared scenario bank (03_Practical_Labs) so C02-SV2 can draw from it. Coordinator to confirm location and ownership.",
      "C02-LAB11 onward use a provided 'orders-api stub' (single Python file with /healthz) because the Brewbase services are not written yet. When Brewbase orders-api exists, decide whether C02 switches to it (it needs Node.js) or keeps the stub.",
-     "Host firewall commands (ufw, firewalld) are taught here as hardening basics; C04 owns firewall theory and nftables. C04 should confirm it covers nftables rules and packet flow so C02-L21 can link to a specific lesson.",
      "Scheduling (cron, systemd timers) is owned by C06 per courses.yaml, so the brief's 'automate administrative tasks' lab in C02 (C02-LAB24) runs scripts manually; scheduling is practised in C06-L17/L18. Confirm this split.",
-     "C02-L22 teaches Linux performance tools (owned here) and only names the USE method, which C22 owns. C22 should include a USE-method lesson that C02-L22 can link to.",
      "Apple Silicon: Rocky Linux 9 aarch64 runs in UTM; break scripts must be tested on both architectures before status 'validated'."
     ]
    }
@@ -2997,7 +3006,8 @@
         "type": "concept",
         "minutes": 90,
         "prerequisites": [
-         "C01"
+         "C01-L03",
+         "C01-L17"
         ],
         "objectives": [
          "Describe the Windows Server architecture - kernel and user mode, services, the registry, NTFS and ReFS",
@@ -3034,7 +3044,7 @@
          "DEP-40c"
         ],
         "owner_links": [
-         "C01"
+         "C01-L03"
         ]
        },
        {
@@ -3274,7 +3284,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C24"
+         "C24-L08"
         ]
        },
        {
@@ -3317,7 +3327,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25"
+         "C25-L09"
         ]
        }
       ]
@@ -3870,7 +3880,7 @@
          "DEP-65"
         ],
         "owner_links": [
-         "C24"
+         "C24-L20"
         ]
        },
        {
@@ -3913,8 +3923,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C24",
-         "C21"
+         "C24-L19",
+         "C21-L27"
         ]
        }
       ]
@@ -3972,7 +3982,7 @@
         "deprecations": [],
         "owner_links": [
          "C07-L17",
-         "C14"
+         "C14-L14"
         ]
        },
        {
@@ -4021,7 +4031,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L09"
         ]
        }
       ]
@@ -4239,7 +4249,7 @@
          "summary": "Watch encapsulation layer by layer as a request leaves and arrives"
         },
         "prerequisites": [
-         "C01"
+         "C01-L10"
         ],
         "objectives": [
          "Describe the role of each layer in the OSI and TCP/IP models and name one protocol and one device per layer",
@@ -4283,7 +4293,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C01"
+         "C01-L10"
         ]
        },
        {
@@ -4335,7 +4345,8 @@
          "DEP-40a"
         ],
         "owner_links": [
-         "C02"
+         "C02-L03",
+         "C02-L06"
         ]
        },
        {
@@ -4996,7 +5007,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C12"
+         "C12-L04"
         ]
        },
        {
@@ -5111,7 +5122,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02"
+         "C02-L19"
         ]
        },
        {
@@ -5260,7 +5271,7 @@
          "DEP-04"
         ],
         "owner_links": [
-         "C12"
+         "C12-L13"
         ]
        },
        {
@@ -5471,7 +5482,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L11"
         ]
        }
       ]
@@ -5529,8 +5540,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16",
-         "C15"
+         "C16-L08",
+         "C15-L10"
         ]
        },
        {
@@ -5581,8 +5592,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16",
-         "C20"
+         "C16-L10",
+         "C20-L06"
         ]
        }
       ]
@@ -5673,8 +5684,6 @@
      "DEP-73"
     ],
     "open_questions": [
-     "Boundary with C16: C04-L24/L25 teach cloud networking concepts mapped to primitives; C16 owns cloud network architecture and design exercises. Please confirm C16 links back to C04-L24/L25 rather than re-teaching VPC fundamentals.",
-     "Boundary with C02: C04-L02 teaches iproute2 interface configuration and C04-L16 the SSH protocol and tunnelling; C02 owns sshd administration and hardening. C02's 'networking commands' lesson should refresh and link to C04-L02 (or the coordinator should decide which course owns ip/ss basics).",
      "deprecations.json lacks entries for net-tools deprecation (ifconfig/netstat), ISC DHCP server end of life (Kea successor) and iptables-legacy to nftables; request DEP ids so lessons C04-L02, C04-L10 and C04-L13 can cite them.",
      "resources.json has no keys for tcpdump, FRRouting, Kea, BIND 9, Unbound or keepalived documentation; request catalogue additions after URL verification.",
      "The netlab namespace scripts and the fault-injection scripts for eight gauntlet faults are a build dependency for the lab phase; they need an owner in 03_Practical_Labs.",
@@ -5822,7 +5831,8 @@
          "summary": "Write and run your first automation script in the in-browser Python"
         },
         "prerequisites": [
-         "C02"
+         "C02-L03",
+         "C02-L09"
         ],
         "objectives": [
          "Explain where Python fits beside Bash and Go in day-to-day infrastructure automation",
@@ -6104,7 +6114,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02"
+         "C02-L04",
+         "C02-L07"
         ]
        },
        {
@@ -6160,7 +6171,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C06"
+         "C06-L09"
         ]
        },
        {
@@ -6254,7 +6265,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02"
+         "C02-L10",
+         "C02-L11"
         ]
        }
       ]
@@ -6309,7 +6321,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C06"
+         "C06-L14"
         ]
        },
        {
@@ -6357,7 +6369,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C14"
+         "C14-L06"
         ]
        }
       ]
@@ -6380,7 +6392,7 @@
         },
         "prerequisites": [
          "C05-L10",
-         "C04"
+         "C01-L11"
         ],
         "objectives": [
          "Make GET, POST, PUT and DELETE requests with requests and httpx, sending and parsing JSON bodies",
@@ -6423,7 +6435,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L14",
+         "C04-L15"
         ]
        },
        {
@@ -6663,7 +6676,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L09"
         ]
        },
        {
@@ -6705,8 +6718,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C09",
-         "C11"
+         "C09-L10",
+         "C11-L06"
         ]
        }
       ]
@@ -6812,10 +6825,10 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C16",
-         "C17",
-         "C18",
-         "C19"
+         "C16-L16",
+         "C17-L02",
+         "C18-L03",
+         "C19-L02"
         ]
        },
        {
@@ -6859,9 +6872,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02",
-         "C06",
-         "C21"
+         "C02-L11",
+         "C06-L18",
+         "C21-L22"
         ]
        },
        {
@@ -6912,7 +6925,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C12"
+         "C12-L07"
         ]
        }
       ]
@@ -7002,7 +7015,6 @@
      "DEP-40a"
     ],
     "open_questions": [
-     "Regex syntax and the YAML/JSON primer are owned by C06, which C05 only recommends. C05-L07 and C05-L10 carry short refreshers so learners can take C05 first. Should C06 become a required prerequisite instead, or should C06 lesson IDs be referenced once its syllabus exists?",
      "Brewbase deliverable request: C05 labs before C05-L22 need single-file Python mocks of orders-api (with slow, paginated, rate-limited and failing endpoints) runnable without Docker, plus a generated 50,000-line NGINX log and orders-api JSON log with published checksums.",
      "P02 is owned by C06 (Bash automation toolkit). C05 co-prepares it (Python CLI with tests, webhook alerting). P02's acceptance criteria should name brewops/brewctl from C05-L15 to C05-L22 as the Python half.",
      "C05-L18 stretch publishes to a private package index; C11-L06 (Nexus CE) provides the PyPI hosted repository. Confirm C11 keeps a PyPI format in its Nexus lab.",
@@ -7694,7 +7706,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C14"
+         "C14-L01"
         ]
        },
        {
@@ -7900,7 +7912,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C05"
+         "C05-L10"
         ]
        },
        {
@@ -7951,8 +7963,8 @@
          "DEP-38"
         ],
         "owner_links": [
-         "C11",
-         "C12"
+         "C11-L02",
+         "C12-L13"
         ]
        }
       ]
@@ -8153,7 +8165,7 @@
         "deprecations": [],
         "owner_links": [
          "C09-L14",
-         "C11"
+         "C11-L05"
         ]
        },
        {
@@ -8202,7 +8214,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L05"
         ]
        },
        {
@@ -8252,7 +8264,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C05",
+         "C05-L01",
          "C09-L10"
         ]
        }
@@ -8339,7 +8351,6 @@
      "Several labs need small original artefacts: a stub HTTP server serving Brewbase-like JSON and health endpoints, a synthetic Brewbase log generator (app and access logs), fault-injection harnesses and the C06 scenario bank used by C06-SV2. Request these in the lab-authoring phase alongside the C02 scenario bank.",
      "bats-core plugins (bats-support, bats-assert, bats-file) are installed from Git releases rather than distribution packages on Ubuntu 24.04 and Rocky 9; confirm that installing pinned versions from their GitHub releases meets the project's 'trusted sources' rule.",
      "Project P02 is listed for both C05 and C06 in courses.yaml (projects list says owner C06). C06 prepares the Bash half; the seed brief B2 also asks for a Python CLI. Coordinator to confirm that P02 acceptance tests will cover the Python CLI from C05 and the Bash toolkit from C06 separately.",
-     "C06-L16 updates GitHub Actions references and C06-L14 repairs a CI workflow file as syntax exercises only; C11 owns workflow semantics. C11 should link its YAML refreshers to C06-L14.",
      "C06-L20 uses a pre-commit hook and links to C09-L14 for Git hooks; C06 is recommended to follow C09 but does not require it, so the hook step must include a short refresher for learners who have not taken C09."
     ]
    }
@@ -8478,7 +8489,7 @@
         "type": "hands-on",
         "minutes": 120,
         "prerequisites": [
-         "C01"
+         "C01-L03"
         ],
         "objectives": [
          "Explain the differences between Windows PowerShell 5.1 and PowerShell 7 (runtime, platform, compatibility, support)",
@@ -8858,7 +8869,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C06"
+         "C06-L09",
+         "C06-L14"
         ]
        },
        {
@@ -8909,7 +8921,7 @@
         "deprecations": [],
         "owner_links": [
          "C04-L14",
-         "C05"
+         "C05-L12"
         ]
        },
        {
@@ -8950,8 +8962,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11",
-         "C21"
+         "C11-L19",
+         "C21-L04"
         ]
        }
       ]
@@ -9047,7 +9059,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L02"
         ]
        }
       ]
@@ -9186,7 +9198,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C06"
+         "C06-L17",
+         "C06-L18"
         ]
        }
       ]
@@ -9240,7 +9253,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C14",
+         "C14-L14",
+         "C14-L16",
          "C03-L20"
         ]
        },
@@ -9294,8 +9308,8 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C18",
-         "C13"
+         "C18-L01",
+         "C13-L18"
         ]
        }
       ]
@@ -9402,8 +9416,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11",
-         "C09"
+         "C11-L02",
+         "C09-L10"
         ]
        }
       ]
@@ -9474,8 +9488,6 @@
      "courses.yaml lists no projects for C07 and the schema requires at least one. This syllabus lists P02 (automation toolkit; a PowerShell variant of the toolkit is a natural option) and P09 (Ansible automation with Windows targets). Please confirm or define a PowerShell project stage.",
      "deprecations.json lacks entries for: PowerShell 7.4 LTS end of support (November 2026), PowerShellGet v2 superseded by PSResourceGet, PowerShell 2.0 engine removal, Azure Automation State Configuration retirement (Azure Machine Configuration), Windows PowerShell ISE no longer developed. Request research to verify and add DEP ids.",
      "resources.json has no keys for Pester, PSScriptAnalyzer, PSResourceGet, SecretManagement or DSC v3 documentation; request additions after URL verification.",
-     "C07-L09 relies on C06 for regex and YAML syntax primers and C07-L16 on C06 for systemd timers and cron; the C06 lesson IDs should be added as owner_links once C06's syllabus exists.",
-     "C07-L18 uses a minimal Azure free-account lab; C18 owns Azure services and identity. Confirm that C18 links to C07-L18 for Az PowerShell rather than re-teaching it.",
      "C07-L20 includes a minimal CI workflow; C11 owns CI/CD. Confirm this is acceptable as a usage example."
     ]
    }
@@ -9490,7 +9502,8 @@
     "C05"
    ],
    "recommends": [
-    "C09"
+    "C09",
+    "C15"
    ],
    "research_modules": [
     "04"
@@ -9817,7 +9830,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C09"
+         "C09-L10"
         ]
        },
        {
@@ -9950,7 +9963,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C06"
+         "C06-L14"
         ]
        }
       ]
@@ -10097,7 +10110,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L14",
+         "C04-L15"
         ]
        },
        {
@@ -10149,7 +10163,8 @@
         "deprecations": [],
         "owner_links": [
          "C05-L14",
-         "C25"
+         "C25-L02",
+         "C25-L03"
         ]
        }
       ]
@@ -10167,7 +10182,7 @@
         "minutes": 180,
         "prerequisites": [
          "C08-L10",
-         "C15"
+         "C15-L03"
         ],
         "objectives": [
          "Load kubeconfig and in-cluster configuration and create a typed clientset",
@@ -10212,7 +10227,8 @@
          "DEP-48"
         ],
         "owner_links": [
-         "C15"
+         "C15-L03",
+         "C15-L32"
         ]
        },
        {
@@ -10254,9 +10270,10 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11",
-         "C12",
-         "C21"
+         "C11-L20",
+         "C12-L17",
+         "C12-L18",
+         "C21-L15"
         ]
        },
        {
@@ -10386,7 +10403,6 @@
      "C08-L13 (client-go) needs basic Kubernetes knowledge, but C08 only requires C05 and C15 comes later in most paths. The lesson lists C15 as its prerequisite; learners can defer it. Should courses.yaml add C15 to C08's recommends, or should C15 name the minimum lessons needed for C08-L13 once its syllabus exists?",
      "Research gap: the original gopkg.in/yaml.v3 repository was marked unmaintained in 2025 and the YAML organisation now maintains its successor module. This is not in deprecations.json. Verify the current module path and add a DEP record so C08-L08 can cite it.",
      "Go version currency (supported releases, Go 1.25 container-aware GOMAXPROCS, Go 1.24 b.Loop benchmarks, Go 1.25 WaitGroup.Go) should be re-verified when lessons are written; there is no Go release tracking in deprecations.json.",
-     "C08-L14 builds a container image; it depends on C12 image basics (non-root, distroless). C12 lesson IDs should be added as owner_links once the C12 syllabus exists.",
      "Brewbase deliverable request: reuse the C05 single-file mocks (paginated, slow and failing endpoints) and provide kind manifests for orders-api, inventory-api and worker for C08-LAB13."
     ]
    }
@@ -10938,7 +10954,9 @@
          "DEP-13"
         ],
         "owner_links": [
-         "C11"
+         "C11-L02",
+         "C11-L08",
+         "C11-L09"
         ]
        },
        {
@@ -10989,7 +11007,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L03"
         ]
        }
       ]
@@ -11050,7 +11068,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L20"
         ]
        },
        {
@@ -11105,7 +11123,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L04"
         ]
        }
       ]
@@ -11168,7 +11186,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C10"
+         "C10-L06",
+         "C10-L09"
         ]
        },
        {
@@ -11213,8 +11232,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21",
-         "C11"
+         "C21-L04",
+         "C21-L09",
+         "C11-L03"
         ]
        },
        {
@@ -11311,7 +11331,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L03"
         ]
        }
       ]
@@ -11387,7 +11407,6 @@
      "C09-LAB09 and C09-LAB15 need a second identity for reviews. We propose a second free account or a study partner plus a locally run teammate-bot script that uses the learner's own token; the bot is an original artefact for the lab-authoring phase. Confirm that asking learners to create a second account is acceptable under the platforms' terms (GitHub allows one free personal account per person plus machine accounts; this needs checking before the lab is written).",
      "Free-plan feature availability (GitHub rulesets on private repositories, GitLab approval rules, Bitbucket Cloud merge checks and branch restrictions) changes over time and is not recorded in the research data; each platform lab must check current plan limits when written and record the date.",
      "Bitbucket Cloud's support for a CODEOWNERS-style file and a release page is not confirmed in our research; C09-L13 and C09-L10 phrase these as 'closest equivalent' until verified against bitbucket_docs.",
-     "C11 builds pipelines on C09's repositories; C11 should reference C09-L09 (status checks), C09-L10 (tags and semantic versioning) and C09-L13 (required checks) rather than re-teaching them. C10 should reference C09-L12 for branching strategy and delivery performance.",
      "Git 3.0 is planned to change some defaults (for example the default branch name and SHA-256 object format); the research data has no DEP entry for it. Add one if it ships before the lessons are written so C09-L01 and C09-L03 can cite it."
     ]
    }
@@ -11516,7 +11535,7 @@
         "type": "concept",
         "minutes": 90,
         "prerequisites": [
-         "C01"
+         "C01-L16"
         ],
         "objectives": [
          "Describe how a traditional siloed organisation moves a change from development to operations and where it slows down",
@@ -11590,7 +11609,7 @@
         "job_market": [],
         "deprecations": [],
         "owner_links": [
-         "C01"
+         "C01-L16"
         ]
        }
       ]
@@ -11643,7 +11662,7 @@
         "job_market": [],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L11"
         ]
        },
        {
@@ -11695,8 +11714,9 @@
         "job_market": [],
         "deprecations": [],
         "owner_links": [
-         "C22",
-         "C25"
+         "C22-L11",
+         "C22-L19",
+         "C25-L01"
         ]
        },
        {
@@ -11744,8 +11764,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C23",
-         "C22"
+         "C23-L02",
+         "C22-L07"
         ]
        }
       ]
@@ -11763,7 +11783,7 @@
         "minutes": 120,
         "prerequisites": [
          "C10-L05",
-         "C09"
+         "C09-L04"
         ],
         "objectives": [
          "Distinguish continuous integration, continuous delivery and continuous deployment by what is automated and who decides to release",
@@ -11805,8 +11825,8 @@
          "DEP-51"
         ],
         "owner_links": [
-         "C09",
-         "C11"
+         "C09-L12",
+         "C11-L01"
         ]
        },
        {
@@ -11853,10 +11873,10 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C13",
-         "C14",
-         "C15",
-         "C21"
+         "C13-L01",
+         "C14-L01",
+         "C15-L29",
+         "C21-L18"
         ]
        },
        {
@@ -11892,10 +11912,10 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21",
-         "C22",
-         "C23",
-         "C25"
+         "C21-L01",
+         "C22-L01",
+         "C23-L01",
+         "C25-L01"
         ]
        }
       ]
@@ -11956,7 +11976,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C05"
+         "C05-L10"
         ]
        },
        {
@@ -12004,7 +12024,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C23"
+         "C23-L22"
         ]
        }
       ]
@@ -12100,8 +12120,8 @@
          "DEP-51"
         ],
         "owner_links": [
-         "C09",
-         "C11"
+         "C09-L09",
+         "C11-L01"
         ]
        }
       ]
@@ -12179,8 +12199,7 @@
      "Research verification needed before writing C10-L09: the DORA model changes (failed deployment recovery time replacing MTTR, rework rate added in the 2024 report, and the 2025 report presenting team profiles rather than low/medium/high/elite tiers) are not in deprecations.json or the research notes. Confirm the current definitions against dora.dev at writing time.",
      "Datasets to be produced with the labs: a 90-day Brewbase delivery dataset (commits, PRs, deployments, incidents) with an answer key, a flawed-dashboard variant for C10-LAB10, and three case-file dossiers (C10-LAB03, C10-LAB05, C10-LAB11). All fictional; public case studies are only cited, not retold.",
      "Lab tier: GitHub-hosted labs are declared cloud-free because no tier exists for free SaaS developer platforms. Suggest adding a 'saas-free' tier so these are not confused with cloud-provider accounts.",
-     "Template repositories needed (owned by C10 but shared with C11): a tiny Brewbase service with a GitHub Actions workflow and a seeded broken history (C10-LAB06), and the Brewbase web front end with a Pages deployment (C10-LAB12).",
-     "SPACE and developer-productivity measurement are owned by C23; C10-L10 only names them. C23 should reference C10-L09 and C10-L10 as prerequisites."
+     "Template repositories needed (owned by C10 but shared with C11): a tiny Brewbase service with a GitHub Actions workflow and a seeded broken history (C10-LAB06), and the Brewbase web front end with a Pages deployment (C10-LAB12)."
     ]
    }
   },
@@ -12398,7 +12417,7 @@
         "minutes": 120,
         "prerequisites": [
          "C11-L01",
-         "C09"
+         "C09-L09"
         ],
         "objectives": [
          "Write workflows with events, jobs, steps, runners and expressions, and explain how GitHub schedules them",
@@ -12439,7 +12458,9 @@
          "DEP-38",
          "DEP-51"
         ],
-        "owner_links": []
+        "owner_links": [
+         "C06-L14"
+        ]
        },
        {
         "id": "C11-L03",
@@ -12484,7 +12505,8 @@
          "DEP-38"
         ],
         "owner_links": [
-         "C09"
+         "C09-L09",
+         "C09-L13"
         ]
        }
       ]
@@ -12842,7 +12864,7 @@
          "DEP-75"
         ],
         "owner_links": [
-         "C06"
+         "C06-L14"
         ]
        }
       ]
@@ -13043,8 +13065,8 @@
          "DEP-39"
         ],
         "owner_links": [
-         "C25",
-         "C15"
+         "C25-L03",
+         "C15-L04"
         ]
        }
       ]
@@ -13093,7 +13115,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C18"
+         "C18-L23"
         ]
        },
        {
@@ -13189,8 +13211,8 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C18",
-         "C02"
+         "C18-L02",
+         "C02-L11"
         ]
        }
       ]
@@ -13305,9 +13327,9 @@
          "C21-L04",
          "C21-L22",
          "C21-L24",
-         "C17",
-         "C18",
-         "C19"
+         "C17-L03",
+         "C18-L02",
+         "C19-L02"
         ]
        },
        {
@@ -13350,8 +13372,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C09",
-         "C25"
+         "C09-L10",
+         "C25-L07"
         ]
        }
       ]
@@ -13375,7 +13397,7 @@
         },
         "prerequisites": [
          "C11-L20",
-         "C04"
+         "C04-L19"
         ],
         "objectives": [
          "Compare recreate, rolling, blue-green, canary, shadow and feature-flag releases by risk, cost, speed and rollback",
@@ -13413,7 +13435,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04",
+         "C04-L18",
+         "C04-L19",
          "C15-L31",
          "C15-L05"
         ]
@@ -13969,8 +13992,6 @@
      "Free-tier limits must be re-verified when labs are written and recorded in each lab: GitHub environment protection rules on private repositories, GitHub Free minutes quota, GitLab.com compute minutes and the runner authentication-token workflow, Bitbucket Cloud's 50 build minutes and self-hosted runner billing, Azure Pipelines' hosted parallel-job grant request, Nexus Repository Community Edition usage limits, and JFrog's current free/cloud offering for the Artifactory comparison.",
      "Brewbase deliverable request (C11 is the heaviest user): a monorepo with orders-api, inventory-api, web and worker, each with lint/test/build scripts, Dockerfiles, a /version endpoint, Prometheus metrics, and the failure switches; plus mirrors suitable for GitLab and Bitbucket, a deliberately vulnerable workflow repository (C11-LAB25), a slow monorepo workflow (C11-LAB27) and fault-injection scripts for C11-LAB07, C11-LAB14, C11-LAB24 and C11-LAB29.",
      "Self-hosted runners on public repositories are risky. C11-LAB18 onwards uses an ephemeral runner in a VM restricted to deployment jobs with fork-PR approval required. Coordinator to confirm this design is acceptable for a public course, or require learners to use private repositories (which changes the GitHub environment limits above).",
-     "Overlap with C21: C11-L25 and C11-L26 teach pipeline hardening and run single scanners and SBOM generation as gates; C21 owns scanner depth, signing (C21-L15), provenance and SLSA (C21-L16). C21-L29 should list C11-L26 as a prerequisite so P12 builds on it.",
-     "Overlap with C15: C11-L21 to C11-L23 cover deployment strategies on containers and VMs; C15-L31 (Argo Rollouts) should list C11-L23 as a prerequisite rather than re-teaching canary analysis.",
      "C25-L03 and C25-L04 are used as refreshers for the Prometheus queries in C11-LAB23 and C11-LAB28, but C11 comes before C25 in most paths. The lab ships a pre-configured Prometheus and the analysis queries; confirm this is acceptable.",
      "courses.yaml lists P12 under C11's projects although C21 owns it; kept in projects as 'prepares for'. P13 was re-scoped to intermediate multi-environment promotion and is anchored on C11-L17 to C11-L20.",
      "Cloud-native CI services (AWS CodePipeline/CodeBuild, Google Cloud Build) are only mentioned in C11-L01; confirm C17 and C19 cover them hands-on."
@@ -14112,8 +14133,9 @@
         "type": "mixed",
         "minutes": 90,
         "prerequisites": [
-         "C02",
-         "C04"
+         "C02-L09",
+         "C02-L10",
+         "C04-L11"
         ],
         "objectives": [
          "Explain the dependency, drift and density problems that containers solve compared with installing applications directly on hosts or VMs",
@@ -14155,7 +14177,7 @@
          "DEP-54"
         ],
         "owner_links": [
-         "C01"
+         "C01-L04"
         ]
        },
        {
@@ -14166,7 +14188,8 @@
         "minutes": 150,
         "prerequisites": [
          "C12-L01",
-         "C02"
+         "C02-L10",
+         "C02-L14"
         ],
         "objectives": [
          "Create isolated PID, mount, UTS, network and user namespaces with unshare and enter them with nsenter",
@@ -14601,7 +14624,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C09"
+         "C09-L01"
         ]
        }
       ]
@@ -15207,7 +15230,6 @@
     ],
     "open_questions": [
      "C02 teaches cgroup v2 through systemd resource controls but not namespaces or overlayfs; C12-L02 therefore teaches namespaces and overlayfs from scratch. Confirm C02 does not plan a namespaces lesson that would duplicate it.",
-     "C12-L09 and C12-L18 link forward to C21-L11, C21-L14, C21-L15 and C21-L16 for image security depth, SBOMs, signing and provenance; C21-L11 should treat C12-L18 as its starting point.",
      "Brewbase code must provide a Dockerfile-free source tree, a test suite that runs against real PostgreSQL/RabbitMQ (C12-L14) and the documented failure switches (C12-L15).",
      "Docker Swarm is mentioned only as a niche option in C12-L20; confirm no course is expected to teach it.",
      "The resource catalogue has no entry for Quadlet/Podman systemd docs or Compose Watch; consider adding keys if those should be further reading."
@@ -15367,7 +15389,7 @@
         },
         "prerequisites": [
          "C16-L05",
-         "C09"
+         "C09-L02"
         ],
         "objectives": [
          "Explain the failure modes of hand-built infrastructure (snowflakes, drift, undocumented changes, slow recovery)",
@@ -15409,7 +15431,7 @@
          "DEP-10"
         ],
         "owner_links": [
-         "C10"
+         "C10-L07"
         ]
        },
        {
@@ -15420,7 +15442,7 @@
         "minutes": 120,
         "prerequisites": [
          "C13-L01",
-         "C12"
+         "C12-L04"
         ],
         "objectives": [
          "Install Terraform and OpenTofu side by side and switch versions with a version manager",
@@ -15957,7 +15979,7 @@
         "deprecations": [],
         "owner_links": [
          "C15-L29",
-         "C27"
+         "C27-L07"
         ]
        },
        {
@@ -16008,7 +16030,7 @@
          "DEP-09"
         ],
         "owner_links": [
-         "C14"
+         "C14-L15"
         ]
        }
       ]
@@ -16107,7 +16129,7 @@
         "owner_links": [
          "C21-L12",
          "C21-L18",
-         "C27"
+         "C27-L07"
         ]
        },
        {
@@ -16162,7 +16184,7 @@
         "owner_links": [
          "C11-L19",
          "C11-L17",
-         "C23"
+         "C23-L13"
         ]
        }
       ]
@@ -16180,7 +16202,7 @@
         "minutes": 105,
         "prerequisites": [
          "C13-L09",
-         "C05"
+         "C05-L05"
         ],
         "objectives": [
          "Explain Pulumi's model (projects, stacks, state backends, preview and up) and how it maps to Terraform concepts",
@@ -16213,7 +16235,8 @@
          "DEP-74"
         ],
         "owner_links": [
-         "C05"
+         "C05-L05",
+         "C05-L17"
         ]
        },
        {
@@ -16259,8 +16282,8 @@
          "DEP-14"
         ],
         "owner_links": [
-         "C17",
-         "C18"
+         "C17-L04",
+         "C18-L04"
         ]
        },
        {
@@ -16314,8 +16337,8 @@
          "DEP-74"
         ],
         "owner_links": [
-         "C14",
-         "C23"
+         "C14-L15",
+         "C23-L12"
         ]
        }
       ]
@@ -16403,7 +16426,6 @@
      "DEP-74"
     ],
     "open_questions": [
-     "C21-L12 also teaches Checkov and Trivy for IaC. Proposed split: C13-L15 owns the first scan, plan-JSON scanning, suppressions and a Conftest introduction; C21-L12 and C21-L18 own custom policies and org-wide policy. Please confirm C21 treats C13-L15 as its prerequisite.",
      "courses.yaml lists C13 entry as intermediate with C16 required, but C13-L02/L03 rely on Docker for local providers; consider adding C12 to C13's recommends in courses.yaml (shared file, not edited).",
      "C11 owns P13 and pipeline OIDC; C13-L10 and L16 link to C11-L17, C11-L18 and C11-L19. C11 has no IaC pipeline lesson, so C13-L16 is the IaC pipeline owner; confirm C11 agrees.",
      "C17-C19 should reuse C13's module and pipeline patterns in their labs rather than re-teach Terraform basics; C13-L11 links C17-L06. Azure and GCP equivalents are tabulated in C13-L11 but not separate labs.",
@@ -17073,7 +17095,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C17"
+         "C17-L11"
         ]
        }
       ]
@@ -17418,7 +17440,6 @@
     ],
     "open_questions": [
      "The resource catalogue has no keys for Molecule, ansible-lint, ansible-navigator/ansible-builder or Event-Driven Ansible documentation; consider adding them (they are central to M4).",
-     "C24-L21 (infrastructure automation for hybrid estates) and C14 overlap; proposed split: C14 owns Ansible itself, C24-L21 applies it at enterprise scale and should list C14-L09 and C14-L11 as prerequisites.",
      "Windows over SSH support in Ansible has been changing; verify current support status for the ssh connection with Windows targets before writing C14-L14.",
      "C14-L13 positions AWX as paused (DEP-76). If AWX resumes releases or is formally retired before lessons are written, the lesson and DEP record need updating.",
      "courses.yaml lists P09 only; Ansible also appears in C13-L13 (Packer provisioner) and C24. Confirm P09 includes the Terraform/OpenTofu handoff from C14-L15 as a stretch stage.",
@@ -17439,7 +17460,8 @@
    ],
    "recommends": [
     "C06",
-    "C09"
+    "C09",
+    "C11"
    ],
    "research_modules": [
     "08"
@@ -18316,7 +18338,8 @@
          "DEP-27"
         ],
         "owner_links": [
-         "C26"
+         "C26-L03",
+         "C26-L13"
         ]
        },
        {
@@ -18843,7 +18866,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C26"
+         "C26-L09"
         ]
        },
        {
@@ -19188,7 +19211,8 @@
         "prerequisites": [
          "C15-L30",
          "C15-L26",
-         "C15-L11"
+         "C15-L11",
+         "C11-L23"
         ],
         "objectives": [
          "Replace a Deployment with an Argo Rollouts Rollout using canary and blue-green strategies",
@@ -19285,7 +19309,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C08"
+         "C08-L13"
         ]
        },
        {
@@ -19509,8 +19533,8 @@
         ],
         "owner_links": [
          "C17-L23",
-         "C18",
-         "C19"
+         "C18-L19",
+         "C19-L15"
         ]
        },
        {
@@ -19567,8 +19591,8 @@
         ],
         "owner_links": [
          "C22-L12",
-         "C23",
-         "C27",
+         "C23-L16",
+         "C27-L14",
          "C21-L15"
         ]
        }
@@ -19702,8 +19726,6 @@
      "DEP-71"
     ],
     "open_questions": [
-     "C21 owns Kyverno/OPA Gatekeeper, Vault/OpenBao, image signing and admission verification; C15-L21, L22, L30 and L37 now link to C21-L15, L19, L20, L22 and L23. C21-L19/L20 should list C15-L21 (Pod Security Admission, ValidatingAdmissionPolicy) as a prerequisite, and C21-L23 should build on the SOPS/Sealed Secrets/ESO overview in C15-L22 and L30 rather than repeat it.",
-     "Overlap: C25-L16 (Monitoring Kubernetes with the Prometheus Operator) and C15-L26 both install an operator-based monitoring stack. Proposed split: C15-L26 installs kube-prometheus-stack, adds ServiceMonitors and one alert; C25-L16 lists C15-L26 as a prerequisite and goes deep on rules, dashboards and scaling.",
      "C22 owns incident management, postmortems, DR testing and game days; C15-L28 and L35 refresh them. C24 owns backup engineering (Velero depth?); confirm whether Velero hands-on belongs to C24 or stays a concept in C15-L15.",
      "C23 owns multi-tenancy and GitOps at platform scale; C15-L37 only covers namespace quotas. Confirm C23 builds on C15-L29/L30.",
      "C11-L23 (canary with automated analysis) and C15-L31 (Argo Rollouts) both do metric-gated canaries; C15-L31 should be the Kubernetes-native follow-on and C11-L23 should stay on VMs/containers. Please confirm C11-L23 does not use Argo Rollouts.",
@@ -19711,7 +19733,6 @@
      "C15-L32 uses Kubebuilder (Go). C08 is not required on the Kubernetes paths; a read-along path is planned. Decide whether a Python operator framework alternative should be offered.",
      "Velero labs need an S3-compatible object store; MinIO community binaries are archived (DEP-55). A course-wide choice of a maintained local S3-compatible store is needed (shared with C24, C25).",
      "Brewbase needs Kubernetes-ready manifests or a reference chart only after learners write their own (C15-L18); the reference solution must not be published before the lab.",
-     "Lesson-level links to C02, C04, C16, C17 and C21 use lesson IDs; links to C18, C19, C23 and C27 use course IDs until those syllabuses publish lesson IDs; all other links use lesson IDs.",
      "Hours are high (about 112). Learners on the Cloud path (C15 recommended) could stop after module 8; consider marking M9-M11 as an 'advanced track' in path views."
     ]
    }
@@ -19859,8 +19880,9 @@
         "type": "concept",
         "minutes": 75,
         "prerequisites": [
-         "C01",
-         "C04"
+         "C01-L04",
+         "C01-L17",
+         "C04-L01"
         ],
         "objectives": [
          "Describe the five NIST essential characteristics and give a Brewbase example of each",
@@ -19892,7 +19914,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C01"
+         "C01-L04"
         ]
        },
        {
@@ -19985,7 +20007,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C20"
+         "C20-L01"
         ]
        },
        {
@@ -20050,7 +20072,7 @@
         "minutes": 120,
         "prerequisites": [
          "C16-L04",
-         "C02"
+         "C02-L19"
         ],
         "objectives": [
          "Choose an instance family and size for a stated workload profile and explain burstable CPU credits",
@@ -20092,7 +20114,8 @@
          "DEP-40a"
         ],
         "owner_links": [
-         "C02"
+         "C02-L19",
+         "C02-L11"
         ]
        },
        {
@@ -20141,8 +20164,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C12",
-         "C15"
+         "C12-L01",
+         "C15-L01"
         ]
        },
        {
@@ -20205,7 +20228,7 @@
         },
         "prerequisites": [
          "C16-L05",
-         "C04"
+         "C04-L24"
         ],
         "objectives": [
          "Design a non-overlapping CIDR plan for three environments across three zones with room to grow",
@@ -20249,7 +20272,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L05",
+         "C04-L24"
         ]
        },
        {
@@ -20303,7 +20327,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L10",
+         "C04-L24"
         ]
        },
        {
@@ -20351,8 +20376,10 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04",
-         "C20"
+         "C04-L18",
+         "C04-L21",
+         "C04-L25",
+         "C20-L06"
         ]
        },
        {
@@ -20447,7 +20474,8 @@
          "DEP-17"
         ],
         "owner_links": [
-         "C04"
+         "C04-L12",
+         "C04-L15"
         ]
        }
       ]
@@ -20506,7 +20534,8 @@
          "DEP-55"
         ],
         "owner_links": [
-         "C24"
+         "C24-L07",
+         "C24-L09"
         ]
        },
        {
@@ -20556,7 +20585,7 @@
          "DEP-25"
         ],
         "owner_links": [
-         "C26"
+         "C26-L03"
         ]
        },
        {
@@ -20655,7 +20684,7 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C21"
+         "C21-L24"
         ]
        },
        {
@@ -20705,7 +20734,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L24"
         ]
        },
        {
@@ -20796,7 +20825,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25"
+         "C25-L01"
         ]
        },
        {
@@ -20851,7 +20880,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L15",
+         "C22-L16"
         ]
        },
        {
@@ -20906,7 +20936,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C26"
+         "C26-L16"
         ]
        },
        {
@@ -20960,8 +20990,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C24",
-         "C22"
+         "C24-L13",
+         "C22-L17"
         ]
        },
        {
@@ -21057,7 +21087,9 @@
          "DEP-17"
         ],
         "owner_links": [
-         "C27"
+         "C27-L12",
+         "C27-L13",
+         "C27-L17"
         ]
        },
        {
@@ -21102,7 +21134,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C27"
+         "C27-L02",
+         "C27-L08"
         ]
        },
        {
@@ -21150,7 +21183,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L12"
         ]
        },
        {
@@ -21209,10 +21242,10 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C20",
-         "C17",
-         "C18",
-         "C19"
+         "C20-L13",
+         "C17-L31",
+         "C18-L27",
+         "C19-L23"
         ]
        }
       ]
@@ -21638,7 +21671,7 @@
          "DEP-17"
         ],
         "owner_links": [
-         "C21"
+         "C21-L24"
         ]
        },
        {
@@ -21738,7 +21771,7 @@
         "deprecations": [],
         "owner_links": [
          "C16-L08",
-         "C13"
+         "C13-L11"
         ]
        },
        {
@@ -21829,7 +21862,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L12"
         ]
        },
        {
@@ -21878,7 +21911,7 @@
         ],
         "owner_links": [
          "C16-L10",
-         "C20"
+         "C20-L06"
         ]
        },
        {
@@ -21974,7 +22007,8 @@
         ],
         "owner_links": [
          "C16-L05",
-         "C27"
+         "C27-L12",
+         "C27-L13"
         ]
        },
        {
@@ -22015,7 +22049,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C13"
+         "C13-L13"
         ]
        },
        {
@@ -22109,7 +22143,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C24",
+         "C24-L13",
          "C16-L22"
         ]
        },
@@ -22206,7 +22240,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04",
+         "C04-L18",
          "C16-L21"
         ]
        },
@@ -22361,7 +22395,7 @@
         ],
         "owner_links": [
          "C16-L22",
-         "C26"
+         "C26-L16"
         ]
        },
        {
@@ -22422,7 +22456,7 @@
         "minutes": 165,
         "prerequisites": [
          "C17-L16",
-         "C12"
+         "C12-L16"
         ],
         "objectives": [
          "Push a Brewbase image to ECR with scanning and a lifecycle policy",
@@ -22465,8 +22499,8 @@
          "DEP-62"
         ],
         "owner_links": [
-         "C12",
-         "C11"
+         "C12-L16",
+         "C11-L22"
         ]
        },
        {
@@ -22516,8 +22550,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C05",
-         "C26"
+         "C05-L14",
+         "C26-L11"
         ]
        },
        {
@@ -22663,7 +22697,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25",
+         "C25-L14",
          "C16-L19"
         ]
        },
@@ -22709,7 +22743,7 @@
          "DEP-62"
         ],
         "owner_links": [
-         "C21"
+         "C21-L27"
         ]
        },
        {
@@ -22756,7 +22790,7 @@
          "DEP-62"
         ],
         "owner_links": [
-         "C14"
+         "C14-L16"
         ]
        },
        {
@@ -22799,7 +22833,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21",
+         "C21-L22",
          "C16-L17"
         ]
        },
@@ -22843,7 +22877,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L11"
         ]
        }
       ]
@@ -22898,7 +22932,8 @@
          "DEP-17"
         ],
         "owner_links": [
-         "C27",
+         "C27-L03",
+         "C27-L12",
          "C16-L24"
         ]
        },
@@ -22951,8 +22986,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C13",
-         "C26"
+         "C13-L11",
+         "C26-L16"
         ]
        },
        {
@@ -22992,7 +23027,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L19"
         ]
        }
       ]
@@ -23272,7 +23307,7 @@
         ],
         "owner_links": [
          "C16-L04",
-         "C07"
+         "C07-L18"
         ]
        },
        {
@@ -23323,8 +23358,8 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C11",
-         "C03"
+         "C11-L19",
+         "C03-L08"
         ]
        },
        {
@@ -23418,8 +23453,8 @@
          "DEP-67"
         ],
         "owner_links": [
-         "C13",
-         "C21"
+         "C13-L18",
+         "C21-L18"
         ]
        },
        {
@@ -23516,7 +23551,7 @@
         "deprecations": [],
         "owner_links": [
          "C16-L08",
-         "C13"
+         "C13-L11"
         ]
        },
        {
@@ -23565,7 +23600,7 @@
         "deprecations": [],
         "owner_links": [
          "C16-L10",
-         "C20"
+         "C20-L06"
         ]
        },
        {
@@ -23662,7 +23697,7 @@
          "DEP-66"
         ],
         "owner_links": [
-         "C04",
+         "C04-L18",
          "C16-L21"
         ]
        },
@@ -23804,7 +23839,7 @@
         "deprecations": [],
         "owner_links": [
          "C16-L13",
-         "C24"
+         "C24-L13"
         ]
        },
        {
@@ -23847,7 +23882,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L22"
         ]
        },
        {
@@ -23995,7 +24030,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L16"
         ]
        },
        {
@@ -24038,8 +24073,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C26",
-         "C05"
+         "C26-L11",
+         "C05-L14"
         ]
        },
        {
@@ -24050,7 +24085,7 @@
         "minutes": 135,
         "prerequisites": [
          "C18-L16",
-         "C12"
+         "C12-L16"
         ],
         "objectives": [
          "Build and store Brewbase images in Azure Container Registry using ACR Tasks and pull them with a managed identity",
@@ -24087,7 +24122,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C12"
+         "C12-L16"
         ]
        },
        {
@@ -24234,7 +24269,7 @@
          "DEP-65"
         ],
         "owner_links": [
-         "C25",
+         "C25-L13",
          "C16-L19"
         ]
        },
@@ -24277,7 +24312,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L27"
         ]
        },
        {
@@ -24364,7 +24399,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L11"
         ]
        }
       ]
@@ -24416,7 +24451,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C27",
+         "C27-L03",
+         "C27-L08",
          "C16-L24"
         ]
        },
@@ -24472,7 +24508,7 @@
         "owner_links": [
          "C16-L22",
          "C16-L27",
-         "C26"
+         "C26-L16"
         ]
        },
        {
@@ -24524,7 +24560,7 @@
          "DEP-67"
         ],
         "owner_links": [
-         "C13"
+         "C13-L18"
         ]
        },
        {
@@ -24563,7 +24599,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L19"
         ]
        }
       ]
@@ -24882,7 +24918,7 @@
         "deprecations": [],
         "owner_links": [
          "C16-L16",
-         "C11"
+         "C11-L19"
         ]
        },
        {
@@ -24927,8 +24963,8 @@
          "DEP-14"
         ],
         "owner_links": [
-         "C21",
-         "C13"
+         "C21-L27",
+         "C13-L18"
         ]
        },
        {
@@ -25026,7 +25062,7 @@
         "deprecations": [],
         "owner_links": [
          "C16-L08",
-         "C20"
+         "C20-L06"
         ]
        },
        {
@@ -25075,7 +25111,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04",
+         "C04-L12",
+         "C04-L18",
          "C16-L21"
         ]
        },
@@ -25168,7 +25205,8 @@
         "deprecations": [],
         "owner_links": [
          "C16-L05",
-         "C27"
+         "C27-L12",
+         "C27-L13"
         ]
        },
        {
@@ -25324,7 +25362,7 @@
         "minutes": 135,
         "prerequisites": [
          "C19-L02",
-         "C12"
+         "C12-L07"
         ],
         "objectives": [
          "Create Docker repositories in Artifact Registry with cleanup policies and vulnerability scanning",
@@ -25359,8 +25397,8 @@
          "DEP-13"
         ],
         "owner_links": [
-         "C11",
-         "C12"
+         "C11-L01",
+         "C12-L16"
         ]
        },
        {
@@ -25411,7 +25449,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L21"
         ]
        },
        {
@@ -25461,8 +25499,8 @@
          "DEP-68"
         ],
         "owner_links": [
-         "C26",
-         "C05"
+         "C26-L11",
+         "C05-L14"
         ]
        },
        {
@@ -25607,7 +25645,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25",
+         "C25-L03",
+         "C25-L13",
          "C16-L19"
         ]
        },
@@ -25649,7 +25688,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C27"
+         "C27-L03"
         ]
        },
        {
@@ -25693,7 +25732,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21",
+         "C21-L22",
          "C16-L17"
         ]
        },
@@ -25737,7 +25776,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L11"
         ]
        }
       ]
@@ -25788,7 +25827,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C27",
+         "C27-L12",
          "C16-L24"
         ]
        },
@@ -25842,7 +25881,7 @@
         "owner_links": [
          "C16-L22",
          "C16-L27",
-         "C26"
+         "C26-L16"
         ]
        },
        {
@@ -25894,7 +25933,7 @@
          "DEP-14"
         ],
         "owner_links": [
-         "C13"
+         "C13-L11"
         ]
        },
        {
@@ -25933,7 +25972,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L19"
         ]
        }
       ]
@@ -26041,7 +26080,8 @@
     "C19"
    ],
    "recommends": [
-    "C15"
+    "C15",
+    "C11"
    ],
    "research_modules": [
     "10",
@@ -26168,8 +26208,8 @@
         "type": "concept",
         "minutes": 120,
         "prerequisites": [
-         "C16",
-         "C13"
+         "C16-L27",
+         "C13-L01"
         ],
         "objectives": [
          "Define multi-cloud, hybrid cloud, distributed cloud and sovereign cloud precisely and classify real estates",
@@ -26203,7 +26243,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16"
+         "C16-L03",
+         "C16-L27"
         ]
        },
        {
@@ -26308,7 +26349,7 @@
          "DEP-62"
         ],
         "owner_links": [
-         "C27"
+         "C27-L07"
         ]
        },
        {
@@ -26319,7 +26360,7 @@
         "minutes": 180,
         "prerequisites": [
          "C20-L03",
-         "C12"
+         "C12-L13"
         ],
         "objectives": [
          "Choose a data migration method (dump and restore, logical replication, change data capture) from downtime and size constraints",
@@ -26412,7 +26453,7 @@
         "minutes": 180,
         "prerequisites": [
          "C20-L01",
-         "C04"
+         "C04-L17"
         ],
         "objectives": [
          "Design a non-overlapping address plan for on-premises and two cloud environments with room for growth",
@@ -26452,10 +26493,11 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04",
-         "C17",
-         "C18",
-         "C19"
+         "C04-L07",
+         "C04-L17",
+         "C17-L09",
+         "C18-L07",
+         "C19-L05"
         ]
        },
        {
@@ -26497,7 +26539,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L12"
         ]
        },
        {
@@ -26508,7 +26550,7 @@
         "minutes": 150,
         "prerequisites": [
          "C20-L07",
-         "C13"
+         "C13-L11"
         ],
         "objectives": [
          "Provision a highly available VPN between two cloud providers with Terraform, including BGP",
@@ -26543,8 +26585,8 @@
          "DEP-09"
         ],
         "owner_links": [
-         "C17",
-         "C19"
+         "C17-L09",
+         "C19-L05"
         ]
        },
        {
@@ -26639,9 +26681,9 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C17",
-         "C18",
-         "C19"
+         "C17-L03",
+         "C18-L02",
+         "C19-L02"
         ]
        },
        {
@@ -26652,7 +26694,7 @@
         "minutes": 180,
         "prerequisites": [
          "C20-L10",
-         "C11"
+         "C11-L19"
         ],
         "objectives": [
          "Explain how a workload exchanges an OIDC token for short-lived credentials in AWS, Azure and Google Cloud",
@@ -26696,8 +26738,8 @@
          "DEP-48"
         ],
         "owner_links": [
-         "C11",
-         "C21"
+         "C11-L19",
+         "C21-L24"
         ]
        },
        {
@@ -26753,7 +26795,7 @@
         "minutes": 180,
         "prerequisites": [
          "C20-L02",
-         "C15"
+         "C15-L03"
         ],
         "objectives": [
          "Classify each Brewbase dependency as portable, portable with effort or provider-bound, with evidence",
@@ -26797,8 +26839,9 @@
          "DEP-09"
         ],
         "owner_links": [
-         "C23",
-         "C13"
+         "C23-L13",
+         "C13-L09",
+         "C15-L16"
         ]
        },
        {
@@ -26849,8 +26892,8 @@
          "DEP-44"
         ],
         "owner_links": [
-         "C23",
-         "C26"
+         "C23-L19",
+         "C26-L14"
         ]
        },
        {
@@ -26909,7 +26952,7 @@
         "minutes": 150,
         "prerequisites": [
          "C20-L11",
-         "C13"
+         "C13-L15"
         ],
         "objectives": [
          "Map resource hierarchies and guardrail mechanisms across AWS, Azure and Google Cloud",
@@ -26951,10 +26994,10 @@
          "DEP-18"
         ],
         "owner_links": [
-         "C21",
-         "C17",
-         "C18",
-         "C19"
+         "C21-L18",
+         "C17-L04",
+         "C18-L04",
+         "C19-L03"
         ]
        },
        {
@@ -26998,8 +27041,8 @@
          "DEP-21b"
         ],
         "owner_links": [
-         "C25",
-         "C22"
+         "C25-L14",
+         "C22-L07"
         ]
        },
        {
@@ -27039,7 +27082,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C27"
+         "C27-L03"
         ]
        }
       ]
@@ -27057,7 +27100,7 @@
         "minutes": 120,
         "prerequisites": [
          "C20-L02",
-         "C16"
+         "C16-L22"
         ],
         "objectives": [
          "Compare multi-zone, multi-region and multi-provider resilience on cost, complexity and the failures each covers",
@@ -27090,9 +27133,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16",
-         "C22",
-         "C26"
+         "C16-L22",
+         "C22-L17",
+         "C26-L03"
         ]
        },
        {
@@ -27141,7 +27184,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L12"
         ]
        },
        {
@@ -27152,7 +27195,7 @@
         "minutes": 180,
         "prerequisites": [
          "C20-L20",
-         "C13"
+         "C13-L11"
         ],
         "objectives": [
          "Deploy the Brewbase web tier on two cloud providers from one Terraform or OpenTofu codebase",
@@ -27189,8 +27232,8 @@
          "DEP-12"
         ],
         "owner_links": [
-         "C17",
-         "C19"
+         "C17-L08",
+         "C19-L06"
         ]
        },
        {
@@ -27230,7 +27273,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L17",
+         "C22-L19"
         ]
        }
       ]
@@ -27332,10 +27376,6 @@
     ],
     "open_questions": [
      "courses.yaml lists C20 as requiring C13, C16 and one of C17-C19 (requires_one_of). The syllabus records C17-C19 as recommended in the schema because the field has no 'one of' form; please confirm the generator shows the requires_one_of rule from courses.yaml.",
-     "C04: confirm lesson IDs for IPsec/VPN, BGP basics and DNS; C20-L06, L07 and L20 refresh them. If C04 does not teach BGP, C20-L06 must add a short BGP primer.",
-     "C11: confirm the pipeline OIDC lesson ID that C20-L11 refreshes; C20 owns cross-cloud workload identity federation design only.",
-     "C15 and C23: confirm ApplicationSet coverage (C23-L19) and Kustomize overlays (C15) for refreshers in C20-L13 and C20-L14.",
-     "C22 and C16: confirm DR strategy (C16) and DR testing/game day (C22) lesson IDs; C20-L19 and C20-L22 refresh them.",
      "C27: C20-LAB18 reuses the C27 FOCUS sample dataset and price sheet; the dataset must include a second-provider scenario.",
      "Tool currency to verify before lesson writing: k8gb maintenance status (CNCF sandbox), Karmada version after graduation, provider cross-cloud interconnect offerings, vendor hybrid control-plane names (Azure Arc, Google fleet management, AWS hybrid options), and AWS service closures (DEP-62) that affect LAB21 choices.",
      "Resource catalogue gaps: Karmada docs, containerlab docs, Keycloak docs, k8gb docs, PostgreSQL logical replication docs, provider workload identity federation docs, AWS migration strategies (7 Rs) guidance, Google Cloud adoption framework, EU Data Act guidance. Please add verified entries.",
@@ -27489,8 +27529,8 @@
         "type": "concept",
         "minutes": 90,
         "prerequisites": [
-         "C11",
-         "C12"
+         "C11-L25",
+         "C12-L18"
         ],
         "objectives": [
          "Explain how the cost and probability of a security defect change between design, build, deploy and run",
@@ -27524,7 +27564,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C10"
+         "C10-L08"
         ]
        },
        {
@@ -27535,7 +27575,7 @@
         "minutes": 150,
         "prerequisites": [
          "C21-L01",
-         "C04"
+         "C04-L14"
         ],
         "objectives": [
          "Explain each OWASP Top 10:2025 category with a Brewbase-shaped example, including the two new categories",
@@ -27633,7 +27673,7 @@
         "minutes": 120,
         "prerequisites": [
          "C21-L01",
-         "C09"
+         "C09-L11"
         ],
         "objectives": [
          "Configure Gitleaks as a pre-commit hook and as a CI job that scans full history",
@@ -27666,7 +27706,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L26"
         ]
        },
        {
@@ -27677,7 +27717,7 @@
         "minutes": 150,
         "prerequisites": [
          "C21-L04",
-         "C05"
+         "C05-L05"
         ],
         "objectives": [
          "Explain how pattern-based and taint-based SAST engines find flaws and why they produce false positives",
@@ -27889,7 +27929,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11"
+         "C11-L06"
         ]
        },
        {
@@ -27955,7 +27995,7 @@
         "type": "hands-on",
         "minutes": 150,
         "prerequisites": [
-         "C12",
+         "C12-L18",
          "C21-L09"
         ],
         "objectives": [
@@ -27993,7 +28033,7 @@
          "DEP-27"
         ],
         "owner_links": [
-         "C12"
+         "C12-L18"
         ]
        },
        {
@@ -28003,7 +28043,7 @@
         "type": "hands-on",
         "minutes": 150,
         "prerequisites": [
-         "C13",
+         "C13-L15",
          "C21-L11"
         ],
         "objectives": [
@@ -28040,7 +28080,7 @@
          "DEP-11c"
         ],
         "owner_links": [
-         "C13"
+         "C13-L15"
         ]
        },
        {
@@ -28184,7 +28224,7 @@
         "minutes": 180,
         "prerequisites": [
          "C21-L15",
-         "C11"
+         "C11-L19"
         ],
         "objectives": [
          "Explain the SLSA build track levels and what each level protects against",
@@ -28229,7 +28269,8 @@
          "DEP-51"
         ],
         "owner_links": [
-         "C11"
+         "C11-L19",
+         "C11-L25"
         ]
        },
        {
@@ -28286,7 +28327,7 @@
         "minutes": 150,
         "prerequisites": [
          "C21-L12",
-         "C06"
+         "C06-L15"
         ],
         "objectives": [
          "Write Rego rules that evaluate JSON and YAML input and explain their evaluation model",
@@ -28321,7 +28362,7 @@
          "DEP-35"
         ],
         "owner_links": [
-         "C13"
+         "C13-L15"
         ]
        },
        {
@@ -28332,7 +28373,7 @@
         "minutes": 150,
         "prerequisites": [
          "C21-L18",
-         "C15"
+         "C15-L21"
         ],
         "objectives": [
          "Explain the Kubernetes admission chain and where validating and mutating webhooks and ValidatingAdmissionPolicy sit",
@@ -28375,7 +28416,7 @@
          "DEP-03"
         ],
         "owner_links": [
-         "C15"
+         "C15-L21"
         ]
        },
        {
@@ -28386,7 +28427,8 @@
         "minutes": 150,
         "prerequisites": [
          "C21-L19",
-         "C21-L15"
+         "C21-L15",
+         "C15-L21"
         ],
         "objectives": [
          "Write Kyverno validate, mutate and generate policies for Brewbase namespaces",
@@ -28531,7 +28573,7 @@
         "minutes": 150,
         "prerequisites": [
          "C21-L22",
-         "C15"
+         "C15-L06"
         ],
         "objectives": [
          "Configure Kubernetes auth so that Brewbase pods authenticate with their ServiceAccount tokens",
@@ -28567,7 +28609,9 @@
          "DEP-48"
         ],
         "owner_links": [
-         "C15"
+         "C15-L06",
+         "C15-L22",
+         "C15-L30"
         ]
        },
        {
@@ -28619,9 +28663,9 @@
          "DEP-48"
         ],
         "owner_links": [
-         "C15",
-         "C11",
-         "C26"
+         "C15-L20",
+         "C11-L19",
+         "C26-L14"
         ]
        },
        {
@@ -28678,7 +28722,7 @@
         "minutes": 150,
         "prerequisites": [
          "C21-L20",
-         "C15"
+         "C15-L08"
         ],
         "objectives": [
          "Explain how Falco observes system calls through its eBPF driver and evaluates rules",
@@ -28763,7 +28807,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C24"
+         "C24-L19"
         ]
        },
        {
@@ -28820,7 +28864,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L08",
+         "C22-L11"
         ]
        },
        {
@@ -28832,7 +28877,8 @@
         "prerequisites": [
          "C21-L28",
          "C21-L27",
-         "C21-L16"
+         "C21-L16",
+         "C11-L26"
         ],
         "objectives": [
          "Design a secure delivery pipeline for Brewbase that places each control at the stage where it is cheapest and hardest to bypass",
@@ -28982,7 +29028,6 @@
     "open_questions": [
      "C11: confirm which scanners the C11 'automated security checks' lab uses (suggest Gitleaks and Trivy only, with no tuning) so C21-L04 to C21-L09 add depth instead of repeating it; also confirm C11 teaches pipeline OIDC and secrets, which C21-L16 and C21-L24 only refresh.",
      "C12: confirm the C12 first-scan lesson uses Trivy with default settings and teaches non-root, minimal bases and capabilities, so C21-L11 can refresh rather than re-teach.",
-     "C13: confirm the lesson ID that introduces Conftest and Trivy/Checkov scanning so C21-L12 and C21-L18 can link to it; C21 assumes C13 teaches plan JSON export.",
      "C15: confirm lesson IDs for RBAC, Pod Security Admission and NetworkPolicy; C21-L19, C21-L23 and C21-L24 depend on them. Modules 6-8 need C15 although C15 is only recommended in courses.yaml; consider making C15 required for C21 or marking modules 6-8 as needing it.",
      "C22 owns incident management; C21-L28 hands over to it. Agree the boundary: security incident specifics in C21, roles, comms and postmortem format in C22.",
      "Reference application: labs need a seeded-vulnerable Brewbase build (an IDOR in orders-api, string-built SQL in the orders repository layer, a historic leaked secret, an outdated transitive dependency, a privileged Helm value). Please add a 'security training' variant to Reference_Application.md.",
@@ -29005,7 +29050,8 @@
    ],
    "recommends": [
     "C05",
-    "C26"
+    "C26",
+    "C10"
    ],
    "research_modules": [
     "15",
@@ -29137,7 +29183,7 @@
         "type": "concept",
         "minutes": 80,
         "prerequisites": [
-         "C10"
+         "C10-L08"
         ],
         "objectives": [
          "Explain the core SRE principles (embracing risk, SLOs, toil limits, automation, simplicity) and the problems they solve",
@@ -29169,7 +29215,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C10"
+         "C10-L03",
+         "C10-L09"
         ]
        },
        {
@@ -29180,7 +29227,7 @@
         "minutes": 130,
         "prerequisites": [
          "C22-L01",
-         "C05"
+         "C05-L21"
         ],
         "objectives": [
          "Classify operational work as toil or engineering using the standard criteria",
@@ -29213,8 +29260,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C05",
-         "C06"
+         "C05-L21",
+         "C06-L08"
         ]
        }
       ]
@@ -29324,7 +29371,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16"
+         "C16-L21"
         ]
        },
        {
@@ -29535,7 +29582,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L28"
         ]
        },
        {
@@ -29592,8 +29639,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02",
-         "C15"
+         "C02-L22",
+         "C15-L27"
         ]
        },
        {
@@ -29732,7 +29779,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C26"
+         "C26-L07"
         ]
        },
        {
@@ -29781,8 +29828,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C11",
-         "C15"
+         "C11-L22",
+         "C11-L23",
+         "C15-L31"
         ]
        }
       ]
@@ -29844,7 +29892,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02"
+         "C02-L22"
         ]
        },
        {
@@ -29933,8 +29981,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C15",
-         "C27"
+         "C15-L24",
+         "C27-L09"
         ]
        }
       ]
@@ -29952,7 +30000,7 @@
         "minutes": 160,
         "prerequisites": [
          "C22-L08",
-         "C16"
+         "C16-L22"
         ],
         "objectives": [
          "Design a DR test plan with success criteria for RTO and RPO",
@@ -29993,8 +30041,8 @@
          "DEP-55"
         ],
         "owner_links": [
-         "C16",
-         "C24"
+         "C16-L22",
+         "C24-L15"
         ]
        },
        {
@@ -30041,7 +30089,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C26"
+         "C26-L07"
         ]
        },
        {
@@ -30106,7 +30154,7 @@
         },
         "prerequisites": [
          "C22-L16",
-         "C26"
+         "C26-L19"
         ],
         "objectives": [
          "Apply the NALSD method to make a design concrete with numbers for traffic, storage and machines",
@@ -30136,7 +30184,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C26"
+         "C26-L07",
+         "C26-L19"
         ]
        },
        {
@@ -30147,7 +30196,7 @@
         "minutes": 160,
         "prerequisites": [
          "C22-L19",
-         "C05"
+         "C05-L14"
         ],
         "objectives": [
          "Build an alert-webhook service that enriches alerts with context and links before they reach a human",
@@ -30187,7 +30236,7 @@
         "deprecations": [],
         "owner_links": [
          "C25-L06",
-         "C28"
+         "C28-L18"
         ]
        },
        {
@@ -30222,7 +30271,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C23"
+         "C23-L02"
         ]
        }
       ]
@@ -30319,7 +30368,6 @@
      "Reference_Application.md: C22 labs need a scenario runner that enables failure switches without revealing them, a 'bad release' image tag of orders-api (with BAD_CONFIG_KEY) for canary labs, and a loyalty-points design document for the PRR lab (C22-L12).",
      "Reference_Application.md: an async SLI (time from order placed to CONFIRMED) needs orders-api or worker to expose an order-confirmation latency histogram.",
      "Local S3-compatible object storage for Velero (C22-L17): MinIO community edition is archived (DEP-55). A curriculum-wide choice (e.g. a maintained S3-compatible store or AIStor Free) is needed; shared with C25.",
-     "C26 owns system design and back-of-the-envelope estimation; C22-L20 refreshes it. Please confirm the C26 lesson IDs (this author's C26 draft uses C26-L19 to C26-L21).",
      "C15 must cover Argo Rollouts analysis basics, HPA and PodDisruptionBudgets so that C22-L13, L16 and L19 can refresh rather than teach them.",
      "C16 owns RTO/RPO and DR strategy concepts and C24 owns backup engineering; C22-L17 assumes both and only teaches DR testing.",
      "Incident tool landscape changes quickly (DEP-56, DEP-57). Labs avoid any paid paging tool; a local webhook receiver and chat mock are needed as shared lab assets.",
@@ -30469,8 +30517,8 @@
         "type": "concept",
         "minutes": 90,
         "prerequisites": [
-         "C10",
-         "C15"
+         "C10-L05",
+         "C10-L08"
         ],
         "objectives": [
          "Explain the cognitive-load and ticket-queue problems that internal developer platforms address",
@@ -30504,7 +30552,7 @@
          "DEP-44"
         ],
         "owner_links": [
-         "C10"
+         "C10-L05"
         ]
        },
        {
@@ -30602,7 +30650,7 @@
         "minutes": 180,
         "prerequisites": [
          "C23-L01",
-         "C12"
+         "C12-L13"
         ],
         "objectives": [
          "Explain the Backstage frontend, backend, plugin and database architecture, including the new backend system",
@@ -30693,7 +30741,7 @@
         "minutes": 150,
         "prerequisites": [
          "C23-L05",
-         "C15"
+         "C15-L20"
         ],
         "objectives": [
          "Publish docs-as-code for Brewbase with TechDocs, including runbooks and architecture decision records",
@@ -30873,7 +30921,7 @@
         "minutes": 180,
         "prerequisites": [
          "C23-L09",
-         "C15"
+         "C15-L29"
         ],
         "objectives": [
          "Connect template output to Argo CD so new services deploy without manual registration",
@@ -30908,9 +30956,9 @@
          "DEP-30b"
         ],
         "owner_links": [
-         "C15",
-         "C21",
-         "C25"
+         "C15-L29",
+         "C21-L20",
+         "C25-L06"
         ]
        },
        {
@@ -30966,7 +31014,7 @@
         "minutes": 90,
         "prerequisites": [
          "C23-L08",
-         "C13"
+         "C13-L09"
         ],
         "objectives": [
          "Compare ticket-based, module-based, pipeline-based and control-plane-based self-service infrastructure",
@@ -31001,8 +31049,8 @@
          "DEP-10"
         ],
         "owner_links": [
-         "C13",
-         "C15"
+         "C13-L09",
+         "C15-L32"
         ]
        },
        {
@@ -31013,7 +31061,7 @@
         "minutes": 180,
         "prerequisites": [
          "C23-L12",
-         "C15"
+         "C15-L32"
         ],
         "objectives": [
          "Install Crossplane on kind and configure provider-kubernetes and provider-helm",
@@ -31055,7 +31103,7 @@
          "DEP-44"
         ],
         "owner_links": [
-         "C15"
+         "C15-L32"
         ]
        },
        {
@@ -31098,7 +31146,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C27"
+         "C27-L07"
         ]
        },
        {
@@ -31153,7 +31201,7 @@
         "type": "mixed",
         "minutes": 150,
         "prerequisites": [
-         "C15",
+         "C15-L20",
          "C23-L01"
         ],
         "objectives": [
@@ -31196,7 +31244,9 @@
          "DEP-03"
         ],
         "owner_links": [
-         "C15"
+         "C15-L20",
+         "C15-L21",
+         "C15-L22"
         ]
        },
        {
@@ -31238,8 +31288,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21",
-         "C27"
+         "C21-L20",
+         "C27-L04",
+         "C27-L05"
         ]
        },
        {
@@ -31293,7 +31344,7 @@
         "type": "hands-on",
         "minutes": 180,
         "prerequisites": [
-         "C15",
+         "C15-L29",
          "C23-L17"
         ],
         "objectives": [
@@ -31335,7 +31386,7 @@
          "DEP-08"
         ],
         "owner_links": [
-         "C15"
+         "C15-L29"
         ]
        },
        {
@@ -31377,7 +31428,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L23"
         ]
        },
        {
@@ -31433,7 +31484,9 @@
         "minutes": 150,
         "prerequisites": [
          "C23-L03",
-         "C23-L10"
+         "C23-L10",
+         "C10-L09",
+         "C10-L10"
         ],
         "objectives": [
          "Compute DORA metrics and platform adoption metrics from Git, CI and Argo CD event data",
@@ -31466,7 +31519,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C10"
+         "C10-L09",
+         "C10-L10"
         ]
        },
        {
@@ -31509,9 +31563,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21",
-         "C22",
-         "C27"
+         "C21-L20",
+         "C22-L12",
+         "C27-L05"
         ]
        },
        {
@@ -31555,7 +31609,7 @@
          "DEP-30b"
         ],
         "owner_links": [
-         "C22"
+         "C22-L08"
         ]
        },
        {
@@ -31696,9 +31750,7 @@
     ],
     "open_questions": [
      "C15: confirm lesson IDs for Argo CD basics, Helm, RBAC, ResourceQuota, NetworkPolicy, Pod Security Admission and CRDs/operators; C23 refreshes them (C23-L10, C23-L13, C23-L16, C23-L19). Does C15 introduce ApplicationSets at all? C23 assumes it does not.",
-     "C10: confirm the DORA metrics lesson ID for C23-L22's refresher. C23 owns SPACE, DevEx and platform metrics only.",
      "C21: C23-L10, C23-L17 and C23-L23 rely on Kyverno policies (validate, generate) and signed-image enforcement taught in C21. C21 is only recommended for C23; platform learners without C21 need a short policy primer. Suggest making C21-L20 an explicit prerequisite of C23-M3 or adding a two-page primer to C23.",
-     "C27: C23-L14 and C23-L17 surface cost labels and request cost estimates; confirm C27 lesson IDs for allocation labels and showback.",
      "Shared lab decision: local Git server (Forgejo vs Gitea) and Actions runner. C23 assumes Forgejo for template publishing.",
      "Hardware: the full module 7 stack (Backstage, Argo CD, Crossplane, PostgreSQL operator, Prometheus, Grafana, two kind clusters) needs about 12-14 GB RAM. Should the curriculum offer a reduced 8 GB profile (one cluster, no vCluster) for this course?",
      "Resource catalogue gaps: Argo CD ApplicationSet docs (covered by argocd_docs), vCluster docs, Capsule docs, SPACE framework paper, DevEx framework paper, Kargo docs, Score specification, Spotify golden paths article (exists in research as M24-003 but has no resource key). Please add verified entries.",
@@ -31847,9 +31899,9 @@
         "type": "concept",
         "minutes": 120,
         "prerequisites": [
-         "C02",
-         "C03",
-         "C04"
+         "C02-L25",
+         "C03-L01",
+         "C04-L01"
         ],
         "objectives": [
          "Describe the layers of an enterprise estate (facilities, network, compute, storage, identity, platforms, operations) and who owns each",
@@ -31887,7 +31939,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C01"
+         "C01-L02",
+         "C01-L17"
         ]
        },
        {
@@ -31990,8 +32043,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C01",
-         "C12"
+         "C01-L04",
+         "C12-L01"
         ]
        },
        {
@@ -32189,7 +32242,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02"
+         "C02-L14"
         ]
        },
        {
@@ -32231,7 +32284,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02",
+         "C02-L15",
          "C03-L06"
         ]
        },
@@ -32349,7 +32402,7 @@
          "C03-L08",
          "C03-L09",
          "C03-L11",
-         "C18"
+         "C18-L02"
         ]
        },
        {
@@ -32499,7 +32552,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16"
+         "C16-L22"
         ]
        },
        {
@@ -32542,8 +32595,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C15",
-         "C02"
+         "C15-L15",
+         "C02-L11"
         ]
        },
        {
@@ -32592,7 +32645,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L17"
         ]
        }
       ]
@@ -32648,7 +32701,7 @@
         "deprecations": [],
         "owner_links": [
          "C04-L18",
-         "C26"
+         "C26-L03"
         ]
        },
        {
@@ -32746,8 +32799,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16",
-         "C22"
+         "C16-L22",
+         "C22-L17",
+         "C22-L19"
         ]
        }
       ]
@@ -32808,10 +32862,10 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C02",
+         "C02-L21",
          "C03-L19",
-         "C14",
-         "C21"
+         "C14-L09",
+         "C21-L27"
         ]
        },
        {
@@ -32866,9 +32920,9 @@
          "DEP-40b"
         ],
         "owner_links": [
-         "C14",
+         "C14-L07",
          "C03-L18",
-         "C21"
+         "C21-L10"
         ]
        },
        {
@@ -32878,7 +32932,9 @@
         "type": "hands-on",
         "minutes": 180,
         "prerequisites": [
-         "C24-L20"
+         "C24-L20",
+         "C14-L09",
+         "C14-L11"
         ],
         "objectives": [
          "Build golden images and templates and provision VMs from them with cloud-init or unattended setup",
@@ -32921,8 +32977,8 @@
          "DEP-76"
         ],
         "owner_links": [
-         "C13",
-         "C14",
+         "C13-L13",
+         "C14-L14",
          "C07-L17"
         ]
        },
@@ -32974,8 +33030,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22",
-         "C25"
+         "C22-L11",
+         "C22-L16",
+         "C25-L05"
         ]
        }
       ]
@@ -33229,8 +33286,8 @@
         "type": "mixed",
         "minutes": 100,
         "prerequisites": [
-         "C12",
-         "C02"
+         "C12-L13",
+         "C02-L12"
         ],
         "objectives": [
          "Distinguish monitoring (known failure modes) from observability (asking new questions of a running system)",
@@ -33275,8 +33332,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C01",
-         "C04"
+         "C01-L18",
+         "C04-L14"
         ]
        },
        {
@@ -33287,7 +33344,7 @@
         "minutes": 130,
         "prerequisites": [
          "C25-L01",
-         "C05"
+         "C05-L08"
         ],
         "objectives": [
          "Choose between counters, gauges, histograms and summaries for a given measurement and justify the choice",
@@ -33330,7 +33387,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C05"
+         "C05-L08"
         ]
        }
       ]
@@ -33539,7 +33596,7 @@
          "DEP-57"
         ],
         "owner_links": [
-         "C22"
+         "C22-L06"
         ]
        }
       ]
@@ -33606,7 +33663,7 @@
         "minutes": 140,
         "prerequisites": [
          "C25-L07",
-         "C09"
+         "C09-L09"
         ],
         "objectives": [
          "Provision data sources and dashboards from files so a fresh Grafana starts fully configured",
@@ -33640,7 +33697,7 @@
          "DEP-72"
         ],
         "owner_links": [
-         "C09"
+         "C09-L09"
         ]
        }
       ]
@@ -33698,7 +33755,7 @@
          "DEP-21b"
         ],
         "owner_links": [
-         "C02"
+         "C02-L12"
         ]
        },
        {
@@ -33826,7 +33883,7 @@
         },
         "prerequisites": [
          "C25-L02",
-         "C04"
+         "C04-L14"
         ],
         "objectives": [
          "Explain traces, spans, span kinds and status, and how a trace is assembled from many processes",
@@ -34023,7 +34080,7 @@
         "prerequisites": [
          "C25-L06",
          "C25-L07",
-         "C15"
+         "C15-L26"
         ],
         "objectives": [
          "Deploy kube-prometheus-stack on kind and explain each component it installs",
@@ -34065,7 +34122,7 @@
          "DEP-43"
         ],
         "owner_links": [
-         "C15"
+         "C15-L26"
         ]
        },
        {
@@ -34151,7 +34208,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C15"
+         "C15-L27"
         ]
        }
       ]
@@ -34265,7 +34322,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C27"
+         "C27-L10"
         ]
        },
        {
@@ -34359,9 +34416,9 @@
          "DEP-65"
         ],
         "owner_links": [
-         "C17",
-         "C18",
-         "C19"
+         "C17-L25",
+         "C18-L21",
+         "C19-L17"
         ]
        },
        {
@@ -34416,7 +34473,7 @@
          "DEP-44"
         ],
         "owner_links": [
-         "C23"
+         "C23-L10"
         ]
        }
       ]
@@ -34520,7 +34577,6 @@
      "Reference_Application.md: tracing must propagate W3C trace context through RabbitMQ message headers (worker continues the order trace) and expose exemplars on latency histograms; please confirm in the Brewbase spec.",
      "Reference_Application.md: C25-LAB21 needs heap profiles for orders-api (Node.js) via Pyroscope SDK or eBPF; confirm the Node.js service can be profiled.",
      "C15 must provide a Brewbase Helm chart and a kind cluster baseline (including a ServiceMonitor-ready Service per component) before module 6; lesson IDs to be linked once C15's syllabus is final.",
-     "C22 owns alerting philosophy and burn-rate alerts; C25-L06 teaches rule mechanics only. Please confirm C22 lesson IDs for owner_links (C22-L06 in this author's C22 draft).",
      "resources.json lacks entries for Grafana Alloy, OpenTelemetry Collector, Grafana Tempo, Grafana Mimir, Thanos, Grafana Pyroscope, Fluent Bit and the OpenTelemetry Operator. Candidates for verify_urls.py before lessons are written.",
      "Local S3-compatible storage: MinIO community edition is archived (DEP-55). Labs use filesystem storage for Loki, Tempo and Mimir; a curriculum-wide choice of S3-compatible store (for C22 Velero labs too) is needed.",
      "Job-market tags used here (observability, prometheus, grafana, opentelemetry, tracing, elk, datadog, newrelic, splunk, finops) need to be mapped to a shared tag list if one is introduced."
@@ -34675,8 +34731,8 @@
          "summary": "Inject partial failures and watch requests time out"
         },
         "prerequisites": [
-         "C04",
-         "C12"
+         "C04-L11",
+         "C12-L13"
         ],
         "objectives": [
          "Explain why partial failure makes distributed systems fundamentally harder than single-process programs",
@@ -34714,7 +34770,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C04"
+         "C04-L11"
         ]
        },
        {
@@ -34815,7 +34871,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C01"
+         "C01-L15"
         ]
        },
        {
@@ -34870,7 +34926,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C15"
+         "C15-L02",
+         "C15-L35"
         ]
        }
       ]
@@ -34935,7 +34992,7 @@
         "minutes": 150,
         "prerequisites": [
          "C26-L05",
-         "C15"
+         "C15-L11"
         ],
         "objectives": [
          "Explain gateway responsibilities (routing, authentication, rate limiting, aggregation) and where they belong",
@@ -34977,8 +35034,8 @@
          "DEP-04"
         ],
         "owner_links": [
-         "C15",
-         "C04"
+         "C15-L11",
+         "C04-L19"
         ]
        },
        {
@@ -35299,7 +35356,8 @@
          "DEP-27"
         ],
         "owner_links": [
-         "C04"
+         "C04-L14",
+         "C04-L21"
         ]
        },
        {
@@ -35351,7 +35409,7 @@
          "DEP-27"
         ],
         "owner_links": [
-         "C15"
+         "C15-L14"
         ]
        }
       ]
@@ -35369,7 +35427,7 @@
         "minutes": 170,
         "prerequisites": [
          "C26-L07",
-         "C15"
+         "C15-L11"
         ],
         "objectives": [
          "Explain the mesh data plane and control plane and compare sidecar and ambient (ztunnel and waypoint) architectures",
@@ -35413,7 +35471,7 @@
          "DEP-44"
         ],
         "owner_links": [
-         "C21"
+         "C21-L24"
         ]
        },
        {
@@ -35457,7 +35515,7 @@
          "DEP-24"
         ],
         "owner_links": [
-         "C28"
+         "C28-L02"
         ]
        }
       ]
@@ -35515,8 +35573,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C15",
-         "C16"
+         "C15-L23",
+         "C15-L25",
+         "C16-L21"
         ]
        },
        {
@@ -35607,7 +35666,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22"
+         "C22-L07"
         ]
        }
       ]
@@ -35758,8 +35817,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C22",
-         "C27"
+         "C22-L04",
+         "C27-L18"
         ]
        }
       ]
@@ -35854,7 +35913,6 @@
     "open_questions": [
      "Reference_Application.md: C26 labs need (a) Toxiproxy wiring in the Compose file, (b) an optional Kafka event backbone (EVENT_BACKBONE=rabbitmq|kafka), (c) an outbox mode in orders-api and an idempotency-key header, (d) a menu cache in Valkey with a flush hook, (e) a read-replica routing option, and (f) configurable retry/timeout settings in worker and orders-api with an 'aggressive retries' default for C26-LAB07.",
      "Kafka 4.x is KRaft-only (ZooKeeper removed). No DEP entry exists for the ZooKeeper removal; consider adding one to the deprecations data so tutorials using ZooKeeper are flagged.",
-     "C04 owns HTTP caching and CDN concepts; C15 owns Gateway API, PodDisruptionBudgets and topology spread. C26 lessons refresh them; lesson IDs to be linked when those syllabuses are final.",
      "C22 owns load testing and capacity planning (C22-L15, C22-L16) and NALSD practice uses C26-L19 to C26-L21; please confirm the cross-links.",
      "resources.json lacks Valkey, Envoy Gateway, Toxiproxy, CloudNativePG, Debezium and Kubernetes topology-spread docs. Candidates for verify_urls.py.",
      "Service mesh demand is low (service mesh 6.7 percent India, 8.0 percent international). Module 5 is kept to two lessons; coordinator may wish to mark it optional for non-SRE paths.",
@@ -36002,7 +36060,7 @@
         "type": "concept",
         "minutes": 90,
         "prerequisites": [
-         "C16"
+         "C16-L24"
         ],
         "objectives": [
          "Explain how variable, decentralised cloud spending differs from fixed data-centre budgeting",
@@ -36035,7 +36093,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16"
+         "C16-L24"
         ]
        },
        {
@@ -36090,9 +36148,9 @@
          "DEP-17"
         ],
         "owner_links": [
-         "C17",
-         "C18",
-         "C19"
+         "C17-L30",
+         "C18-L25",
+         "C19-L21"
         ]
        },
        {
@@ -36103,7 +36161,7 @@
         "minutes": 150,
         "prerequisites": [
          "C27-L02",
-         "C05"
+         "C05-L10"
         ],
         "objectives": [
          "Normalise provider-specific billing extracts into FOCUS and validate the result",
@@ -36136,7 +36194,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C05"
+         "C05-L10"
         ]
        }
       ]
@@ -36154,7 +36212,7 @@
         "minutes": 150,
         "prerequisites": [
          "C27-L02",
-         "C13"
+         "C13-L04"
         ],
         "objectives": [
          "Design a tag taxonomy with required keys, allowed values and owners for Brewbase",
@@ -36188,11 +36246,11 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21",
-         "C13",
-         "C17",
-         "C18",
-         "C19"
+         "C21-L18",
+         "C13-L15",
+         "C17-L04",
+         "C18-L04",
+         "C19-L03"
         ]
        },
        {
@@ -36334,9 +36392,9 @@
          "DEP-69"
         ],
         "owner_links": [
-         "C17",
-         "C18",
-         "C19"
+         "C17-L30",
+         "C18-L25",
+         "C19-L21"
         ]
        },
        {
@@ -36389,7 +36447,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25"
+         "C25-L06"
         ]
        }
       ]
@@ -36444,9 +36502,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C17",
-         "C18",
-         "C19"
+         "C17-L30",
+         "C18-L25",
+         "C19-L21"
         ]
        },
        {
@@ -36457,7 +36515,7 @@
         "minutes": 150,
         "prerequisites": [
          "C27-L09",
-         "C04"
+         "C04-L25"
         ],
         "objectives": [
          "Explain storage class, lifecycle, request and retrieval pricing and choose policies for Brewbase data",
@@ -36496,8 +36554,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25",
-         "C24"
+         "C25-L20",
+         "C24-L13"
         ]
        },
        {
@@ -36599,9 +36657,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C17",
-         "C18",
-         "C19"
+         "C17-L30",
+         "C18-L25",
+         "C19-L21"
         ]
        },
        {
@@ -36612,7 +36670,7 @@
         "minutes": 150,
         "prerequisites": [
          "C27-L12",
-         "C15"
+         "C15-L25"
         ],
         "objectives": [
          "Explain spot pricing and interruption models and their notice periods on the three providers",
@@ -36644,8 +36702,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C15",
-         "C26"
+         "C15-L25",
+         "C26-L08"
         ]
        }
       ]
@@ -36663,7 +36721,7 @@
         "minutes": 150,
         "prerequisites": [
          "C27-L05",
-         "C15"
+         "C15-L07"
         ],
         "objectives": [
          "Explain how node cost is attributed to pods by requests and usage, and how idle and shared overhead are treated",
@@ -36704,7 +36762,7 @@
          "DEP-37"
         ],
         "owner_links": [
-         "C15"
+         "C15-L07"
         ]
        },
        {
@@ -36747,8 +36805,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C15",
-         "C22"
+         "C15-L24",
+         "C15-L25",
+         "C22-L04"
         ]
        },
        {
@@ -36789,7 +36848,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25"
+         "C25-L03"
         ]
        }
       ]
@@ -36850,7 +36909,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25"
+         "C25-L04"
         ]
        },
        {
@@ -36895,8 +36954,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C16",
-         "C28"
+         "C16-L22",
+         "C28-L11"
         ]
        },
        {
@@ -36940,7 +36999,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L18"
         ]
        }
       ]
@@ -37023,8 +37082,6 @@
     ],
     "open_questions": [
      "Datasets: this course depends on course-provided sample data (12 months of FOCUS-formatted billing for a fictional multi-cloud Brewbase estate, raw provider-shaped extracts, hourly utilisation metrics, a price sheet, invoice summaries, order volumes, and seeded scenarios for LAB06, LAB08, LAB11, SV2). Who produces it, and where is it stored (suggest 03_Practical_Labs/_datasets/finops)? Prices must be illustrative and labelled as such.",
-     "C17, C18, C19: confirm lesson IDs for native budgets, cost explorers, anomaly detection, rightsizing recommenders and tag policies; C27 refreshes them only.",
-     "C15: confirm lesson IDs for requests and limits, ResourceQuota, VPA, HPA and cluster autoscaling (Karpenter concepts); C27-L13 to C27-L15 refresh them.",
      "C25: confirm the Prometheus counter that Brewbase exposes for placed orders (C27-L17 needs a stable metric name, e.g. orders_placed_total) and the lesson on observability data cost.",
      "C16: courses.yaml requires one of C17-C19 for C27 (requires_one_of). C27 labs need no specific cloud; consider dropping requires_one_of to recommended so FinOps is reachable earlier.",
      "Reference application: Brewbase Terraform for at least one cloud is needed as an input to C27-LAB04 and LAB07 (static code is enough; no apply).",
@@ -37174,7 +37231,7 @@
         "type": "hands-on",
         "minutes": 150,
         "prerequisites": [
-         "C15"
+         "C15-L37"
         ],
         "objectives": [
          "Justify single-cluster versus multi-cluster topologies using blast radius, tenancy, region and compliance requirements",
@@ -37216,8 +37273,8 @@
          "DEP-30b"
         ],
         "owner_links": [
-         "C15",
-         "C23"
+         "C15-L34",
+         "C23-L19"
         ]
        },
        {
@@ -37228,7 +37285,7 @@
         "minutes": 170,
         "prerequisites": [
          "C28-L01",
-         "C04"
+         "C04-L10"
         ],
         "objectives": [
          "Explain eBPF programs, maps, the verifier and the main kernel hook points",
@@ -37271,7 +37328,8 @@
          "DEP-06"
         ],
         "owner_links": [
-         "C15",
+         "C15-L10",
+         "C15-L22",
          "C26-L15"
         ]
        },
@@ -37315,7 +37373,7 @@
         "deprecations": [],
         "owner_links": [
          "C25-L21",
-         "C02"
+         "C02-L22"
         ]
        }
       ]
@@ -37333,7 +37391,7 @@
         "minutes": 150,
         "prerequisites": [
          "C28-L01",
-         "C23"
+         "C23-L25"
         ],
         "objectives": [
          "Compare platform architecture patterns (shared cluster, cluster-per-team, virtual clusters, cells) for tenancy and cost",
@@ -37373,7 +37431,7 @@
          "DEP-44"
         ],
         "owner_links": [
-         "C23"
+         "C23-L25"
         ]
        },
        {
@@ -37384,7 +37442,7 @@
         "minutes": 160,
         "prerequisites": [
          "C28-L02",
-         "C21"
+         "C15-L21"
         ],
         "objectives": [
          "Issue and verify workload identities with SPIFFE/SPIRE and explain how they replace network-location trust",
@@ -37423,7 +37481,9 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C21"
+         "C21-L15",
+         "C21-L16",
+         "C21-L20"
         ]
        }
       ]
@@ -37440,7 +37500,7 @@
         "type": "mixed",
         "minutes": 110,
         "prerequisites": [
-         "C05"
+         "C05-L17"
         ],
         "objectives": [
          "Describe each stage of the ML lifecycle and the infrastructure and artefacts it needs",
@@ -37477,7 +37537,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C10"
+         "C10-L06"
         ]
        },
        {
@@ -37530,7 +37590,7 @@
         "minutes": 170,
         "prerequisites": [
          "C28-L07",
-         "C15"
+         "C15-L08"
         ],
         "objectives": [
          "Compare Kubeflow components, Argo Workflows and Kubernetes Jobs for ML pipelines and training",
@@ -37571,7 +37631,7 @@
          "DEP-44"
         ],
         "owner_links": [
-         "C15"
+         "C15-L08"
         ]
        }
       ]
@@ -37725,7 +37785,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25"
+         "C25-L05"
         ]
        },
        {
@@ -37777,8 +37837,8 @@
          "DEP-37"
         ],
         "owner_links": [
-         "C15",
-         "C27"
+         "C15-L23",
+         "C27-L14"
         ]
        }
       ]
@@ -37834,7 +37894,7 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25"
+         "C25-L03"
         ]
        },
        {
@@ -37887,10 +37947,10 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C17",
-         "C18",
-         "C19",
-         "C27"
+         "C17-L23",
+         "C18-L19",
+         "C19-L15",
+         "C27-L17"
         ]
        },
        {
@@ -37941,7 +38001,7 @@
         "deprecations": [],
         "owner_links": [
          "C25-L13",
-         "C11"
+         "C11-L05"
         ]
        }
       ]
@@ -37991,8 +38051,8 @@
         ],
         "deprecations": [],
         "owner_links": [
-         "C25",
-         "C22"
+         "C25-L06",
+         "C22-L07"
         ]
        },
        {
@@ -38104,7 +38164,7 @@
         "deprecations": [],
         "owner_links": [
          "C22-L21",
-         "C21"
+         "C21-L24"
         ]
        },
        {
@@ -38150,7 +38210,7 @@
          "DEP-55"
         ],
         "owner_links": [
-         "C23"
+         "C23-L03"
         ]
        }
       ]

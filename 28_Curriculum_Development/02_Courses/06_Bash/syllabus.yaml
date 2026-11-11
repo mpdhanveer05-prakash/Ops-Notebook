@@ -510,7 +510,7 @@ course:
           diagrams: []
           job_market: [bash, security]
           deprecations: []
-          owner_links: [C14]
+          owner_links: [C14-L01]
         - id: C06-L12
           title: Reports with awk
           level: intermediate
@@ -678,7 +678,7 @@ course:
           diagrams: []
           job_market: [bash]
           deprecations: []
-          owner_links: [C05]
+          owner_links: [C05-L10]
         - id: C06-L16
           title: Editing YAML safely with yq
           level: intermediate
@@ -718,7 +718,7 @@ course:
           diagrams: []
           job_market: [bash, ci-cd]
           deprecations: [DEP-29, DEP-38]
-          owner_links: [C11, C12]
+          owner_links: [C11-L02, C12-L13]
     - id: C06-M6
       title: Scheduling automation
       summary: >-
@@ -879,7 +879,7 @@ course:
           diagrams: []
           job_market: [bash]
           deprecations: []
-          owner_links: [C09-L14, C11]
+          owner_links: [C09-L14, C11-L05]
         - id: C06-L21
           title: Testing scripts with bats
           level: intermediate
@@ -917,7 +917,7 @@ course:
           diagrams: []
           job_market: [bash, ci-cd]
           deprecations: []
-          owner_links: [C11]
+          owner_links: [C11-L05]
         - id: C06-L22
           title: Shipping an automation toolkit
           level: intermediate
@@ -954,7 +954,7 @@ course:
             - {id: C06-D08, title: "brewbase-ops toolkit structure and delivery", kind: architecture}
           job_market: [bash, troubleshooting]
           deprecations: []
-          owner_links: [C05, C09-L10]
+          owner_links: [C05-L01, C09-L10]
   assessments:
     knowledge: >-
       Each lesson's knowledge check emphasises prediction ("what will this print?", "which line fails under set -e?") and
@@ -1031,5 +1031,4 @@ course:
     - "Several labs need small original artefacts: a stub HTTP server serving Brewbase-like JSON and health endpoints, a synthetic Brewbase log generator (app and access logs), fault-injection harnesses and the C06 scenario bank used by C06-SV2. Request these in the lab-authoring phase alongside the C02 scenario bank."
     - "bats-core plugins (bats-support, bats-assert, bats-file) are installed from Git releases rather than distribution packages on Ubuntu 24.04 and Rocky 9; confirm that installing pinned versions from their GitHub releases meets the project's 'trusted sources' rule."
     - "Project P02 is listed for both C05 and C06 in courses.yaml (projects list says owner C06). C06 prepares the Bash half; the seed brief B2 also asks for a Python CLI. Coordinator to confirm that P02 acceptance tests will cover the Python CLI from C05 and the Bash toolkit from C06 separately."
-    - "C06-L16 updates GitHub Actions references and C06-L14 repairs a CI workflow file as syntax exercises only; C11 owns workflow semantics. C11 should link its YAML refreshers to C06-L14."
     - "C06-L20 uses a pre-commit hook and links to C09-L14 for Git hooks; C06 is recommended to follow C09 but does not require it, so the hook step must include a short refresher for learners who have not taken C09."

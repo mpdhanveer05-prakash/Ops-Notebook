@@ -63,7 +63,7 @@ The learner grants a test account roles/viewer on the project and roles/storage.
 
 **Diagrams:** C19-D02 IAM evaluation with deny and allow policies
 
-**Refreshes (taught elsewhere):** C16-L16, C11
+**Refreshes (taught elsewhere):** C16-L16, C11-L19
 
 ### C19-L03 Organisation policies, audit logs and governance
 
@@ -81,7 +81,7 @@ The learner grants a test account roles/viewer on the project and roles/storage.
 **Lab C19-LAB03: Guardrails and audit trails for Brewbase** (cloud-free, No charge for policies and Admin Activity logs; Data Access logs for one service at lab volume stay within the free logging allowance (verify current terms).)  
 The learner enables Data Access logs for Cloud Storage, performs reads and writes, finds them in Logs Explorer, searches resources with Cloud Asset Inventory, and writes the Brewbase folder design. Learners with an organisation (Cloud Identity Free needs a domain) also apply location and SA-key constraints and test them; others evaluate the provided constraint set against a list of requests. Success: audit entries found with the principal and method, and the design reviewed against the checklist.
 
-**Refreshes (taught elsewhere):** C21, C13
+**Refreshes (taught elsewhere):** C21-L27, C13-L18
 
 **What changed:** DEP-14 Google Cloud Deployment Manager (Deprecated)
 
@@ -125,7 +125,7 @@ The learner creates brewbase-vpc with web, app and data subnets, firewall rules 
 
 **Diagrams:** C19-D03 Brewbase VPC with Cloud NAT IAP and Private Google Access
 
-**Refreshes (taught elsewhere):** C16-L08, C20
+**Refreshes (taught elsewhere):** C16-L08, C20-L06
 
 ### C19-L06 Cloud Load Balancing and Cloud DNS
 
@@ -145,7 +145,7 @@ The learner creates an instance template with the C16 startup configuration, a r
 
 **Diagrams:** C19-D04 Global Application Load Balancer components
 
-**Refreshes (taught elsewhere):** C04, C16-L21
+**Refreshes (taught elsewhere):** C04-L12, C04-L18, C16-L21
 
 ### C19-L07 Troubleshooting: the VPC that drops traffic
 
@@ -185,7 +185,7 @@ Compute Engine and managed instance groups, Cloud Storage and Cloud SQL for Brew
 **Lab C19-LAB08: Brewbase web on Compute Engine, then a MIG** (cloud-free, One e2-micro within Always Free (in an eligible US region; verify); the two-instance MIG step for one hour uses a few cents of trial credit. Verify current pricing.)  
 The learner launches an e2-micro with the C16 cloud-init file, a dedicated service account and OS Login, then converts the setup into an instance template and a regional MIG with autoscaling on CPU and a rolling update to a new template. Success: rolling update completes with no failed requests in a curl loop; MIG and templates deleted.
 
-**Refreshes (taught elsewhere):** C16-L05, C27
+**Refreshes (taught elsewhere):** C16-L05, C27-L12, C27-L13
 
 ### C19-L09 Cloud Storage for Brewbase
 
@@ -253,7 +253,7 @@ Brewbase becomes container-first: Cloud Build and Artifact Registry, Cloud Run s
 
 ### C19-L12 Artifact Registry and Cloud Build
 
-*Intermediate · hands-on · ~135 min* · *Prerequisites: C19-L02, C12*
+*Intermediate · hands-on · ~135 min* · *Prerequisites: C19-L02, C12-L07*
 
 **Objectives**
 
@@ -266,7 +266,7 @@ Brewbase becomes container-first: Cloud Build and Artifact Registry, Cloud Run s
 **Lab C19-LAB12: Build Brewbase images with Cloud Build** (cloud-free, Within Cloud Build's monthly free build minutes and Artifact Registry's free 0.5 GB if images are cleaned up (verify current terms).)  
 The learner creates a Docker repository with a cleanup policy, a build service account with only the roles it needs, and a cloudbuild.yaml that runs orders-api tests and pushes a tagged image; then connects a GitHub repository trigger (or runs gcloud builds submit). Success: image listed in Artifact Registry with a scan result; images and repository deleted at the end of the module.
 
-**Refreshes (taught elsewhere):** C11, C12
+**Refreshes (taught elsewhere):** C11-L01, C12-L16
 
 **What changed:** DEP-12 Google Container Registry (gcr.io) (Replaced); DEP-13 Google Cloud Source Repositories (Deprecated)
 
@@ -288,7 +288,7 @@ The learner deploys orders-api with a service identity, a secret and (optionally
 
 **Diagrams:** C19-D06 Cloud Run revisions and traffic splitting
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L21
 
 ### C19-L14 Pub/Sub and Cloud Run functions
 
@@ -307,7 +307,7 @@ The learner creates an order-placed topic with a dead-letter topic, a Python Clo
 
 **Diagrams:** C19-D07 Order event flow through Pub/Sub and a Cloud Run function
 
-**Refreshes (taught elsewhere):** C26, C05
+**Refreshes (taught elsewhere):** C26-L11, C05-L14
 
 **What changed:** DEP-68 Google Cloud Functions -> Cloud Run functions (Renamed)
 
@@ -369,7 +369,7 @@ Operating Brewbase on Google Cloud: Cloud Monitoring and Logging, BigQuery for o
 **Lab C19-LAB17: Watch Brewbase with uptime checks, alerts and log-based metrics** (cloud-free, Within free logging and monitoring allowances at lab volume (verify current terms).)  
 The learner creates an uptime check on the Cloud Run service, an alerting policy on 5xx ratio with an email channel, a log-based metric counting rejected orders, and a sink exporting request logs to BigQuery for the next lesson; then triggers the Brewbase failure switch. Success: alert email received and the metric chart shows the injected errors; uptime check and policy deleted at module end.
 
-**Refreshes (taught elsewhere):** C25, C16-L19
+**Refreshes (taught elsewhere):** C25-L03, C25-L13, C16-L19
 
 ### C19-L18 BigQuery for operations and billing data
 
@@ -386,7 +386,7 @@ The learner creates an uptime check on the Cloud Run service, an alerting policy
 **Lab C19-LAB18: Answer three Brewbase questions with BigQuery** (cloud-free, Within BigQuery's free monthly query and storage allowance if every query is dry-run first and capped with maximum bytes billed (verify current terms).)  
 Using the log sink from C19-LAB17 and a provided sample billing export, the learner finds the slowest order endpoints by hour, the revision with the highest error rate, and the most expensive labelled resources, using dry runs and a bytes-billed cap. Success: answers match the key and no query exceeds the cap; dataset deleted.
 
-**Refreshes (taught elsewhere):** C27
+**Refreshes (taught elsewhere):** C27-L03
 
 ### C19-L19 Security Command Center, Secret Manager and Cloud KMS
 
@@ -404,7 +404,7 @@ Using the log sink from C19-LAB17 and a provided sample billing export, the lear
 **Lab C19-LAB19: Find and fix Brewbase's security gaps** (cloud-free, Under USD 0.20: one KMS key version for a day (destroy scheduled), secrets within the free allowance, SCC tier at no cost where available (verify current terms).)  
 A setup script plants a public bucket, a firewall rule open to the internet on port 22 and a VM using the default service account with broad scopes. The learner reviews SCC findings (or Prowler output where SCC is not available), fixes the three issues, moves the database password into Secret Manager with a rotation schedule and encrypts the backup bucket with a CMEK key. Success: rescans show the findings resolved; lab project deleted.
 
-**Refreshes (taught elsewhere):** C21, C16-L17
+**Refreshes (taught elsewhere):** C21-L22, C16-L17
 
 ### C19-L20 Troubleshooting: a bad release and an unexplained IAM change
 
@@ -421,7 +421,7 @@ A setup script plants a public bucket, a firewall rule open to the internet on p
 **Lab C19-LAB20: Orders fail after a Friday release** (cloud-free, Within Cloud Run, Logging and Monitoring free allowances at lab volume (verify current terms). · 🔧 starts from a broken environment)  
 A setup script deploys a new orders-api revision with a configuration error at 100 percent traffic, removes the service identity's secret access from a second principal, and leaves an alerting policy filtering the wrong service. The learner restores service by traffic rollback and IAM repair, identifies who changed IAM and when, and fixes the alert. Success: alert fires on a repeat of the fault; incident note with timeline; lab project deleted.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L11
 
 
 ## C19-M6 Cost, architecture and the Brewbase capstone
@@ -444,7 +444,7 @@ Google Cloud's cost tools and traps, the Brewbase reference architecture with DR
 **Lab C19-LAB21: Brewbase cost guardrails and an idle-resource sweep** (cloud-free, No charge: billing reports, budgets, Pub/Sub notifications within free allowance and Recommender are free.)  
 The learner adds a programmatic budget notification to Pub/Sub consumed by a Cloud Run function that only logs the alert, reviews spend by label, and writes a gcloud or Python script that lists unattached disks, unused reserved IPs, old snapshots and unlabelled resources planted by a setup script. Success: all planted resources found and deleted; budget notification observed.
 
-**Refreshes (taught elsewhere):** C27, C16-L24
+**Refreshes (taught elsewhere):** C27-L12, C16-L24
 
 ### C19-L22 Designing Brewbase on Google Cloud for availability and recovery
 
@@ -463,7 +463,7 @@ The learner maps the C16 capstone design to Google Cloud services, calculates av
 
 **Diagrams:** C19-D09 Brewbase regional reference architecture on Google Cloud
 
-**Refreshes (taught elsewhere):** C16-L22, C16-L27, C26
+**Refreshes (taught elsewhere):** C16-L22, C16-L27, C26-L16
 
 **What changed:** DEP-25 Redis licensing / Valkey fork (Licence change)
 
@@ -485,7 +485,7 @@ Following staged acceptance criteria, the learner builds the architecture, prove
 
 **Diagrams:** C19-D10 Brewbase capstone deployment on Google Cloud
 
-**Refreshes (taught elsewhere):** C13
+**Refreshes (taught elsewhere):** C13-L11
 
 **What changed:** DEP-14 Google Cloud Deployment Manager (Deprecated)
 
@@ -504,7 +504,7 @@ Following staged acceptance criteria, the learner builds the architecture, prove
 **Lab C19-LAB24: Brewbase game day on Google Cloud** (cloud-paid, About USD 1-3 for a two-to-three-hour session on the capstone environment, which must be deleted afterwards. Optional; verify current pricing. · 🔧 starts from a broken environment)  
 A facilitator script (or study partner) injects three hidden faults into the capstone environment. The learner restores order placement and writes the incident report. Success: all faults fixed within 90 minutes, report reviewed with the rubric, project deleted and verified.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L19
 
 ## Assessment
 

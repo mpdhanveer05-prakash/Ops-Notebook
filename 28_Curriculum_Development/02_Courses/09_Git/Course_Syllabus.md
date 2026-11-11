@@ -194,7 +194,7 @@ Register an SSH key on each platform, create an empty private repository on each
 
 **Diagrams:** C09-D08 Concept map across GitHub, GitLab and Bitbucket Cloud
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L02, C11-L08, C11-L09
 
 **What changed:** DEP-75 Atlassian Server products (Jira, Confluence, Bitbucket Server) (Retired); DEP-15 AWS CodeCommit (Still active); DEP-13 Google Cloud Source Repositories (Deprecated)
 
@@ -216,7 +216,7 @@ Open one pull request on GitHub, one merge request on GitLab and one pull reques
 
 **Diagrams:** C09-D09 Pull request lifecycle
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L03
 
 
 ## C09-M4 Releases and repairing history
@@ -243,7 +243,7 @@ Decide versions for three provided change sets, tag brewbase-ops v1.0.0 with an 
 
 **Diagrams:** C09-D10 Release branch and hotfix flow with tags
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L20
 
 ### C09-L11 Undoing mistakes - restore, revert, reset, reflog and bisect
 
@@ -265,7 +265,7 @@ A setup script produces four problems in a copy of brewbase-ops - a hard reset t
 
 **Diagrams:** C09-D11 Which undo command? A decision guide
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L04
 
 
 ## C09-M5 Team workflows and repository management
@@ -292,7 +292,7 @@ A provided script describes three features and one urgent hotfix over a simulate
 
 **Diagrams:** C09-D12 Trunk-based, GitHub flow and Gitflow compared
 
-**Refreshes (taught elsewhere):** C10
+**Refreshes (taught elsewhere):** C10-L06, C10-L09
 
 ### C09-L13 Protecting repositories - rules, owners, templates and signed commits
 
@@ -310,7 +310,7 @@ A provided script describes three features and one urgent hotfix over a simulate
 **Lab C09-LAB13: Lock down main** (saas-free, Free personal accounts and free organisation/group features only; no payment card)  
 On GitHub, create a free organisation repository for brewbase-ops with a ruleset requiring one review, a status check and signed commits on main, a CODEOWNERS file, PR and issue templates; then apply the closest free equivalent on GitLab.com and record what Bitbucket Cloud's free plan allows. Prove the rules work by attempting a direct push, an unsigned commit and a self-approval. Success: the three attempts are blocked, a signed and reviewed PR merges, and the comparison table is complete.
 
-**Refreshes (taught elsewhere):** C21, C11
+**Refreshes (taught elsewhere):** C21-L04, C21-L09, C11-L03
 
 ### C09-L14 Repository structure at scale - monorepos, large files and hooks
 
@@ -350,7 +350,7 @@ A provided generator creates a monorepo with 5,000 commits, large binary assets 
 **Lab C09-LAB15: A week on the brewbase-ops team** (saas-free, Free personal account on GitHub (or GitLab.com); the bot uses a second free account or a token the learner creates; no payment card · 🔧 starts from a broken environment)  
 A teammate bot script (run locally with the learner's own second account token) simulates a week of work on the protected repository - opening competing pull requests, requesting changes, and once force-pushing over a shared release branch and merging a change that breaks main. The learner delivers two features and a hotfix through the full workflow, recovers the lost release commits from their own clone, and reverts the bad merge through a pull request. Success: the checker (using the platform API) confirms the release tags, merged requests with reviews, restored release branch and a green main; the learner submits a retrospective.
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L03
 
 ## Assessment
 
@@ -404,5 +404,4 @@ Create a team repository for a described three-person team with protected main (
 - C09-LAB09 and C09-LAB15 need a second identity for reviews. We propose a second free account or a study partner plus a locally run teammate-bot script that uses the learner's own token; the bot is an original artefact for the lab-authoring phase. Confirm that asking learners to create a second account is acceptable under the platforms' terms (GitHub allows one free personal account per person plus machine accounts; this needs checking before the lab is written).
 - Free-plan feature availability (GitHub rulesets on private repositories, GitLab approval rules, Bitbucket Cloud merge checks and branch restrictions) changes over time and is not recorded in the research data; each platform lab must check current plan limits when written and record the date.
 - Bitbucket Cloud's support for a CODEOWNERS-style file and a release page is not confirmed in our research; C09-L13 and C09-L10 phrase these as 'closest equivalent' until verified against bitbucket_docs.
-- C11 builds pipelines on C09's repositories; C11 should reference C09-L09 (status checks), C09-L10 (tags and semantic versioning) and C09-L13 (required checks) rather than re-teaching them. C10 should reference C09-L12 for branching strategy and delivery performance.
 - Git 3.0 is planned to change some defaults (for example the default branch name and SHA-256 object format); the research data has no DEP entry for it. Add one if it ships before the lessons are written so C09-L01 and C09-L03 can cite it.

@@ -59,7 +59,7 @@ course:
           level: beginner
           type: concept
           minutes: 90
-          prerequisites: [C01]
+          prerequisites: [C01-L03, C01-L17]
           objectives:
             - Describe the Windows Server architecture - kernel and user mode, services, the registry, NTFS and ReFS
             - Compare Standard, Datacenter and Datacenter Azure Edition and the Server Core and Desktop Experience installation options
@@ -82,7 +82,7 @@ course:
             - {id: C03-D01, title: Windows Server architecture layers, kind: architecture}
           job_market: [windows]
           deprecations: [DEP-40b, DEP-40c]
-          owner_links: [C01]
+          owner_links: [C01-L03]
         - id: C03-L02
           title: Build the evaluation lab
           level: beginner
@@ -262,7 +262,7 @@ course:
             - {id: C03-D05, title: How share and NTFS permissions combine, kind: concept}
           job_market: [windows]
           deprecations: []
-          owner_links: [C24]
+          owner_links: [C24-L08]
         - id: C03-L07
           title: Event Viewer and Windows logs
           level: beginner
@@ -296,7 +296,7 @@ course:
           diagrams: []
           job_market: [windows, troubleshooting]
           deprecations: []
-          owner_links: [C25]
+          owner_links: [C25-L09]
 
     - id: C03-M3
       title: Active Directory Domain Services
@@ -699,7 +699,7 @@ course:
           diagrams: []
           job_market: [windows]
           deprecations: [DEP-19, DEP-65]
-          owner_links: [C24]
+          owner_links: [C24-L20]
         - id: C03-L19
           title: Server hardening basics
           level: intermediate
@@ -733,7 +733,7 @@ course:
           diagrams: []
           job_market: [windows, security]
           deprecations: []
-          owner_links: [C24, C21]
+          owner_links: [C24-L19, C21-L27]
 
     - id: C03-M7
       title: Automation and operations
@@ -773,7 +773,7 @@ course:
             - {id: C03-D15, title: Idempotent server build flow, kind: flow}
           job_market: [windows, powershell, automation]
           deprecations: []
-          owner_links: [C07-L17, C14]
+          owner_links: [C07-L17, C14-L14]
         - id: C03-L21
           title: Operating and troubleshooting a Windows estate
           level: intermediate
@@ -808,7 +808,7 @@ course:
             - {id: C03-D16, title: Windows estate troubleshooting order, kind: flow}
           job_market: [windows, troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L09]
   assessments:
     knowledge: >-
       Each lesson has 8-12 questions combining concept checks, 'which cmdlet' questions and short scenarios with explained

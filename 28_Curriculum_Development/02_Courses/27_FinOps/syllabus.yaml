@@ -53,7 +53,7 @@ course:
           level: intermediate
           type: concept
           minutes: 90
-          prerequisites: [C16]
+          prerequisites: [C16-L24]
           objectives:
             - Explain how variable, decentralised cloud spending differs from fixed data-centre budgeting
             - Describe the FinOps principles, phases (Inform, Optimize, Operate), domains and core personas
@@ -74,7 +74,7 @@ course:
             - {id: C27-D01, title: FinOps lifecycle and personas around Brewbase, kind: concept}
           job_market: [finops, cloud]
           deprecations: []
-          owner_links: [C16]
+          owner_links: [C16-L24]
         - id: C27-L02
           title: Reading a cloud bill
           level: intermediate
@@ -113,13 +113,13 @@ course:
             - {id: C27-D02, title: From usage to invoice through FOCUS columns, kind: flow}
           job_market: [finops]
           deprecations: [DEP-17]
-          owner_links: [C17, C18, C19]
+          owner_links: [C17-L30, C18-L25, C19-L21]
         - id: C27-L03
           title: A FOCUS cost-data pipeline and dashboard
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C27-L02, C05]
+          prerequisites: [C27-L02, C05-L10]
           objectives:
             - Normalise provider-specific billing extracts into FOCUS and validate the result
             - Build an incremental ingestion job that handles late-arriving and restated billing data
@@ -147,7 +147,7 @@ course:
           diagrams: []
           job_market: [finops, python]
           deprecations: []
-          owner_links: [C05]
+          owner_links: [C05-L10]
 
     - id: C27-M2
       title: Allocation and accountability
@@ -160,7 +160,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C27-L02, C13]
+          prerequisites: [C27-L02, C13-L04]
           objectives:
             - Design a tag taxonomy with required keys, allowed values and owners for Brewbase
             - Measure tag compliance and the share of untagged cost in billing data
@@ -189,7 +189,7 @@ course:
           diagrams: []
           job_market: [finops, terraform]
           deprecations: []
-          owner_links: [C21, C13, C17, C18, C19]
+          owner_links: [C21-L18, C13-L15, C17-L04, C18-L04, C19-L03]
         - id: C27-L05
           title: Showback, chargeback and shared costs
           level: intermediate
@@ -300,7 +300,7 @@ course:
           diagrams: []
           job_market: [finops, terraform]
           deprecations: [DEP-17, DEP-69]
-          owner_links: [C17, C18, C19]
+          owner_links: [C17-L30, C18-L25, C19-L21]
         - id: C27-L08
           title: Anomaly detection and cost-spike investigation
           level: advanced
@@ -338,7 +338,7 @@ course:
             - {id: C27-D04, title: Cost anomaly triage drill-down, kind: flow}
           job_market: [finops, troubleshooting]
           deprecations: []
-          owner_links: [C25]
+          owner_links: [C25-L06]
 
     - id: C27-M4
       title: Optimising usage
@@ -383,13 +383,13 @@ course:
           diagrams: []
           job_market: [finops, cloud]
           deprecations: []
-          owner_links: [C17, C18, C19]
+          owner_links: [C17-L30, C18-L25, C19-L21]
         - id: C27-L10
           title: Storage, data-transfer and network costs
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C27-L09, C04]
+          prerequisites: [C27-L09, C04-L25]
           objectives:
             - Explain storage class, lifecycle, request and retrieval pricing and choose policies for Brewbase data
             - Model data-transfer costs for internet egress, cross-zone, cross-region and NAT gateway paths
@@ -419,7 +419,7 @@ course:
             - {id: C27-D05, title: Brewbase data-transfer paths and their prices, kind: topology}
           job_market: [finops, networking]
           deprecations: []
-          owner_links: [C25, C24]
+          owner_links: [C25-L20, C24-L13]
         - id: C27-L11
           title: "Troubleshooting: the savings that never appeared"
           level: advanced
@@ -498,13 +498,13 @@ course:
             - {id: C27-D06, title: Commitment coverage and utilisation over time, kind: concept}
           job_market: [finops, aws, azure, gcp]
           deprecations: []
-          owner_links: [C17, C18, C19]
+          owner_links: [C17-L30, C18-L25, C19-L21]
         - id: C27-L13
           title: Spot and preemptible capacity
           level: advanced
           type: hands-on
           minutes: 150
-          prerequisites: [C27-L12, C15]
+          prerequisites: [C27-L12, C15-L25]
           objectives:
             - Explain spot pricing and interruption models and their notice periods on the three providers
             - Identify Brewbase workloads that suit spot and design fallback to on-demand capacity
@@ -532,7 +532,7 @@ course:
           diagrams: []
           job_market: [finops, kubernetes]
           deprecations: []
-          owner_links: [C15, C26]
+          owner_links: [C15-L25, C26-L08]
 
     - id: C27-M6
       title: Kubernetes cost engineering
@@ -545,7 +545,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C27-L05, C15]
+          prerequisites: [C27-L05, C15-L07]
           objectives:
             - Explain how node cost is attributed to pods by requests and usage, and how idle and shared overhead are treated
             - Install OpenCost with Prometheus on kind using a custom price configuration
@@ -574,7 +574,7 @@ course:
             - {id: C27-D07, title: Kubernetes cost allocation from nodes to teams, kind: flow}
           job_market: [finops, kubernetes]
           deprecations: [DEP-37]
-          owner_links: [C15]
+          owner_links: [C15-L07]
         - id: C27-L15
           title: Optimising Kubernetes workloads and clusters
           level: advanced
@@ -608,7 +608,7 @@ course:
           diagrams: []
           job_market: [finops, kubernetes]
           deprecations: []
-          owner_links: [C15, C22]
+          owner_links: [C15-L24, C15-L25, C22-L04]
         - id: C27-L16
           title: "Troubleshooting: OpenCost shows zero"
           level: advanced
@@ -639,7 +639,7 @@ course:
           diagrams: []
           job_market: [finops, kubernetes, troubleshooting]
           deprecations: []
-          owner_links: [C25]
+          owner_links: [C25-L03]
 
     - id: C27-M7
       title: Unit economics, architecture and automation
@@ -685,7 +685,7 @@ course:
             - {id: C27-D08, title: Cost per order calculation pipeline, kind: architecture}
           job_market: [finops]
           deprecations: []
-          owner_links: [C25]
+          owner_links: [C25-L04]
         - id: C27-L18
           title: Cost-aware architecture
           level: advanced
@@ -720,7 +720,7 @@ course:
           diagrams: []
           job_market: [finops, cloud]
           deprecations: []
-          owner_links: [C16, C28]
+          owner_links: [C16-L22, C28-L11]
         - id: C27-L19
           title: Automating cost controls and running the FinOps practice
           level: advanced
@@ -754,7 +754,7 @@ course:
           diagrams: []
           job_market: [finops, automation]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L18]
   assessments:
     knowledge: >-
       Each lesson has knowledge checks built around small billing-data extracts and scenarios (which cost metric,
@@ -810,8 +810,6 @@ course:
   deprecations: [DEP-37, DEP-17, DEP-69, DEP-10]
   open_questions:
     - "Datasets: this course depends on course-provided sample data (12 months of FOCUS-formatted billing for a fictional multi-cloud Brewbase estate, raw provider-shaped extracts, hourly utilisation metrics, a price sheet, invoice summaries, order volumes, and seeded scenarios for LAB06, LAB08, LAB11, SV2). Who produces it, and where is it stored (suggest 03_Practical_Labs/_datasets/finops)? Prices must be illustrative and labelled as such."
-    - "C17, C18, C19: confirm lesson IDs for native budgets, cost explorers, anomaly detection, rightsizing recommenders and tag policies; C27 refreshes them only."
-    - "C15: confirm lesson IDs for requests and limits, ResourceQuota, VPA, HPA and cluster autoscaling (Karpenter concepts); C27-L13 to C27-L15 refresh them."
     - "C25: confirm the Prometheus counter that Brewbase exposes for placed orders (C27-L17 needs a stable metric name, e.g. orders_placed_total) and the lesson on observability data cost."
     - "C16: courses.yaml requires one of C17-C19 for C27 (requires_one_of). C27 labs need no specific cloud; consider dropping requires_one_of to recommended so FinOps is reachable earlier."
     - "Reference application: Brewbase Terraform for at least one cloud is needed as an input to C27-LAB04 and LAB07 (static code is enough; no apply)."

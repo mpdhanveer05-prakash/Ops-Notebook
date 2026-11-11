@@ -28,7 +28,7 @@ Start from the problem (inconsistent environments, slow VM provisioning), then t
 
 ### C12-L01 The packaging problem and your first containers
 
-*Beginner · mixed · ~90 min* · *Prerequisites: C02, C04*
+*Beginner · mixed · ~90 min* · *Prerequisites: C02-L09, C02-L10, C04-L11*
 
 **Objectives**
 
@@ -44,13 +44,13 @@ Install Docker Engine on an Ubuntu 24.04 VM (or WSL2), run an NGINX container on
 
 **Diagrams:** C12-D01 Containers vs virtual machines on one host
 
-**Refreshes (taught elsewhere):** C01
+**Refreshes (taught elsewhere):** C01-L04
 
 **What changed:** DEP-54 Play with Docker / Play with Kubernetes (Shut down)
 
 ### C12-L02 Building a container by hand with namespaces, cgroups and overlayfs
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C12-L01, C02*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C12-L01, C02-L10, C02-L14*
 
 **Objectives**
 
@@ -225,7 +225,7 @@ Write a bake file that builds orders-api and inventory-api for amd64 and arm64 i
 **Lab C12-LAB10: Break the machine: the build that fails on Friday** (local-containers, Free · 🔧 starts from a broken environment)  
 A repository with six seeded build faults (wrong context, over-eager .dockerignore, cache-busting COPY, CRLF entrypoint, root-owned files with a non-root USER, an amd64-only binary on arm64). The learner gets only the CI error messages, fixes each, and records the warm-build time. Validation: clean build, container healthy, warm build under 20 s.
 
-**Refreshes (taught elsewhere):** C09
+**Refreshes (taught elsewhere):** C09-L01
 
 
 ## C12-M4 Networking and data
@@ -491,7 +491,6 @@ Take a deliberately bloated, root-running image of a .NET or Node.js service and
 ## Open questions
 
 - C02 teaches cgroup v2 through systemd resource controls but not namespaces or overlayfs; C12-L02 therefore teaches namespaces and overlayfs from scratch. Confirm C02 does not plan a namespaces lesson that would duplicate it.
-- C12-L09 and C12-L18 link forward to C21-L11, C21-L14, C21-L15 and C21-L16 for image security depth, SBOMs, signing and provenance; C21-L11 should treat C12-L18 as its starting point.
 - Brewbase code must provide a Dockerfile-free source tree, a test suite that runs against real PostgreSQL/RabbitMQ (C12-L14) and the documented failure switches (C12-L15).
 - Docker Swarm is mentioned only as a niche option in C12-L20; confirm no course is expected to teach it.
 - The resource catalogue has no entry for Quadlet/Podman systemd docs or Compose Watch; consider adding keys if those should be further reading.

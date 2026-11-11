@@ -50,7 +50,7 @@ course:
           level: beginner
           type: concept
           minutes: 90
-          prerequisites: [C01]
+          prerequisites: [C01-L16]
           objectives:
             - Describe how a traditional siloed organisation moves a change from development to operations and where it slows down
             - Explain why large batches, hand-offs and conflicting incentives increase both lead time and failure rates
@@ -106,7 +106,7 @@ course:
             - {id: C10-D02, title: Value stream map with process time and wait time, kind: flow}
           job_market: []
           deprecations: []
-          owner_links: [C01]
+          owner_links: [C01-L16]
     - id: C10-M2
       title: Culture, principles and teams
       summary: >-
@@ -148,7 +148,7 @@ course:
             - {id: C10-D03, title: CALMS dimensions and the Westrum spectrum, kind: concept}
           job_market: []
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L11]
         - id: C10-L04
           title: Flow, feedback and continual learning
           level: beginner
@@ -188,7 +188,7 @@ course:
             - {id: C10-D04, title: Nested feedback loops in software delivery, kind: concept}
           job_market: []
           deprecations: []
-          owner_links: [C22, C25]
+          owner_links: [C22-L11, C22-L19, C25-L01]
         - id: C10-L05
           title: Team structures and collaboration
           level: intermediate
@@ -225,7 +225,7 @@ course:
             - {id: C10-D05, title: Team types and interaction modes, kind: topology}
           job_market: [incident-response]
           deprecations: []
-          owner_links: [C23, C22]
+          owner_links: [C23-L02, C22-L07]
     - id: C10-M3
       title: Continuous everything - CI, CD and automation
       summary: >-
@@ -238,7 +238,7 @@ course:
           level: beginner
           type: mixed
           minutes: 120
-          prerequisites: [C10-L05, C09]
+          prerequisites: [C10-L05, C09-L04]
           objectives:
             - Distinguish continuous integration, continuous delivery and continuous deployment by what is automated and who decides to release
             - Explain the deployment pipeline idea, build once and deploy many, and why the main branch must stay releasable
@@ -268,7 +268,7 @@ course:
             - {id: C10-D06, title: CI vs continuous delivery vs continuous deployment, kind: flow}
           job_market: [ci-cd, github-actions]
           deprecations: [DEP-38, DEP-51]
-          owner_links: [C09, C11]
+          owner_links: [C09-L12, C11-L01]
         - id: C10-L07
           title: Infrastructure automation and everything as code
           level: beginner
@@ -295,7 +295,7 @@ course:
             - {id: C10-D07, title: From runbook to code (manual, scripted, declarative, reconciled), kind: concept}
           job_market: [terraform, ansible, gitops]
           deprecations: []
-          owner_links: [C13, C14, C15, C21]
+          owner_links: [C13-L01, C14-L01, C15-L29, C21-L18]
         - id: C10-L08
           title: The DevOps family - security, reliability and operations
           level: intermediate
@@ -321,7 +321,7 @@ course:
           diagrams: []
           job_market: [incident-response]
           deprecations: []
-          owner_links: [C21, C22, C23, C25]
+          owner_links: [C21-L01, C22-L01, C23-L01, C25-L01]
     - id: C10-M4
       title: Measuring DevOps
       summary: >-
@@ -368,7 +368,7 @@ course:
             - {id: C10-D08, title: Where each DORA metric's data comes from, kind: flow}
           job_market: [ci-cd]
           deprecations: []
-          owner_links: [C05]
+          owner_links: [C05-L10]
         - id: C10-L10
           title: Flow metrics, maturity and measurement pitfalls
           level: intermediate
@@ -409,7 +409,7 @@ course:
           diagrams: []
           job_market: [ci-cd]
           deprecations: []
-          owner_links: [C23]
+          owner_links: [C23-L22]
     - id: C10-M5
       title: DevOps in practice
       summary: >-
@@ -487,7 +487,7 @@ course:
             - {id: C10-D09, title: One change end to end (backlog to production to learning), kind: flow}
           job_market: [ci-cd, github-actions]
           deprecations: [DEP-38, DEP-51]
-          owner_links: [C09, C11]
+          owner_links: [C09-L09, C11-L01]
   assessments:
     knowledge: >-
       Each lesson closes with a knowledge check of scenario questions ("which practice addresses this symptom?") and
@@ -538,4 +538,3 @@ course:
     - "Datasets to be produced with the labs: a 90-day Brewbase delivery dataset (commits, PRs, deployments, incidents) with an answer key, a flawed-dashboard variant for C10-LAB10, and three case-file dossiers (C10-LAB03, C10-LAB05, C10-LAB11). All fictional; public case studies are only cited, not retold."
     - "Lab tier: GitHub-hosted labs are declared cloud-free because no tier exists for free SaaS developer platforms. Suggest adding a 'saas-free' tier so these are not confused with cloud-provider accounts."
     - "Template repositories needed (owned by C10 but shared with C11): a tiny Brewbase service with a GitHub Actions workflow and a seeded broken history (C10-LAB06), and the Brewbase web front end with a Pages deployment (C10-LAB12)."
-    - "SPACE and developer-productivity measurement are owned by C23; C10-L10 only names them. C23 should reference C10-L09 and C10-L10 as prerequisites."

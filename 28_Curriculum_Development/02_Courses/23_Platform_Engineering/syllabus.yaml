@@ -54,7 +54,7 @@ course:
           level: advanced
           type: concept
           minutes: 90
-          prerequisites: [C10, C15]
+          prerequisites: [C10-L05, C10-L08]
           objectives:
             - Explain the cognitive-load and ticket-queue problems that internal developer platforms address
             - Distinguish an internal developer platform, a developer portal and a collection of shared tools
@@ -75,7 +75,7 @@ course:
             - {id: C23-D01, title: Internal developer platform capability map for Brewbase, kind: architecture}
           job_market: [internal-developer-platforms]
           deprecations: [DEP-44]
-          owner_links: [C10]
+          owner_links: [C10-L05]
         - id: C23-L02
           title: Team Topologies and platform team design
           level: specialist
@@ -149,7 +149,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C23-L01, C12]
+          prerequisites: [C23-L01, C12-L13]
           objectives:
             - Explain the Backstage frontend, backend, plugin and database architecture, including the new backend system
             - Create, configure and run a Backstage app locally with PostgreSQL and a Git integration
@@ -220,7 +220,7 @@ course:
           level: specialist
           type: hands-on
           minutes: 150
-          prerequisites: [C23-L05, C15]
+          prerequisites: [C23-L05, C15-L20]
           objectives:
             - Publish docs-as-code for Brewbase with TechDocs, including runbooks and architecture decision records
             - Configure the Kubernetes plugin to show Brewbase workloads from kind with least-privilege access
@@ -362,7 +362,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C23-L09, C15]
+          prerequisites: [C23-L09, C15-L29]
           objectives:
             - Connect template output to Argo CD so new services deploy without manual registration
             - Include metrics, dashboards, alerts and security scanning defaults in the generated service
@@ -389,7 +389,7 @@ course:
           diagrams: []
           job_market: [internal-developer-platforms, gitops]
           deprecations: [DEP-04, DEP-30b]
-          owner_links: [C15, C21, C25]
+          owner_links: [C15-L29, C21-L20, C25-L06]
         - id: C23-L11
           title: "Troubleshooting: the template that worked last month"
           level: advanced
@@ -433,7 +433,7 @@ course:
           level: specialist
           type: concept
           minutes: 90
-          prerequisites: [C23-L08, C13]
+          prerequisites: [C23-L08, C13-L09]
           objectives:
             - Compare ticket-based, module-based, pipeline-based and control-plane-based self-service infrastructure
             - Explain the Kubernetes API as a platform API and its strengths and costs
@@ -453,13 +453,13 @@ course:
             - {id: C23-D05, title: Self-service infrastructure models compared, kind: concept}
           job_market: [internal-developer-platforms, terraform]
           deprecations: [DEP-09, DEP-10]
-          owner_links: [C13, C15]
+          owner_links: [C13-L09, C15-L32]
         - id: C23-L13
           title: Crossplane providers, managed resources and compositions
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C23-L12, C15]
+          prerequisites: [C23-L12, C15-L32]
           objectives:
             - Install Crossplane on kind and configure provider-kubernetes and provider-helm
             - Define a composite resource definition and a composition built from a function pipeline
@@ -489,7 +489,7 @@ course:
             - {id: C23-D06, title: Crossplane composition for a Brewbase database, kind: architecture}
           job_market: [crossplane, kubernetes]
           deprecations: [DEP-44]
-          owner_links: [C15]
+          owner_links: [C15-L32]
         - id: C23-L14
           title: Designing platform APIs and exposing them through the portal
           level: specialist
@@ -522,7 +522,7 @@ course:
           diagrams: []
           job_market: [crossplane, backstage]
           deprecations: []
-          owner_links: [C27]
+          owner_links: [C27-L07]
         - id: C23-L15
           title: "Troubleshooting: the database that never becomes ready"
           level: advanced
@@ -566,7 +566,7 @@ course:
           level: specialist
           type: mixed
           minutes: 150
-          prerequisites: [C15, C23-L01]
+          prerequisites: [C15-L20, C23-L01]
           objectives:
             - Compare namespace, virtual-cluster and cluster-per-tenant models on isolation, cost and operability
             - Build a namespace-per-team tenant with quotas, limits, RBAC, Pod Security Admission and default-deny networking
@@ -596,7 +596,7 @@ course:
             - {id: C23-D07, title: Tenancy models from namespace to cluster, kind: concept}
           job_market: [kubernetes, internal-developer-platforms]
           deprecations: [DEP-03]
-          owner_links: [C15]
+          owner_links: [C15-L20, C15-L21, C15-L22]
         - id: C23-L17
           title: Tenant onboarding as code and virtual clusters
           level: advanced
@@ -629,7 +629,7 @@ course:
           diagrams: []
           job_market: [kubernetes, internal-developer-platforms]
           deprecations: []
-          owner_links: [C21, C27]
+          owner_links: [C21-L20, C27-L04, C27-L05]
         - id: C23-L18
           title: "Troubleshooting: the noisy neighbour"
           level: advanced
@@ -672,7 +672,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 180
-          prerequisites: [C15, C23-L17]
+          prerequisites: [C15-L29, C23-L17]
           objectives:
             - Generate applications for many services and clusters with list, cluster, Git and matrix generators
             - Use AppProjects and RBAC to give each tenant only its own destinations and sources
@@ -701,7 +701,7 @@ course:
             - {id: C23-D08, title: ApplicationSet fan-out across tenants and clusters, kind: architecture}
           job_market: [gitops, argocd]
           deprecations: [DEP-08]
-          owner_links: [C15]
+          owner_links: [C15-L29]
         - id: C23-L20
           title: Environment promotion and repository strategy
           level: specialist
@@ -734,7 +734,7 @@ course:
           diagrams: []
           job_market: [gitops, argocd]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L23]
         - id: C23-L21
           title: "Troubleshooting: GitOps at scale gone wrong"
           level: advanced
@@ -778,7 +778,7 @@ course:
           level: specialist
           type: hands-on
           minutes: 150
-          prerequisites: [C23-L03, C23-L10]
+          prerequisites: [C23-L03, C23-L10, C10-L09, C10-L10]
           objectives:
             - Compute DORA metrics and platform adoption metrics from Git, CI and Argo CD event data
             - Design a developer experience survey and combine it with system data using SPACE and DevEx dimensions
@@ -806,7 +806,7 @@ course:
           diagrams: []
           job_market: [internal-developer-platforms, dora]
           deprecations: []
-          owner_links: [C10]
+          owner_links: [C10-L09, C10-L10]
         - id: C23-L23
           title: Platform governance, scorecards and guardrails
           level: specialist
@@ -841,7 +841,7 @@ course:
           diagrams: []
           job_market: [internal-developer-platforms]
           deprecations: []
-          owner_links: [C21, C22, C27]
+          owner_links: [C21-L20, C22-L12, C27-L05]
         - id: C23-L24
           title: "Operating and upgrading the platform"
           level: advanced
@@ -873,7 +873,7 @@ course:
           diagrams: []
           job_market: [internal-developer-platforms, troubleshooting]
           deprecations: [DEP-30b]
-          owner_links: [C22]
+          owner_links: [C22-L08]
         - id: C23-L25
           title: Assembling the Brewbase internal developer platform
           level: specialist
@@ -964,9 +964,7 @@ course:
   deprecations: [DEP-44, DEP-08, DEP-04, DEP-03, DEP-27, DEP-30b, DEP-07, DEP-48, DEP-09, DEP-10]
   open_questions:
     - "C15: confirm lesson IDs for Argo CD basics, Helm, RBAC, ResourceQuota, NetworkPolicy, Pod Security Admission and CRDs/operators; C23 refreshes them (C23-L10, C23-L13, C23-L16, C23-L19). Does C15 introduce ApplicationSets at all? C23 assumes it does not."
-    - "C10: confirm the DORA metrics lesson ID for C23-L22's refresher. C23 owns SPACE, DevEx and platform metrics only."
     - "C21: C23-L10, C23-L17 and C23-L23 rely on Kyverno policies (validate, generate) and signed-image enforcement taught in C21. C21 is only recommended for C23; platform learners without C21 need a short policy primer. Suggest making C21-L20 an explicit prerequisite of C23-M3 or adding a two-page primer to C23."
-    - "C27: C23-L14 and C23-L17 surface cost labels and request cost estimates; confirm C27 lesson IDs for allocation labels and showback."
     - "Shared lab decision: local Git server (Forgejo vs Gitea) and Actions runner. C23 assumes Forgejo for template publishing."
     - "Hardware: the full module 7 stack (Backstage, Argo CD, Crossplane, PostgreSQL operator, Prometheus, Grafana, two kind clusters) needs about 12-14 GB RAM. Should the curriculum offer a reduced 8 GB profile (one cluster, no vCluster) for this course?"
     - "Resource catalogue gaps: Argo CD ApplicationSet docs (covered by argocd_docs), vCluster docs, Capsule docs, SPACE framework paper, DevEx framework paper, Kargo docs, Score specification, Spotify golden paths article (exists in research as M24-003 but has no resource key). Please add verified entries."

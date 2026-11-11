@@ -28,7 +28,7 @@ What Windows Server is and how it is licensed and serviced, a reproducible evalu
 
 ### C03-L01 Windows Server in the enterprise
 
-*Beginner · concept · ~90 min* · *Prerequisites: C01*
+*Beginner · concept · ~90 min* · *Prerequisites: C01-L03, C01-L17*
 
 **Objectives**
 
@@ -41,7 +41,7 @@ What Windows Server is and how it is licensed and serviced, a reproducible evalu
 
 **Diagrams:** C03-D01 Windows Server architecture layers
 
-**Refreshes (taught elsewhere):** C01
+**Refreshes (taught elsewhere):** C01-L03
 
 **What changed:** DEP-40b Windows Server 2012 / 2012 R2 (Retired); DEP-40c Windows 10 (Retired)
 
@@ -142,7 +142,7 @@ Add a data disk to APP01, format it, create a Managers share with encryption, ap
 
 **Diagrams:** C03-D05 How share and NTFS permissions combine
 
-**Refreshes (taught elsewhere):** C24
+**Refreshes (taught elsewhere):** C24-L08
 
 ### C03-L07 Event Viewer and Windows logs
 
@@ -160,7 +160,7 @@ Add a data disk to APP01, format it, create a Managers share with encryption, ap
 **Lab C03-LAB07: Why did APP01 restart at 03:12?** (local-vm, Free · 🔧 starts from a broken environment)  
 A scenario script generates an unexpected restart, a burst of failed logons and a crashing service on APP01. Using only event logs, build a timeline, identify the account under attack, the restart cause and the failing service, and export the evidence with Get-WinEvent. Answers are checked against the scenario key.
 
-**Refreshes (taught elsewhere):** C25
+**Refreshes (taught elsewhere):** C25-L09
 
 
 ## C03-M3 Active Directory Domain Services
@@ -385,7 +385,7 @@ From CLIENT01, perform the same task (create an OU and restart a service on DC02
 **Lab C03-LAB18: Patch the lab and prove it** (local-vm, Free)  
 Configure an update GPO for lab servers with a maintenance window, install the latest cumulative update on one server, detect pending reboots and produce an update-status report for all servers with PowerShell.
 
-**Refreshes (taught elsewhere):** C24
+**Refreshes (taught elsewhere):** C24-L20
 
 **What changed:** DEP-19 Windows Server Update Services (WSUS) (Deprecated); DEP-65 Azure Log Analytics agent (MMA/OMS) and Automation Update Management (Retired)
 
@@ -405,7 +405,7 @@ Configure an update GPO for lab servers with a maintenance window, install the l
 **Lab C03-LAB19: Harden APP01 to a baseline** (local-vm, Free)  
 Deploy Windows LAPS for member servers, import the Microsoft security baseline GPOs for member servers, compare before and after with Policy Analyzer, and run a compliance script that checks ten controls. Confirm the inventory API still works after hardening.
 
-**Refreshes (taught elsewhere):** C24, C21
+**Refreshes (taught elsewhere):** C24-L19, C21-L27
 
 
 ## C03-M7 Automation and operations
@@ -430,7 +430,7 @@ Create a fresh APP02 VM, then run your build script to configure networking, joi
 
 **Diagrams:** C03-D15 Idempotent server build flow
 
-**Refreshes (taught elsewhere):** C07-L17, C14
+**Refreshes (taught elsewhere):** C07-L17, C14-L14
 
 ### C03-L21 Operating and troubleshooting a Windows estate
 
@@ -450,7 +450,7 @@ A fault script injects four linked faults across the estate (time drift on a DC,
 
 **Diagrams:** C03-D16 Windows estate troubleshooting order
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L09
 
 ## Assessment
 

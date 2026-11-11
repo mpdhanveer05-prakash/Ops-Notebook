@@ -29,7 +29,7 @@ Sets the frame for the course: what secure software development means in a fast-
 
 ### C21-L01 Secure delivery as an engineering system
 
-*Intermediate · concept · ~90 min* · *Prerequisites: C11, C12*
+*Intermediate · concept · ~90 min* · *Prerequisites: C11-L25, C12-L18*
 
 **Objectives**
 
@@ -42,11 +42,11 @@ Sets the frame for the course: what secure software development means in a fast-
 
 **Diagrams:** C21-D01 Security controls across the Brewbase delivery lifecycle
 
-**Refreshes (taught elsewhere):** C10
+**Refreshes (taught elsewhere):** C10-L08
 
 ### C21-L02 OWASP Top 10:2025 and API risks on a live target
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C21-L01, C04*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C21-L01, C04-L14*
 
 **Objectives**
 
@@ -87,7 +87,7 @@ The first layer of pipeline controls: stop secrets leaking, find insecure code w
 
 ### C21-L04 Secret scanning and leaked-credential response
 
-*Intermediate · hands-on · ~120 min* · *Prerequisites: C21-L01, C09*
+*Intermediate · hands-on · ~120 min* · *Prerequisites: C21-L01, C09-L11*
 
 **Objectives**
 
@@ -101,11 +101,11 @@ The first layer of pipeline controls: stop secrets leaking, find insecure code w
 **Lab C21-LAB04: Catch, contain and clean a leaked database password** (local, Free)  
 A Brewbase repository contains a historic commit with a PostgreSQL password and a fake cloud key. Add Gitleaks pre-commit and CI scanning, find both secrets in history, rotate the database password in the local Compose stack, rewrite history on a copy, and prove with a re-scan that the repository is clean.
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L26
 
 ### C21-L05 Static analysis with Semgrep Community Edition and Opengrep
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C21-L04, C05*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C21-L04, C05-L05*
 
 **Objectives**
 
@@ -193,7 +193,7 @@ Most of Brewbase's code is other people's code. This module covers software comp
 **Lab C21-LAB09: Three scanners, one dependency tree** (local, Free)  
 Scan all Brewbase services with OSV-Scanner and Trivy (and optionally Snyk free tier), reconcile the differences, fix the two highest-risk direct upgrades, configure Renovate grouping rules, and block an install-script package with npm configuration. Success is a reconciled findings table and passing scans.
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L06
 
 ### C21-L10 Vulnerability management: triage, exceptions and VEX
 
@@ -220,7 +220,7 @@ Goes past the first image scan taught in C12 and the IaC scanning introduced in 
 
 ### C21-L11 Container image security in depth
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C12, C21-L09*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C12-L18, C21-L09*
 
 **Objectives**
 
@@ -234,13 +234,13 @@ Goes past the first image scan taught in C12 and the IaC scanning introduced in 
 **Lab C21-LAB11: Cut the CVE count of orders-api by an order of magnitude** (local-containers, Free)  
 Measure the baseline image (size, package count, CVEs by severity), rebuild orders-api on a distroless or hardened base with a multi-stage build, pin the base by digest and add a Trivy gate. Success is a before and after table and a pipeline that blocks a reintroduced vulnerable base.
 
-**Refreshes (taught elsewhere):** C12
+**Refreshes (taught elsewhere):** C12-L18
 
 **What changed:** DEP-42 Docker Hub pull rate limits (Still active); DEP-27 Bitnami container images and Helm charts (Broadcom) (Changed)
 
 ### C21-L12 IaC security with Checkov and Trivy
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C13, C21-L11*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C13-L15, C21-L11*
 
 **Objectives**
 
@@ -254,7 +254,7 @@ Measure the baseline image (size, package count, CVEs by severity), rebuild orde
 **Lab C21-LAB12: Guardrails for the Brewbase Terraform and Helm code** (local, Free)  
 Scan the Brewbase Terraform modules (plan JSON from provided fixtures, no cloud account needed) and Helm chart, write two custom Checkov policies, fix the high-severity findings and add both tools to CI. Success is a pipeline that fails on a public bucket and a privileged container and passes after fixes.
 
-**Refreshes (taught elsewhere):** C13
+**Refreshes (taught elsewhere):** C13-L15
 
 **What changed:** DEP-11a tfsec (Replaced); DEP-11c Terrascan (Tenable) (Archived)
 
@@ -316,7 +316,7 @@ Sign all Brewbase images with a cosign key pair in a local registry, attach SBOM
 
 ### C21-L16 Build provenance, SLSA and a hardened CI/CD system
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C21-L15, C11*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C21-L15, C11-L19*
 
 **Objectives**
 
@@ -332,7 +332,7 @@ Fork the Brewbase release workflow to a public repository, reduce token permissi
 
 **Diagrams:** C21-D05 SLSA build provenance from commit to cluster
 
-**Refreshes (taught elsewhere):** C11
+**Refreshes (taught elsewhere):** C11-L19, C11-L25
 
 **What changed:** DEP-38 GitHub Actions JavaScript runtimes and workflow commands (Deprecated); DEP-51 GitHub Actions artifact/cache actions and Ubuntu 20.04 runner (Retired)
 
@@ -358,7 +358,7 @@ Turns security rules into tested code and enforces them where they cannot be byp
 
 ### C21-L18 Policy as code with OPA, Rego and Conftest
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C21-L12, C06*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C21-L12, C06-L15*
 
 **Objectives**
 
@@ -372,13 +372,13 @@ Turns security rules into tested code and enforces them where they cannot be byp
 **Lab C21-LAB18: Tested Rego policies for Brewbase infrastructure** (local, Free)  
 Write five Rego policies (required tags, no public storage, approved regions, resource limits present, no latest tags), with unit tests at 90 percent coverage, and run them with Conftest against provided plan JSON and rendered manifests in CI. Success is a failing pipeline for each seeded violation.
 
-**Refreshes (taught elsewhere):** C13
+**Refreshes (taught elsewhere):** C13-L15
 
 **What changed:** DEP-35 Styra / Open Policy Agent (OPA) / Styra Academy (Changed)
 
 ### C21-L19 Admission control with OPA Gatekeeper
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C21-L18, C15*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C21-L18, C15-L21*
 
 **Objectives**
 
@@ -394,13 +394,13 @@ Install Gatekeeper on kind, implement allowed-registries, required-labels and no
 
 **Diagrams:** C21-D06 Kubernetes admission chain with policy engines
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L21
 
 **What changed:** DEP-03 Kubernetes PodSecurityPolicy (PSP) (Retired)
 
 ### C21-L20 Kyverno policies and signed-images-only
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C21-L19, C21-L15*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C21-L19, C21-L15, C15-L21*
 
 **Objectives**
 
@@ -458,7 +458,7 @@ Run OpenBao (or Vault) in a production-style single node with Raft storage next 
 
 ### C21-L23 Delivering secrets to Kubernetes workloads
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C21-L22, C15*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C21-L22, C15-L06*
 
 **Objectives**
 
@@ -472,7 +472,7 @@ Run OpenBao (or Vault) in a production-style single node with Raft storage next 
 **Lab C21-LAB23: Brewbase secrets without a single static Secret manifest** (local-k8s, Free)  
 Deploy OpenBao (or Vault) on kind, configure Kubernetes auth per Brewbase service account, sync dynamic database credentials with External Secrets Operator, rotate them and show orders-api reloading without failed requests. Success is a cluster where no Secret object was written by hand.
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L06, C15-L22, C15-L30
 
 **What changed:** DEP-48 Kubernetes ServiceAccount token Secrets (Changed)
 
@@ -494,7 +494,7 @@ A kind cluster has Brewbase deployed with over-privileged ServiceAccounts, a wil
 
 **Diagrams:** C21-D08 Zero Trust decision points around Brewbase
 
-**Refreshes (taught elsewhere):** C15, C11, C26
+**Refreshes (taught elsewhere):** C15-L20, C11-L19, C26-L14
 
 **What changed:** DEP-48 Kubernetes ServiceAccount token Secrets (Changed)
 
@@ -520,7 +520,7 @@ Closes the loop at runtime: Falco detections, continuous compliance evidence, an
 
 ### C21-L26 Runtime threat detection with Falco
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C21-L20, C15*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C21-L20, C15-L08*
 
 **Objectives**
 
@@ -554,7 +554,7 @@ Install Falco and Falcosidekick on kind, run a provided attack script against th
 **Lab C21-LAB27: An evidence pack for the Brewbase platform** (local-k8s, Free)  
 Run kube-bench and Kubescape on kind, triage results that do not apply to kind, and write a script that collects scanner outputs, Kyverno policy reports, signature verification results and RBAC review output into a dated evidence bundle mapped to SSDF practices. Success is a bundle a reviewer can trace from control to evidence file.
 
-**Refreshes (taught elsewhere):** C24
+**Refreshes (taught elsewhere):** C24-L19
 
 ### C21-L28 Security incident response for cloud-native systems
 
@@ -576,11 +576,11 @@ Starts from a live alert: Falco reports an unexpected outbound connection and CP
 
 **Diagrams:** C21-D10 Container compromise response timeline
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L08, C22-L11
 
 ### C21-L29 Assembling the end-to-end DevSecOps pipeline
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C21-L28, C21-L27, C21-L16*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C21-L28, C21-L27, C21-L16, C11-L26*
 
 **Objectives**
 
@@ -664,7 +664,6 @@ Respond to a simulated compromise of a Brewbase workload from first alert to rec
 
 - C11: confirm which scanners the C11 'automated security checks' lab uses (suggest Gitleaks and Trivy only, with no tuning) so C21-L04 to C21-L09 add depth instead of repeating it; also confirm C11 teaches pipeline OIDC and secrets, which C21-L16 and C21-L24 only refresh.
 - C12: confirm the C12 first-scan lesson uses Trivy with default settings and teaches non-root, minimal bases and capabilities, so C21-L11 can refresh rather than re-teach.
-- C13: confirm the lesson ID that introduces Conftest and Trivy/Checkov scanning so C21-L12 and C21-L18 can link to it; C21 assumes C13 teaches plan JSON export.
 - C15: confirm lesson IDs for RBAC, Pod Security Admission and NetworkPolicy; C21-L19, C21-L23 and C21-L24 depend on them. Modules 6-8 need C15 although C15 is only recommended in courses.yaml; consider making C15 required for C21 or marking modules 6-8 as needing it.
 - C22 owns incident management; C21-L28 hands over to it. Agree the boundary: security incident specifics in C21, roles, comms and postmortem format in C22.
 - Reference application: labs need a seeded-vulnerable Brewbase build (an IDOR in orders-api, string-built SQL in the orders repository layer, a historic leaked secret, an outdated transitive dependency, a privileged Helm value). Please add a 'security training' variant to Reference_Application.md.

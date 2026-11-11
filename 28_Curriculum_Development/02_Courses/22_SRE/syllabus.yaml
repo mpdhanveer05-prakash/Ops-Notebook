@@ -58,7 +58,7 @@ course:
           level: intermediate
           type: concept
           minutes: 80
-          prerequisites: [C10]
+          prerequisites: [C10-L08]
           objectives:
             - Explain the core SRE principles (embracing risk, SLOs, toil limits, automation, simplicity) and the problems they solve
             - Compare SRE, DevOps, operations and platform teams by responsibility and incentives
@@ -79,13 +79,13 @@ course:
             - {id: C22-D01, title: SRE practices as a feedback loop from SLOs to engineering work, kind: concept}
           job_market: [sre]
           deprecations: []
-          owner_links: [C10]
+          owner_links: [C10-L03, C10-L09]
         - id: C22-L02
           title: Measuring and eliminating toil
           level: intermediate
           type: mixed
           minutes: 130
-          prerequisites: [C22-L01, C05]
+          prerequisites: [C22-L01, C05-L21]
           objectives:
             - Classify operational work as toil or engineering using the standard criteria
             - Measure toil from ticket and time data and calculate its share of team capacity
@@ -113,7 +113,7 @@ course:
           diagrams: []
           job_market: [automation, python]
           deprecations: []
-          owner_links: [C05, C06]
+          owner_links: [C05-L21, C06-L08]
     - id: C22-M2
       title: SLIs, SLOs and error budgets
       summary: >-
@@ -193,7 +193,7 @@ course:
             - {id: C22-D03, title: Composite availability of the Brewbase order path, kind: concept}
           job_market: [slo]
           deprecations: []
-          owner_links: [C16]
+          owner_links: [C16-L21]
         - id: C22-L05
           title: Error-budget policies and SLOs as a product decision
           level: advanced
@@ -345,7 +345,7 @@ course:
             - {id: C22-D06, title: Incident lifecycle and roles, kind: state}
           job_market: [incident-response, communication]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L28]
         - id: C22-L09
           title: Systematic troubleshooting under pressure
           level: advanced
@@ -385,7 +385,7 @@ course:
             - {id: C22-D07, title: Hypothesis-driven troubleshooting loop, kind: flow}
           job_market: [troubleshooting, incident-response, kubernetes]
           deprecations: []
-          owner_links: [C02, C15]
+          owner_links: [C02-L22, C15-L27]
         - id: C22-L10
           title: Full incident simulation with roles and communications
           level: advanced
@@ -493,7 +493,7 @@ course:
           diagrams: []
           job_market: [sre]
           deprecations: []
-          owner_links: [C26]
+          owner_links: [C26-L07]
         - id: C22-L13
           title: SLO-driven release safety and automated rollback
           level: advanced
@@ -525,7 +525,7 @@ course:
             - {id: C22-D09, title: Canary analysis gate using SLI queries, kind: sequence}
           job_market: [kubernetes, ci-cd, slo]
           deprecations: []
-          owner_links: [C11, C15]
+          owner_links: [C11-L22, C11-L23, C15-L31]
     - id: C22-M6
       title: Performance and capacity engineering
       summary: >-
@@ -570,7 +570,7 @@ course:
             - {id: C22-D10, title: Utilisation versus latency for a queue, kind: concept}
           job_market: [performance, troubleshooting]
           deprecations: []
-          owner_links: [C02]
+          owner_links: [C02-L22]
         - id: C22-L15
           title: Load testing with k6
           level: advanced
@@ -641,7 +641,7 @@ course:
           diagrams: []
           job_market: [capacity-planning]
           deprecations: []
-          owner_links: [C15, C27]
+          owner_links: [C15-L24, C27-L09]
     - id: C22-M7
       title: Resilience - disaster recovery, chaos and game days
       summary: >-
@@ -653,7 +653,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 160
-          prerequisites: [C22-L08, C16]
+          prerequisites: [C22-L08, C16-L22]
           objectives:
             - Design a DR test plan with success criteria for RTO and RPO
             - Back up and restore a Kubernetes namespace and its PostgreSQL data, measuring actual RTO and RPO
@@ -682,7 +682,7 @@ course:
             - {id: C22-D11, title: Backup and restore flow with RTO and RPO marked, kind: sequence}
           job_market: [disaster-recovery, kubernetes]
           deprecations: [DEP-55]
-          owner_links: [C16, C24]
+          owner_links: [C16-L22, C24-L15]
         - id: C22-L18
           title: Chaos engineering on Kubernetes
           level: advanced
@@ -714,7 +714,7 @@ course:
             - {id: C22-D12, title: Chaos experiment loop from hypothesis to finding, kind: flow}
           job_market: [chaos-engineering]
           deprecations: []
-          owner_links: [C26]
+          owner_links: [C26-L07]
         - id: C22-L19
           title: Running a game day
           level: advanced
@@ -762,7 +762,7 @@ course:
             mode: practice
             engine: DRILL-ESTIMATE
             summary: "Back-of-the-envelope estimates for a large system"
-          prerequisites: [C22-L16, C26]
+          prerequisites: [C22-L16, C26-L19]
           objectives:
             - Apply the NALSD method to make a design concrete with numbers for traffic, storage and machines
             - Identify failure domains, single points of failure and dependency risks in a design
@@ -787,13 +787,13 @@ course:
           diagrams: []
           job_market: [system-design]
           deprecations: []
-          owner_links: [C26]
+          owner_links: [C26-L07, C26-L19]
         - id: C22-L21
           title: Automating incident response safely
           level: advanced
           type: hands-on
           minutes: 160
-          prerequisites: [C22-L19, C05]
+          prerequisites: [C22-L19, C05-L14]
           objectives:
             - Build an alert-webhook service that enriches alerts with context and links before they reach a human
             - Implement guarded auto-remediation with rate limits, idempotency and an audit log
@@ -821,7 +821,7 @@ course:
             - {id: C22-D13, title: Guarded auto-remediation flow, kind: flow}
           job_market: [automation, incident-response, python]
           deprecations: []
-          owner_links: [C25-L06, C28]
+          owner_links: [C25-L06, C28-L18]
         - id: C22-L22
           title: Building and running an SRE practice
           level: advanced
@@ -845,7 +845,7 @@ course:
           diagrams: []
           job_market: [sre, leadership]
           deprecations: []
-          owner_links: [C23]
+          owner_links: [C23-L02]
   assessments:
     knowledge: >-
       Each lesson has a knowledge check of 8-12 questions; SLO lessons include calculation questions with worked answers and
@@ -905,7 +905,6 @@ course:
     - "Reference_Application.md: C22 labs need a scenario runner that enables failure switches without revealing them, a 'bad release' image tag of orders-api (with BAD_CONFIG_KEY) for canary labs, and a loyalty-points design document for the PRR lab (C22-L12)."
     - "Reference_Application.md: an async SLI (time from order placed to CONFIRMED) needs orders-api or worker to expose an order-confirmation latency histogram."
     - "Local S3-compatible object storage for Velero (C22-L17): MinIO community edition is archived (DEP-55). A curriculum-wide choice (e.g. a maintained S3-compatible store or AIStor Free) is needed; shared with C25."
-    - "C26 owns system design and back-of-the-envelope estimation; C22-L20 refreshes it. Please confirm the C26 lesson IDs (this author's C26 draft uses C26-L19 to C26-L21)."
     - "C15 must cover Argo Rollouts analysis basics, HPA and PodDisruptionBudgets so that C22-L13, L16 and L19 can refresh rather than teach them."
     - "C16 owns RTO/RPO and DR strategy concepts and C24 owns backup engineering; C22-L17 assumes both and only teaches DR testing."
     - "Incident tool landscape changes quickly (DEP-56, DEP-57). Labs avoid any paid paging tool; a local webhook receiver and chat mock are needed as shared lab assets."

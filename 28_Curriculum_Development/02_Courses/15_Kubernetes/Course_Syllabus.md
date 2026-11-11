@@ -335,7 +335,7 @@ Run RabbitMQ and Valkey as StatefulSets and PostgreSQL through CloudNativePG wit
 
 **Diagrams:** C15-D12 StatefulSet identity and per-pod volumes
 
-**Refreshes (taught elsewhere):** C26
+**Refreshes (taught elsewhere):** C26-L03, C26-L13
 
 **What changed:** DEP-27 Bitnami container images and Helm charts (Broadcom) (Changed)
 
@@ -553,7 +553,7 @@ Add an HPA to orders-api with a tuned scale-down window, run a load test and cha
 
 **Diagrams:** C15-D18 Autoscaling layers - pods nodes and events
 
-**Refreshes (taught elsewhere):** C26
+**Refreshes (taught elsewhere):** C26-L09
 
 ### C15-L25 Node autoscaling and managing disruption
 
@@ -693,7 +693,7 @@ Bootstrap Flux against a local Git server container, promote a Brewbase image fr
 
 ### C15-L31 Progressive delivery with Argo Rollouts
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C15-L30, C15-L26, C15-L11*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C15-L30, C15-L26, C15-L11, C11-L23*
 
 **Objectives**
 
@@ -734,7 +734,7 @@ Define a BrewbaseShop CRD (shop name, replicas, menu ConfigMap) with CEL rules, 
 
 **Diagrams:** C15-D24 Operator reconcile loop with custom resources
 
-**Refreshes (taught elsewhere):** C08
+**Refreshes (taught elsewhere):** C08-L13
 
 ### C15-L33 Building a cluster with kubeadm
 
@@ -820,7 +820,7 @@ Create values files that adapt the Brewbase chart for EKS, AKS and GKE (storage 
 
 **Diagrams:** C15-D28 Responsibility split - self-managed vs managed vs autopilot modes
 
-**Refreshes (taught elsewhere):** C17-L23, C18, C19
+**Refreshes (taught elsewhere):** C17-L23, C18-L19, C19-L15
 
 **What changed:** DEP-63 Amazon EKS aws-auth ConfigMap (Deprecated); DEP-58 Amazon Linux 2 (and EKS AL2 AMIs) (Retired); DEP-47 Kubernetes in-tree cloud providers (Retired)
 
@@ -842,7 +842,7 @@ Bootstrap a multi-node kind cluster entirely from a GitOps repository (Gateway w
 
 **Diagrams:** C15-D29 Production-style Brewbase platform on Kubernetes
 
-**Refreshes (taught elsewhere):** C22-L12, C23, C27, C21-L15
+**Refreshes (taught elsewhere):** C22-L12, C23-L16, C27-L14, C21-L15
 
 **What changed:** DEP-37 Kubecost / OpenCost (Changed); DEP-04 ingress-nginx (kubernetes/ingress-nginx community controller) (Retired)
 
@@ -923,8 +923,6 @@ Upgrade a kubeadm cluster by one minor version without application downtime, the
 
 ## Open questions
 
-- C21 owns Kyverno/OPA Gatekeeper, Vault/OpenBao, image signing and admission verification; C15-L21, L22, L30 and L37 now link to C21-L15, L19, L20, L22 and L23. C21-L19/L20 should list C15-L21 (Pod Security Admission, ValidatingAdmissionPolicy) as a prerequisite, and C21-L23 should build on the SOPS/Sealed Secrets/ESO overview in C15-L22 and L30 rather than repeat it.
-- Overlap: C25-L16 (Monitoring Kubernetes with the Prometheus Operator) and C15-L26 both install an operator-based monitoring stack. Proposed split: C15-L26 installs kube-prometheus-stack, adds ServiceMonitors and one alert; C25-L16 lists C15-L26 as a prerequisite and goes deep on rules, dashboards and scaling.
 - C22 owns incident management, postmortems, DR testing and game days; C15-L28 and L35 refresh them. C24 owns backup engineering (Velero depth?); confirm whether Velero hands-on belongs to C24 or stays a concept in C15-L15.
 - C23 owns multi-tenancy and GitOps at platform scale; C15-L37 only covers namespace quotas. Confirm C23 builds on C15-L29/L30.
 - C11-L23 (canary with automated analysis) and C15-L31 (Argo Rollouts) both do metric-gated canaries; C15-L31 should be the Kubernetes-native follow-on and C11-L23 should stay on VMs/containers. Please confirm C11-L23 does not use Argo Rollouts.
@@ -932,5 +930,4 @@ Upgrade a kubeadm cluster by one minor version without application downtime, the
 - C15-L32 uses Kubebuilder (Go). C08 is not required on the Kubernetes paths; a read-along path is planned. Decide whether a Python operator framework alternative should be offered.
 - Velero labs need an S3-compatible object store; MinIO community binaries are archived (DEP-55). A course-wide choice of a maintained local S3-compatible store is needed (shared with C24, C25).
 - Brewbase needs Kubernetes-ready manifests or a reference chart only after learners write their own (C15-L18); the reference solution must not be published before the lab.
-- Lesson-level links to C02, C04, C16, C17 and C21 use lesson IDs; links to C18, C19, C23 and C27 use course IDs until those syllabuses publish lesson IDs; all other links use lesson IDs.
 - Hours are high (about 112). Learners on the Cloud path (C15 recommended) could stop after module 8; consider marking M9-M11 as an 'advanced track' in path views.

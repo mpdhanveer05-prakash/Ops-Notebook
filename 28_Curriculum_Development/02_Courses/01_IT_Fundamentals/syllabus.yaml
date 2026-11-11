@@ -173,7 +173,7 @@ course:
             - {id: C01-D03, title: "Hardware, kernel, user space and applications", kind: architecture}
           job_market: [linux]
           deprecations: [DEP-40c]
-          owner_links: [C02-L01, C03]
+          owner_links: [C02-L01, C03-L01]
     - id: C01-M2
       title: Virtual machines - your personal lab
       summary: >-
@@ -207,7 +207,7 @@ course:
             - {id: C01-D04, title: "Type 1 vs type 2 hypervisors and containers", kind: architecture}
           job_market: []
           deprecations: [DEP-28a, DEP-28b]
-          owner_links: [C12, C16, C24]
+          owner_links: [C12-L01, C16-L05, C24-L03]
         - id: C01-L05
           title: Install and configure your first virtual machine
           level: beginner
@@ -458,7 +458,7 @@ course:
             - {id: C01-D08, title: "Journey of a web request through tiers", kind: sequence}
           job_market: [networking]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L01, C04-L12, C04-L18]
         - id: C01-L11
           title: How applications communicate - APIs and data exchange
           level: beginner
@@ -494,7 +494,7 @@ course:
             - {id: C01-D09, title: "Synchronous API call vs message queue", kind: sequence}
           job_market: []
           deprecations: []
-          owner_links: [C04, C05, C06-L14]
+          owner_links: [C04-L14, C05-L12, C05-L14, C06-L14]
         - id: C01-L12
           title: Build a tiny client-server application
           level: beginner
@@ -535,7 +535,7 @@ course:
             - {id: C01-D10, title: "brewbase-mini client and server across the VM boundary", kind: topology}
           job_market: [troubleshooting]
           deprecations: []
-          owner_links: [C04, C05]
+          owner_links: [C04-L11, C04-L14, C05-L14]
     - id: C01-M5
       title: Data and databases
       summary: >-
@@ -662,7 +662,7 @@ course:
             - {id: C01-D12, title: "Embedded database vs database server", kind: architecture}
           job_market: []
           deprecations: [DEP-25]
-          owner_links: [C26]
+          owner_links: [C26-L03, C26-L13]
     - id: C01-M6
       title: How organisations build and run software
       summary: >-
@@ -696,7 +696,7 @@ course:
             - {id: C01-D13, title: "The software development lifecycle as a loop", kind: flow}
           job_market: [ci-cd]
           deprecations: []
-          owner_links: [C09, C10]
+          owner_links: [C09-L01, C10-L02]
         - id: C01-L17
           title: A tour of enterprise IT infrastructure
           level: foundation
@@ -724,7 +724,7 @@ course:
             - {id: C01-D14, title: "Brewbase Coffee Co. infrastructure map", kind: architecture}
           job_market: []
           deprecations: [DEP-18]
-          owner_links: [C03, C04, C16, C24]
+          owner_links: [C03-L08, C04-L01, C16-L03, C24-L01]
         - id: C01-L18
           title: Thinking in layers - diagnosing a failing system
           level: beginner
@@ -765,7 +765,7 @@ course:
             - {id: C01-D15, title: "Layered troubleshooting checklist", kind: flow}
           job_market: [troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L09, C22-L11]
   assessments:
     knowledge: >-
       Every lesson ends with a short knowledge check (multiple choice plus one scenario question) with explained answers.

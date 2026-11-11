@@ -53,7 +53,7 @@ Clone Brewbase and write a Makefile with lint, test, build and package targets f
 
 ### C11-L02 GitHub Actions fundamentals
 
-*Beginner · hands-on · ~120 min* · *Prerequisites: C11-L01, C09*
+*Beginner · hands-on · ~120 min* · *Prerequisites: C11-L01, C09-L09*
 
 **Objectives**
 
@@ -68,6 +68,8 @@ Clone Brewbase and write a Makefile with lint, test, build and package targets f
 Create a workflow with two jobs that prints environment information, passes a computed version from one job to another with outputs, runs on push and pull_request, and has read-only permissions. Success: the run graph shows both jobs, the second job prints the first job's output, and a pull request from a branch triggers it.
 
 **Diagrams:** C11-D02 How a GitHub Actions run is scheduled and executed
+
+**Refreshes (taught elsewhere):** C06-L14
 
 **What changed:** DEP-38 GitHub Actions JavaScript runtimes and workflow commands (Deprecated); DEP-51 GitHub Actions artifact/cache actions and Ubuntu 20.04 runner (Retired)
 
@@ -87,7 +89,7 @@ Create a workflow with two jobs that prints environment information, passes a co
 **Lab C11-LAB03: Complete CI for orders-api** (saas-free, Free on a public GitHub repository; about 15-25 runner minutes per full run on a private repository.)  
 Build the orders-api CI workflow: lint, unit tests with an 80 percent coverage gate, integration tests against PostgreSQL as a service container, a two-version Node.js LTS matrix and JUnit annotations. Protect main with the check. Success: a pull request with a failing test cannot be merged, a cache hit is visible on the second run, and the test report artifact downloads and opens.
 
-**Refreshes (taught elsewhere):** C09
+**Refreshes (taught elsewhere):** C09-L09, C09-L13
 
 **What changed:** DEP-51 GitHub Actions artifact/cache actions and Ubuntu 20.04 runner (Retired); DEP-38 GitHub Actions JavaScript runtimes and workflow commands (Deprecated)
 
@@ -237,7 +239,7 @@ Start from three broken branches with symptoms: the GitHub workflow never trigge
 
 **Diagrams:** C11-D05 Same pipeline
 
-**Refreshes (taught elsewhere):** C06
+**Refreshes (taught elsewhere):** C06-L14
 
 **What changed:** DEP-75 Atlassian Server products (Jira, Confluence, Bitbucket Server) (Retired)
 
@@ -322,7 +324,7 @@ Build the complete orders-api pipeline on Jenkins using a shared library: test, 
 **Lab C11-LAB14: Jenkins is down on release day** (local-containers, Free · 🔧 starts from a broken environment)  
 A fault script breaks the Jenkins stack after an 'upgrade'. Symptom: the controller starts with failed plugins, both agents are offline and queued builds pile up. Learners find an agent image still on Java 17, a plugin that needs a newer core, a full JENKINS_HOME volume and a shared-library method rejected by the sandbox, recover service, restore one deleted job from backup and write an incident note. Success: agents are online, the queued builds complete, the restored job's history is intact and the note lists prevention steps.
 
-**Refreshes (taught elsewhere):** C25, C15
+**Refreshes (taught elsewhere):** C25-L03, C15-L04
 
 **What changed:** DEP-39 Jenkins Java requirements (Changed)
 
@@ -347,7 +349,7 @@ Azure DevOps is widespread in enterprises and Indian IT services. Learners run A
 **Lab C11-LAB15: Azure Pipelines with a local agent** (saas-free, Free: Azure DevOps Services free organisation (up to 5 Basic users) with one self-hosted parallel job; no Azure subscription required.)  
 Create an organisation and project, connect the Brewbase repository, register a self-hosted agent running in a local container and run a two-stage hello pipeline that uses a variable group and a runtime parameter. Success: the run shows the self-hosted agent name, the variable group value is used, and a demand that the agent cannot meet keeps a job queued with a clear message.
 
-**Refreshes (taught elsewhere):** C18
+**Refreshes (taught elsewhere):** C18-L23
 
 ### C11-L16 .NET CI for inventory-api
 
@@ -385,7 +387,7 @@ Extend the inventory-api pipeline into build, dev, staging and production stages
 
 **Diagrams:** C11-D08 Multi-stage Azure pipeline with environments and checks
 
-**Refreshes (taught elsewhere):** C18, C02
+**Refreshes (taught elsewhere):** C18-L02, C02-L11
 
 **What changed:** DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -434,7 +436,7 @@ Start from a broken setup. Symptom: the deploy job's static token appears in a d
 
 **Diagrams:** C11-D10 OIDC token exchange from pipeline to secrets store or cloud
 
-**Refreshes (taught elsewhere):** C21-L04, C21-L22, C21-L24, C17, C18, C19
+**Refreshes (taught elsewhere):** C21-L04, C21-L22, C21-L24, C17-L03, C18-L02, C19-L02
 
 **What changed:** DEP-36 HashiCorp Vault licence / OpenBao fork (Licence change); DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -454,7 +456,7 @@ Start from a broken setup. Symptom: the deploy job's static token appears in a d
 **Lab C11-LAB20: Automated releases and a feature flag for orders-api** (saas-free, Free on a public GitHub repository; flagd runs locally in a container.)  
 Add release-please to orders-api so merged Conventional Commits produce a release PR, a tag, a changelog and a GitHub Release with the image digest, then put a new order-cancellation endpoint behind an OpenFeature flag served by flagd. Success: two merged commits produce the correct next version, and the endpoint can be enabled and disabled without redeploying.
 
-**Refreshes (taught elsewhere):** C09, C25
+**Refreshes (taught elsewhere):** C09-L10, C25-L07
 
 
 ## C11-M7 Deployment strategies on containers and VMs
@@ -463,7 +465,7 @@ How to change production without breaking it: rolling, blue-green (brief item 7)
 
 ### C11-L21 Deployment strategies and safe database changes
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C11-L20, C04*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C11-L20, C04-L19*
 
 **Objectives**
 
@@ -481,7 +483,7 @@ Run three orders-api replicas behind NGINX with Compose and write a deployment s
 
 **Diagrams:** C11-D11 Deployment strategies compared (traffic over time)
 
-**Refreshes (taught elsewhere):** C04, C15-L31, C15-L05
+**Refreshes (taught elsewhere):** C04-L18, C04-L19, C15-L31, C15-L05
 
 ### C11-L22 Blue-green deployment
 
@@ -735,8 +737,6 @@ Replace a static deployment credential with OIDC, reduce token permissions, pin 
 - Free-tier limits must be re-verified when labs are written and recorded in each lab: GitHub environment protection rules on private repositories, GitHub Free minutes quota, GitLab.com compute minutes and the runner authentication-token workflow, Bitbucket Cloud's 50 build minutes and self-hosted runner billing, Azure Pipelines' hosted parallel-job grant request, Nexus Repository Community Edition usage limits, and JFrog's current free/cloud offering for the Artifactory comparison.
 - Brewbase deliverable request (C11 is the heaviest user): a monorepo with orders-api, inventory-api, web and worker, each with lint/test/build scripts, Dockerfiles, a /version endpoint, Prometheus metrics, and the failure switches; plus mirrors suitable for GitLab and Bitbucket, a deliberately vulnerable workflow repository (C11-LAB25), a slow monorepo workflow (C11-LAB27) and fault-injection scripts for C11-LAB07, C11-LAB14, C11-LAB24 and C11-LAB29.
 - Self-hosted runners on public repositories are risky. C11-LAB18 onwards uses an ephemeral runner in a VM restricted to deployment jobs with fork-PR approval required. Coordinator to confirm this design is acceptable for a public course, or require learners to use private repositories (which changes the GitHub environment limits above).
-- Overlap with C21: C11-L25 and C11-L26 teach pipeline hardening and run single scanners and SBOM generation as gates; C21 owns scanner depth, signing (C21-L15), provenance and SLSA (C21-L16). C21-L29 should list C11-L26 as a prerequisite so P12 builds on it.
-- Overlap with C15: C11-L21 to C11-L23 cover deployment strategies on containers and VMs; C15-L31 (Argo Rollouts) should list C11-L23 as a prerequisite rather than re-teaching canary analysis.
 - C25-L03 and C25-L04 are used as refreshers for the Prometheus queries in C11-LAB23 and C11-LAB28, but C11 comes before C25 in most paths. The lab ships a pre-configured Prometheus and the analysis queries; confirm this is acceptable.
 - courses.yaml lists P12 under C11's projects although C21 owns it; kept in projects as 'prepares for'. P13 was re-scoped to intermediate multi-environment promotion and is anchored on C11-L17 to C11-L20.
 - Cloud-native CI services (AWS CodePipeline/CodeBuild, Google Cloud Build) are only mentioned in C11-L01; confirm C17 and C19 cover them hands-on.

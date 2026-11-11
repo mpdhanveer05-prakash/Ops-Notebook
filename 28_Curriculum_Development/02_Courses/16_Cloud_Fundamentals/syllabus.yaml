@@ -64,7 +64,7 @@ course:
           level: beginner
           type: concept
           minutes: 75
-          prerequisites: [C01, C04]
+          prerequisites: [C01-L04, C01-L17, C04-L01]
           objectives:
             - Describe the five NIST essential characteristics and give a Brewbase example of each
             - Compare capital-expense hardware ownership with metered cloud consumption for a seasonal workload
@@ -85,7 +85,7 @@ course:
             - {id: C16-D01, title: Brewbase on a single back-office server, kind: architecture}
           job_market: [cloud]
           deprecations: []
-          owner_links: [C01]
+          owner_links: [C01-L04]
         - id: C16-L02
           title: Service models and the shared-responsibility line
           level: beginner
@@ -155,7 +155,7 @@ course:
             - {id: C16-D03, title: Region availability zone and edge hierarchy, kind: topology}
           job_market: [cloud]
           deprecations: []
-          owner_links: [C20]
+          owner_links: [C20-L01]
         - id: C16-L04
           title: Your first cloud account, safely
           level: beginner
@@ -206,7 +206,7 @@ course:
           level: beginner
           type: hands-on
           minutes: 120
-          prerequisites: [C16-L04, C02]
+          prerequisites: [C16-L04, C02-L19]
           objectives:
             - Choose an instance family and size for a stated workload profile and explain burstable CPU credits
             - Write a cloud-init user-data file that installs and configures a web server on first boot
@@ -236,7 +236,7 @@ course:
             - {id: C16-D04, title: Cloud VM first boot with cloud-init, kind: sequence}
           job_market: [cloud, linux]
           deprecations: [DEP-58, DEP-40a]
-          owner_links: [C02]
+          owner_links: [C02-L19, C02-L11]
         - id: C16-L06
           title: Choosing a compute model for each Brewbase component
           level: intermediate
@@ -269,7 +269,7 @@ course:
             - {id: C16-D05, title: Compute model decision tree, kind: flow}
           job_market: [cloud, docker, kubernetes]
           deprecations: []
-          owner_links: [C12, C15]
+          owner_links: [C12-L01, C15-L01]
         - id: C16-L07
           title: "Troubleshooting: the VM that never came up"
           level: intermediate
@@ -320,7 +320,7 @@ course:
             mode: practice
             engine: DRILL-SUBNET
             summary: "Plan VPC CIDR ranges and subnets across availability zones"
-          prerequisites: [C16-L05, C04]
+          prerequisites: [C16-L05, C04-L24]
           objectives:
             - Design a non-overlapping CIDR plan for three environments across three zones with room to grow
             - Explain how a route table, an internet gateway and a NAT device make a subnet public or private
@@ -351,7 +351,7 @@ course:
             - {id: C16-D07, title: Packet path from private subnet through NAT, kind: sequence}
           job_market: [networking, cloud]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L05, C04-L24]
         - id: C16-L09
           title: Cloud firewalls, stateful and stateless
           level: intermediate
@@ -391,7 +391,7 @@ course:
             - {id: C16-D08, title: Stateful versus stateless filtering of a request and reply, kind: sequence}
           job_market: [networking, security]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L10, C04-L24]
         - id: C16-L10
           title: Connecting networks, private service access, DNS and load balancing
           level: intermediate
@@ -426,7 +426,7 @@ course:
             - {id: C16-D09, title: Hub-and-spoke with peering and private endpoints, kind: topology}
           job_market: [networking, cloud]
           deprecations: []
-          owner_links: [C04, C20]
+          owner_links: [C04-L18, C04-L21, C04-L25, C20-L06]
         - id: C16-L11
           title: "Troubleshooting: orders-api cannot reach the database"
           level: intermediate
@@ -497,7 +497,7 @@ course:
             - {id: C16-D10, title: Single-VM Brewbase web deployment with DNS and TLS, kind: architecture}
           job_market: [cloud, aws, azure, gcp]
           deprecations: [DEP-73, DEP-17]
-          owner_links: [C04]
+          owner_links: [C04-L12, C04-L15]
     - id: C16-M4
       title: Storage and data in the cloud
       summary: >-
@@ -542,7 +542,7 @@ course:
             - {id: C16-D11, title: Block file and object storage compared, kind: concept}
           job_market: [cloud, storage]
           deprecations: [DEP-55]
-          owner_links: [C24]
+          owner_links: [C24-L07, C24-L09]
         - id: C16-L14
           title: Managed databases and choosing a data store
           level: intermediate
@@ -576,7 +576,7 @@ course:
             - {id: C16-D12, title: Primary standby and read replica topologies, kind: architecture}
           job_market: [databases, cloud]
           deprecations: [DEP-25]
-          owner_links: [C26]
+          owner_links: [C26-L03]
         - id: C16-L15
           title: "Troubleshooting: Brewbase cannot read or write its data"
           level: intermediate
@@ -653,7 +653,7 @@ course:
             - {id: C16-D13, title: Policy evaluation flow with explicit deny, kind: flow}
           job_market: [iam, security, cloud]
           deprecations: [DEP-18]
-          owner_links: [C21]
+          owner_links: [C21-L24]
         - id: C16-L17
           title: Securing a cloud workload
           level: intermediate
@@ -688,7 +688,7 @@ course:
             - {id: C16-D14, title: Envelope encryption with a key management service, kind: sequence}
           job_market: [security, cloud]
           deprecations: []
-          owner_links: [C21]
+          owner_links: [C21-L24]
         - id: C16-L18
           title: "Troubleshooting: access denied"
           level: intermediate
@@ -765,7 +765,7 @@ course:
           diagrams: []
           job_market: [observability]
           deprecations: []
-          owner_links: [C25]
+          owner_links: [C25-L01]
         - id: C16-L20
           title: Scalability and elasticity
           level: intermediate
@@ -804,7 +804,7 @@ course:
             - {id: C16-D15, title: Autoscaling control loop, kind: flow}
           job_market: [cloud, scalability]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L15, C22-L16]
         - id: C16-L21
           title: Designing for high availability
           level: intermediate
@@ -844,7 +844,7 @@ course:
             - {id: C16-D16, title: Brewbase across two availability zones, kind: architecture}
           job_market: [cloud, high-availability]
           deprecations: []
-          owner_links: [C26]
+          owner_links: [C26-L16]
         - id: C16-L22
           title: Disaster recovery, RTO and RPO
           level: intermediate
@@ -884,7 +884,7 @@ course:
             - {id: C16-D17, title: DR strategies on the RTO RPO and cost axes, kind: concept}
           job_market: [disaster-recovery, cloud]
           deprecations: []
-          owner_links: [C24, C22]
+          owner_links: [C24-L13, C22-L17]
         - id: C16-L23
           title: "Troubleshooting: the failover that did not happen"
           level: intermediate
@@ -961,7 +961,7 @@ course:
           diagrams: []
           job_market: [cost, finops]
           deprecations: [DEP-17]
-          owner_links: [C27]
+          owner_links: [C27-L12, C27-L13, C27-L17]
         - id: C16-L25
           title: "Troubleshooting: the surprising bill"
           level: intermediate
@@ -997,7 +997,7 @@ course:
           diagrams: []
           job_market: [cost, troubleshooting]
           deprecations: []
-          owner_links: [C27]
+          owner_links: [C27-L02, C27-L08]
         - id: C16-L26
           title: Well-architected reviews and architecture decisions
           level: intermediate
@@ -1029,7 +1029,7 @@ course:
             - {id: C16-D18, title: Well-architected review loop, kind: flow}
           job_market: [architecture, cloud]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L12]
         - id: C16-L27
           title: "Choosing a provider and the Brewbase capstone design"
           level: intermediate
@@ -1064,7 +1064,7 @@ course:
             - {id: C16-D20, title: Service name mapping across AWS Azure and Google Cloud, kind: concept}
           job_market: [cloud, architecture, aws, azure, gcp]
           deprecations: [DEP-68, DEP-12, DEP-18]
-          owner_links: [C20, C17, C18, C19]
+          owner_links: [C20-L13, C17-L31, C18-L27, C19-L23]
   assessments:
     knowledge: >-
       Each lesson ends with 8-12 questions (multiple choice, scenario and calculation: CIDR plans, availability maths,

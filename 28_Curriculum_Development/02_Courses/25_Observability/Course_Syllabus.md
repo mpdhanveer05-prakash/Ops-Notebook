@@ -28,7 +28,7 @@ Starts from the operator's questions (is it up, is it slow, why) and works backw
 
 ### C25-L01 The questions production asks, and the signals that answer them
 
-*Intermediate · mixed · ~100 min* · *Prerequisites: C12, C02*
+*Intermediate · mixed · ~100 min* · *Prerequisites: C12-L13, C02-L12*
 
 **Objectives**
 
@@ -44,11 +44,11 @@ Start Brewbase on Compose with INVENTORY_LATENCY_MS set, reproduce a slow order 
 
 **Diagrams:** C25-D01 The telemetry pipeline from instrumented code to an alert; C25-D02 Brewbase components and where each signal is emitted
 
-**Refreshes (taught elsewhere):** C01, C04
+**Refreshes (taught elsewhere):** C01-L18, C04-L14
 
 ### C25-L02 Telemetry data models and an instrumentation plan
 
-*Intermediate · mixed · ~130 min* · *Prerequisites: C25-L01, C05*
+*Intermediate · mixed · ~130 min* · *Prerequisites: C25-L01, C05-L08*
 
 **Objectives**
 
@@ -64,7 +64,7 @@ First expose a counter and a latency histogram by printing the Prometheus text f
 
 **Diagrams:** C25-D03 How counters
 
-**Refreshes (taught elsewhere):** C05
+**Refreshes (taught elsewhere):** C05-L08
 
 
 ## C25-M2 Metrics and alert mechanics with Prometheus
@@ -146,7 +146,7 @@ Start from a provided stack where FAIL_DB_POOL_SIZE is causing errors but nobody
 
 **Diagrams:** C25-D06 Alert lifecycle from rule evaluation to receiver
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L06
 
 **What changed:** DEP-43 Prometheus 3.0 (Changed); DEP-56 Grafana OnCall OSS (Archived); DEP-57 Atlassian Opsgenie (Deprecated)
 
@@ -177,7 +177,7 @@ Build an overview dashboard (RED per service, queue depth, oldest pending order)
 
 ### C25-L08 Dashboards as code and operating Grafana
 
-*Advanced · hands-on · ~140 min* · *Prerequisites: C25-L07, C09*
+*Advanced · hands-on · ~140 min* · *Prerequisites: C25-L07, C09-L09*
 
 **Objectives**
 
@@ -191,7 +191,7 @@ Build an overview dashboard (RED per service, queue depth, oldest pending order)
 **Lab C25-LAB08: The dashboard that shows No data - repair a provisioned Grafana** (local-containers, Free · 🔧 starts from a broken environment)  
 A provided Grafana starts with three broken dashboards (wrong datasource UID, a renamed metric, an Angular-only panel). Fix them at the source files, not in the UI, and prove a clean restart reproduces the working state.
 
-**Refreshes (taught elsewhere):** C09
+**Refreshes (taught elsewhere):** C09-L09
 
 **What changed:** DEP-72 Grafana AngularJS plugins and legacy panels (Retired)
 
@@ -217,7 +217,7 @@ Inspect each Brewbase service's raw log output, find three problems (unstructure
 
 **Diagrams:** C25-D08 Log pipeline stages and where each concern belongs
 
-**Refreshes (taught elsewhere):** C02
+**Refreshes (taught elsewhere):** C02-L12
 
 **What changed:** DEP-21a Grafana Agent (Static, Flow, Operator) (Retired); DEP-21b Promtail (Grafana Loki log shipper) (Retired)
 
@@ -269,7 +269,7 @@ Tracing a Brewbase order across HTTP and RabbitMQ, using OpenTelemetry SDKs for 
 
 ### C25-L12 How distributed tracing works
 
-*Intermediate · mixed · ~100 min* · *Prerequisites: C25-L02, C04*
+*Intermediate · mixed · ~100 min* · *Prerequisites: C25-L02, C04-L14*
 
 **Objectives**
 
@@ -351,7 +351,7 @@ Moving the stack onto a kind cluster with the Prometheus Operator, Alloy and the
 
 ### C25-L16 Monitoring Kubernetes with the Prometheus Operator
 
-*Intermediate · hands-on · ~150 min* · *Prerequisites: C25-L06, C25-L07, C15*
+*Intermediate · hands-on · ~150 min* · *Prerequisites: C25-L06, C25-L07, C15-L26*
 
 **Objectives**
 
@@ -367,7 +367,7 @@ Install kube-prometheus-stack and the Brewbase Helm chart on a kind cluster, add
 
 **Diagrams:** C25-D13 Prometheus Operator custom resources and what they generate
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L26
 
 **What changed:** DEP-30b Helm 4 / Helm 3 end of life (Changed); DEP-43 Prometheus 3.0 (Changed)
 
@@ -404,7 +404,7 @@ Logs from one namespace never reach Loki and traces lack k8s.pod.name. Diagnose 
 **Lab C25-LAB18: Three tickets, one cluster - telemetry-only diagnosis** (local-k8s, Free · 🔧 starts from a broken environment)  
 With ORDERS_MEMORY_LEAK, DROP_READINESS and an undersized CPU limit active in different deployments, diagnose each from dashboards, queries and events without kubectl describe, then confirm. Success is three short incident notes.
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L27
 
 
 ## C25-M7 Architecture, scale, cost and platforms
@@ -451,7 +451,7 @@ After a Brewbase release, Prometheus memory climbs until it is killed. Find the 
 
 **Diagrams:** C25-D15 How one label multiplies the series count
 
-**Refreshes (taught elsewhere):** C27
+**Refreshes (taught elsewhere):** C27-L10
 
 ### C25-L21 Continuous profiling and multi-signal investigation
 
@@ -485,7 +485,7 @@ An alert reports rising orders-api restarts. Using metrics, traces, logs and hea
 
 **Diagrams:** C25-D17 Open-source stack components mapped to commercial platform features
 
-**Refreshes (taught elsewhere):** C17, C18, C19
+**Refreshes (taught elsewhere):** C17-L25, C18-L21, C19-L17
 
 **What changed:** DEP-65 Azure Log Analytics agent (MMA/OMS) and Automation Update Management (Retired)
 
@@ -507,7 +507,7 @@ Add meta-monitoring to the kind stack (Collector, Alloy, Loki and Prometheus hea
 
 **Diagrams:** C25-D18 Reference observability architecture for Brewbase on Kubernetes
 
-**Refreshes (taught elsewhere):** C23
+**Refreshes (taught elsewhere):** C23-L10
 
 **What changed:** DEP-21a Grafana Agent (Static, Flow, Operator) (Retired); DEP-21b Promtail (Grafana Loki log shipper) (Retired); DEP-22 Jaeger v1 (Replaced); DEP-44 CNCF project lifecycle changes 2025-2026 (Changed)
 
@@ -575,7 +575,6 @@ Design the observability architecture for Brewbase at 50 stores and at 5,000 sto
 - Reference_Application.md: tracing must propagate W3C trace context through RabbitMQ message headers (worker continues the order trace) and expose exemplars on latency histograms; please confirm in the Brewbase spec.
 - Reference_Application.md: C25-LAB21 needs heap profiles for orders-api (Node.js) via Pyroscope SDK or eBPF; confirm the Node.js service can be profiled.
 - C15 must provide a Brewbase Helm chart and a kind cluster baseline (including a ServiceMonitor-ready Service per component) before module 6; lesson IDs to be linked once C15's syllabus is final.
-- C22 owns alerting philosophy and burn-rate alerts; C25-L06 teaches rule mechanics only. Please confirm C22 lesson IDs for owner_links (C22-L06 in this author's C22 draft).
 - resources.json lacks entries for Grafana Alloy, OpenTelemetry Collector, Grafana Tempo, Grafana Mimir, Thanos, Grafana Pyroscope, Fluent Bit and the OpenTelemetry Operator. Candidates for verify_urls.py before lessons are written.
 - Local S3-compatible storage: MinIO community edition is archived (DEP-55). Labs use filesystem storage for Loki, Tempo and Mimir; a curriculum-wide choice of S3-compatible store (for C22 Velero labs too) is needed.
 - Job-market tags used here (observability, prometheus, grafana, opentelemetry, tracing, elk, datadog, newrelic, splunk, finops) need to be mapped to a shared tag list if one is introduced.

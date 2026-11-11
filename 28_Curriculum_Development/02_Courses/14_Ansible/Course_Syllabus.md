@@ -246,7 +246,7 @@ Move PostgreSQL and API credentials into vault-encrypted files with separate dev
 **Lab C14-LAB11: Break the scale-out: twelve hosts, half missing, forty minutes** (local-containers, Free · 🔧 starts from a broken environment)  
 Twelve SSH-enabled containers labelled by role and environment are discovered with the docker_containers and constructed plugins. The provided configuration silently drops half the hosts (wrong label key, filter typo) and runs slowly (forks 5, no pipelining, full fact gathering, serial sleeps). The learner restores all hosts and cuts run time, recording before/after timings. Validation: all twelve hosts in correct groups and run time at least 50% lower.
 
-**Refreshes (taught elsewhere):** C17
+**Refreshes (taught elsewhere):** C17-L11
 
 
 ## C14-M4 Quality and operations
@@ -411,7 +411,6 @@ Deliver a role in a collection with a two-platform Molecule scenario, verify tes
 ## Open questions
 
 - The resource catalogue has no keys for Molecule, ansible-lint, ansible-navigator/ansible-builder or Event-Driven Ansible documentation; consider adding them (they are central to M4).
-- C24-L21 (infrastructure automation for hybrid estates) and C14 overlap; proposed split: C14 owns Ansible itself, C24-L21 applies it at enterprise scale and should list C14-L09 and C14-L11 as prerequisites.
 - Windows over SSH support in Ansible has been changing; verify current support status for the ssh connection with Windows targets before writing C14-L14.
 - C14-L13 positions AWX as paused (DEP-76). If AWX resumes releases or is formally retired before lessons are written, the lesson and DEP record need updating.
 - courses.yaml lists P09 only; Ansible also appears in C13-L13 (Packer provisioner) and C24. Confirm P09 includes the Terraform/OpenTofu handoff from C14-L15 as a stretch stage.

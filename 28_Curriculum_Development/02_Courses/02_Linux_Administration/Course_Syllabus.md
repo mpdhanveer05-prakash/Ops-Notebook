@@ -288,7 +288,7 @@ Make the journal persistent, generate a day of provided synthetic events (failed
 
 **In the browser** (linux: practice in the browser; the full lab runs locally): Search, filter and rotate logs with standard tools on sample log files
 
-**Refreshes (taught elsewhere):** C25
+**Refreshes (taught elsewhere):** C25-L09
 
 ### C02-L13 Troubleshooting failed services
 
@@ -351,7 +351,7 @@ Create vg_data from a new disk with an lv_logs volume mounted at /var/log/brewba
 
 **Diagrams:** C02-D11 LVM layers from disks to filesystems
 
-**Refreshes (taught elsewhere):** C24
+**Refreshes (taught elsewhere):** C24-L07, C24-L08
 
 ### C02-L16 Memory, swap and the OOM killer
 
@@ -414,7 +414,7 @@ Replace DHCP on the host-only interfaces of ubu1 and rocky1 with static addresse
 
 **Diagrams:** C02-D12 Where Linux network configuration lives (netplan, NetworkManager, resolved)
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L02, C04-L22
 
 ### C02-L19 SSH - keys, configuration and secure remote access
 
@@ -436,7 +436,7 @@ Create keys on the host, install them on ubu1 and rocky1, add an ~/.ssh/config w
 
 **Diagrams:** C02-D13 SSH key authentication sequence
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L16
 
 ### C02-L20 Troubleshooting remote access and connectivity
 
@@ -458,7 +458,7 @@ A break script applies three faults to rocky1 in sequence - an sshd drop-in with
 
 **Diagrams:** C02-D14 Is it the network, the firewall or the service?
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L10, C04-L23
 
 
 ## C02-M7 Security, performance and boot
@@ -483,7 +483,7 @@ Apply a provided 15-item baseline to both servers (firewall allowing only SSH an
 
 **Diagrams:** C02-D15 Layers of a hardened Linux server
 
-**Refreshes (taught elsewhere):** C04, C24, C21
+**Refreshes (taught elsewhere):** C04-L10, C24-L19, C21-L03
 
 ### C02-L22 Monitoring resources and Linux performance tools
 
@@ -503,7 +503,7 @@ Enable sysstat collection, then run four provided stress-ng workloads (CPU, memo
 
 **In the browser** (linux: practice in the browser; the full lab runs locally): Use top, vmstat, iostat-style tools and /proc to find a busy process
 
-**Refreshes (taught elsewhere):** C22, C25
+**Refreshes (taught elsewhere):** C22-L14, C25-L05
 
 ### C02-L23 The boot process and recovering an unbootable system
 
@@ -546,7 +546,7 @@ Write onboard.sh that reads a CSV of username,group,full name, creates missing g
 
 **In the browser** (linux: complete the lab in the browser): Write and run introductory administration scripts
 
-**Refreshes (taught elsewhere):** C06
+**Refreshes (taught elsewhere):** C06-L02, C06-L04, C06-L20
 
 ### C02-L25 Day-to-day server operations and handover
 
@@ -564,7 +564,7 @@ Write onboard.sh that reads a CSV of username,group,full name, creates missing g
 **Lab C02-LAB25: Inherit a neglected server** (local-vm, Free · 🔧 starts from a broken environment)  
 A setup script turns a fresh Rocky VM into "legacy1" - clock five hours wrong with chrony disabled (apt/dnf and TLS errors follow), a pending kernel update needing a reboot, a failed unit nobody noticed, an unknown listening service and no documentation. The learner inventories the server, fixes the faults, schedules the reboot correctly and writes a one-page runbook. Success: the check script confirms time sync, no failed units, the running kernel equals the newest installed one, and the runbook covers the required sections.
 
-**Refreshes (taught elsewhere):** C14, C22
+**Refreshes (taught elsewhere):** C14-L01, C22-L07
 
 ## Assessment
 
@@ -626,7 +626,5 @@ Write a Bash script that audits all human accounts (UID 1000 and above) and repo
 
 - All troubleshooting labs (C02-LAB05, 08, 13, 17, 20, 23, 25) need original break and check scripts, written once for Ubuntu 24.04 and Rocky Linux 9; these should live in a shared scenario bank (03_Practical_Labs) so C02-SV2 can draw from it. Coordinator to confirm location and ownership.
 - C02-LAB11 onward use a provided 'orders-api stub' (single Python file with /healthz) because the Brewbase services are not written yet. When Brewbase orders-api exists, decide whether C02 switches to it (it needs Node.js) or keeps the stub.
-- Host firewall commands (ufw, firewalld) are taught here as hardening basics; C04 owns firewall theory and nftables. C04 should confirm it covers nftables rules and packet flow so C02-L21 can link to a specific lesson.
 - Scheduling (cron, systemd timers) is owned by C06 per courses.yaml, so the brief's 'automate administrative tasks' lab in C02 (C02-LAB24) runs scripts manually; scheduling is practised in C06-L17/L18. Confirm this split.
-- C02-L22 teaches Linux performance tools (owned here) and only names the USE method, which C22 owns. C22 should include a USE-method lesson that C02-L22 can link to.
 - Apple Silicon: Rocky Linux 9 aarch64 runs in UTM; break scripts must be tested on both architectures before status 'validated'.

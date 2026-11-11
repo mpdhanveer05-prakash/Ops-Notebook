@@ -62,7 +62,7 @@ course:
           level: intermediate
           type: mixed
           minutes: 100
-          prerequisites: [C12, C02]
+          prerequisites: [C12-L13, C02-L12]
           objectives:
             - Distinguish monitoring (known failure modes) from observability (asking new questions of a running system)
             - Compare metrics, logs, traces, profiles and events by cost, cardinality, retention and the questions each answers
@@ -93,13 +93,13 @@ course:
             - {id: C25-D02, title: Brewbase components and where each signal is emitted, kind: architecture}
           job_market: [observability, troubleshooting]
           deprecations: []
-          owner_links: [C01, C04]
+          owner_links: [C01-L18, C04-L14]
         - id: C25-L02
           title: Telemetry data models and an instrumentation plan
           level: intermediate
           type: mixed
           minutes: 130
-          prerequisites: [C25-L01, C05]
+          prerequisites: [C25-L01, C05-L08]
           objectives:
             - Choose between counters, gauges, histograms and summaries for a given measurement and justify the choice
             - Design structured log events with stable field names, levels and correlation identifiers
@@ -131,7 +131,7 @@ course:
             - {id: C25-D03, title: How counters, gauges and histograms record the same traffic, kind: concept}
           job_market: [observability, python]
           deprecations: []
-          owner_links: [C05]
+          owner_links: [C05-L08]
     - id: C25-M2
       title: Metrics and alert mechanics with Prometheus
       summary: >-
@@ -288,7 +288,7 @@ course:
             - {id: C25-D06, title: Alert lifecycle from rule evaluation to receiver, kind: sequence}
           job_market: [prometheus, incident-response]
           deprecations: [DEP-43, DEP-56, DEP-57]
-          owner_links: [C22]
+          owner_links: [C22-L06]
     - id: C25-M3
       title: Dashboards with Grafana
       summary: >-
@@ -335,7 +335,7 @@ course:
           level: advanced
           type: hands-on
           minutes: 140
-          prerequisites: [C25-L07, C09]
+          prerequisites: [C25-L07, C09-L09]
           objectives:
             - Provision data sources and dashboards from files so a fresh Grafana starts fully configured
             - Compare JSON models, the Grafana Foundation SDK, Grafonnet and the Terraform provider for managing dashboards
@@ -362,7 +362,7 @@ course:
           diagrams: []
           job_market: [grafana]
           deprecations: [DEP-72]
-          owner_links: [C09]
+          owner_links: [C09-L09]
     - id: C25-M4
       title: Logs at scale - Loki, Alloy, OpenSearch and Elastic
       summary: >-
@@ -404,7 +404,7 @@ course:
             - {id: C25-D08, title: Log pipeline stages and where each concern belongs, kind: flow}
           job_market: [observability]
           deprecations: [DEP-21a, DEP-21b]
-          owner_links: [C02]
+          owner_links: [C02-L12]
         - id: C25-L10
           title: Loki and Grafana Alloy
           level: intermediate
@@ -494,7 +494,7 @@ course:
             mode: practice
             engine: SIM-DIST
             summary: "Follow trace context across services and read the resulting trace"
-          prerequisites: [C25-L02, C04]
+          prerequisites: [C25-L02, C04-L14]
           objectives:
             - Explain traces, spans, span kinds and status, and how a trace is assembled from many processes
             - Propagate W3C trace context by hand across an HTTP call and a message queue
@@ -637,7 +637,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 150
-          prerequisites: [C25-L06, C25-L07, C15]
+          prerequisites: [C25-L06, C25-L07, C15-L26]
           objectives:
             - Deploy kube-prometheus-stack on kind and explain each component it installs
             - Configure ServiceMonitor, PodMonitor and PrometheusRule resources for Brewbase
@@ -665,7 +665,7 @@ course:
             - {id: C25-D13, title: Prometheus Operator custom resources and what they generate, kind: architecture}
           job_market: [kubernetes, prometheus]
           deprecations: [DEP-30b, DEP-43]
-          owner_links: [C15]
+          owner_links: [C15-L26]
         - id: C25-L17
           title: Logs and traces in Kubernetes with Alloy and the OpenTelemetry Operator
           level: advanced
@@ -729,7 +729,7 @@ course:
           diagrams: []
           job_market: [kubernetes, troubleshooting]
           deprecations: []
-          owner_links: [C15]
+          owner_links: [C15-L27]
     - id: C25-M7
       title: Architecture, scale, cost and platforms
       summary: >-
@@ -812,7 +812,7 @@ course:
             - {id: C25-D15, title: How one label multiplies the series count, kind: concept}
           job_market: [prometheus, finops]
           deprecations: []
-          owner_links: [C27]
+          owner_links: [C27-L10]
         - id: C25-L21
           title: Continuous profiling and multi-signal investigation
           level: advanced
@@ -871,7 +871,7 @@ course:
             - {id: C25-D17, title: Open-source stack components mapped to commercial platform features, kind: concept}
           job_market: [datadog, newrelic, splunk]
           deprecations: [DEP-65]
-          owner_links: [C17, C18, C19]
+          owner_links: [C17-L25, C18-L21, C19-L17]
         - id: C25-L23
           title: Designing an observability architecture
           level: advanced
@@ -906,7 +906,7 @@ course:
             - {id: C25-D18, title: Reference observability architecture for Brewbase on Kubernetes, kind: architecture}
           job_market: [observability]
           deprecations: [DEP-21a, DEP-21b, DEP-22, DEP-44]
-          owner_links: [C23]
+          owner_links: [C23-L10]
   assessments:
     knowledge: >-
       Each lesson ends with a knowledge check of 8-12 questions, at least a third of them query-reading or scenario questions
@@ -970,7 +970,6 @@ course:
     - "Reference_Application.md: tracing must propagate W3C trace context through RabbitMQ message headers (worker continues the order trace) and expose exemplars on latency histograms; please confirm in the Brewbase spec."
     - "Reference_Application.md: C25-LAB21 needs heap profiles for orders-api (Node.js) via Pyroscope SDK or eBPF; confirm the Node.js service can be profiled."
     - "C15 must provide a Brewbase Helm chart and a kind cluster baseline (including a ServiceMonitor-ready Service per component) before module 6; lesson IDs to be linked once C15's syllabus is final."
-    - "C22 owns alerting philosophy and burn-rate alerts; C25-L06 teaches rule mechanics only. Please confirm C22 lesson IDs for owner_links (C22-L06 in this author's C22 draft)."
     - "resources.json lacks entries for Grafana Alloy, OpenTelemetry Collector, Grafana Tempo, Grafana Mimir, Thanos, Grafana Pyroscope, Fluent Bit and the OpenTelemetry Operator. Candidates for verify_urls.py before lessons are written."
     - "Local S3-compatible storage: MinIO community edition is archived (DEP-55). Labs use filesystem storage for Loki, Tempo and Mimir; a curriculum-wide choice of S3-compatible store (for C22 Velero labs too) is needed."
     - "Job-market tags used here (observability, prometheus, grafana, opentelemetry, tracing, elk, datadog, newrelic, splunk, finops) need to be mapped to a shared tag list if one is introduced."

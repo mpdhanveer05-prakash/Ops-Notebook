@@ -28,7 +28,7 @@ What a platform is, what it is not, how platform teams are organised and why pla
 
 ### C23-L01 What platform engineering is and when you need it
 
-*Advanced · concept · ~90 min* · *Prerequisites: C10, C15*
+*Advanced · concept · ~90 min* · *Prerequisites: C10-L05, C10-L08*
 
 **Objectives**
 
@@ -41,7 +41,7 @@ What a platform is, what it is not, how platform teams are organised and why pla
 
 **Diagrams:** C23-D01 Internal developer platform capability map for Brewbase
 
-**Refreshes (taught elsewhere):** C10
+**Refreshes (taught elsewhere):** C10-L05
 
 **What changed:** DEP-44 CNCF project lifecycle changes 2025-2026 (Changed)
 
@@ -83,7 +83,7 @@ Builds a working Backstage portal for Brewbase on a laptop: architecture, catalo
 
 ### C23-L04 Backstage architecture and a local portal
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C23-L01, C12*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C23-L01, C12-L13*
 
 **Objectives**
 
@@ -119,7 +119,7 @@ Write descriptors for all Brewbase components, APIs and resources, model three t
 
 ### C23-L06 TechDocs, Kubernetes visibility and portal plugins
 
-*Specialist · hands-on · ~150 min* · *Prerequisites: C23-L05, C15*
+*Specialist · hands-on · ~150 min* · *Prerequisites: C23-L05, C15-L20*
 
 **Objectives**
 
@@ -193,7 +193,7 @@ Implement the golden-path specification as a Backstage template that creates a r
 
 ### C23-L10 Golden path to production with GitOps and observability defaults
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C23-L09, C15*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C23-L09, C15-L29*
 
 **Objectives**
 
@@ -207,7 +207,7 @@ Implement the golden-path specification as a Backstage template that creates a r
 **Lab C23-LAB10: From template to running service in minutes** (local-k8s, Free)  
 Extend the template so the new service is deployed to the dev namespace on kind by Argo CD with metrics, a Grafana dashboard and baseline alerts, and passes Kyverno policies. Success is a timed run from template to healthy pods, recorded with the time per step.
 
-**Refreshes (taught elsewhere):** C15, C21, C25
+**Refreshes (taught elsewhere):** C15-L29, C21-L20, C25-L06
 
 **What changed:** DEP-04 ingress-nginx (kubernetes/ingress-nginx community controller) (Retired); DEP-30b Helm 4 / Helm 3 end of life (Changed)
 
@@ -233,7 +233,7 @@ Gives developers infrastructure on request without tickets: comparing self-servi
 
 ### C23-L12 Self-service infrastructure models
 
-*Specialist · concept · ~90 min* · *Prerequisites: C23-L08, C13*
+*Specialist · concept · ~90 min* · *Prerequisites: C23-L08, C13-L09*
 
 **Objectives**
 
@@ -245,13 +245,13 @@ Gives developers infrastructure on request without tickets: comparing self-servi
 
 **Diagrams:** C23-D05 Self-service infrastructure models compared
 
-**Refreshes (taught elsewhere):** C13, C15
+**Refreshes (taught elsewhere):** C13-L09, C15-L32
 
 **What changed:** DEP-09 HashiCorp products (Terraform, Vault, Consul, Nomad, Packer, Vagrant) licensing; OpenTofu; IBM acquisition (Licence change); DEP-10 Terraform Cloud -> HCP Terraform (Renamed)
 
 ### C23-L13 Crossplane providers, managed resources and compositions
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C23-L12, C15*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C23-L12, C15-L32*
 
 **Objectives**
 
@@ -267,7 +267,7 @@ Install Crossplane and an in-cluster PostgreSQL operator on kind, then build a B
 
 **Diagrams:** C23-D06 Crossplane composition for a Brewbase database
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L32
 
 **What changed:** DEP-44 CNCF project lifecycle changes 2025-2026 (Changed)
 
@@ -287,7 +287,7 @@ Install Crossplane and an in-cluster PostgreSQL operator on kind, then build a B
 **Lab C23-LAB14: One database API, two backends** (local-k8s, Free locally. Optional managed-database extension (cloud-paid): about USD 1-3 if deleted within two hours; set a budget alert and follow the cleanup and verification steps.)  
 Add a v1 schema with sizes to the database API, keep v1alpha1 consumers working, and expose the API as a portal template that opens a pull request. Optional: add a composition backed by a managed cloud database selected for a staging environment. Success is two teams requesting databases through the portal.
 
-**Refreshes (taught elsewhere):** C27
+**Refreshes (taught elsewhere):** C27-L07
 
 ### C23-L15 Troubleshooting: the database that never becomes ready
 
@@ -311,7 +311,7 @@ Shares clusters between Brewbase teams safely: tenancy models and their isolatio
 
 ### C23-L16 Tenancy models and isolation boundaries
 
-*Specialist · mixed · ~150 min* · *Prerequisites: C15, C23-L01*
+*Specialist · mixed · ~150 min* · *Prerequisites: C15-L20, C23-L01*
 
 **Objectives**
 
@@ -327,7 +327,7 @@ Onboard the orders and inventory teams into kind with namespaces, quotas, limit 
 
 **Diagrams:** C23-D07 Tenancy models from namespace to cluster
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L20, C15-L21, C15-L22
 
 **What changed:** DEP-03 Kubernetes PodSecurityPolicy (PSP) (Retired)
 
@@ -347,7 +347,7 @@ Onboard the orders and inventory teams into kind with namespaces, quotas, limit 
 **Lab C23-LAB17: Onboard a team with one pull request** (local-k8s, Free)  
 Create a tenant definition that generates namespaces, quotas, policies, an Argo CD AppProject and cost labels; give a third team a vCluster for its operator; then offboard one tenant. Success is a scripted audit showing correct resources after onboarding and none after offboarding.
 
-**Refreshes (taught elsewhere):** C21, C27
+**Refreshes (taught elsewhere):** C21-L20, C27-L04, C27-L05
 
 ### C23-L18 Troubleshooting: the noisy neighbour
 
@@ -371,7 +371,7 @@ Moves from one Argo CD application to many teams, environments and clusters: App
 
 ### C23-L19 ApplicationSets and multi-cluster GitOps
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C15, C23-L17*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C15-L29, C23-L17*
 
 **Objectives**
 
@@ -387,7 +387,7 @@ Create two kind clusters managed by one Argo CD, generate Brewbase applications 
 
 **Diagrams:** C23-D08 ApplicationSet fan-out across tenants and clusters
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L29
 
 **What changed:** DEP-08 Weaveworks (Flux, Weave GitOps, Weave Net) (Shut down)
 
@@ -407,7 +407,7 @@ Create two kind clusters managed by one Argo CD, generate Brewbase applications 
 **Lab C23-LAB20: Promote orders-api from dev to prod** (local-k8s, Free)  
 Restructure the config repository to directory-per-environment, add an automated promotion pull request with policy and smoke checks, and promote a new orders-api version. Success is a prod change that only happens through a merged, checked pull request.
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L23
 
 ### C23-L21 Troubleshooting: GitOps at scale gone wrong
 
@@ -431,7 +431,7 @@ Shows whether the platform works and keeps it working: productivity and adoption
 
 ### C23-L22 Developer productivity and platform metrics
 
-*Specialist · hands-on · ~150 min* · *Prerequisites: C23-L03, C23-L10*
+*Specialist · hands-on · ~150 min* · *Prerequisites: C23-L03, C23-L10, C10-L09, C10-L10*
 
 **Objectives**
 
@@ -445,7 +445,7 @@ Shows whether the platform works and keeps it working: productivity and adoption
 **Lab C23-LAB22: Did the Brewbase platform help?** (local-containers, Free)  
 Load provided Git, CI and deployment event data for six months before and after the golden path, compute DORA and adoption metrics with SQL or Python, combine them with provided survey results and build a Grafana dashboard. Success is a one-page impact report with every number traceable to a query.
 
-**Refreshes (taught elsewhere):** C10
+**Refreshes (taught elsewhere):** C10-L09, C10-L10
 
 ### C23-L23 Platform governance, scorecards and guardrails
 
@@ -463,7 +463,7 @@ Load provided Git, CI and deployment event data for six months before and after 
 **Lab C23-LAB23: A maturity scorecard for every Brewbase service** (local-k8s, Free)  
 Implement scorecard checks (owner set, TechDocs present, alerts defined, policy reports clean, base image current) as a scheduled job that writes results back to the catalog, and run a mini deprecation campaign that moves all services to a new chart version by automated pull requests. Success is a scorecard view and merged migration pull requests.
 
-**Refreshes (taught elsewhere):** C21, C22, C27
+**Refreshes (taught elsewhere):** C21-L20, C22-L12, C27-L05
 
 ### C23-L24 Operating and upgrading the platform
 
@@ -480,7 +480,7 @@ Implement scorecard checks (owner set, TechDocs present, alerts defined, policy 
 **Lab C23-LAB24: Upgrade day** (local-k8s, Free · 🔧 starts from a broken environment)  
 Starts broken: after an upgrade script runs, the scaffolder fails, the Argo CD repo server is repeatedly killed for memory and a provider upgrade changed a field name. Restore service, roll forward or back per component, write the tenant communication and an incident note.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L08
 
 **What changed:** DEP-30b Helm 4 / Helm 3 end of life (Changed)
 
@@ -564,9 +564,7 @@ For a provided organisation case (team sizes, pain points, constraints), recomme
 ## Open questions
 
 - C15: confirm lesson IDs for Argo CD basics, Helm, RBAC, ResourceQuota, NetworkPolicy, Pod Security Admission and CRDs/operators; C23 refreshes them (C23-L10, C23-L13, C23-L16, C23-L19). Does C15 introduce ApplicationSets at all? C23 assumes it does not.
-- C10: confirm the DORA metrics lesson ID for C23-L22's refresher. C23 owns SPACE, DevEx and platform metrics only.
 - C21: C23-L10, C23-L17 and C23-L23 rely on Kyverno policies (validate, generate) and signed-image enforcement taught in C21. C21 is only recommended for C23; platform learners without C21 need a short policy primer. Suggest making C21-L20 an explicit prerequisite of C23-M3 or adding a two-page primer to C23.
-- C27: C23-L14 and C23-L17 surface cost labels and request cost estimates; confirm C27 lesson IDs for allocation labels and showback.
 - Shared lab decision: local Git server (Forgejo vs Gitea) and Actions runner. C23 assumes Forgejo for template publishing.
 - Hardware: the full module 7 stack (Backstage, Argo CD, Crossplane, PostgreSQL operator, Prometheus, Grafana, two kind clusters) needs about 12-14 GB RAM. Should the curriculum offer a reduced 8 GB profile (one cluster, no vCluster) for this course?
 - Resource catalogue gaps: Argo CD ApplicationSet docs (covered by argocd_docs), vCluster docs, Capsule docs, SPACE framework paper, DevEx framework paper, Kargo docs, Score specification, Spotify golden paths article (exists in research as M24-003 but has no resource key). Please add verified entries.

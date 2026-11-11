@@ -98,7 +98,7 @@ course:
           level: beginner
           type: hands-on
           minutes: 120
-          prerequisites: [C11-L01, C09]
+          prerequisites: [C11-L01, C09-L09]
           objectives:
             - Write workflows with events, jobs, steps, runners and expressions, and explain how GitHub schedules them
             - Use marketplace actions at a pinned version and explain the action runtime and versioning model
@@ -127,7 +127,7 @@ course:
             - {id: C11-D02, title: How a GitHub Actions run is scheduled and executed, kind: sequence}
           job_market: [github-actions, ci-cd]
           deprecations: [DEP-38, DEP-51]
-          owner_links: []
+          owner_links: [C06-L14]
         - id: C11-L03
           title: Node.js CI for orders-api
           level: beginner
@@ -162,7 +162,7 @@ course:
           diagrams: []
           job_market: [github-actions, ci-cd]
           deprecations: [DEP-51, DEP-38]
-          owner_links: [C09]
+          owner_links: [C09-L09, C09-L13]
     - id: C11-M2
       title: Build, test and artifact management
       summary: >-
@@ -431,7 +431,7 @@ course:
             - {id: C11-D05, title: Same pipeline, five tools (concept mapping), kind: concept}
           job_market: [ci-cd, troubleshooting, gitlab, github-actions]
           deprecations: [DEP-75]
-          owner_links: [C06]
+          owner_links: [C06-L14]
     - id: C11-M4
       title: Jenkins in depth
       summary: >-
@@ -581,7 +581,7 @@ course:
           diagrams: []
           job_market: [jenkins, troubleshooting]
           deprecations: [DEP-39]
-          owner_links: [C25, C15]
+          owner_links: [C25-L03, C15-L04]
     - id: C11-M5
       title: Azure Pipelines
       summary: >-
@@ -622,7 +622,7 @@ course:
           diagrams: []
           job_market: [azure-devops, ci-cd]
           deprecations: []
-          owner_links: [C18]
+          owner_links: [C18-L23]
         - id: C11-L16
           title: .NET CI for inventory-api
           level: intermediate
@@ -695,7 +695,7 @@ course:
             - {id: C11-D08, title: Multi-stage Azure pipeline with environments and checks, kind: flow}
           job_market: [azure-devops, ci-cd]
           deprecations: [DEP-18]
-          owner_links: [C18, C02]
+          owner_links: [C18-L02, C02-L11]
     - id: C11-M6
       title: Environments, secrets and release management
       summary: >-
@@ -777,7 +777,7 @@ course:
             - {id: C11-D10, title: OIDC token exchange from pipeline to secrets store or cloud, kind: sequence}
           job_market: [ci-cd, iam, troubleshooting]
           deprecations: [DEP-36, DEP-18]
-          owner_links: [C21-L04, C21-L22, C21-L24, C17, C18, C19]
+          owner_links: [C21-L04, C21-L22, C21-L24, C17-L03, C18-L02, C19-L02]
         - id: C11-L20
           title: Release management
           level: intermediate
@@ -812,7 +812,7 @@ course:
           diagrams: []
           job_market: [ci-cd, github-actions]
           deprecations: []
-          owner_links: [C09, C25]
+          owner_links: [C09-L10, C25-L07]
     - id: C11-M7
       title: Deployment strategies on containers and VMs
       summary: >-
@@ -830,7 +830,7 @@ course:
             mode: practice
             engine: SIM-PIPE
             summary: "Compare rolling, blue-green and canary releases on the same failing build"
-          prerequisites: [C11-L20, C04]
+          prerequisites: [C11-L20, C04-L19]
           objectives:
             - Compare recreate, rolling, blue-green, canary, shadow and feature-flag releases by risk, cost, speed and rollback
             - Implement a rolling update behind a load balancer that gates on readiness checks
@@ -860,7 +860,7 @@ course:
             - {id: C11-D11, title: Deployment strategies compared (traffic over time), kind: concept}
           job_market: [ci-cd]
           deprecations: []
-          owner_links: [C04, C15-L31, C15-L05]
+          owner_links: [C04-L18, C04-L19, C15-L31, C15-L05]
         - id: C11-L22
           title: Blue-green deployment
           level: advanced
@@ -1255,8 +1255,6 @@ course:
     - "Free-tier limits must be re-verified when labs are written and recorded in each lab: GitHub environment protection rules on private repositories, GitHub Free minutes quota, GitLab.com compute minutes and the runner authentication-token workflow, Bitbucket Cloud's 50 build minutes and self-hosted runner billing, Azure Pipelines' hosted parallel-job grant request, Nexus Repository Community Edition usage limits, and JFrog's current free/cloud offering for the Artifactory comparison."
     - "Brewbase deliverable request (C11 is the heaviest user): a monorepo with orders-api, inventory-api, web and worker, each with lint/test/build scripts, Dockerfiles, a /version endpoint, Prometheus metrics, and the failure switches; plus mirrors suitable for GitLab and Bitbucket, a deliberately vulnerable workflow repository (C11-LAB25), a slow monorepo workflow (C11-LAB27) and fault-injection scripts for C11-LAB07, C11-LAB14, C11-LAB24 and C11-LAB29."
     - "Self-hosted runners on public repositories are risky. C11-LAB18 onwards uses an ephemeral runner in a VM restricted to deployment jobs with fork-PR approval required. Coordinator to confirm this design is acceptable for a public course, or require learners to use private repositories (which changes the GitHub environment limits above)."
-    - "Overlap with C21: C11-L25 and C11-L26 teach pipeline hardening and run single scanners and SBOM generation as gates; C21 owns scanner depth, signing (C21-L15), provenance and SLSA (C21-L16). C21-L29 should list C11-L26 as a prerequisite so P12 builds on it."
-    - "Overlap with C15: C11-L21 to C11-L23 cover deployment strategies on containers and VMs; C15-L31 (Argo Rollouts) should list C11-L23 as a prerequisite rather than re-teaching canary analysis."
     - "C25-L03 and C25-L04 are used as refreshers for the Prometheus queries in C11-LAB23 and C11-LAB28, but C11 comes before C25 in most paths. The lab ships a pre-configured Prometheus and the analysis queries; confirm this is acceptable."
     - "courses.yaml lists P12 under C11's projects although C21 owns it; kept in projects as 'prepares for'. P13 was re-scoped to intermediate multi-environment promotion and is anchored on C11-L17 to C11-L20."
     - "Cloud-native CI services (AWS CodePipeline/CodeBuild, Google Cloud Build) are only mentioned in C11-L01; confirm C17 and C19 cover them hands-on."

@@ -204,7 +204,7 @@ course:
             - {id: C17-D03, title: Brewbase AWS organisation and OU layout, kind: architecture}
           job_market: [aws, governance]
           deprecations: [DEP-17]
-          owner_links: [C21]
+          owner_links: [C21-L24]
         - id: C17-L05
           title: "Troubleshooting: five IAM denials"
           level: intermediate
@@ -280,7 +280,7 @@ course:
             - {id: C17-D04, title: Brewbase VPC across three AZs, kind: topology}
           job_market: [aws, networking]
           deprecations: []
-          owner_links: [C16-L08, C13]
+          owner_links: [C16-L08, C13-L11]
         - id: C17-L07
           title: Security groups, network ACLs, endpoints and egress
           level: intermediate
@@ -355,7 +355,7 @@ course:
           diagrams: []
           job_market: [aws, dns]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L12]
         - id: C17-L09
           title: Connecting VPCs and on-premises networks
           level: intermediate
@@ -388,7 +388,7 @@ course:
             - {id: C17-D06, title: Peering versus Transit Gateway, kind: topology}
           job_market: [aws, networking]
           deprecations: [DEP-61]
-          owner_links: [C16-L10, C20]
+          owner_links: [C16-L10, C20-L06]
         - id: C17-L10
           title: "Troubleshooting: the private subnet that cannot talk"
           level: intermediate
@@ -462,7 +462,7 @@ course:
           diagrams: []
           job_market: [aws, linux]
           deprecations: [DEP-58]
-          owner_links: [C16-L05, C27]
+          owner_links: [C16-L05, C27-L12, C27-L13]
         - id: C17-L12
           title: EBS volumes, snapshots and golden AMIs
           level: intermediate
@@ -495,7 +495,7 @@ course:
           diagrams: []
           job_market: [aws, storage]
           deprecations: []
-          owner_links: [C13]
+          owner_links: [C13-L13]
         - id: C17-L13
           title: S3 for Brewbase assets, logs and backups
           level: intermediate
@@ -563,7 +563,7 @@ course:
           diagrams: []
           job_market: [aws, backup, disaster-recovery]
           deprecations: []
-          owner_links: [C24, C16-L22]
+          owner_links: [C24-L13, C16-L22]
         - id: C17-L15
           title: "Troubleshooting: the instance that will not start or connect"
           level: intermediate
@@ -636,7 +636,7 @@ course:
             - {id: C17-D08, title: ALB request flow and health checks, kind: sequence}
           job_market: [aws, load-balancing]
           deprecations: []
-          owner_links: [C04, C16-L21]
+          owner_links: [C04-L18, C16-L21]
         - id: C17-L17
           title: Auto Scaling groups and safe instance replacement
           level: intermediate
@@ -748,7 +748,7 @@ course:
             - {id: C17-D11, title: Warm-standby DR across two regions, kind: architecture}
           job_market: [aws, architecture, disaster-recovery]
           deprecations: [DEP-25]
-          owner_links: [C16-L22, C26]
+          owner_links: [C16-L22, C26-L16]
         - id: C17-L20
           title: "Troubleshooting: 502s and unhealthy targets"
           level: intermediate
@@ -795,7 +795,7 @@ course:
           level: intermediate
           type: hands-on
           minutes: 165
-          prerequisites: [C17-L16, C12]
+          prerequisites: [C17-L16, C12-L16]
           objectives:
             - Push a Brewbase image to ECR with scanning and a lifecycle policy
             - Define an ECS task definition with task role, execution role, secrets, logging and health checks
@@ -827,7 +827,7 @@ course:
             - {id: C17-D12, title: ECS on Fargate request and image-pull paths, kind: architecture}
           job_market: [aws, containers, docker]
           deprecations: [DEP-61, DEP-62]
-          owner_links: [C12, C11]
+          owner_links: [C12-L16, C11-L22]
         - id: C17-L22
           title: Lambda and event-driven Brewbase notifications
           level: intermediate
@@ -863,7 +863,7 @@ course:
             - {id: C17-D13, title: SQS to Lambda to DynamoDB with DLQ, kind: flow}
           job_market: [aws, serverless, python]
           deprecations: []
-          owner_links: [C05, C26]
+          owner_links: [C05-L14, C26-L11]
         - id: C17-L23
           title: Provisioning EKS for Brewbase
           level: advanced
@@ -979,7 +979,7 @@ course:
           diagrams: []
           job_market: [aws, observability]
           deprecations: []
-          owner_links: [C25, C16-L19]
+          owner_links: [C25-L14, C16-L19]
         - id: C17-L26
           title: CloudTrail, AWS Config and auditing changes
           level: intermediate
@@ -1012,7 +1012,7 @@ course:
           diagrams: []
           job_market: [aws, security, audit]
           deprecations: [DEP-62]
-          owner_links: [C21]
+          owner_links: [C21-L27]
         - id: C17-L27
           title: Systems Manager for fleet operations
           level: intermediate
@@ -1047,7 +1047,7 @@ course:
           diagrams: []
           job_market: [aws, operations, linux]
           deprecations: [DEP-59, DEP-62]
-          owner_links: [C14]
+          owner_links: [C14-L16]
         - id: C17-L28
           title: Encryption, secrets and threat detection
           level: intermediate
@@ -1085,7 +1085,7 @@ course:
           diagrams: []
           job_market: [aws, security]
           deprecations: []
-          owner_links: [C21, C16-L17]
+          owner_links: [C21-L22, C16-L17]
         - id: C17-L29
           title: "Troubleshooting: the alarm that never fired and the change nobody admits"
           level: advanced
@@ -1118,7 +1118,7 @@ course:
           diagrams: []
           job_market: [aws, observability, troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L11]
     - id: C17-M7
       title: Cost control and the Brewbase capstone
       summary: >-
@@ -1161,7 +1161,7 @@ course:
           diagrams: []
           job_market: [aws, cost, finops]
           deprecations: [DEP-17]
-          owner_links: [C27, C16-L24]
+          owner_links: [C27-L03, C27-L12, C16-L24]
         - id: C17-L31
           title: "Capstone: Brewbase from one instance to highly available, monitored and cost-controlled"
           level: advanced
@@ -1199,7 +1199,7 @@ course:
             - {id: C17-D15, title: Brewbase capstone deployment on AWS, kind: architecture}
           job_market: [aws, architecture, terraform]
           deprecations: []
-          owner_links: [C13, C26]
+          owner_links: [C13-L11, C26-L16]
         - id: C17-L32
           title: "Capstone game day: three faults in production"
           level: advanced
@@ -1230,7 +1230,7 @@ course:
           diagrams: []
           job_market: [aws, troubleshooting, incident-response]
           deprecations: []
-          owner_links: [C22]
+          owner_links: [C22-L19]
   assessments:
     knowledge: >-
       Each lesson has 10-15 questions (scenario, policy-reading, CIDR and cost calculations, "which service" design choices)

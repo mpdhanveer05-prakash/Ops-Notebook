@@ -26,7 +26,7 @@ The problem before the solution: how traditional, siloed IT delivers software, w
 
 ### C10-L01 The delivery problem DevOps answers
 
-*Beginner · concept · ~90 min* · *Prerequisites: C01*
+*Beginner · concept · ~90 min* · *Prerequisites: C01-L16*
 
 **Objectives**
 
@@ -57,7 +57,7 @@ From a written narrative and a timestamp log of how a fictional Brewbase team sh
 
 **Diagrams:** C10-D02 Value stream map with process time and wait time
 
-**Refreshes (taught elsewhere):** C01
+**Refreshes (taught elsewhere):** C01-L16
 
 
 ## C10-M2 Culture, principles and teams
@@ -82,7 +82,7 @@ Read a case file for a fictional retail company (interview notes, a release cale
 
 **Diagrams:** C10-D03 CALMS dimensions and the Westrum spectrum
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L11
 
 ### C10-L04 Flow, feedback and continual learning
 
@@ -104,7 +104,7 @@ Run a provided flow simulator (spreadsheet or small script, no programming neede
 
 **Diagrams:** C10-D04 Nested feedback loops in software delivery
 
-**Refreshes (taught elsewhere):** C22, C25
+**Refreshes (taught elsewhere):** C22-L11, C22-L19, C25-L01
 
 ### C10-L05 Team structures and collaboration
 
@@ -124,7 +124,7 @@ Start from the symptom: Brewbase's Friday release caused a 3-hour checkout outag
 
 **Diagrams:** C10-D05 Team types and interaction modes
 
-**Refreshes (taught elsewhere):** C23, C22
+**Refreshes (taught elsewhere):** C23-L02, C22-L07
 
 
 ## C10-M3 Continuous everything - CI, CD and automation
@@ -133,7 +133,7 @@ The technical practices that make the culture real: continuous integration, deli
 
 ### C10-L06 Continuous integration, delivery and deployment
 
-*Beginner · mixed · ~120 min* · *Prerequisites: C10-L05, C09*
+*Beginner · mixed · ~120 min* · *Prerequisites: C10-L05, C09-L04*
 
 **Objectives**
 
@@ -149,7 +149,7 @@ Fork a provided template repository (a tiny Brewbase menu service with a GitHub 
 
 **Diagrams:** C10-D06 CI vs continuous delivery vs continuous deployment
 
-**Refreshes (taught elsewhere):** C09, C11
+**Refreshes (taught elsewhere):** C09-L12, C11-L01
 
 **What changed:** DEP-38 GitHub Actions JavaScript runtimes and workflow commands (Deprecated); DEP-51 GitHub Actions artifact/cache actions and Ubuntu 20.04 runner (Retired)
 
@@ -168,7 +168,7 @@ Fork a provided template repository (a tiny Brewbase menu service with a GitHub 
 
 **Diagrams:** C10-D07 From runbook to code (manual
 
-**Refreshes (taught elsewhere):** C13, C14, C15, C21
+**Refreshes (taught elsewhere):** C13-L01, C14-L01, C15-L29, C21-L18
 
 ### C10-L08 The DevOps family - security, reliability and operations
 
@@ -183,7 +183,7 @@ Fork a provided template repository (a tiny Brewbase menu service with a GitHub 
 
 **Topics:** DevSecOps: shift-left security, security as code (C21); SRE: SLOs, error budgets and toil (C22); 'class SRE implements interface DevOps'; platform engineering and golden paths (C23); observability as a delivery capability (C25); change approval: CAB vs peer review vs automated policy; what research says; incident lifecycle: detect, respond, recover, learn; operability requirements in the definition of done; compliance in continuous delivery: audit trails from pipelines
 
-**Refreshes (taught elsewhere):** C21, C22, C23, C25
+**Refreshes (taught elsewhere):** C21-L01, C22-L01, C23-L01, C25-L01
 
 
 ## C10-M4 Measuring DevOps
@@ -210,7 +210,7 @@ From provided CSV/JSON exports (commits, pull requests, deployments for three se
 
 **Diagrams:** C10-D08 Where each DORA metric's data comes from
 
-**Refreshes (taught elsewhere):** C05
+**Refreshes (taught elsewhere):** C05-L10
 
 ### C10-L10 Flow metrics, maturity and measurement pitfalls
 
@@ -230,7 +230,7 @@ Start from the symptom: a team's metrics dashboard shows dozens of deployments a
 
 **In the browser** (drill, DRILL-DORA: practice in the browser; the full lab runs locally): Spot the measurement mistakes in a flawed metrics dashboard
 
-**Refreshes (taught elsewhere):** C23
+**Refreshes (taught elsewhere):** C23-L22
 
 
 ## C10-M5 DevOps in practice
@@ -271,7 +271,7 @@ Using a provided template repository (the Brewbase web front end with a GitHub A
 
 **Diagrams:** C10-D09 One change end to end (backlog to production to learning)
 
-**Refreshes (taught elsewhere):** C09, C11
+**Refreshes (taught elsewhere):** C09-L09, C11-L01
 
 **What changed:** DEP-38 GitHub Actions JavaScript runtimes and workflow commands (Deprecated); DEP-51 GitHub Actions artifact/cache actions and Ubuntu 20.04 runner (Retired)
 
@@ -330,4 +330,3 @@ Walk an assessor through your end-to-end change, explaining each step's purpose,
 - Datasets to be produced with the labs: a 90-day Brewbase delivery dataset (commits, PRs, deployments, incidents) with an answer key, a flawed-dashboard variant for C10-LAB10, and three case-file dossiers (C10-LAB03, C10-LAB05, C10-LAB11). All fictional; public case studies are only cited, not retold.
 - Lab tier: GitHub-hosted labs are declared cloud-free because no tier exists for free SaaS developer platforms. Suggest adding a 'saas-free' tier so these are not confused with cloud-provider accounts.
 - Template repositories needed (owned by C10 but shared with C11): a tiny Brewbase service with a GitHub Actions workflow and a seeded broken history (C10-LAB06), and the Brewbase web front end with a Pages deployment (C10-LAB12).
-- SPACE and developer-productivity measurement are owned by C23; C10-L10 only names them. C23 should reference C10-L09 and C10-L10 as prerequisites.

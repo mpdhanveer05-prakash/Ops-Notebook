@@ -29,7 +29,7 @@ Track - established specialist. Running many clusters as a fleet, replacing ipta
 
 ### C28-L01 Operating Kubernetes as a fleet
 
-*Specialist · hands-on · ~150 min* · *Prerequisites: C15*
+*Specialist · hands-on · ~150 min* · *Prerequisites: C15-L37*
 
 **Objectives**
 
@@ -45,13 +45,13 @@ Create three kind clusters (dev, staging-in, staging-sg), register them in Argo 
 
 **Diagrams:** C28-D01 GitOps fan-out to a cluster fleet
 
-**Refreshes (taught elsewhere):** C15, C23
+**Refreshes (taught elsewhere):** C15-L34, C23-L19
 
 **What changed:** DEP-44 CNCF project lifecycle changes 2025-2026 (Changed); DEP-30b Helm 4 / Helm 3 end of life (Changed)
 
 ### C28-L02 eBPF and Cilium for cluster networking and security
 
-*Specialist · hands-on · ~170 min* · *Prerequisites: C28-L01, C04*
+*Specialist · hands-on · ~170 min* · *Prerequisites: C28-L01, C04-L10*
 
 **Objectives**
 
@@ -67,7 +67,7 @@ On a kind cluster without a default CNI, install Cilium and Hubble, deploy Brewb
 
 **Diagrams:** C28-D02 Packet path with iptables kube-proxy versus eBPF
 
-**Refreshes (taught elsewhere):** C15, C26-L15
+**Refreshes (taught elsewhere):** C15-L10, C15-L22, C26-L15
 
 **What changed:** DEP-49 kube-proxy IPVS mode (Deprecated); DEP-06 Kubernetes cgroup v1 support (Deprecated)
 
@@ -86,7 +86,7 @@ On a kind cluster without a default CNI, install Cilium and Hubble, deploy Brewb
 **Lab C28-LAB03: Observe a service nobody instrumented** (local-k8s, Free)  
 Turn off Brewbase's OpenTelemetry SDKs, deploy eBPF-based instrumentation and Inspektor Gadget, and recover RED metrics and traces into the C25 stack; use bpftrace on a kind node to find slow disk writes in PostgreSQL. Success is a dashboard built only from eBPF-sourced data.
 
-**Refreshes (taught elsewhere):** C25-L21, C02
+**Refreshes (taught elsewhere):** C25-L21, C02-L22
 
 
 ## C28-M2 Modern platform architecture and cloud-native security advances (established specialist track)
@@ -95,7 +95,7 @@ Track - established specialist, with emerging items flagged. Platform building b
 
 ### C28-L04 Modern platform architecture
 
-*Specialist · hands-on · ~150 min* · *Prerequisites: C28-L01, C23*
+*Specialist · hands-on · ~150 min* · *Prerequisites: C28-L01, C23-L25*
 
 **Objectives**
 
@@ -110,13 +110,13 @@ Install Knative Serving and run Brewbase's menu service with scale-to-zero, meas
 
 **Diagrams:** C28-D03 Tenancy patterns from shared cluster to virtual cluster
 
-**Refreshes (taught elsewhere):** C23
+**Refreshes (taught elsewhere):** C23-L25
 
 **What changed:** DEP-44 CNCF project lifecycle changes 2025-2026 (Changed)
 
 ### C28-L05 Cloud-native security advances
 
-*Specialist · hands-on · ~160 min* · *Prerequisites: C28-L02, C21*
+*Specialist · hands-on · ~160 min* · *Prerequisites: C28-L02, C15-L21*
 
 **Objectives**
 
@@ -133,7 +133,7 @@ Deploy SPIRE on kind and register orders-api and worker. The worker fails attest
 
 **Diagrams:** C28-D04 SPIRE attestation and SVID issuance
 
-**Refreshes (taught elsewhere):** C21
+**Refreshes (taught elsewhere):** C21-L15, C21-L16, C21-L20
 
 
 ## C28-M3 MLOps foundations (emerging track)
@@ -142,7 +142,7 @@ Track - emerging. What machine-learning systems need from infrastructure, experi
 
 ### C28-L06 The ML lifecycle for infrastructure engineers
 
-*Advanced · mixed · ~110 min* · *Prerequisites: C05*
+*Advanced · mixed · ~110 min* · *Prerequisites: C05-L17*
 
 **Objectives**
 
@@ -158,7 +158,7 @@ Train a small scikit-learn model that forecasts hourly drink demand per store fr
 
 **Diagrams:** C28-D05 ML lifecycle and the infrastructure behind each stage
 
-**Refreshes (taught elsewhere):** C10
+**Refreshes (taught elsewhere):** C10-L06
 
 ### C28-L07 Experiment tracking and model registry with MLflow
 
@@ -180,7 +180,7 @@ Run MLflow with PostgreSQL and a local artefact volume on Compose, log ten train
 
 ### C28-L08 ML pipelines and training on Kubernetes
 
-*Specialist · hands-on · ~170 min* · *Prerequisites: C28-L07, C15*
+*Specialist · hands-on · ~170 min* · *Prerequisites: C28-L07, C15-L08*
 
 **Objectives**
 
@@ -196,7 +196,7 @@ A provided Argo Workflows pipeline (prepare, train, evaluate, register) is queue
 
 **Diagrams:** C28-D06 Training pipeline with Kueue admission
 
-**Refreshes (taught elsewhere):** C15
+**Refreshes (taught elsewhere):** C15-L08
 
 **What changed:** DEP-44 CNCF project lifecycle changes 2025-2026 (Changed)
 
@@ -264,7 +264,7 @@ Load a provided DCGM-exporter dataset from a simulated 16-GPU training and infer
 
 **Diagrams:** C28-D08 GPU software stack from hardware to pod
 
-**Refreshes (taught elsewhere):** C25
+**Refreshes (taught elsewhere):** C25-L05
 
 ### C28-L12 GPUs on Kubernetes - device plugins, the GPU Operator and DRA
 
@@ -284,7 +284,7 @@ On kind, install the Kubernetes DRA example driver to simulate GPUs. A provided 
 
 **Diagrams:** C28-D09 Device plugin versus DRA allocation flow
 
-**Refreshes (taught elsewhere):** C15, C27
+**Refreshes (taught elsewhere):** C15-L23, C27-L14
 
 **What changed:** DEP-37 Kubecost / OpenCost (Changed)
 
@@ -311,7 +311,7 @@ Run a sub-1B-parameter open-weight model on CPU (llama.cpp server or vLLM CPU ba
 
 **Diagrams:** C28-D10 Prefill and decode with the KV cache
 
-**Refreshes (taught elsewhere):** C25
+**Refreshes (taught elsewhere):** C25-L03
 
 ### C28-L14 LLM serving on Kubernetes at scale
 
@@ -331,7 +331,7 @@ Optional. Create a budget alert, a managed cluster with one GPU node, install th
 
 **Diagrams:** C28-D11 LLM serving platform with inference-aware gateway
 
-**Refreshes (taught elsewhere):** C17, C18, C19, C27
+**Refreshes (taught elsewhere):** C17-L23, C18-L19, C19-L15, C27-L17
 
 ### C28-L15 Operating LLM applications - evaluation, retrieval and guardrails
 
@@ -351,7 +351,7 @@ A Brewbase menu assistant (local CPU model plus pgvector) started giving wrong a
 
 **Diagrams:** C28-D12 RAG pipeline with evaluation gate
 
-**Refreshes (taught elsewhere):** C25-L13, C11
+**Refreshes (taught elsewhere):** C25-L13, C11-L05
 
 
 ## C28-M7 Model monitoring and data platform infrastructure (emerging track)
@@ -374,7 +374,7 @@ Track - emerging. Watching models after deployment (drift, quality, skew) and th
 **Lab C28-LAB16: The drift alert that was a unit change** (local-k8s, Free · 🔧 starts from a broken environment)  
 The demand-forecast model's drift alert fires. Using Evidently reports and pipeline logs, discover that an upstream job started sending temperature in Fahrenheit; fix the pipeline, add a schema/unit validation step and tune the alert so it separates data bugs from real drift.
 
-**Refreshes (taught elsewhere):** C25, C22
+**Refreshes (taught elsewhere):** C25-L06, C22-L07
 
 ### C28-L17 Data platform infrastructure
 
@@ -421,7 +421,7 @@ A provided triage assistant (local CPU model) summarises Alertmanager alerts and
 
 **Diagrams:** C28-D14 Guarded operations agent with approval and audit
 
-**Refreshes (taught elsewhere):** C22-L21, C21
+**Refreshes (taught elsewhere):** C22-L21, C21-L24
 
 ### C28-L19 Evaluating and adopting emerging technology
 
@@ -437,7 +437,7 @@ A provided triage assistant (local CPU model) summarises Alertmanager alerts and
 
 **Diagrams:** C28-D15 Emerging technology adoption decision flow
 
-**Refreshes (taught elsewhere):** C23
+**Refreshes (taught elsewhere):** C23-L03
 
 **What changed:** DEP-44 CNCF project lifecycle changes 2025-2026 (Changed); DEP-24 Linkerd stable releases (Changed); DEP-25 Redis licensing / Valkey fork (Licence change); DEP-55 MinIO community edition (Archived)
 

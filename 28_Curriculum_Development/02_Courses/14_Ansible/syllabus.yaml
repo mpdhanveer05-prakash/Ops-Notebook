@@ -452,7 +452,7 @@ course:
           diagrams: []
           job_market: [ansible, troubleshooting]
           deprecations: []
-          owner_links: [C17]
+          owner_links: [C17-L11]
     # ================================================================== M4
     - id: C14-M4
       title: Quality and operations
@@ -689,7 +689,6 @@ course:
   deprecations: [DEP-19, DEP-20, DEP-31, DEP-36, DEP-40a, DEP-40b, DEP-59, DEP-76, DEP-77]
   open_questions:
     - "The resource catalogue has no keys for Molecule, ansible-lint, ansible-navigator/ansible-builder or Event-Driven Ansible documentation; consider adding them (they are central to M4)."
-    - "C24-L21 (infrastructure automation for hybrid estates) and C14 overlap; proposed split: C14 owns Ansible itself, C24-L21 applies it at enterprise scale and should list C14-L09 and C14-L11 as prerequisites."
     - "Windows over SSH support in Ansible has been changing; verify current support status for the ssh connection with Windows targets before writing C14-L14."
     - "C14-L13 positions AWX as paused (DEP-76). If AWX resumes releases or is formally retired before lessons are written, the lesson and DEP record need updating."
     - "courses.yaml lists P09 only; Ansible also appears in C13-L13 (Packer provisioner) and C24. Confirm P09 includes the Terraform/OpenTofu handoff from C14-L15 as a stretch stage."

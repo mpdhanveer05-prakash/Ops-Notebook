@@ -548,7 +548,7 @@ course:
           diagrams: []
           job_market: [linux, troubleshooting]
           deprecations: []
-          owner_links: [C25]
+          owner_links: [C25-L09]
         - id: C02-L13
           title: Troubleshooting failed services
           level: intermediate
@@ -664,7 +664,7 @@ course:
             - {id: C02-D11, title: "LVM layers from disks to filesystems", kind: architecture}
           job_market: [linux]
           deprecations: []
-          owner_links: [C24]
+          owner_links: [C24-L07, C24-L08]
         - id: C02-L16
           title: Memory, swap and the OOM killer
           level: intermediate
@@ -788,7 +788,7 @@ course:
             - {id: C02-D12, title: "Where Linux network configuration lives (netplan, NetworkManager, resolved)", kind: architecture}
           job_market: [networking, linux]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L02, C04-L22]
         - id: C02-L19
           title: SSH - keys, configuration and secure remote access
           level: intermediate
@@ -830,7 +830,7 @@ course:
             - {id: C02-D13, title: "SSH key authentication sequence", kind: sequence}
           job_market: [linux, security]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L16]
         - id: C02-L20
           title: Troubleshooting remote access and connectivity
           level: intermediate
@@ -870,7 +870,7 @@ course:
             - {id: C02-D14, title: "Is it the network, the firewall or the service?", kind: flow}
           job_market: [troubleshooting, networking, linux]
           deprecations: []
-          owner_links: [C04]
+          owner_links: [C04-L10, C04-L23]
     - id: C02-M7
       title: Security, performance and boot
       summary: >-
@@ -912,7 +912,7 @@ course:
             - {id: C02-D15, title: "Layers of a hardened Linux server", kind: concept}
           job_market: [security, linux]
           deprecations: []
-          owner_links: [C04, C24, C21]
+          owner_links: [C04-L10, C24-L19, C21-L03]
         - id: C02-L22
           title: Monitoring resources and Linux performance tools
           level: intermediate
@@ -952,7 +952,7 @@ course:
           diagrams: []
           job_market: [linux, troubleshooting]
           deprecations: []
-          owner_links: [C22, C25]
+          owner_links: [C22-L14, C25-L05]
         - id: C02-L23
           title: The boot process and recovering an unbootable system
           level: intermediate
@@ -1036,7 +1036,7 @@ course:
           diagrams: []
           job_market: [bash, linux]
           deprecations: []
-          owner_links: [C06]
+          owner_links: [C06-L02, C06-L04, C06-L20]
         - id: C02-L25
           title: Day-to-day server operations and handover
           level: intermediate
@@ -1071,7 +1071,7 @@ course:
           diagrams: []
           job_market: [linux, troubleshooting]
           deprecations: []
-          owner_links: [C14, C22]
+          owner_links: [C14-L01, C22-L07]
   assessments:
     knowledge: >-
       Each lesson has a knowledge check with multiple-choice, command-output interpretation ("what does this ls -l line
@@ -1149,7 +1149,5 @@ course:
   open_questions:
     - "All troubleshooting labs (C02-LAB05, 08, 13, 17, 20, 23, 25) need original break and check scripts, written once for Ubuntu 24.04 and Rocky Linux 9; these should live in a shared scenario bank (03_Practical_Labs) so C02-SV2 can draw from it. Coordinator to confirm location and ownership."
     - "C02-LAB11 onward use a provided 'orders-api stub' (single Python file with /healthz) because the Brewbase services are not written yet. When Brewbase orders-api exists, decide whether C02 switches to it (it needs Node.js) or keeps the stub."
-    - "Host firewall commands (ufw, firewalld) are taught here as hardening basics; C04 owns firewall theory and nftables. C04 should confirm it covers nftables rules and packet flow so C02-L21 can link to a specific lesson."
     - "Scheduling (cron, systemd timers) is owned by C06 per courses.yaml, so the brief's 'automate administrative tasks' lab in C02 (C02-LAB24) runs scripts manually; scheduling is practised in C06-L17/L18. Confirm this split."
-    - "C02-L22 teaches Linux performance tools (owned here) and only names the USE method, which C22 owns. C22 should include a USE-method lesson that C02-L22 can link to."
     - "Apple Silicon: Rocky Linux 9 aarch64 runs in UTM; break scripts must be tested on both architectures before status 'validated'."

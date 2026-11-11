@@ -28,7 +28,7 @@ Defines the terms, separates real drivers from marketing, and gives learners a d
 
 ### C20-L01 Why, and why not, multi-cloud and hybrid
 
-*Advanced · concept · ~120 min* · *Prerequisites: C16, C13*
+*Advanced · concept · ~120 min* · *Prerequisites: C16-L27, C13-L01*
 
 **Objectives**
 
@@ -41,7 +41,7 @@ Defines the terms, separates real drivers from marketing, and gives learners a d
 
 **Diagrams:** C20-D01 Multi-cloud and hybrid estate types
 
-**Refreshes (taught elsewhere):** C16
+**Refreshes (taught elsewhere):** C16-L03, C16-L27
 
 ### C20-L02 Architecture patterns and decision records
 
@@ -84,13 +84,13 @@ From a provided inventory (applications, dependencies, licences, data sizes, own
 
 **Diagrams:** C20-D03 Migration decision flow across the R strategies
 
-**Refreshes (taught elsewhere):** C27
+**Refreshes (taught elsewhere):** C27-L07
 
 **What changed:** DEP-62 AWS services moved to maintenance in 2026 (App Runner, CloudTrail Lake, Audit Manager, others) (Deprecated)
 
 ### C20-L04 Executing a migration with data, cutover and rollback
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C20-L03, C12*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C20-L03, C12-L13*
 
 **Objectives**
 
@@ -128,7 +128,7 @@ Connects networks that were never designed to meet: address planning, IPsec and 
 
 ### C20-L06 Connectivity design with VPN, BGP and interconnects
 
-*Specialist · hands-on · ~180 min* · *Prerequisites: C20-L01, C04*
+*Specialist · hands-on · ~180 min* · *Prerequisites: C20-L01, C04-L17*
 
 **Objectives**
 
@@ -144,7 +144,7 @@ With containerlab, build an "on-premises" site and a "cloud" site, each with an 
 
 **Diagrams:** C20-D05 Hybrid connectivity with redundant tunnels and BGP
 
-**Refreshes (taught elsewhere):** C04, C17, C18, C19
+**Refreshes (taught elsewhere):** C04-L07, C04-L17, C17-L09, C18-L07, C19-L05
 
 ### C20-L07 Hybrid DNS and service discovery
 
@@ -162,11 +162,11 @@ With containerlab, build an "on-premises" site and a "cloud" site, each with an 
 **Lab C20-LAB07: Brewbase names that resolve everywhere** (local-containers, Free)  
 Extend the containerlab topology with an on-premises BIND or CoreDNS server and a cloud-side resolver, set conditional forwarding both ways, and make orders-api reachable by name from each site. Success is a test script resolving all names from both sides with no forwarding loops.
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L12
 
 ### C20-L08 A real cross-cloud VPN with Terraform (optional cloud lesson)
 
-*Advanced · hands-on · ~150 min* · *Prerequisites: C20-L07, C13*
+*Advanced · hands-on · ~150 min* · *Prerequisites: C20-L07, C13-L11*
 
 **Objectives**
 
@@ -179,7 +179,7 @@ Extend the containerlab topology with an on-premises BIND or CoreDNS server and 
 **Lab C20-LAB08: AWS to Google Cloud over HA VPN** (cloud-paid, About USD 2-4 if completed and destroyed within two hours (VPN connection and tunnel hours, small test instances, public IPv4 addresses). Set a budget alert before starting; the lab ends with terraform destroy and a check that both resource lists are empty.)  
 Using Terraform, create networks in AWS and Google Cloud, a highly available VPN with BGP between them and a test instance on each side, then verify ping and HTTP across the tunnel. Optional: one learner pair can do the same with Azure. The lab is optional; LAB06 teaches the same skills locally.
 
-**Refreshes (taught elsewhere):** C17, C19
+**Refreshes (taught elsewhere):** C17-L09, C19-L05
 
 **What changed:** DEP-17 AWS Free Tier (new accounts) (Changed); DEP-09 HashiCorp products (Terraform, Vault, Consul, Nomad, Packer, Vagrant) licensing; OpenTofu; IBM acquisition (Licence change)
 
@@ -221,13 +221,13 @@ Run Keycloak with Compose, create Brewbase groups, federate Grafana over OIDC an
 
 **Diagrams:** C20-D06 OIDC and SAML login flows side by side
 
-**Refreshes (taught elsewhere):** C17, C18, C19
+**Refreshes (taught elsewhere):** C17-L03, C18-L02, C19-L02
 
 **What changed:** DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
 ### C20-L11 Workload identity federation across clouds
 
-*Specialist · hands-on · ~180 min* · *Prerequisites: C20-L10, C11*
+*Specialist · hands-on · ~180 min* · *Prerequisites: C20-L10, C11-L19*
 
 **Objectives**
 
@@ -243,7 +243,7 @@ Configure a GitHub Actions workflow that lists objects in an AWS bucket and a Go
 
 **Diagrams:** C20-D07 Workload identity federation token exchange
 
-**Refreshes (taught elsewhere):** C11, C21
+**Refreshes (taught elsewhere):** C11-L19, C21-L24
 
 **What changed:** DEP-63 Amazon EKS aws-auth ConfigMap (Deprecated); DEP-48 Kubernetes ServiceAccount token Secrets (Changed)
 
@@ -269,7 +269,7 @@ Tests what is actually portable, then runs Brewbase on several clusters with fed
 
 ### C20-L13 Portability layers and their limits
 
-*Specialist · hands-on · ~180 min* · *Prerequisites: C20-L02, C15*
+*Specialist · hands-on · ~180 min* · *Prerequisites: C20-L02, C15-L03*
 
 **Objectives**
 
@@ -285,7 +285,7 @@ Two kind clusters are configured to behave like different providers (different s
 
 **Diagrams:** C20-D08 Portability layers from container to managed service
 
-**Refreshes (taught elsewhere):** C23, C13
+**Refreshes (taught elsewhere):** C23-L13, C13-L09, C15-L16
 
 **What changed:** DEP-14 Google Cloud Deployment Manager (Deprecated); DEP-74 CDK for Terraform (CDKTF) (Archived); DEP-09 HashiCorp products (Terraform, Vault, Consul, Nomad, Packer, Vagrant) licensing; OpenTofu; IBM acquisition (Licence change)
 
@@ -307,7 +307,7 @@ Create a Karmada control plane and two member clusters on kind, propagate the we
 
 **Diagrams:** C20-D09 Federated fleet with Karmada
 
-**Refreshes (taught elsewhere):** C23, C26
+**Refreshes (taught elsewhere):** C23-L19, C26-L14
 
 **What changed:** DEP-44 CNCF project lifecycle changes 2025-2026 (Changed)
 
@@ -335,7 +335,7 @@ Keeps several providers under one set of rules and one operational view: hierarc
 
 ### C20-L16 Multi-cloud governance and landing zones
 
-*Specialist · hands-on · ~150 min* · *Prerequisites: C20-L11, C13*
+*Specialist · hands-on · ~150 min* · *Prerequisites: C20-L11, C13-L15*
 
 **Objectives**
 
@@ -351,7 +351,7 @@ Write Rego policies (required tags, approved regions including Indian and EU reg
 
 **Diagrams:** C20-D10 Governance hierarchies compared across providers
 
-**Refreshes (taught elsewhere):** C21, C17, C18, C19
+**Refreshes (taught elsewhere):** C21-L18, C17-L04, C18-L04, C19-L03
 
 **What changed:** DEP-67 Azure Blueprints (Deprecated); DEP-18 Azure Active Directory -> Microsoft Entra ID (Renamed)
 
@@ -370,7 +370,7 @@ Write Rego policies (required tags, approved regions including Indian and EU reg
 **Lab C20-LAB17: The second cloud is invisible** (local-k8s, Free · 🔧 starts from a broken environment)  
 Starts broken: a central Grafana with Prometheus and Loki receives telemetry from one kind cluster but not the other, and some series are duplicated with clashing labels. Fix the collector exporters and resource attributes, build a cross-environment Brewbase dashboard and write the incident note and runbook.
 
-**Refreshes (taught elsewhere):** C25, C22
+**Refreshes (taught elsewhere):** C25-L14, C22-L07
 
 **What changed:** DEP-21a Grafana Agent (Static, Flow, Operator) (Retired); DEP-21b Promtail (Grafana Loki log shipper) (Retired)
 
@@ -389,7 +389,7 @@ Starts broken: a central Grafana with Prometheus and Loki receives telemetry fro
 **Lab C20-LAB18: What would a second cloud cost Brewbase?** (local, Free)  
 Using the course price sheet and FOCUS sample data from C27, model three Brewbase designs over three years including staff and tooling, and present a one-page comparison. Success is a model whose assumptions are explicit and whose totals match the checker within 5 percent.
 
-**Refreshes (taught elsewhere):** C27
+**Refreshes (taught elsewhere):** C27-L03
 
 
 ## C20-M7 Resilience and DNS failover
@@ -398,7 +398,7 @@ Designs resilience across regions and providers honestly, builds health-checked 
 
 ### C20-L19 Resilience across regions and providers
 
-*Specialist · concept · ~120 min* · *Prerequisites: C20-L02, C16*
+*Specialist · concept · ~120 min* · *Prerequisites: C20-L02, C16-L22*
 
 **Objectives**
 
@@ -411,7 +411,7 @@ Designs resilience across regions and providers honestly, builds health-checked 
 
 **Diagrams:** C20-D11 Resilience options and the failures they cover
 
-**Refreshes (taught elsewhere):** C16, C22, C26
+**Refreshes (taught elsewhere):** C16-L22, C22-L17, C26-L03
 
 ### C20-L20 Health-checked DNS failover
 
@@ -431,11 +431,11 @@ Install a DNS-based global load balancer (k8gb) on two local clusters, publish B
 
 **Diagrams:** C20-D12 Health-checked DNS failover sequence
 
-**Refreshes (taught elsewhere):** C04
+**Refreshes (taught elsewhere):** C04-L12
 
 ### C20-L21 Cross-cloud DNS failover and a DR test (optional cloud lesson)
 
-*Advanced · hands-on · ~180 min* · *Prerequisites: C20-L20, C13*
+*Advanced · hands-on · ~180 min* · *Prerequisites: C20-L20, C13-L11*
 
 **Objectives**
 
@@ -448,7 +448,7 @@ Install a DNS-based global load balancer (k8gb) on two local clusters, publish B
 **Lab C20-LAB21: Brewbase web on AWS and Google Cloud with DNS failover** (cloud-paid, About USD 1-3 for a same-day run (DNS hosted zone and health checks, small serverless container usage within or near free tiers), plus a domain name if you do not already control one. Budget alert first; ends with destroy and empty-resource checks in both accounts.)  
 With Terraform or OpenTofu, deploy the Brewbase web container to AWS (Lambda or ECS on Fargate) and Google Cloud Run, create failover DNS records with health checks, break the primary and measure failover. This is the starting point for project P22; LAB20 teaches the same mechanics locally.
 
-**Refreshes (taught elsewhere):** C17, C19
+**Refreshes (taught elsewhere):** C17-L08, C19-L06
 
 **What changed:** DEP-62 AWS services moved to maintenance in 2026 (App Runner, CloudTrail Lake, Audit Manager, others) (Deprecated); DEP-17 AWS Free Tier (new accounts) (Changed); DEP-12 Google Container Registry (gcr.io) (Replaced)
 
@@ -467,7 +467,7 @@ With Terraform or OpenTofu, deploy the Brewbase web container to AWS (Lambda or 
 **Lab C20-LAB22: The primary was down for 20 minutes and nothing moved** (local-k8s, Free · 🔧 starts from a broken environment)  
 A setup script reconfigures the LAB20 environment with four faults (health check on a static path, TTL of one hour, worker connection pool caching addresses, a shared dependency failing both sites). Diagnose, fix and re-run the failover test, then write the DR test report.
 
-**Refreshes (taught elsewhere):** C22
+**Refreshes (taught elsewhere):** C22-L17, C22-L19
 
 ## Assessment
 
@@ -531,10 +531,6 @@ For a provided organisation case, recommend single-cloud, hybrid or multi-cloud,
 ## Open questions
 
 - courses.yaml lists C20 as requiring C13, C16 and one of C17-C19 (requires_one_of). The syllabus records C17-C19 as recommended in the schema because the field has no 'one of' form; please confirm the generator shows the requires_one_of rule from courses.yaml.
-- C04: confirm lesson IDs for IPsec/VPN, BGP basics and DNS; C20-L06, L07 and L20 refresh them. If C04 does not teach BGP, C20-L06 must add a short BGP primer.
-- C11: confirm the pipeline OIDC lesson ID that C20-L11 refreshes; C20 owns cross-cloud workload identity federation design only.
-- C15 and C23: confirm ApplicationSet coverage (C23-L19) and Kustomize overlays (C15) for refreshers in C20-L13 and C20-L14.
-- C22 and C16: confirm DR strategy (C16) and DR testing/game day (C22) lesson IDs; C20-L19 and C20-L22 refresh them.
 - C27: C20-LAB18 reuses the C27 FOCUS sample dataset and price sheet; the dataset must include a second-provider scenario.
 - Tool currency to verify before lesson writing: k8gb maintenance status (CNCF sandbox), Karmada version after graduation, provider cross-cloud interconnect offerings, vendor hybrid control-plane names (Azure Arc, Google fleet management, AWS hybrid options), and AWS service closures (DEP-62) that affect LAB21 choices.
 - Resource catalogue gaps: Karmada docs, containerlab docs, Keycloak docs, k8gb docs, PostgreSQL logical replication docs, provider workload identity federation docs, AWS migration strategies (7 Rs) guidance, Google Cloud adoption framework, EU Data Act guidance. Please add verified entries.
