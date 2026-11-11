@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { Lettering } from "@/components/ui/lettering"
 import { H2 } from "@/components/ui/typography"
+import { BrowserPractice } from "@/components/practice/browser-practice"
 import { LessonDoneButton } from "@/components/site/curriculum-controls"
 import { Density } from "@/components/site/density"
 import { MermaidDiagrams } from "@/components/site/mermaid-diagrams"
@@ -44,29 +45,10 @@ export async function generateMetadata({ params }: PageProps<"/courses/[course]/
   return r ? { title: `${r.lesson.id} ${r.lesson.title}`, description: r.lesson.objectives[0] } : {}
 }
 
-const RUNTIME: Record<string, string> = {
-  linux: "a Linux terminal in your browser",
-  "linux-net": "two connected Linux machines in your browser",
-  python: "Python in your browser",
-  sql: "SQL in your browser",
-  checker: "an instant checker",
-  simulation: "an interactive simulation",
-  drill: "practice drills",
-}
-
-function BrowserPractice({ lesson }: { lesson: Lesson }) {
+function BrowserBlock({ lesson }: { lesson: Lesson }) {
   const b = lesson.browser
   if (!b) return null
-  return (
-    <Alert variant="info">
-      <AlertTitle>
-        {b.mode === "full" ? "You can do this lab in your browser" : "Practise in your browser"} · {RUNTIME[b.runtime] ?? b.runtime}
-      </AlertTitle>
-      <AlertDescription className="prose-text text-sm">
-        {b.summary}. Nothing to install and nothing leaves your device. <em>Coming soon: browser practice is being built.</em>
-      </AlertDescription>
-    </Alert>
-  )
+  return <BrowserPractice runtime={b.runtime} mode={b.mode} engine={b.engine ?? undefined} summary={b.summary} />
 }
 
 function Planned({ c, lesson }: { c: Course; lesson: Lesson }) {
@@ -179,7 +161,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
           )}
         </header>
 
-        <BrowserPractice lesson={lesson} />
+        <BrowserBlock lesson={lesson} />
 
         {rendered ? (
           <>
