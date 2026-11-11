@@ -1,0 +1,516 @@
+# Master course skeleton (Phase 3). Source of truth for course-level facts.
+# Detailed modules/lessons live in each course's 02_Courses/<folder>/syllabus.yaml.
+# Path roles: core = required; choice = required as one of a choice group; recommended; optional.
+# Paths: devops, sre, platform, cloud, devsecops, infrastructure, cloud-devops
+
+paths:
+  devops: DevOps Engineer
+  sre: Site Reliability Engineer
+  platform: Platform Engineer
+  cloud: Cloud Engineer
+  devsecops: DevSecOps Engineer
+  infrastructure: Infrastructure Engineer
+  cloud-devops: Cloud DevOps Engineer
+
+choice_groups:
+  first-cloud:
+    description: "Every path except Infrastructure needs one cloud in depth. AWS is the default (49% intl / 58% India of postings); choose Azure for Microsoft-centric or Indian IT-services employers (29% / 41%); GCP is usually a second cloud."
+    courses: [C17, C18, C19]
+    default: C17
+
+parts:
+  A: IT foundations
+  B: Technical foundations
+  C: DevOps engineering core
+  D: Cloud engineering
+  E: Specialisations
+  F: Emerging engineering
+
+courses:
+  - id: C01
+    folder: 01_IT_Fundamentals
+    title: Understanding Computers and Information Technology
+    part: A
+    entry_level: foundation
+    requires: []
+    recommends: []
+    research_modules: ["01"]
+    scope: >-
+      What a computer is and how it works; hardware (CPU, RAM, storage, I/O); operating systems; files and filesystems;
+      processes and threads; applications and services; client-server architecture; how applications communicate (APIs);
+      data and databases basics; virtualisation; the software development lifecycle; enterprise IT infrastructure overview.
+      Labs: install a VM, explore OS processes, inspect hardware/system info, build a tiny client-server app.
+    paths: {devops: core, sre: core, platform: core, cloud: core, devsecops: core, infrastructure: core, cloud-devops: core}
+    projects: []
+
+  - id: C02
+    folder: 02_Linux_Administration
+    title: Linux Administration from Scratch
+    part: B
+    entry_level: foundation
+    requires: [C01]
+    recommends: []
+    research_modules: ["02"]
+    scope: >-
+      Linux fundamentals, distributions, installation, terminal and shell, filesystem hierarchy, file operations, users and groups,
+      permissions, processes, services and systemd, package management, disks/LVM basics, memory, networking commands, SSH, logs
+      and journald, troubleshooting, introductory Bash, Linux security and hardening basics, server administration, boot process.
+    paths: {devops: core, sre: core, platform: core, cloud: core, devsecops: core, infrastructure: core, cloud-devops: core}
+    projects: [P01]
+
+  - id: C03
+    folder: 03_Windows_Server
+    title: Windows Server and PowerShell Fundamentals
+    part: B
+    entry_level: beginner
+    requires: [C01]
+    recommends: [C04]
+    research_modules: ["02", "17"]
+    scope: >-
+      Windows Server architecture and editions, installation (evaluation media), Server Manager and Windows Admin Center,
+      PowerShell for administration, services, Event Viewer, Active Directory Domain Services, DNS Server, DHCP Server, IIS,
+      Windows Defender Firewall, remote administration (RDP, PowerShell remoting, RSAT), updates, server hardening, automation.
+      Labs only on local evaluation VMs or free environments.
+    paths: {devops: optional, sre: optional, platform: optional, cloud: recommended, devsecops: optional, infrastructure: core, cloud-devops: optional}
+    projects: []
+
+  - id: C04
+    folder: 04_Networking
+    title: Computer Networking from Scratch
+    part: B
+    entry_level: foundation
+    requires: [C01]
+    recommends: [C02]
+    research_modules: ["03"]
+    scope: >-
+      OSI and TCP/IP models, IPv4/IPv6 addressing, subnetting/CIDR, DNS, DHCP, ARP, TCP and UDP, HTTP/HTTPS, TLS, SSH,
+      routing, switching and VLANs, firewalls, NAT, VPNs, load balancing (L4/L7), reverse proxies (NGINX/HAProxy), CDNs,
+      packet analysis (tcpdump/Wireshark), network troubleshooting, cloud networking concepts. Packet-level explanations.
+    paths: {devops: core, sre: core, platform: core, cloud: core, devsecops: core, infrastructure: core, cloud-devops: core}
+    projects: []
+
+  - id: C05
+    folder: 05_Python
+    title: Python for DevOps and Automation
+    part: B
+    entry_level: foundation
+    requires: [C02]
+    recommends: [C06]
+    research_modules: ["04"]
+    scope: >-
+      Python from zero taught through infrastructure automation: syntax, data structures, functions, modules, virtual
+      environments and packaging, files and logs, subprocess, error handling and logging, parsing JSON/YAML programmatically,
+      REST API clients (requests/httpx), webhooks (receiving and sending), CLIs (argparse/Click/Typer), testing (pytest),
+      cloud SDK basics (boto3 et al.), concurrency basics for ops tasks, packaging and distributing internal tools.
+    paths: {devops: core, sre: core, platform: core, cloud: core, devsecops: core, infrastructure: core, cloud-devops: core}
+    projects: [P02]
+
+  - id: C06
+    folder: 06_Bash
+    title: Bash Scripting and Command-Line Automation
+    part: B
+    entry_level: beginner
+    requires: [C02]
+    recommends: []
+    research_modules: ["02", "04"]
+    scope: >-
+      Shell scripting in depth: variables, quoting, expansions, conditionals, loops, functions, exit codes, error handling
+      (set -euo pipefail and its pitfalls), arguments, here-docs, traps, cron and systemd timers, ShellCheck, regular expressions,
+      text processing with grep/sed/awk, YAML and JSON syntax primer, jq and yq, robust automation patterns, testing scripts (bats).
+    paths: {devops: core, sre: core, platform: core, cloud: core, devsecops: core, infrastructure: core, cloud-devops: core}
+    projects: [P02]
+
+  - id: C07
+    folder: 07_PowerShell
+    title: PowerShell for Automation
+    part: B
+    entry_level: beginner
+    requires: [C01]
+    recommends: [C03]
+    research_modules: ["02", "11", "17"]
+    scope: >-
+      PowerShell 7 cross-platform and Windows PowerShell 5.1 differences, cmdlets and the object pipeline, providers,
+      variables/types, control flow, functions and advanced functions, modules (PowerShell Gallery), error handling, remoting
+      (WinRM and SSH), JSON/CSV/XML handling, REST calls, scheduled tasks, Desired State Configuration concepts, Az module
+      (AzureRM retired), Pester tests, script signing and execution policy.
+    paths: {devops: optional, sre: optional, platform: optional, cloud: recommended, devsecops: optional, infrastructure: core, cloud-devops: optional}
+    projects: []
+
+  - id: C08
+    folder: 08_Go
+    title: Go for Infrastructure Engineering
+    part: B
+    entry_level: beginner
+    requires: [C05]
+    recommends: [C09]
+    research_modules: ["04"]
+    scope: >-
+      Go for engineers who already program a little: toolchain and modules, types, structs, interfaces, errors, testing,
+      packages, concurrency (goroutines, channels, context), building CLIs (cobra/standard flag), HTTP services and clients,
+      JSON/YAML handling, calling the Kubernetes API with client-go basics, building and releasing static binaries, profiling.
+    paths: {devops: optional, sre: recommended, platform: recommended, cloud: optional, devsecops: optional, infrastructure: optional, cloud-devops: optional}
+    projects: []
+
+  - id: C09
+    folder: 09_Git
+    title: Git and Version Control
+    part: B
+    entry_level: foundation
+    requires: [C02]
+    recommends: []
+    research_modules: ["05"]
+    scope: >-
+      Why version control; Git internals (objects, refs, the commit graph); everyday workflow; branching, merging, rebasing,
+      conflict resolution; remotes; pull/merge requests and code review on GitHub, GitLab and Bitbucket Cloud; tags, releases
+      and semantic versioning; history repair (reflog, revert, reset); branching strategies (trunk-based, GitHub flow, Gitflow);
+      repository management (protected branches, CODEOWNERS, signed commits, templates); monorepo vs polyrepo; collaboration.
+    paths: {devops: core, sre: core, platform: core, cloud: core, devsecops: core, infrastructure: core, cloud-devops: core}
+    projects: [P03]
+
+  - id: C10
+    folder: 10_DevOps_Fundamentals
+    title: Introduction to DevOps Engineering
+    part: C
+    entry_level: beginner
+    requires: [C01, C09]
+    recommends: [C02]
+    research_modules: ["06", "15", "20"]
+    scope: >-
+      What DevOps is and why it exists; traditional IT vs DevOps; culture and CALMS; flow, feedback and continual learning;
+      SDLC and value streams; CI vs continuous delivery vs continuous deployment; infrastructure automation; collaboration
+      and team structures; DORA metrics and how to measure them; DevOps maturity; anti-patterns; a real-world end-to-end
+      workflow walkthrough. Illustrative scenarios, cited case studies only where public.
+    paths: {devops: core, sre: core, platform: core, cloud: recommended, devsecops: core, infrastructure: recommended, cloud-devops: core}
+    projects: []
+
+  - id: C11
+    folder: 11_CI_CD
+    title: CI/CD Engineering
+    part: C
+    entry_level: beginner
+    requires: [C09, C10]
+    recommends: [C12, C06, C05]   # container-based modules declare C12 lessons as lesson-level prerequisites
+    research_modules: ["06"]
+    scope: >-
+      CI/CD fundamentals and pipeline architecture; build and test automation; artifact management (Nexus Community Edition,
+      JFrog Artifactory, container registries); deployment automation; variables and environments; pipeline secrets and OIDC;
+      pipeline security (OWASP CI/CD Top 10); release management; deployment strategies (blue-green, canary, rollback);
+      optimisation (caching, parallelism); troubleshooting. Tools: GitHub Actions, GitLab CI/CD, Jenkins, Azure Pipelines,
+      Bitbucket Pipelines. Projects in the prompt: Node.js, .NET and React pipelines, Jenkins, Azure DevOps, environments,
+      blue-green, canary, security checks, production-style pipeline with rollback.
+    paths: {devops: core, sre: recommended, platform: core, cloud: recommended, devsecops: core, infrastructure: optional, cloud-devops: core}
+    projects: [P04, P07, P12, P13]
+
+  - id: C12
+    folder: 12_Docker
+    title: Docker and Containerization
+    part: C
+    entry_level: beginner
+    requires: [C02, C04]
+    recommends: [C09]
+    research_modules: ["07"]
+    scope: >-
+      Why containers; Linux primitives (namespaces, cgroups, union filesystems); Docker architecture (CLI, daemon, containerd,
+      runc) and OCI; images and layers; Dockerfiles; multi-stage builds; networking; volumes and bind mounts; Compose v2;
+      registries; image optimisation; container security basics (non-root, minimal bases, capabilities, a first scan);
+      debugging containers; Podman/rootless alternatives. Projects: containerise Node.js and .NET, multi-container app, optimise, secure.
+    paths: {devops: core, sre: core, platform: core, cloud: core, devsecops: core, infrastructure: recommended, cloud-devops: core}
+    projects: [P05]
+
+  - id: C13
+    folder: 13_Terraform_And_IaC
+    title: Infrastructure as Code with Terraform and OpenTofu
+    part: C
+    entry_level: intermediate
+    requires: [C16, C09]
+    recommends: [C17, C12]
+    research_modules: ["09"]
+    scope: >-
+      IaC principles (declarative vs imperative, idempotence, immutability); Terraform and OpenTofu in depth (providers,
+      resources, data sources, variables, outputs, expressions, state, remote state and locking, modules, workspaces vs
+      directories, import, moved/removed blocks, drift detection, testing with `terraform test`); IaC in pipelines (plan review,
+      static scanning with Trivy/Checkov, Conftest intro); Packer images; comparative lessons on Pulumi, CloudFormation/CDK
+      and Azure Bicep; GitOps for infrastructure concepts; licensing (BSL vs MPL). Ansible has its own course (C14).
+    paths: {devops: core, sre: recommended, platform: core, cloud: core, devsecops: recommended, infrastructure: recommended, cloud-devops: core}
+    projects: [P08, P13]
+
+  - id: C14
+    folder: 14_Ansible
+    title: Configuration Management with Ansible
+    part: C
+    entry_level: beginner
+    requires: [C02, C06]
+    recommends: [C05]
+    research_modules: ["09"]
+    scope: >-
+      Configuration management concepts; Ansible architecture (agentless, SSH/WinRM); inventories (static, dynamic); ad-hoc
+      commands; playbooks, modules, variables, facts, templates (Jinja2), handlers, conditionals, loops; roles and collections;
+      Ansible Vault; idempotence; testing with Molecule and ansible-lint; managing Windows hosts; AWX/Automation Platform overview
+      (AWX status change); Ansible with Terraform; comparison with Puppet/Chef/Salt (current status).
+    paths: {devops: recommended, sre: optional, platform: optional, cloud: optional, devsecops: optional, infrastructure: core, cloud-devops: optional}
+    projects: [P09]
+
+  - id: C15
+    folder: 15_Kubernetes
+    title: Kubernetes Engineering
+    part: C
+    entry_level: intermediate
+    requires: [C12, C04, C02]
+    recommends: [C06, C09]
+    research_modules: ["08"]
+    scope: >-
+      Beginner to advanced Kubernetes: why orchestration; architecture (control plane, nodes, etcd, reconciliation); Pods,
+      Deployments, ReplicaSets, Services, ConfigMaps, Secrets, Namespaces; probes and resources; volumes, PV/PVC, StorageClasses,
+      StatefulSets; DaemonSets, Jobs, CronJobs; cluster networking (CNI, kube-proxy, DNS); Ingress and Gateway API (ingress-nginx
+      retired); Helm and Kustomize; RBAC, ServiceAccounts, Pod Security Admission, NetworkPolicy; scheduling (affinity, taints,
+      priorities); autoscaling (HPA, VPA, cluster autoscaling/Karpenter concepts); operators and CRDs; GitOps with Argo CD/Flux;
+      progressive delivery (Argo Rollouts); observability hooks; troubleshooting; cluster administration (kubeadm, upgrades,
+      etcd backup); managed Kubernetes compared (EKS, AKS, GKE).
+    paths: {devops: core, sre: core, platform: core, cloud: recommended, devsecops: core, infrastructure: optional, cloud-devops: core}
+    projects: [P10, P15, P16]
+
+  - id: C16
+    folder: 16_Cloud_Fundamentals
+    title: Cloud Computing Fundamentals
+    part: D
+    entry_level: beginner
+    requires: [C01, C04]
+    recommends: [C02]
+    research_modules: ["10", "11", "12"]
+    scope: >-
+      Vendor-neutral cloud: what cloud is (NIST definition), service models (IaaS/PaaS/SaaS/FaaS/CaaS), deployment models,
+      regions and availability zones, shared responsibility, identity and access concepts, cloud network architecture,
+      compute/storage/database categories, scalability and elasticity, high availability, disaster recovery (RTO/RPO,
+      strategies), cloud security basics, architecture frameworks (well-architected pillars), cost concepts, choosing a provider.
+    paths: {devops: core, sre: core, platform: core, cloud: core, devsecops: core, infrastructure: recommended, cloud-devops: core}
+    projects: [P06]
+
+  - id: C17
+    folder: 17_AWS
+    title: AWS Cloud Engineering
+    part: D
+    entry_level: beginner
+    requires: [C16, C02, C04]
+    recommends: [C13]
+    research_modules: ["10"]
+    choice_group: first-cloud
+    scope: >-
+      IAM (users, roles, policies, Identity Center), Organizations, EC2, EBS, S3, VPC (subnets, routing, gateways, endpoints),
+      Route 53, ELB (ALB/NLB), Auto Scaling, RDS/Aurora, Lambda, ECS/Fargate, ECR, EKS (access entries; aws-auth deprecated),
+      CloudWatch, CloudTrail, Systems Manager, security services (GuardDuty, Security Hub, KMS, Secrets Manager), architecture
+      patterns, cost optimisation. Free-tier rules for new accounts changed in July 2025.
+    paths: {devops: choice, sre: choice, platform: choice, cloud: choice, devsecops: choice, infrastructure: optional, cloud-devops: choice}
+    projects: [P06, P14, P19]
+
+  - id: C18
+    folder: 18_Azure
+    title: Microsoft Azure Engineering
+    part: D
+    entry_level: beginner
+    requires: [C16, C04]
+    recommends: [C07, C13]
+    research_modules: ["11"]
+    choice_group: first-cloud
+    scope: >-
+      Azure fundamentals (tenants, subscriptions, management groups, resource groups, ARM), Microsoft Entra ID, RBAC, Virtual
+      Machines, Virtual Networks, NSGs, Storage, App Service, Functions, AKS, Azure Container Registry, Key Vault, Azure SQL,
+      Load Balancer (Basic SKU retired) and Application Gateway, Private Link, Azure Monitor and Log Analytics, Azure DevOps
+      overview (linked to C11), governance (Policy, tags; Blueprints deprecated), security (Defender for Cloud), cost management.
+      Free MS Learn sandboxes retired: labs use a free account with cleanup.
+    paths: {devops: choice, sre: choice, platform: choice, cloud: choice, devsecops: choice, infrastructure: recommended, cloud-devops: choice}
+    projects: []
+
+  - id: C19
+    folder: 19_Google_Cloud
+    title: Google Cloud Engineering
+    part: D
+    entry_level: beginner
+    requires: [C16, C04]
+    recommends: [C13]
+    research_modules: ["12"]
+    choice_group: first-cloud
+    scope: >-
+      Resource hierarchy, IAM, Compute Engine, Cloud Storage, VPC, Cloud Load Balancing, GKE (Autopilot/Standard), Cloud Run,
+      Cloud Run functions (formerly Cloud Functions), Artifact Registry (gcr.io replaced), Cloud Build, Cloud Monitoring and
+      Logging, BigQuery basics for ops data, Cloud SQL, Security Command Center, architecture patterns, cost optimisation.
+    paths: {devops: choice, sre: choice, platform: choice, cloud: choice, devsecops: choice, infrastructure: optional, cloud-devops: choice}
+    projects: []
+
+  - id: C20
+    folder: 20_Multi_Cloud
+    title: Multi-Cloud and Hybrid Cloud Engineering
+    part: D
+    entry_level: advanced
+    requires: [C13, C16]
+    requires_one_of: [C17, C18, C19]
+    recommends: [C15]
+    research_modules: ["10", "11", "12"]
+    scope: >-
+      Why (and why not) multi-cloud; hybrid infrastructure; cloud migration strategies (the "R" strategies) and execution;
+      cross-cloud and hybrid networking (VPN, interconnects, DNS); identity federation (OIDC/SAML, workload identity
+      federation); infrastructure portability (Terraform, Kubernetes, containers) and its limits; multi-cloud operations,
+      observability and governance; resilience and DNS failover; cost.
+    paths: {devops: optional, sre: optional, platform: optional, cloud: recommended, devsecops: optional, infrastructure: optional, cloud-devops: recommended}
+    projects: [P22]
+
+  - id: C21
+    folder: 21_DevSecOps
+    title: DevSecOps Engineering
+    part: E
+    entry_level: intermediate
+    requires: [C11, C12]
+    recommends: [C13, C15]
+    research_modules: ["13"]
+    scope: >-
+      Secure SDLC and threat modelling; SAST (Semgrep CE/Opengrep, SonarQube Community Build/SonarCloud), SCA and dependency
+      scanning, secret scanning (Gitleaks), DAST (ZAP by Checkmarx), container and IaC security (Trivy, Checkov), SBOM,
+      signing and provenance (Sigstore/cosign, SLSA), vulnerability management, OWASP Top 10:2025 and CI/CD Top 10, Zero Trust,
+      IAM governance, secrets management (Vault/OpenBao), policy as code (OPA/Gatekeeper, Kyverno, Conftest), runtime security
+      (Falco), compliance (CIS, NIST SSDF), security automation, security incident response. Snyk as a freemium option.
+    paths: {devops: recommended, sre: optional, platform: recommended, cloud: recommended, devsecops: core, infrastructure: optional, cloud-devops: recommended}
+    projects: [P12, P17]
+
+  - id: C22
+    folder: 22_SRE
+    title: Site Reliability Engineering
+    part: E
+    entry_level: intermediate
+    requires: [C15, C25]
+    recommends: [C05, C26]
+    research_modules: ["15", "20"]
+    scope: >-
+      SRE principles and how SRE relates to DevOps; SLIs, SLOs, SLAs; error budgets and policies; toil and its reduction;
+      monitoring and alerting philosophy (symptom-based, burn-rate alerts); incident management (roles, comms, severity);
+      postmortems (blameless); on-call design; capacity planning; reliability patterns; disaster recovery testing and game days;
+      chaos engineering; performance engineering (USE/RED, load testing with k6); launch/production readiness reviews;
+      realistic incident simulations and troubleshooting exercises using Brewbase.
+    paths: {devops: recommended, sre: core, platform: recommended, cloud: optional, devsecops: optional, infrastructure: optional, cloud-devops: recommended}
+    projects: [P21, P24]
+
+  - id: C23
+    folder: 23_Platform_Engineering
+    title: Platform Engineering
+    part: E
+    entry_level: advanced
+    requires: [C15, C11, C13]
+    recommends: [C08, C21, C25]
+    research_modules: ["16"]
+    scope: >-
+      What platform engineering is; internal developer platforms; platform as a product (users, roadmap, adoption);
+      developer experience; golden paths and templates; Backstage (catalog, software templates, TechDocs, plugins);
+      self-service infrastructure (Crossplane, Terraform automation); Kubernetes platforms and multi-tenancy (namespaces,
+      vCluster concepts, quotas, policies); GitOps at scale (ApplicationSets); platform automation; service catalogues;
+      governance and guardrails; developer productivity metrics (DORA, SPACE); team topologies.
+    paths: {devops: optional, sre: optional, platform: core, cloud: optional, devsecops: optional, infrastructure: optional, cloud-devops: optional}
+    projects: [P18]
+
+  - id: C24
+    folder: 24_Infrastructure_Engineering
+    title: Infrastructure and Systems Engineering
+    part: E
+    entry_level: intermediate
+    requires: [C02, C03, C04]
+    recommends: [C07, C14]
+    research_modules: ["17", "02"]
+    scope: >-
+      Enterprise infrastructure landscape; virtualisation platforms (Hyper-V, KVM/libvirt, Proxmox VE; VMware vSphere concepts
+      and current licensing); storage (RAID, LVM, file/block/object, SAN/NAS, iSCSI); enterprise AD/DNS/DHCP design and operations;
+      IIS and web farm basics; backup and restore engineering (3-2-1, immutability, restore testing); disaster recovery and high
+      availability (clustering, failover); fleet hardening (CIS benchmarks, Linux and Windows); patching (WSUS deprecated);
+      infrastructure automation; enterprise operations (ITIL-style change, monitoring, documentation).
+    paths: {devops: optional, sre: optional, platform: optional, cloud: optional, devsecops: optional, infrastructure: core, cloud-devops: optional}
+    projects: [P01, P14]
+
+  - id: C25
+    folder: 25_Observability
+    title: Monitoring and Observability Engineering
+    part: E
+    entry_level: intermediate
+    requires: [C02, C12]
+    recommends: [C15, C05]
+    research_modules: ["14"]
+    scope: >-
+      Monitoring vs observability; metrics, logs, traces and profiles; instrumentation; OpenTelemetry (SDKs, Collector);
+      Prometheus (data model, PromQL, exporters, recording/alerting rules, Prometheus 3); Grafana dashboards; Alertmanager;
+      Loki with Grafana Alloy (Promtail and Grafana Agent retired); Elastic Stack and OpenSearch (licensing); distributed
+      tracing with Jaeger v2 / Tempo; observability for Kubernetes; commercial platforms compared (Datadog, New Relic) without
+      paid labs; observability architecture, cost and cardinality.
+    paths: {devops: core, sre: core, platform: core, cloud: recommended, devsecops: recommended, infrastructure: recommended, cloud-devops: core}
+    projects: [P11, P20]
+
+  - id: C26
+    folder: 26_Distributed_Systems
+    title: Distributed Systems and Production Engineering
+    part: E
+    entry_level: advanced
+    requires: [C04, C05, C12, C15]
+    recommends: [C25]
+    research_modules: ["18", "20"]
+    scope: >-
+      Distributed-systems fundamentals (failure models, time, consistency, CAP/PACELC, consensus/Raft), microservices,
+      event-driven architecture, message queues and streams (RabbitMQ, Kafka with KRaft), Redis/Valkey, caching patterns,
+      API gateways, service mesh (Istio, Linkerd release-model change), scalability, fault tolerance (timeouts, retries,
+      backoff, circuit breakers, idempotency, outbox), high availability, performance, system design (NALSD) practice,
+      production operations.
+    paths: {devops: recommended, sre: core, platform: recommended, cloud: optional, devsecops: optional, infrastructure: optional, cloud-devops: optional}
+    projects: [P19, P20]
+
+  - id: C27
+    folder: 27_FinOps
+    title: FinOps and Cloud Cost Engineering
+    part: E
+    entry_level: intermediate
+    requires: [C16]
+    requires_one_of: [C17, C18, C19]
+    recommends: [C15]
+    research_modules: ["19"]
+    scope: >-
+      Cloud financial management and the FinOps Framework (phases, personas, capabilities, FOCUS billing data); cost allocation
+      and tagging; budgets and anomaly detection; rightsizing; commitment discounts (reserved instances, savings plans, CUDs);
+      spot/preemptible; storage and data-transfer costs; Kubernetes cost (OpenCost); unit economics; cost-aware architecture;
+      automation of cost controls.
+    paths: {devops: optional, sre: optional, platform: optional, cloud: recommended, devsecops: optional, infrastructure: optional, cloud-devops: recommended}
+    projects: [P23]
+
+  - id: C28
+    folder: 28_Advanced_Engineering
+    title: Advanced Cloud-Native and Emerging Engineering
+    part: F
+    entry_level: specialist
+    requires: [C15, C05]
+    recommends: [C22, C25, C23]
+    research_modules: ["08", "16"]
+    scope: >-
+      Clearly marked emerging/specialist content: MLOps lifecycle; data platform infrastructure; model training and serving
+      on Kubernetes (KServe, Kubeflow concepts, MLflow); LLMOps and LLM serving infrastructure; GPU infrastructure (device
+      plugins, GPU operator, scheduling, sharing); model monitoring; AI-assisted engineering in operations; advanced
+      Kubernetes operations (multi-cluster, eBPF-based networking/observability); modern platform architecture; cloud-native
+      security advances. Never a prerequisite for a first job.
+    paths: {devops: optional, sre: optional, platform: optional, cloud: optional, devsecops: optional, infrastructure: optional, cloud-devops: optional}
+    projects: []
+
+projects:
+  - {id: P01, level: beginner, title: Linux administration environment, seed: B1, owner: C02}
+  - {id: P02, level: beginner, title: Bash automation toolkit, seed: B2, owner: C06}
+  - {id: P03, level: beginner, title: Git collaboration workflow, seed: B3, owner: C09}
+  - {id: P04, level: beginner, title: Basic CI pipeline, seed: B4, owner: C11}
+  - {id: P05, level: beginner, title: Dockerized web application, seed: B5, owner: C12}
+  - {id: P06, level: beginner, title: Cloud VM deployment, seed: B6, owner: C16}
+  - {id: P07, level: intermediate, title: Complete CI/CD pipeline, seed: I1, owner: C11}
+  - {id: P08, level: intermediate, title: Terraform-based infrastructure, seed: I3, owner: C13}
+  - {id: P09, level: intermediate, title: Ansible automation, seed: I4, owner: C14}
+  - {id: P10, level: intermediate, title: Kubernetes application platform, seed: I2, owner: C15}
+  - {id: P11, level: intermediate, title: Monitoring and alerting stack, seed: I5, owner: C25}
+  - {id: P12, level: intermediate, title: Secure CI/CD implementation, seed: I6, owner: C21}
+  - {id: P13, level: intermediate, title: Multi-environment deployments, seed: A1, owner: C11}
+  - {id: P14, level: intermediate, title: Cloud backup automation, seed: I8, owner: C24}
+  - {id: P15, level: advanced, title: Production-grade Kubernetes platform, seed: A2, owner: C15}
+  - {id: P16, level: advanced, title: GitOps deployment platform, seed: A3, owner: C15}
+  - {id: P17, level: advanced, title: Complete DevSecOps pipeline, seed: A4, owner: C21}
+  - {id: P18, level: advanced, title: Internal Developer Platform, seed: A6, owner: C23}
+  - {id: P19, level: advanced, title: Highly available cloud architecture, seed: A7, owner: C26}
+  - {id: P20, level: advanced, title: Distributed application observability, seed: A5, owner: C25}
+  - {id: P21, level: advanced, title: Automated incident response, seed: A8, owner: C22}
+  - {id: P22, level: advanced, title: Multi-cloud infrastructure, seed: A10, owner: C20}
+  - {id: P23, level: advanced, title: Cloud cost optimization platform, seed: A9, owner: C27}
+  - {id: P24, level: advanced, title: Production reliability engineering environment, seed: null, owner: C22}

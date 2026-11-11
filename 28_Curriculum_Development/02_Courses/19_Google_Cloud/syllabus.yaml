@@ -1,0 +1,983 @@
+course:
+  id: C19
+  title: Google Cloud Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: beginner
+  exit_level: advanced
+  estimated_hours: 72
+  summary: >-
+    A scenario-driven Google Cloud course built around a container-first, serverless-leaning version of Brewbase:
+    learners start from a project with a budget and one Compute Engine VM and finish with Brewbase on Cloud Run and GKE
+    behind a global load balancer, with Cloud SQL, Pub/Sub-driven Cloud Run functions, Cloud Build and Artifact
+    Registry, Cloud Monitoring and Logging, BigQuery analysis of operations and billing data, and Security Command Center.
+    The resource hierarchy and IAM come first, networking second, and every module from the second onwards ends with a
+    broken-environment lab. Labs use Always Free limits and trial credit wherever possible, declare their cost and end
+    with verified cleanup (or project deletion).
+  audience:
+    - Learners who completed C16 and chose Google Cloud as their first cloud, usually for container-native or data-heavy employers
+    - AWS or Azure engineers adding Google Cloud as a second cloud (the most common route; see skip guidance)
+    - Developers deploying containers who want a serverless-first path to production
+    - SRE-path learners who want hands-on time with the platform that popularised many SRE practices
+  outcomes:
+    - {id: C19-O1, text: "Organise projects, folders and billing and secure them with IAM roles, service accounts, deny policies and budgets", level: junior}
+    - {id: C19-O2, text: "Build and troubleshoot a custom-mode VPC with firewall rules, Cloud NAT, Private Google Access and IAP-based administration", level: intermediate}
+    - {id: C19-O3, text: "Deploy Compute Engine VMs and managed instance groups behind Cloud Load Balancing with health checks and autohealing", level: intermediate}
+    - {id: C19-O4, text: "Store and protect data in Cloud Storage and Cloud SQL, including lifecycle rules, private connectivity and point-in-time recovery", level: intermediate}
+    - {id: C19-O5, text: "Build images with Cloud Build into Artifact Registry and run Brewbase services on Cloud Run with revisions and traffic splitting", level: intermediate}
+    - {id: C19-O6, text: "Build an event-driven component with Pub/Sub and Cloud Run functions and provision a GKE Autopilot cluster with Workload Identity Federation", level: intermediate}
+    - {id: C19-O7, text: "Monitor and analyse Brewbase with Cloud Monitoring, Cloud Logging and BigQuery while controlling observability cost", level: intermediate}
+    - {id: C19-O8, text: "Assess and improve security posture with Security Command Center, Secret Manager, Cloud KMS and audit logs", level: intermediate}
+    - {id: C19-O9, text: "Diagnose IAM, firewall, startup, connection and deployment failures on Google Cloud from evidence", level: senior}
+    - {id: C19-O10, text: "Design a regional, highly available Brewbase architecture with a DR plan and cost estimate and defend it against the Google Cloud Well-Architected Framework", level: senior}
+  prerequisites:
+    required: [C16, C04]
+    recommended: [C13, C12, C02, C05]
+    entry_checks:
+      - "Can you design public and private subnets with a NAT egress path and firewall rules (C16-M3)?"
+      - "Can you predict an access decision that includes a deny (C16-L16)?"
+      - "Can you build and run a container image (C12)?"
+      - "Can you read JSON and YAML and run commands in a terminal?"
+  environment:
+    tiers: [browser, cloud-free, cloud-paid]
+    baseline: >-
+      Google Cloud CLI (gcloud, current release) locally or Cloud Shell; Docker or Podman; kubectl with the
+      gke-gcloud-auth-plugin for the optional GKE lab; bq CLI (bundled); jq; Python 3. Terraform or OpenTofu optional
+      after C13 (Deployment Manager is deprecated, DEP-14). One Google Cloud billing account with a dedicated lab project
+      per module so cleanup can be done by deleting the project.
+    total_cost: >-
+      Core cloud-free labs: about USD 0-3 in total within Always Free limits and the new-customer trial credit
+      (USD 300 for 90 days; verify current terms) when cleaned up as instructed. Optional cloud-paid labs (global load
+      balancer, Cloud SQL, GKE, capstone): about USD 10-25 in total if deleted the same day, normally paid from trial
+      credit. Worst cases if forgotten: Cloud SQL smallest instance about USD 10-30 per month, a global load balancer
+      forwarding rule about USD 18 per month plus data, Cloud NAT about USD 1 per month per VM plus data, GKE nodes or
+      Autopilot pods at standard compute prices. Ranges only; verify current pricing.
+  modules:
+    - id: C19-M1
+      title: Projects, IAM and a safe start
+      summary: >-
+        How Google Cloud is organised (organisation, folders, projects, billing accounts), how IAM grants and denies
+        access, how service accounts and organisation policies work, and a lab that starts from PERMISSION_DENIED.
+      lessons:
+        - id: C19-L01
+          title: The resource hierarchy, billing and a safe first project
+          level: beginner
+          type: hands-on
+          minutes: 120
+          prerequisites: [C16-L04]
+          objectives:
+            - Explain how organisations, folders, projects and billing accounts relate and why the project is the unit of cleanup
+            - Compare the Free Trial and the Free Tier and identify Always Free limits that the course relies on
+            - Create a budget with threshold alerts and explain why budgets do not cap spending
+            - Configure gcloud with named configurations, enable only the APIs a lab needs and delete a project cleanly
+          topics:
+            - "organisation (needs Cloud Identity or Workspace), folders, projects, project IDs vs numbers"
+            - billing accounts, linking and unlinking projects
+            - "Free Trial (USD 300 for 90 days; no GPUs, Windows VMs or quota increases) and Always Free (e2-micro in three US regions, Cloud Run, Cloud Build minutes, BigQuery, Cloud Storage in US regions); verify current terms"
+            - "budgets and alerts; programmatic notifications to Pub/Sub; why disabling billing is a blunt cap"
+            - "gcloud configurations, Cloud Shell, enabling services (APIs)"
+            - "project deletion and the 30-day recovery window"
+            - "labels for cost (Project, Env, Owner, Expiry) on every lab resource"
+            - "Google Cloud Skills Boost is now Google Skills (platform rename, no DEP record); our labs do not depend on it"
+            - "mapping from AWS and Azure: account/subscription vs project; global VPC"
+          lab:
+            id: C19-LAB01
+            title: A budgeted lab project and a working gcloud
+            tier: cloud-free
+            cost: "No charge: projects, budgets and API enablement are free."
+            summary: >-
+              The learner creates a brewbase-lab project linked to the billing account, a USD 5 budget with alerts at 50, 90
+              and 100 percent of actual and forecast spend, a gcloud configuration for the project and default region,
+              enables only the Compute Engine API, then creates and deletes a second scratch project. Success:
+              gcloud billing budgets list shows the budget and the scratch project shows DELETE_REQUESTED.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D01, title: Google Cloud resource hierarchy and billing, kind: concept}
+          job_market: [gcp]
+          deprecations: []
+          owner_links: [C16-L04]
+        - id: C19-L02
+          title: "IAM: principals, roles, service accounts and deny policies"
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C19-L01, C16-L16]
+          objectives:
+            - Grant predefined roles at the narrowest resource level and explain inheritance through the hierarchy
+            - Choose between basic, predefined and custom roles and explain why basic roles are avoided
+            - Use service accounts with impersonation instead of downloaded keys
+            - Write an IAM deny policy and an IAM condition and predict their combined effect
+          topics:
+            - "principals: Google accounts, groups, service accounts, workload identity federation pools, domains"
+            - "basic, predefined and custom roles; permissions"
+            - allow policies and inheritance; resource-level policies (buckets, secrets)
+            - "IAM Conditions (time, resource name, tags)"
+            - "IAM deny policies and their evaluation before allow"
+            - "service accounts: user-managed vs default; impersonation; keys as last resort"
+            - "workload identity federation for CI (pipeline side owned by C11)"
+            - Policy Troubleshooter, Policy Analyzer, IAM recommender
+          lab:
+            id: C19-LAB02
+            title: Least privilege for the Brewbase team and workloads
+            tier: cloud-free
+            cost: "No charge: IAM is free."
+            summary: >-
+              The learner grants a test account roles/viewer on the project and roles/storage.objectAdmin on one bucket only,
+              creates a brewbase-orders service account and lets the learner impersonate it, adds a deny policy that blocks
+              deleting the project's service accounts, and verifies results with Policy Troubleshooter. Success: the test
+              matrix of allowed and denied operations matches; no service account keys exist.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D02, title: IAM evaluation with deny and allow policies, kind: flow}
+          job_market: [gcp, iam]
+          deprecations: []
+          owner_links: [C16-L16, C11]
+        - id: C19-L03
+          title: Organisation policies, audit logs and governance
+          level: intermediate
+          type: mixed
+          minutes: 105
+          prerequisites: [C19-L02]
+          objectives:
+            - Design a folder and project structure for Brewbase environments
+            - Explain organisation policy constraints that restrict locations, service account keys, public access and external IPs
+            - Distinguish Admin Activity, Data Access, System Event and Policy Denied audit logs and enable Data Access logs for one service
+            - Explain tags versus labels and their use in policy and cost
+          topics:
+            - folders per environment; projects per workload and environment
+            - "organisation policy constraints (boolean, list, custom) and inheritance"
+            - "common guardrails: resource locations, disable SA key creation, uniform bucket-level access, public access prevention, restrict VM external IPs"
+            - "Cloud Audit Logs types; Data Access logs off by default and their cost"
+            - "Resource Manager tags (policy) vs labels (billing)"
+            - "Cloud Asset Inventory search"
+            - "Deployment Manager deprecated (DEP-14): Infrastructure Manager or Terraform"
+          lab:
+            id: C19-LAB03
+            title: Guardrails and audit trails for Brewbase
+            tier: cloud-free
+            cost: "No charge for policies and Admin Activity logs; Data Access logs for one service at lab volume stay within the free logging allowance (verify current terms)."
+            summary: >-
+              The learner enables Data Access logs for Cloud Storage, performs reads and writes, finds them in Logs Explorer,
+              searches resources with Cloud Asset Inventory, and writes the Brewbase folder design. Learners with an
+              organisation (Cloud Identity Free needs a domain) also apply location and SA-key constraints and test them;
+              others evaluate the provided constraint set against a list of requests. Success: audit entries found with
+              the principal and method, and the design reviewed against the checklist.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gcp, governance, security]
+          deprecations: [DEP-14]
+          owner_links: [C21, C13]
+        - id: C19-L04
+          title: "Troubleshooting: PERMISSION_DENIED"
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C19-L02]
+          objectives:
+            - Diagnose PERMISSION_DENIED and SERVICE_DISABLED errors by identifying the principal, permission and resource
+            - Distinguish wrong-project grants, missing resource-level grants, deny policies, expired conditions and disabled APIs
+            - Fix each failure with the narrowest grant and verify with Policy Troubleshooter
+          topics:
+            - "reading error details: permission name, resource, principal"
+            - "SERVICE_DISABLED vs PERMISSION_DENIED"
+            - grants on the wrong project or resource
+            - deny policy overriding an allow
+            - "IAM conditions that expired"
+            - "service account impersonation missing roles/iam.serviceAccountTokenCreator"
+          lab:
+            id: C19-LAB04
+            title: Five Brewbase operations that are denied
+            tier: cloud-free
+            cost: "No charge: IAM, a small Cloud Storage bucket within Always Free and Secret Manager within its free allowance (verify)."
+            summary: >-
+              A setup script creates five faults: a role granted on another project, a deny policy on bucket deletion used by
+              the cleanup job, an expired time condition, a disabled Secret Manager API, and impersonation without the token
+              creator role. From five failing gcloud commands the learner fixes each. Success: validation script passes and
+              must-deny checks still deny; incident note; lab project deleted.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [gcp, iam, troubleshooting]
+          deprecations: []
+          owner_links: [C16-L18]
+    - id: C19-M2
+      title: Brewbase's network on Google Cloud
+      summary: >-
+        Global VPCs with regional subnets, firewall rules and policies, Cloud NAT, Private Google Access, IAP, Cloud
+        Load Balancing and Cloud DNS, and a broken network to repair with Connectivity Tests and flow logs.
+      lessons:
+        - id: C19-L05
+          title: VPC networks, firewall rules and private access
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C19-L02, C16-L09]
+          objectives:
+            - Build a custom-mode VPC with regional subnets and explain why the default network is avoided
+            - Write firewall rules targeted by service account and explain priority, direction and implied rules
+            - Give VMs without external IPs egress with Cloud NAT and Google API access with Private Google Access
+            - Administer private VMs through IAP TCP forwarding
+          topics:
+            - "global VPC, regional subnets, auto vs custom mode, secondary ranges"
+            - "VPC firewall rules vs network firewall policies; targets by tag or service account; implied deny ingress, allow egress"
+            - "Cloud Router and Cloud NAT (pricing per VM-hour and per GB; verify)"
+            - Private Google Access; Private Service Connect for Google APIs and published services
+            - "IAP TCP forwarding and the 35.235.240.0/20 range"
+            - "external IPv4 address charges"
+            - "VPC peering, Shared VPC (concept); HA VPN and Interconnect (concepts; hybrid depth in C20)"
+          lab:
+            id: C19-LAB05
+            title: A private Brewbase VPC with IAP access
+            tier: cloud-free
+            cost: "Within Always Free for one e2-micro in us-central1, us-west1 or us-east1 (verify); Cloud NAT about USD 0.01-0.05 for a one-hour step plus negligible data. Verify current pricing."
+            summary: >-
+              The learner creates brewbase-vpc with web, app and data subnets, firewall rules targeted at service accounts,
+              an e2-micro with no external IP, connects through IAP, enables Private Google Access to reach Cloud Storage,
+              and adds Cloud NAT for package installs. Success: gcloud compute ssh --tunnel-through-iap works, gsutil or
+              gcloud storage reaches a bucket without NAT, and apt works only after NAT; NAT and VM deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D03, title: Brewbase VPC with Cloud NAT IAP and Private Google Access, kind: topology}
+          job_market: [gcp, networking]
+          deprecations: []
+          owner_links: [C16-L08, C20]
+        - id: C19-L06
+          title: Cloud Load Balancing and Cloud DNS
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C19-L05]
+          objectives:
+            - Choose among global and regional Application Load Balancers and proxy and passthrough Network Load Balancers
+            - Build a global external Application Load Balancer with a managed instance group backend, health checks and a Google-managed certificate
+            - Explain how serverless network endpoint groups put Cloud Run behind the same load balancer
+            - Create public and private Cloud DNS zones and records for Brewbase
+          topics:
+            - "load balancer family: global/regional, external/internal, application/network, proxy/passthrough"
+            - "forwarding rules, target proxies, URL maps, backend services, health checks"
+            - "health-check source ranges 35.191.0.0/16 and 130.211.0.0/22 in firewall rules"
+            - "backends: managed instance groups, NEGs, serverless NEGs"
+            - Google-managed certificates; Cloud CDN; Cloud Armor (overview)
+            - "Cloud DNS public and private zones; DNS peering and forwarding (overview)"
+            - "forwarding-rule hourly charges (verify current pricing)"
+          lab:
+            id: C19-LAB06
+            title: Brewbase web behind a global Application Load Balancer
+            tier: cloud-paid
+            cost: "About USD 0.10-0.50 for a two-hour lab (forwarding rule, two small VMs, minimal traffic). About USD 18 per month plus data if left running. Optional; verify current pricing."
+            summary: >-
+              The learner creates an instance template with the C16 startup configuration, a regional managed instance group
+              of two VMs, a /readyz health check with the correct firewall rule, and a global Application Load Balancer,
+              then deletes one VM and watches autohealing. Success: curl loop through the load balancer IP shows no failures
+              after the backend is replaced; load balancer, MIG and template deleted and verified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D04, title: Global Application Load Balancer components, kind: architecture}
+          job_market: [gcp, load-balancing, dns]
+          deprecations: []
+          owner_links: [C04, C16-L21]
+        - id: C19-L07
+          title: "Troubleshooting: the VPC that drops traffic"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C19-L06]
+          objectives:
+            - Diagnose firewall, route and NAT faults with Connectivity Tests, firewall rule logging and VPC Flow Logs
+            - Explain why load balancer backends are unhealthy when health-check ranges are blocked
+            - Repair the faults and document them in an incident note
+          topics:
+            - Connectivity Tests (configuration analysis; pricing to verify)
+            - firewall rules logging and Firewall Insights
+            - "target tag or service account mismatch"
+            - health-check source ranges blocked
+            - "private VM without Cloud NAT or Private Google Access"
+            - "VPC Flow Logs sampling and cost"
+          lab:
+            id: C19-LAB07
+            title: Repair the Brewbase VPC
+            tier: cloud-paid
+            cost: "About USD 0.20-0.60 for a two-hour lab (load balancer, two small VMs, Cloud NAT, flow logs at low sampling, a few Connectivity Tests). Optional; verify current pricing."
+            summary: >-
+              A setup script builds the network with three faults: the web firewall rule targets the wrong tag, health-check
+              ranges are not allowed, and the app subnet has neither Cloud NAT nor Private Google Access. From "the site
+              returns 502 and the worker cannot reach Cloud Storage", the learner fixes all three. Success: validation script
+              passes; incident note; lab project deleted.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [gcp, networking, troubleshooting]
+          deprecations: []
+          owner_links: [C16-L11]
+    - id: C19-M3
+      title: Compute and data
+      summary: >-
+        Compute Engine and managed instance groups, Cloud Storage and Cloud SQL for Brewbase, ending with startup,
+        connection and access failures.
+      lessons:
+        - id: C19-L08
+          title: Compute Engine and managed instance groups
+          level: beginner
+          type: hands-on
+          minutes: 135
+          prerequisites: [C19-L05, C16-L05]
+          objectives:
+            - Choose a machine family and type for each Brewbase tier and explain sustained-use and committed-use discounts at decision level
+            - Launch a VM with a startup script or cloud-init, a dedicated service account with minimal scopes and OS Login
+            - Create instance templates and regional managed instance groups with autoscaling, autohealing and rolling updates
+            - Protect disks with snapshot schedules and explain Spot VMs and their preemption
+          topics:
+            - "machine families: E2, N2/N4, C3/C4, Arm (Tau T2A, Axion); shared-core e2-micro (Always Free)"
+            - "images: Ubuntu 24.04, Container-Optimized OS; startup scripts vs cloud-init"
+            - service accounts and access scopes on VMs; OS Login
+            - "persistent disk vs Hyperdisk; snapshots and schedules; machine images"
+            - instance templates; zonal vs regional MIGs; autoscaling, autohealing, rolling and canary updates
+            - "Spot VMs; sustained-use and committed-use discounts (depth in C27)"
+            - Shielded VMs; Ops Agent (monitoring lesson)
+          lab:
+            id: C19-LAB08
+            title: Brewbase web on Compute Engine, then a MIG
+            tier: cloud-free
+            cost: "One e2-micro within Always Free (in an eligible US region; verify); the two-instance MIG step for one hour uses a few cents of trial credit. Verify current pricing."
+            summary: >-
+              The learner launches an e2-micro with the C16 cloud-init file, a dedicated service account and OS Login, then
+              converts the setup into an instance template and a regional MIG with autoscaling on CPU and a rolling update
+              to a new template. Success: rolling update completes with no failed requests in a curl loop; MIG and
+              templates deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gcp, linux]
+          deprecations: []
+          owner_links: [C16-L05, C27]
+        - id: C19-L09
+          title: Cloud Storage for Brewbase
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C19-L02, C16-L13]
+          objectives:
+            - Choose bucket location type and storage class (or Autoclass) for each Brewbase data type
+            - Secure a bucket with uniform bucket-level access, public access prevention and IAM
+            - Configure object versioning, soft delete, lifecycle rules and retention and estimate their cost effect
+            - Issue signed URLs for time-limited access
+          topics:
+            - "location types: region, dual-region, multi-region"
+            - "storage classes: Standard, Nearline, Coldline, Archive; Autoclass"
+            - uniform bucket-level access; public access prevention
+            - "object versioning, soft delete (default retention and its cost), lifecycle rules"
+            - "retention policies and Bucket Lock"
+            - signed URLs; CMEK with Cloud KMS
+            - "Always Free: 5 GB-months Standard storage in US regions only (verify)"
+          lab:
+            id: C19-LAB09
+            title: A protected, versioned menu-images bucket
+            tier: cloud-free
+            cost: "Within Always Free if the bucket is in us-central1, us-east1 or us-west1 and holds a few MB (verify); soft-deleted objects are billed for the retention window."
+            summary: >-
+              The learner creates the bucket with uniform access, public access prevention and versioning, grants the
+              brewbase-orders service account object access, uploads and overwrites images, restores a noncurrent version,
+              adds a lifecycle rule and creates a signed URL by impersonating the service account. Success: anonymous access
+              fails, the signed URL works until expiry, the restored version is current; bucket deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gcp, storage, security]
+          deprecations: [DEP-55]
+          owner_links: [C16-L13]
+        - id: C19-L10
+          title: Cloud SQL for Brewbase's PostgreSQL
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C19-L05, C16-L14]
+          objectives:
+            - Deploy Cloud SQL for PostgreSQL with private IP and explain Enterprise vs Enterprise Plus editions and regional HA
+            - Connect securely with the Cloud SQL Auth Proxy or language connectors and IAM database authentication
+            - Restore to a point in time with a clone and explain backups, PITR and read replicas
+            - Compare Cloud SQL with AlloyDB, Spanner and Firestore for Brewbase's data and Memorystore for Valkey for its cache
+          topics:
+            - "editions, machine shapes, storage auto-increase; no free tier (verify smallest-instance price)"
+            - "private IP via private services access or Private Service Connect; public IP with authorised networks (avoid)"
+            - Cloud SQL Auth Proxy and connectors; IAM database authentication
+            - regional HA (primary and standby in two zones), failover
+            - automated backups, PITR, clones, read replicas, cross-region replicas
+            - maintenance windows and deny periods
+            - "alternatives: AlloyDB, Spanner, Firestore; Memorystore for Valkey (DEP-25)"
+          lab:
+            id: C19-LAB10
+            title: Brewbase orders on Cloud SQL with a point-in-time clone
+            tier: cloud-paid
+            cost: "About USD 0.10-0.50 for a two-to-three-hour lab with the smallest shared-core instance and 10 GB storage; about USD 10-30 per month if forgotten (HA doubles it). Optional; normally paid from trial credit. Verify current pricing."
+            summary: >-
+              The learner creates a PostgreSQL instance with private IP in brewbase-vpc, connects from a VM through the Auth
+              Proxy using IAM database authentication, loads the orders schema, deletes rows by mistake and creates a
+              point-in-time clone from before the mistake. Success: the clone contains the deleted rows; both instances
+              deleted and gcloud sql instances list returns nothing.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D05, title: Cloud SQL private connectivity and Auth Proxy path, kind: sequence}
+          job_market: [gcp, databases]
+          deprecations: [DEP-25]
+          owner_links: [C16-L14]
+        - id: C19-L11
+          title: "Troubleshooting: startup, connection and access failures"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C19-L10, C19-L08]
+          objectives:
+            - Diagnose failed startup scripts from serial port output and the guest journal
+            - Diagnose Cloud SQL connection failures caused by missing roles, disabled APIs or network paths
+            - Diagnose Cloud Storage 403s caused by IAM, public access prevention or wrong principals
+          topics:
+            - serial port output and interactive serial console
+            - "startup-script logs in the journal (google_metadata_script_runner)"
+            - "Auth Proxy errors: roles/cloudsql.client, Cloud SQL Admin API disabled, private IP not reachable"
+            - "storage 403: principal confusion between user and VM service account; access scopes"
+            - writing the incident note
+          lab:
+            id: C19-LAB11
+            title: Three Brewbase components, three failures
+            tier: cloud-paid
+            cost: "About USD 0.20-0.60 for a two-hour lab (small Cloud SQL instance, two e2 VMs, a bucket). Optional; verify current pricing."
+            summary: >-
+              A setup script deploys a VM whose startup script references a missing package repository, a worker VM whose
+              service account lacks Cloud SQL Client and uses read-only storage scopes, and a Cloud SQL instance with the
+              Admin API disabled for the proxy's project. From "Brewbase web is blank, orders do not save, images fail",
+              the learner fixes all three. Success: validation script passes; incident note; lab project deleted.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [gcp, troubleshooting]
+          deprecations: []
+          owner_links: [C16-L07, C16-L15]
+    - id: C19-M4
+      title: Containers and serverless
+      summary: >-
+        Brewbase becomes container-first: Cloud Build and Artifact Registry, Cloud Run services with revisions, Pub/Sub
+        and Cloud Run functions for events, and GKE Autopilot provisioning. Ends with services that will not deploy.
+      lessons:
+        - id: C19-L12
+          title: Artifact Registry and Cloud Build
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C19-L02, C12]
+          objectives:
+            - Create Docker repositories in Artifact Registry with cleanup policies and vulnerability scanning
+            - Write a cloudbuild.yaml that builds, tests and pushes Brewbase images using a dedicated build service account
+            - Trigger builds from a GitHub repository and explain why Container Registry and Source Repositories examples are outdated
+          topics:
+            - "Artifact Registry formats, regional repositories, REGION-docker.pkg.dev paths"
+            - "gcr.io writes shut down (DEP-12); gcr.io-domain repositories in Artifact Registry"
+            - cleanup policies; vulnerability scanning (Artifact Analysis; pricing to verify)
+            - "Cloud Build config: steps, substitutions, images, logs bucket"
+            - "build service accounts: specify a user-managed account explicitly"
+            - "triggers from GitHub/GitLab (Cloud Source Repositories closed to new customers, DEP-13); private pools (overview)"
+            - "Cloud Build Always Free minutes (verify); CI/CD design owned by C11"
+          lab:
+            id: C19-LAB12
+            title: Build Brewbase images with Cloud Build
+            tier: cloud-free
+            cost: "Within Cloud Build's monthly free build minutes and Artifact Registry's free 0.5 GB if images are cleaned up (verify current terms)."
+            summary: >-
+              The learner creates a Docker repository with a cleanup policy, a build service account with only the roles it
+              needs, and a cloudbuild.yaml that runs orders-api tests and pushes a tagged image; then connects a GitHub
+              repository trigger (or runs gcloud builds submit). Success: image listed in Artifact Registry with a scan
+              result; images and repository deleted at the end of the module.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gcp, ci-cd, containers]
+          deprecations: [DEP-12, DEP-13]
+          owner_links: [C11, C12]
+        - id: C19-L13
+          title: Cloud Run services for Brewbase
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C19-L12, C19-L10]
+          objectives:
+            - Deploy orders-api to Cloud Run with a dedicated service identity, secrets from Secret Manager and Cloud SQL connectivity
+            - Configure concurrency, minimum and maximum instances and billing mode and explain their latency and cost effects
+            - Roll out a new revision with a tagged URL and a percentage traffic split, then roll back
+            - Restrict ingress and invocation with IAM and private networking
+          topics:
+            - "services, revisions, traffic splitting, tags"
+            - "container contract: listen on $PORT on 0.0.0.0, stateless, startup and liveness probes"
+            - concurrency, min/max instances, CPU allocation and billing modes (request-based vs instance-based)
+            - service identity; Secret Manager as env vars or volumes
+            - "Cloud SQL connections; Direct VPC egress"
+            - "ingress settings (all, internal, internal and load balancing); roles/run.invoker"
+            - "Cloud Run jobs for the Brewbase worker batch tasks"
+            - "Always Free requests and vCPU/GB-seconds (verify current terms)"
+          lab:
+            id: C19-LAB13
+            title: orders-api on Cloud Run with a canary revision
+            tier: cloud-free
+            cost: "Within Cloud Run Always Free at lab volume and Secret Manager's free allowance; requires the Cloud SQL instance from C19-LAB10 (cloud-paid) or the provided SQLite mode of orders-api. Verify current terms."
+            summary: >-
+              The learner deploys orders-api with a service identity, a secret and (optionally) the Cloud SQL connection,
+              sets concurrency and max instances, deploys a second revision with a tag and sends 10 percent of traffic to it,
+              then rolls back. Success: traffic split observed in request logs and the rollback restores 100 percent to the
+              old revision; service deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D06, title: Cloud Run revisions and traffic splitting, kind: flow}
+          job_market: [gcp, serverless, containers]
+          deprecations: []
+          owner_links: [C11]
+        - id: C19-L14
+          title: Pub/Sub and Cloud Run functions
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C19-L13]
+          objectives:
+            - Design a Pub/Sub topic and subscriptions for Brewbase order events with dead-lettering and retry policy
+            - Deploy a Cloud Run function triggered through Eventarc and explain at-least-once delivery and idempotency
+            - Compare Cloud Run functions, Cloud Run services and Cloud Run jobs for event handling
+          topics:
+            - "Cloud Functions renamed Cloud Run functions (DEP-68); prefer the Cloud Run-based generation"
+            - "Pub/Sub topics, pull vs push subscriptions, acknowledgement deadlines, ordering keys"
+            - "dead-letter topics, retry policies, exactly-once delivery option"
+            - "Eventarc triggers (Pub/Sub, Cloud Storage, audit-log events)"
+            - "idempotent handlers (depth in C26)"
+            - Cloud Scheduler and Workflows (overview)
+            - "Pub/Sub vs RabbitMQ for Brewbase; free allowances (verify)"
+          lab:
+            id: C19-LAB14
+            title: Order notifications with Pub/Sub and a Cloud Run function
+            tier: cloud-free
+            cost: "Within Pub/Sub, Cloud Run functions and Firestore free allowances at lab volume (verify current terms)."
+            summary: >-
+              The learner creates an order-placed topic with a dead-letter topic, a Python Cloud Run function that records
+              notifications idempotently in Firestore, publishes 1,000 messages including malformed ones and inspects
+              delivery attempts. Success: each valid order recorded once, malformed messages in the dead-letter
+              subscription; topic, function and database deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D07, title: Order event flow through Pub/Sub and a Cloud Run function, kind: flow}
+          job_market: [gcp, serverless, python]
+          deprecations: [DEP-68]
+          owner_links: [C26, C05]
+        - id: C19-L15
+          title: Provisioning GKE for Brewbase
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C19-L13, C15-L18]
+          objectives:
+            - Compare GKE Autopilot and Standard and regional vs zonal clusters by control, SLA and cost model
+            - Provision a GKE Autopilot cluster with private nodes, a release channel and a maintenance window
+            - Give pods Google Cloud permissions with Workload Identity Federation for GKE
+            - Expose Brewbase with the GKE Gateway controller and explain how it maps to Cloud Load Balancing
+          topics:
+            - "Autopilot (pod-based billing) vs Standard (node-based); cluster management fee and the one free cluster per billing account (verify)"
+            - "regional vs zonal control planes; release channels; maintenance windows and exclusions"
+            - "private nodes, control-plane access (DNS-based endpoint, authorised networks)"
+            - "Workload Identity Federation for GKE (no node service-account keys)"
+            - "GKE Gateway controller and Gateway API (in-cluster depth in C15; ingress-nginx retired, DEP-04)"
+            - "Artifact Registry pulls; Binary Authorization (overview)"
+            - "Autopilot resource requests and their minimums; cost visibility"
+            - "external cloud-controller and CSI (DEP-47); registry.k8s.io (DEP-46)"
+          lab:
+            id: C19-LAB15
+            title: Brewbase on GKE Autopilot with Workload Identity
+            tier: cloud-paid
+            cost: >-
+              About USD 0.50-2 if created and deleted the same day (cluster fee covered by the free-cluster credit where
+              eligible; Autopilot pod compute and a load balancer forwarding rule). Optional. Local alternative: complete the
+              same manifests on kind from C15. Verify current pricing.
+            summary: >-
+              The learner creates an Autopilot cluster in brewbase-vpc, deploys the Brewbase chart from C15 with images from
+              Artifact Registry, exposes web through a Gateway, and lets the worker read Cloud Storage through Workload
+              Identity Federation. Success: the site is reachable through the Gateway address and the worker reads objects
+              without keys; cluster and load balancer deleted and gcloud container clusters list is empty.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D08, title: GKE Autopilot with Gateway and Workload Identity, kind: architecture}
+          job_market: [gcp, kubernetes]
+          deprecations: [DEP-04, DEP-46, DEP-47]
+          owner_links: [C15-L36, C15-L11]
+        - id: C19-L16
+          title: "Troubleshooting: services that will not deploy"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C19-L13, C19-L12]
+          objectives:
+            - Diagnose Cloud Run revisions that fail to become ready from revision conditions and logs
+            - Diagnose image pull and secret access failures caused by missing roles or wrong repository paths
+            - Diagnose Cloud Build failures caused by build service account permissions
+          topics:
+            - "revision conditions: container failed to start and listen on $PORT"
+            - "listening on 127.0.0.1 vs 0.0.0.0"
+            - "missing roles/secretmanager.secretAccessor on the service identity"
+            - "wrong Artifact Registry region or repository; reader role on the runtime identity"
+            - "Cloud Build: build service account cannot push or deploy (roles/run.developer, iam.serviceAccountUser)"
+            - "GKE Autopilot equivalents: Pending pods from resource requests, ImagePullBackOff"
+          lab:
+            id: C19-LAB16
+            title: Brewbase's new release never goes live
+            tier: cloud-free
+            cost: "Within Cloud Run, Cloud Build and Artifact Registry free allowances at lab volume (verify current terms)."
+            summary: >-
+              A setup script creates a Cloud Build pipeline whose service account cannot deploy to Cloud Run, an image
+              pushed to the wrong region's repository, and a revision that listens on 127.0.0.1 and lacks secret access.
+              From "the pipeline is red and the new revision is not serving", the learner fixes all faults. Success: the
+              build deploys a ready revision serving 100 percent of traffic; incident note; lab project deleted.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [gcp, troubleshooting, containers]
+          deprecations: []
+          owner_links: []
+    - id: C19-M5
+      title: Observability, data and security
+      summary: >-
+        Operating Brewbase on Google Cloud: Cloud Monitoring and Logging, BigQuery for operations and billing data,
+        Security Command Center, Secret Manager and Cloud KMS. Ends with an incident investigated from logs and audit
+        trails.
+      lessons:
+        - id: C19-L17
+          title: Cloud Monitoring and Cloud Logging
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C19-L13, C19-L08]
+          objectives:
+            - Collect VM metrics and logs with the Ops Agent and use built-in metrics for Cloud Run and load balancers
+            - Create uptime checks, alerting policies and notification channels for Brewbase's key symptoms
+            - Route logs with the Log Router to buckets, BigQuery and exclusions and create log-based metrics
+            - Estimate and control logging and monitoring costs
+          topics:
+            - "Google Cloud Observability: metrics scopes, dashboards"
+            - "Ops Agent on Compute Engine"
+            - uptime checks; alerting policies (metric threshold, absence, log-based); notification channels
+            - "Log Router, sinks, log buckets, retention, exclusions"
+            - "log-based metrics; Error Reporting"
+            - "Managed Service for Prometheus and Cloud Trace with OpenTelemetry (overview; depth in C25)"
+            - "free logging allowance per project and chargeable metrics (verify current terms)"
+          lab:
+            id: C19-LAB17
+            title: Watch Brewbase with uptime checks, alerts and log-based metrics
+            tier: cloud-free
+            cost: "Within free logging and monitoring allowances at lab volume (verify current terms)."
+            summary: >-
+              The learner creates an uptime check on the Cloud Run service, an alerting policy on 5xx ratio with an email
+              channel, a log-based metric counting rejected orders, and a sink exporting request logs to BigQuery for the
+              next lesson; then triggers the Brewbase failure switch. Success: alert email received and the metric chart
+              shows the injected errors; uptime check and policy deleted at module end.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gcp, observability]
+          deprecations: []
+          owner_links: [C25, C16-L19]
+        - id: C19-L18
+          title: BigQuery for operations and billing data
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C19-L17]
+          objectives:
+            - Query exported Brewbase logs in BigQuery to answer operational questions
+            - Control query cost with dry runs, maximum bytes billed, partitioning and clustering
+            - Analyse Cloud Billing export data by service, project and label
+          topics:
+            - "datasets, tables, partitioned and clustered tables"
+            - "on-demand vs capacity pricing; free monthly query and storage allowance; BigQuery sandbox (verify)"
+            - "dry runs and maximum bytes billed"
+            - "log sink tables and their schema"
+            - "Cloud Billing export to BigQuery (standard and detailed usage); FOCUS-aligned views (depth in C27)"
+            - "scheduled queries for daily reports"
+          lab:
+            id: C19-LAB18
+            title: Answer three Brewbase questions with BigQuery
+            tier: cloud-free
+            cost: "Within BigQuery's free monthly query and storage allowance if every query is dry-run first and capped with maximum bytes billed (verify current terms)."
+            summary: >-
+              Using the log sink from C19-LAB17 and a provided sample billing export, the learner finds the slowest order
+              endpoints by hour, the revision with the highest error rate, and the most expensive labelled resources,
+              using dry runs and a bytes-billed cap. Success: answers match the key and no query exceeds the cap; dataset
+              deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gcp, data, cost]
+          deprecations: []
+          owner_links: [C27]
+        - id: C19-L19
+          title: Security Command Center, Secret Manager and Cloud KMS
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C19-L03, C19-L13]
+          objectives:
+            - Interpret Security Command Center findings and remediate three high-severity misconfigurations
+            - Manage Brewbase secrets in Secret Manager with versions, rotation and least-privilege access
+            - Use Cloud KMS keys for customer-managed encryption and explain key rotation and separation of duties
+            - Explain VPC Service Controls and Cloud Armor at design level
+          topics:
+            - "Security Command Center tiers and activation (organisation vs project level; verify which tier is available without an organisation)"
+            - "Security Health Analytics findings; muting and remediation"
+            - "Secret Manager versions, replication, rotation notifications, access roles; free allowance"
+            - "Cloud KMS key rings, keys, versions, rotation; CMEK for Cloud Storage and Cloud SQL; per-key-version cost"
+            - "VPC Service Controls perimeters (concept)"
+            - "Cloud Armor WAF policies (concept)"
+            - "Shielded VMs, OS Login, Binary Authorization (overview)"
+            - "open-source posture scanning (Prowler) as a cross-check"
+          lab:
+            id: C19-LAB19
+            title: Find and fix Brewbase's security gaps
+            tier: cloud-free
+            cost: "Under USD 0.20: one KMS key version for a day (destroy scheduled), secrets within the free allowance, SCC tier at no cost where available (verify current terms)."
+            summary: >-
+              A setup script plants a public bucket, a firewall rule open to the internet on port 22 and a VM using the
+              default service account with broad scopes. The learner reviews SCC findings (or Prowler output where SCC is not
+              available), fixes the three issues, moves the database password into Secret Manager with a rotation schedule
+              and encrypts the backup bucket with a CMEK key. Success: rescans show the findings resolved; lab project
+              deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gcp, security]
+          deprecations: []
+          owner_links: [C21, C16-L17]
+        - id: C19-L20
+          title: "Troubleshooting: a bad release and an unexplained IAM change"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C19-L17, C19-L03]
+          objectives:
+            - Locate the failing revision and error pattern with Logs Explorer queries and Error Reporting
+            - Reconstruct an IAM change and its author from Admin Activity audit logs
+            - Roll back safely with traffic management and write an evidence-based incident note
+          topics:
+            - Logging query language for severity, resource and labels
+            - "Error Reporting groups and first-seen times"
+            - "comparing revisions; rollback by traffic split"
+            - "audit log methodName SetIamPolicy and the principalEmail field"
+            - "alerting policy that did not fire: wrong resource filter, missing notification channel"
+            - "blameless incident note (process owned by C22)"
+          lab:
+            id: C19-LAB20
+            title: Orders fail after a Friday release
+            tier: cloud-free
+            cost: "Within Cloud Run, Logging and Monitoring free allowances at lab volume (verify current terms)."
+            summary: >-
+              A setup script deploys a new orders-api revision with a configuration error at 100 percent traffic, removes
+              the service identity's secret access from a second principal, and leaves an alerting policy filtering the wrong
+              service. The learner restores service by traffic rollback and IAM repair, identifies who changed IAM and when,
+              and fixes the alert. Success: alert fires on a repeat of the fault; incident note with timeline; lab project
+              deleted.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [gcp, observability, troubleshooting, incident-response]
+          deprecations: []
+          owner_links: [C22]
+    - id: C19-M6
+      title: Cost, architecture and the Brewbase capstone
+      summary: >-
+        Google Cloud's cost tools and traps, the Brewbase reference architecture with DR, then the capstone build and a
+        game day.
+      lessons:
+        - id: C19-L21
+          title: Google Cloud cost management
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C19-L18, C16-L24]
+          objectives:
+            - Analyse spend by project, service and label in Cloud Billing reports and the BigQuery export
+            - Configure budgets with Pub/Sub notifications and explain the risks of automatically disabling billing
+            - Use Recommender and idle-resource recommendations to find waste
+            - Explain committed-use and sustained-use discounts and Spot VMs at decision level
+          topics:
+            - Cloud Billing reports, cost table, labels
+            - budgets, thresholds, programmatic notifications
+            - "Recommender: idle VMs, idle disks and IPs, rightsizing; FinOps hub (verify availability)"
+            - "CUDs (resource-based and spend-based), SUDs, Spot (depth in C27)"
+            - "Google Cloud cost traps: Cloud SQL always on, load balancer forwarding rules, external IPv4, Cloud NAT, idle persistent disks and snapshots, logging ingestion, inter-region egress, soft-deleted objects"
+            - "Free Trial end: resources stop unless you upgrade; Always Free continues"
+            - "Pricing Calculator"
+          lab:
+            id: C19-LAB21
+            title: Brewbase cost guardrails and an idle-resource sweep
+            tier: cloud-free
+            cost: "No charge: billing reports, budgets, Pub/Sub notifications within free allowance and Recommender are free."
+            summary: >-
+              The learner adds a programmatic budget notification to Pub/Sub consumed by a Cloud Run function that only logs
+              the alert, reviews spend by label, and writes a gcloud or Python script that lists unattached disks, unused
+              reserved IPs, old snapshots and unlabelled resources planted by a setup script. Success: all planted resources
+              found and deleted; budget notification observed.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gcp, cost, finops]
+          deprecations: []
+          owner_links: [C27, C16-L24]
+        - id: C19-L22
+          title: Designing Brewbase on Google Cloud for availability and recovery
+          level: advanced
+          type: mixed
+          minutes: 150
+          prerequisites: [C19-L15, C19-L10, C19-L06]
+          objectives:
+            - Design a regional Brewbase architecture on Cloud Run or GKE with Cloud SQL HA and calculate its availability
+            - Select and cost a multi-region DR pattern using the global load balancer, cross-region replicas and dual-region storage
+            - Review the design against the Google Cloud Well-Architected Framework and record ADRs
+          topics:
+            - "serverless-first reference: global Application Load Balancer, Cloud Run, Cloud SQL HA, Memorystore for Valkey, Pub/Sub"
+            - "Kubernetes reference: GKE Autopilot regional cluster with Gateway"
+            - "zonal, regional and multi-regional resources and what fails with each"
+            - "DR: cross-region read replicas and promotion, dual-region buckets, backup and restore, multi-region Cloud Run behind one load balancer"
+            - "Google Cloud Well-Architected Framework pillars"
+            - "Brewbase HA design feeds project P19 (owned by C26)"
+          lab:
+            id: C19-LAB22
+            title: Design and price the Brewbase Google Cloud reference architecture
+            tier: browser
+            cost: Free
+            summary: >-
+              The learner maps the C16 capstone design to Google Cloud services, calculates availability, prices a primary
+              region and a warm-standby second region in the Pricing Calculator and completes a Well-Architected review
+              template. Success: the design passes the reliability checklist and the estimate lists assumptions and the top
+              five cost drivers.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D09, title: Brewbase regional reference architecture on Google Cloud, kind: architecture}
+          job_market: [gcp, architecture, disaster-recovery]
+          deprecations: [DEP-25]
+          owner_links: [C16-L22, C16-L27, C26]
+        - id: C19-L23
+          title: "Capstone: Brewbase from one VM to highly available, monitored and cost-controlled"
+          level: advanced
+          type: hands-on
+          minutes: 300
+          prerequisites: [C19-L22, C19-L17, C19-L21]
+          objectives:
+            - Build the Brewbase Google Cloud architecture in stages from one VM to a load-balanced, multi-zone deployment with Cloud SQL HA
+            - Deliver images through Cloud Build and Artifact Registry and roll out with Cloud Run traffic splitting
+            - Instrument the deployment with uptime checks, alerting policies and log-based metrics and prove each alert fires
+            - Report the measured cost and present a Well-Architected review with remaining risks
+          topics:
+            - "stage 1: single e2-micro VM (from C19-LAB08)"
+            - "stage 2: custom VPC, Cloud NAT, global Application Load Balancer with MIG and serverless NEG backends"
+            - "stage 3: Cloud SQL HA with private IP; orders-api and inventory-api on Cloud Run; worker on Pub/Sub"
+            - "stage 4: Monitoring, Logging sinks, Security Command Center review"
+            - "stage 5: labels, budget, cost report from the billing export, project deletion with verification"
+            - "optional: Terraform or OpenTofu (C13) or Infrastructure Manager for the whole build"
+          lab:
+            id: C19-LAB23
+            title: Build, observe and cost the Brewbase Google Cloud deployment
+            tier: cloud-paid
+            cost: >-
+              About USD 2-6 if built and deleted within one day (load balancer, Cloud SQL HA smallest shape, small MIG, Cloud
+              NAT, Cloud Run within free allowance). About USD 80-160 per month if left running. Optional, normally paid
+              from trial credit; verify current pricing.
+            summary: >-
+              Following staged acceptance criteria, the learner builds the architecture, proves zone resilience by deleting
+              the MIG instances in one zone and triggering a Cloud SQL failover while a load script runs, demonstrates each
+              alert, reads the cost from the billing export the next day and deletes the project. Success: fewer than
+              1 percent failed orders during the zone test, all alerts shown, a written review, and the project in
+              DELETE_REQUESTED state.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C19-D10, title: Brewbase capstone deployment on Google Cloud, kind: architecture}
+          job_market: [gcp, architecture, terraform]
+          deprecations: [DEP-14]
+          owner_links: [C13]
+        - id: C19-L24
+          title: "Capstone game day: three faults in production"
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C19-L23]
+          objectives:
+            - Restore service during injected faults across IAM, networking and platform configuration under time pressure
+            - Use alerts, logs, audit logs and Connectivity Tests to locate each fault from symptoms
+            - Write an incident report with timeline, impact, root cause and follow-up actions
+          topics:
+            - "game-day rules and safety (practice owned by C22)"
+            - "fault injection: removed Cloud SQL Client role, firewall rule blocking health checks, Cloud Run max instances set to 1"
+            - triage order and communication
+            - follow-up actions and owners
+          lab:
+            id: C19-LAB24
+            title: Brewbase game day on Google Cloud
+            tier: cloud-paid
+            cost: "About USD 1-3 for a two-to-three-hour session on the capstone environment, which must be deleted afterwards. Optional; verify current pricing."
+            summary: >-
+              A facilitator script (or study partner) injects three hidden faults into the capstone environment. The learner
+              restores order placement and writes the incident report. Success: all faults fixed within 90 minutes, report
+              reviewed with the rubric, project deleted and verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [gcp, troubleshooting, incident-response]
+          deprecations: []
+          owner_links: [C22]
+  assessments:
+    knowledge: >-
+      Each lesson has 10-15 questions (scenario, IAM and firewall reading, load balancer component ordering, cost and
+      "which service" questions) with explained answers. They are practice and do not complete the course.
+    skill_validations:
+      - id: C19-SV1
+        title: Secure project and network foundation
+        level: intermediate
+        format: "90-minute hands-on task in the learner's project, checked by a provided read-only verification script"
+        task: >-
+          From a brief, create a budgeted project with labels, a custom VPC with service-account-targeted firewall rules,
+          a VM without an external IP reachable only through IAP, Cloud NAT, a bucket with uniform access and public access
+          prevention, and least-privilege IAM with no service account keys.
+        pass_criteria:
+          - "Verification script finds no VM external IPs, no firewall rule allowing 22 from 0.0.0.0/0 and no SA keys"
+          - "IAP SSH works; package install works through Cloud NAT"
+          - "Only the workload service account can write to the bucket"
+          - "Project deleted at the end"
+      - id: C19-SV2
+        title: Troubleshoot a broken Brewbase deployment on Google Cloud
+        level: senior
+        format: "90-minute timed task on an environment created by a setup script, checked by script and rubric"
+        task: >-
+          A setup script deploys Brewbase (load balancer, Cloud Run services, Cloud SQL, Pub/Sub function, alerts) with four
+          hidden faults across IAM, networking, deployment and alerting. The learner restores order placement and
+          documents each fault.
+        pass_criteria:
+          - "Validation script places 200 orders with at least 99 percent confirmed"
+          - "All faults fixed with least-privilege changes (no basic Owner/Editor grants, no open firewall rules)"
+          - "Incident notes give symptom, evidence, cause, fix and prevention"
+          - "Project deleted and verified"
+      - id: C19-SV3
+        title: Regional architecture with DR and cost
+        level: senior
+        format: "Take-home design (4 hours) with a 20-minute oral defence"
+        task: >-
+          Design a Google Cloud architecture for a stated container-based workload with RTO 1 hour and RPO 5 minutes
+          in-region and a regional DR plan, including IAM, network, data, observability and cost, and defend the choice
+          between Cloud Run and GKE.
+        pass_criteria:
+          - "Survives loss of one zone without manual action"
+          - "DR plan meets stated RTO/RPO with justification"
+          - "Cost estimate with assumptions and three cost-reduction options"
+          - "Correct answers to follow-up questions on failure modes"
+    final: >-
+      The capstone (C19-LAB23) and game day (C19-LAB24) form the final assessment and prepare for project P06 on Google
+      Cloud and for project P19 (highly available cloud architecture, owned by C26).
+  projects: [P06, P19]
+  further_reading:
+    - gcp_docs
+    - gcp_free
+    - cloud_run_docs
+    - gcp_architecture_center
+    - gke_docs
+    - google_skills
+    - gcp_terraform_foundation
+    - google_cloud_blog
+    - sre_workbook
+    - fcc_gcp_ace
+    - prowler
+    - cloud_resume_challenge
+  deprecations: [DEP-12, DEP-13, DEP-14, DEP-68, DEP-04, DEP-46, DEP-47, DEP-25, DEP-55]
+  open_questions:
+    - "courses.yaml lists no projects for C19; this syllabus lists P06 (cloud VM deployment, owned by C16) and P19 (HA architecture, owned by C26). Please confirm or adjust courses.yaml, which we did not edit."
+    - "The Google Skills rename (formerly Google Cloud Skills Boost) is a platform record without a DEP id; the brief asked us to cite DEP ids. Suggest the research team add a DEP record or confirm platform records are cited by name."
+    - "Security Command Center tier availability without an organisation, and the current price of Connectivity Tests, could not be verified in this phase; C19-LAB07 and C19-LAB19 have Prowler and manual fallbacks."
+    - "Many learners have no Google Cloud organisation (it needs Cloud Identity with a domain). C19-LAB03 therefore makes organisation-policy enforcement optional. Should the curriculum provide guidance on Cloud Identity Free with a cheap domain?"
+    - "C19-LAB13 needs orders-api to support a SQLite (or in-memory) mode so the Cloud Run lab stays free without Cloud SQL. Please add this to the Brewbase Reference Application spec."
+    - "C19-L15 deploys the Brewbase Helm chart from C15-L18 using the GKE Gateway controller; need confirmation that the chart's Gateway resources work with GKE's GatewayClasses."
+    - "C19-L12 overlaps C11 (CI/CD design). Proposed split: C11 owns pipeline design; C19 owns Cloud Build configuration, service accounts and Artifact Registry. Please confirm with the C11 author."
+    - "Free Tier figures were checked on 2026-11-11 (USD 300 trial for 90 days; e2-micro in three US regions; Cloud Run, Cloud Build 2,500 build-minutes, BigQuery 1 TiB queries, GKE one free cluster fee); all prices are ranges to re-verify when labs are written."

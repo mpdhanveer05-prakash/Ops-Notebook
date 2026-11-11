@@ -1,0 +1,840 @@
+course:
+  id: C13
+  title: Infrastructure as Code with Terraform and OpenTofu
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: intermediate
+  exit_level: advanced
+  estimated_hours: 58
+  summary: >-
+    Treat infrastructure as reviewed, tested, versioned code. Learners use Terraform and OpenTofu side by side, first
+    against providers that run locally (Docker, kind, local files, a PostgreSQL state backend), then against one cloud
+    with cost boxes and verified cleanup. The course covers the language, state and locking, import and refactoring,
+    drift, modules and environments, Packer images, testing with terraform test, static scanning with Trivy and
+    Checkov, a Conftest introduction, IaC pipelines, and comparative lessons on Pulumi, CloudFormation/CDK and Bicep.
+  audience:
+    - "Learners on the DevOps, Platform, Cloud and Cloud DevOps paths who have finished Cloud Fundamentals (C16) and Git (C09)"
+    - "Engineers who click resources together in a cloud console and want reproducible, reviewable environments"
+    - "Developers inheriting a Terraform codebase who need to change it safely"
+    - "Teams deciding between Terraform and OpenTofu after the licence change"
+  outcomes:
+    - {id: C13-O1, text: "Explain declarative, idempotent and immutable infrastructure and position IaC, configuration management and GitOps relative to each other", level: junior}
+    - {id: C13-O2, text: "Write Terraform/OpenTofu configurations with providers, resources, data sources, variables, outputs, expressions and meta-arguments that run unchanged on both tools", level: junior}
+    - {id: C13-O3, text: "Manage state safely: remote backends with locking, state inspection and surgery, import blocks, moved and removed blocks", level: intermediate}
+    - {id: C13-O4, text: "Detect and reconcile drift using refresh-only plans and scheduled detailed-exitcode checks", level: intermediate}
+    - {id: C13-O5, text: "Design versioned, reusable modules and a multi-environment layout, and justify workspaces versus directories", level: senior}
+    - {id: C13-O6, text: "Provision cloud networking and compute with cost controls and verified cleanup", level: intermediate}
+    - {id: C13-O7, text: "Build machine images with Packer and explain how they support immutable infrastructure", level: intermediate}
+    - {id: C13-O8, text: "Test modules with terraform test and mock providers and scan configurations and plans with Trivy, Checkov and Conftest", level: intermediate}
+    - {id: C13-O9, text: "Design an IaC delivery pipeline with plan-on-PR, gated apply, OIDC credentials, policy checks and drift detection", level: senior}
+    - {id: C13-O10, text: "Compare Terraform, OpenTofu, Pulumi, CloudFormation/CDK and Bicep and recommend a tool for a given organisation", level: senior}
+    - {id: C13-O11, text: "Diagnose failing plans and applies caused by dependencies, provider constraints, state locks, drift and environment mix-ups", level: intermediate}
+  prerequisites:
+    required: [C16, C09]
+    recommended: [C17, C06, C12]
+    entry_checks:
+      - "Can you explain what a virtual network, subnet, security group/firewall rule and VM are in a cloud?"
+      - "Can you create a branch, commit and open a pull request in Git?"
+      - "Can you read and write simple YAML and JSON and use jq?"
+      - "Can you run containers with Docker and explain a published port?"
+      - "Do you have, or can you create, a cloud account with budget alerts (for the one cloud lab)?"
+  environment:
+    tiers: [local, local-containers, local-k8s, saas-free, cloud-free]
+    baseline: >-
+      Current Terraform 1.x and OpenTofu 1.x releases installed side by side (tenv is suggested as a version manager;
+      each lab records versions), Docker Engine, kind, Packer, TFLint, Trivy, Checkov, Conftest, Pulumi CLI with a local
+      backend, cfn-lint and the Bicep CLI. One cloud account (AWS default, Azure or Google Cloud alternatives) for L11
+      and optional stretches. Free GitHub account for the pipeline lab.
+    total_cost: >-
+      Free for all core labs (local providers and GitHub Actions on a public repository). The cloud lab (L11) is
+      designed for free-tier resources only and costs nothing if destroyed within the session; left running, a NAT or
+      larger instance could cost about USD 1-2 per day, so every cloud step has a budget alert and a destroy-and-verify step.
+  modules:
+    # ================================================================== M1
+    - id: C13-M1
+      title: Infrastructure as code foundations
+      summary: >-
+        Why hand-built infrastructure fails, what declarative tools change, and a first configuration applied with both
+        Terraform and OpenTofu against local providers.
+      lessons:
+        - id: C13-L01
+          title: Why infrastructure as code
+          level: intermediate
+          type: mixed
+          minutes: 90
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-CLOUD
+            summary: "See configuration drift appear and get corrected by declarative code"
+          prerequisites: [C16-L05, C09]
+          objectives:
+            - Explain the failure modes of hand-built infrastructure (snowflakes, drift, undocumented changes, slow recovery)
+            - Contrast declarative and imperative approaches and demonstrate idempotence by re-running both
+            - Distinguish provisioning, configuration management, image building and GitOps and place Terraform, OpenTofu, Ansible, Packer and Argo CD/Flux on that map
+            - Explain the Terraform licence change (BSL), the OpenTofu fork (MPL, CNCF) and what each means for learners and employers
+          topics:
+            - "snowflake servers, configuration drift, click-ops, recovery time after loss"
+            - "declarative vs imperative; desired state; convergence; idempotence"
+            - "mutable vs immutable infrastructure; pets vs cattle"
+            - "provisioning (Terraform/OpenTofu, Pulumi, CloudFormation, Bicep) vs configuration (Ansible, C14) vs images (Packer) vs GitOps (C15)"
+            - "IaC benefits beyond automation: review, audit trail, reuse, disaster recovery"
+            - "HashiCorp BSL licence (2023), IBM acquisition, OpenTofu under the Linux Foundation and CNCF"
+            - "HCP Terraform (formerly Terraform Cloud) and its free tier"
+            - "the IaC tool landscape and job-market weight (Terraform/OpenTofu most requested)"
+          lab:
+            id: C13-LAB01
+            title: Script versus declaration
+            tier: local
+            cost: Free
+            summary: >-
+              Create the same three local resources (a directory tree, a config file, a Docker network) with a Bash script
+              and with a declarative configuration, re-run both after partial manual changes, and record which converges.
+              Success: a short comparison showing the script fails or duplicates on re-run while the declarative run reports no changes.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D01, title: Provisioning configuration images and GitOps - who does what, kind: concept}
+          job_market: [terraform, iac]
+          deprecations: [DEP-09, DEP-10]
+          owner_links: [C10]
+        - id: C13-L02
+          title: First configuration with Terraform and OpenTofu
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C13-L01, C12]
+          objectives:
+            - Install Terraform and OpenTofu side by side and switch versions with a version manager
+            - Write a configuration with terraform and required_providers blocks, a provider and resources in HCL
+            - Run the init, fmt, validate, plan, apply and destroy workflow and read a plan's create, update, replace and destroy symbols
+            - Explain the dependency lock file and provider registries and why the same configuration runs on both tools
+          topics:
+            - "HCL syntax: blocks, arguments, attributes, comments, files in a root module"
+            - "terraform block: required_version, required_providers with source and version constraints"
+            - "registries: registry.terraform.io and registry.opentofu.org; provider namespaces"
+            - "init, fmt, validate, plan, apply, destroy; -auto-approve and when not to use it"
+            - "reading plan output: +, ~, -/+, -; known after apply"
+            - ".terraform directory and .terraform.lock.hcl; committing the lock file"
+            - "tofu vs terraform binaries; tenv/tfenv version managers"
+            - "the Docker provider (kreuzwerker/docker) for local labs"
+          lab:
+            id: C13-LAB02
+            title: Run Brewbase web on Docker with both tools
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Use the Docker provider to pull the Brewbase web image and run it with a published port, apply with
+              Terraform, destroy, then apply the identical configuration with OpenTofu. Success: curl returns the page after
+              each apply, plan shows no changes on a second run, and destroy leaves no containers.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D02, title: The core workflow - write init plan apply destroy, kind: flow}
+          job_market: [terraform, opentofu]
+          deprecations: [DEP-09]
+          owner_links: []
+    # ================================================================== M2
+    - id: C13-M2
+      title: The configuration language
+      summary: >-
+        Resources and the dependency graph, variables and expressions, and diagnosing the errors that stop a plan or
+        apply.
+      lessons:
+        - id: C13-L03
+          title: Resources, data sources, dependencies and meta-arguments
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C13-L02]
+          objectives:
+            - Reference resources and data sources by address and explain how references build the dependency graph
+            - Create many similar resources with count and for_each and explain why for_each keys are safer than indexes
+            - Control replacement and protection with lifecycle arguments (create_before_destroy, prevent_destroy, ignore_changes, replace_triggered_by)
+            - Add preconditions, postconditions and check blocks that fail early with a clear message
+          topics:
+            - "resource addresses: type.name, type.name[0], type.name[\"key\"], module.x.type.name"
+            - "data sources for existing objects; data source timing"
+            - "implicit dependencies via references vs explicit depends_on; terraform graph"
+            - "count vs for_each with maps and sets; index-shift replacement problem"
+            - "lifecycle: create_before_destroy, prevent_destroy, ignore_changes, replace_triggered_by"
+            - "precondition and postcondition blocks; check blocks with scoped data sources"
+            - "provisioners as a last resort; terraform_data resource"
+            - "parallelism and -parallelism"
+          lab:
+            id: C13-LAB03
+            title: A network of Brewbase containers
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Declare a Docker network, volumes and the Brewbase PostgreSQL, Valkey and orders-api containers with
+              for_each over a services map, render the graph, then remove one service from the middle of a count-based
+              version to see index-shift replacements. Success: for_each version changes only the removed service.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D03, title: Dependency graph built from references, kind: flow}
+          job_market: [terraform]
+          deprecations: []
+          owner_links: []
+        - id: C13-L04
+          title: Variables, outputs, locals and expressions
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C13-L03]
+          objectives:
+            - Declare typed input variables with defaults, validation rules, sensitive and nullable settings and supply them by every supported method
+            - Predict the effective value of a variable from the precedence order
+            - Transform data with locals, for expressions, conditionals, splat expressions, dynamic blocks and built-in functions, testing them in terraform console
+            - Expose outputs for humans and other configurations, and keep secrets out of plans and state with ephemeral values and write-only arguments where supported
+          topics:
+            - "variable types: string, number, bool, list, set, map, object, tuple; optional object attributes"
+            - "validation blocks; sensitive; nullable; ephemeral variables"
+            - "precedence: defaults, terraform.tfvars, *.auto.tfvars, -var-file, -var, TF_VAR_ environment variables"
+            - "locals for naming and tagging conventions"
+            - "for expressions, conditional operator, splat, dynamic blocks"
+            - "functions: lookup, merge, cidrsubnet, templatefile, jsonencode, try, can"
+            - "terraform console for experiments"
+            - "outputs, sensitive outputs and terraform output -json"
+            - "ephemeral resources and write-only arguments: support differs between Terraform and OpenTofu versions"
+          lab:
+            id: C13-LAB04
+            title: Parameterise the Brewbase stack
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Refactor LAB03 so that an object variable describes each service (image, port, env, replicas), validate
+              inputs, generate container names and labels with locals, render an env file with templatefile and output a
+              connection summary. Success: dev.tfvars and test.tfvars produce two different stacks from the same code.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [terraform]
+          deprecations: []
+          owner_links: []
+        - id: C13-L05
+          title: Diagnosing failed plans and applies
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C13-L04]
+          objectives:
+            - Diagnose dependency cycles, unknown values in for_each and count, and type errors from error messages and the graph
+            - Resolve provider version-constraint conflicts and lock-file platform mismatches
+            - Use TF_LOG and provider debug logs to separate configuration errors from provider or API errors
+            - Recover from a partially applied run and explain what the state then contains
+          topics:
+            - "reading error messages: file, line, address, summary and detail"
+            - "cycle errors and how to break them"
+            - "for_each/count with values known only after apply; -target as a temporary workaround"
+            - "version constraint operators (~>, >=) and conflicting module requirements"
+            - "terraform providers lock -platform for multi-OS teams"
+            - "TF_LOG, TF_LOG_PROVIDER, TF_LOG_PATH"
+            - "partial applies, tainted resources and -replace"
+            - "API errors vs configuration errors; rate limits and timeouts"
+          lab:
+            id: C13-LAB05
+            title: "Break the configuration: six reasons the plan fails"
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A repository with six seeded faults (cycle, unknown for_each keys, provider constraint conflict, lock file
+              missing a platform hash, a type mismatch, a resource half-created by an interrupted apply). The learner gets
+              only the CI log, fixes each and writes a short note per fault. Validation: clean plan and apply on both tools.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [terraform, troubleshooting]
+          deprecations: []
+          owner_links: []
+    # ================================================================== M3
+    - id: C13-M3
+      title: State, collaboration and change over time
+      summary: >-
+        What state is and why it matters, sharing it safely with remote backends and locking, and bringing existing and
+        drifting infrastructure under control.
+      lessons:
+        - id: C13-L06
+          title: Understanding and managing state
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-CLOUD
+            summary: "Watch how state maps code to real resources during plan and apply"
+          prerequisites: [C13-L04]
+          objectives:
+            - Explain what the state file records and why plans need it
+            - Inspect and modify state with state list, show, mv and rm and explain when each is appropriate
+            - Identify sensitive data in state and protect it, including OpenTofu's client-side state encryption
+            - Use refresh-only plans and -replace and explain how they differ from a normal plan
+          topics:
+            - "state contents: resource instances, attributes, dependencies, serial, lineage"
+            - "why state exists: mapping config to real IDs, performance, metadata"
+            - "terraform state list/show/mv/rm/pull/push and their risks"
+            - "secrets in state; protecting state at rest and in transit"
+            - "OpenTofu state and plan encryption (key providers, migration); not available in Terraform"
+            - "plan -refresh-only and apply -refresh-only"
+            - "-replace vs the deprecated taint command"
+          lab:
+            id: C13-LAB06
+            title: Look inside the state
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Inspect the LAB04 state with jq, find the database password in it, rename a resource with state mv, forget
+              and re-import a container, then enable OpenTofu state encryption and show the encrypted file. Success: plan
+              reports no changes after each operation and the encrypted state is unreadable without the key.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D04, title: Configuration state and real infrastructure, kind: concept}
+          job_market: [terraform]
+          deprecations: []
+          owner_links: []
+        - id: C13-L07
+          title: Remote state, locking and team workflows
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C13-L06]
+          objectives:
+            - Configure a remote backend with locking and migrate local state into it
+            - Demonstrate state locking with two concurrent applies and recover safely from a stale lock
+            - Share outputs between configurations with terraform_remote_state or data sources and explain the coupling each creates
+            - Compare object-storage backends, the pg backend and HCP Terraform for a team
+          topics:
+            - "backend block; partial backend configuration with -backend-config"
+            - "terraform init -migrate-state and -reconfigure"
+            - "pg backend with a local PostgreSQL container (locking via advisory locks)"
+            - "S3 backend with native lockfile locking (use_lockfile) vs older DynamoDB locking; azurerm and gcs backends"
+            - "force-unlock and when it is safe"
+            - "terraform_remote_state vs data sources and published outputs; least-privilege state access"
+            - "HCP Terraform free tier (resource cap), workspaces, remote runs"
+            - "state per component: blast radius and plan time"
+          lab:
+            id: C13-LAB07
+            title: Share state between two engineers
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run PostgreSQL in a container as a pg backend, migrate the Brewbase state into it, start two applies from two
+              shells and capture the lock error, kill one mid-apply and recover the stale lock, then read a network ID
+              from a second configuration. Optional stretch: an S3 or Blob Storage backend with cost notes. Success: one state, consistent after recovery.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D05, title: Remote state and locking with two engineers, kind: sequence}
+          job_market: [terraform]
+          deprecations: [DEP-10]
+          owner_links: []
+        - id: C13-L08
+          title: Import, refactoring and drift
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C13-L07]
+          objectives:
+            - Bring existing resources under management with import blocks and generated configuration
+            - Refactor addresses safely with moved blocks and stop managing resources with removed blocks
+            - Detect drift with refresh-only plans and a scheduled detailed-exitcode check, and decide whether to revert or adopt each change
+            - Reconcile a codebase whose state, configuration and real infrastructure disagree
+          topics:
+            - "import blocks (Terraform 1.5+/OpenTofu) vs terraform import CLI; -generate-config-out"
+            - "moved blocks for renames, module extraction, count to for_each"
+            - "removed blocks with lifecycle destroy = false"
+            - "drift sources: console changes, other tools, provider defaults"
+            - "plan -refresh-only; plan -detailed-exitcode (0, 1, 2) for scheduled checks"
+            - "revert vs adopt decisions; ignore_changes for externally managed attributes"
+            - "driftctl in maintenance mode; HCP Terraform drift detection"
+          lab:
+            id: C13-LAB08
+            title: "Break the estate: someone fixed it by hand"
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A Brewbase environment where a teammate changed a container's environment by hand, created a cache container
+              outside IaC, renamed resources in code without moved blocks, and left a stale lock. The learner detects and
+              classifies each difference, imports, moves or reverts as appropriate and documents the decisions. Validation: plan shows no changes and no resources were destroyed.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [terraform, troubleshooting]
+          deprecations: [DEP-11b]
+          owner_links: []
+    # ================================================================== M4
+    - id: C13-M4
+      title: Modules and environments
+      summary: >-
+        Package infrastructure as reusable, versioned modules and run several environments from one codebase without
+        them interfering.
+      lessons:
+        - id: C13-L09
+          title: Designing reusable modules
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C13-L08]
+          objectives:
+            - Design a module interface (inputs, outputs, defaults, validation) that hides detail without hiding intent
+            - Consume modules from local paths, Git tags, registries and OCI sources and pin their versions
+            - Compose root modules from small modules and pass providers explicitly when needed
+            - Version and document a module with semantic versioning, a changelog and generated docs
+          topics:
+            - "root vs child modules; standard layout (main.tf, variables.tf, outputs.tf, versions.tf, README)"
+            - "interface design: required vs optional inputs, object variables, sensible defaults"
+            - "module sources: local, git::...?ref=, registry, OCI registries in OpenTofu"
+            - "provider configuration in modules; configuration_aliases; avoiding providers inside reusable modules"
+            - "composition over deep nesting; when not to make a module"
+            - "versioning modules with SemVer and Git tags; upgrade notes"
+            - "terraform-docs for README generation"
+            - "reading well-known community modules critically"
+          lab:
+            id: C13-LAB09
+            title: A Brewbase service module
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Extract a service module (container, network attachment, health check, labels) from LAB04, use it for four
+              Brewbase services, version it with a Git tag, consume v1.0.0 from Git, then release v1.1.0 with a new optional
+              input. Success: upgrading to v1.1.0 plans no changes for existing services.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D06, title: Root module composing versioned child modules, kind: architecture}
+          job_market: [terraform]
+          deprecations: []
+          owner_links: [C09-L10]
+        - id: C13-L10
+          title: Multiple environments - workspaces, directories and promotion
+          level: advanced
+          type: hands-on
+          minutes: 135
+          prerequisites: [C13-L09]
+          objectives:
+            - Compare CLI workspaces, directory-per-environment and orchestration layers (Terragrunt, HCP Terraform Stacks) for multi-environment layouts
+            - Build dev, staging and prod environments from the same modules with separate state and environment-specific variables
+            - Promote a module version from dev to prod through code review
+            - Diagnose environment mix-ups such as shared state keys or the wrong workspace selected
+          topics:
+            - "terraform workspace new/select/list; terraform.workspace in expressions; limits of workspaces"
+            - "directory per environment with per-environment backend keys and tfvars"
+            - "OpenTofu early variable evaluation (variables in backend and module source)"
+            - "Terragrunt and HCP Terraform Stacks as orchestration options (overview)"
+            - "promotion by pinning module versions per environment"
+            - "guardrails: prevent_destroy, naming conventions, separate credentials per environment"
+            - "kind provider and Helm provider to create per-environment local clusters"
+          lab:
+            id: C13-LAB10
+            title: "Break the environments: the dev change that hit prod"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Three environments (dev, staging, prod) each create a kind cluster and deploy Brewbase with the Helm provider.
+              The provided layout has two environments sharing a backend key and a pipeline script that forgets to select
+              the workspace. The learner reproduces the incident safely, restructures to directory-per-environment, and promotes a module version. Validation: three independent states and plans.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C13-D07, title: Environment layouts compared, kind: concept}
+          job_market: [terraform, troubleshooting]
+          deprecations: []
+          owner_links: [C11-L18]
+    # ================================================================== M5
+    - id: C13-M5
+      title: Provisioning real infrastructure
+      summary: >-
+        Apply everything to a real cloud network and VM with cost discipline, manage Kubernetes and application
+        infrastructure, and build immutable machine images with Packer.
+      lessons:
+        - id: C13-L11
+          title: Provisioning a cloud network and compute
+          level: intermediate
+          type: hands-on
+          minutes: 165
+          prerequisites: [C13-L09, C16-L08, C16-L05]
+          objectives:
+            - Authenticate a provider without long-lived keys (SSO profiles, CLI login, workload identity)
+            - Provision a virtual network with public and private subnets, firewall rules and a VM bootstrapped with cloud-init
+            - Apply default tags and naming for cost allocation and set a budget alert before creating resources
+            - Destroy everything and verify with the provider's CLI that nothing billable remains
+          topics:
+            - "provider authentication: AWS SSO/IAM Identity Center profiles, az login, gcloud ADC; no static keys in code"
+            - "default_tags / labels; naming conventions"
+            - "VPC/VNet, subnets across zones, route tables, internet access, security groups/NSGs/firewall rules"
+            - "VM with cloud-init user_data; SSH access via SSM/Bastion/IAP instead of open port 22"
+            - "free-tier-eligible sizes; resources that cost money (NAT gateways, public IPv4 addresses, load balancers)"
+            - "budget alert as code"
+            - "terraform destroy and verification with the cloud CLI"
+            - "AWS default with Azure and Google Cloud equivalents tabulated"
+          lab:
+            id: C13-LAB11
+            title: Brewbase web on a cloud VM, as code
+            tier: cloud-free
+            cost: "Free-tier resources only if destroyed in the session; a forgotten NAT gateway or larger VM costs about USD 1-2 per day"
+            summary: >-
+              Using the module skills from M4, provision a network, firewall rules and a free-tier VM running the Brewbase
+              web container via cloud-init in the learner's chosen cloud, with a budget alert created first. Success: the
+              page is reachable on the VM's address, then destroy completes and a CLI listing of tagged resources is empty.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D08, title: Brewbase web on a cloud VM - network and access, kind: topology}
+          job_market: [terraform, aws, azure, gcp]
+          deprecations: [DEP-17]
+          owner_links: [C16-L05, C17-L06]
+        - id: C13-L12
+          title: Kubernetes and application infrastructure with Terraform
+          level: advanced
+          type: hands-on
+          minutes: 135
+          prerequisites: [C13-L10]
+          objectives:
+            - Create a cluster and configure the kubernetes and helm providers from its outputs
+            - Explain the provider-configuration-from-unknown-values problem and design a two-stage layout that avoids it
+            - Decide where Terraform should stop and GitOps or Helm should take over for in-cluster resources
+            - Diagnose failures caused by provider configuration, cluster replacement and resources deleted outside Terraform
+          topics:
+            - "kind, kubernetes and helm providers; provider configuration from resource outputs"
+            - "why one-stage cluster-plus-workloads configurations break on replacement; split stacks"
+            - "managing namespaces, RBAC and add-ons vs application releases"
+            - "handing off to Argo CD/Flux (taught in C15) by bootstrapping the GitOps agent only"
+            - "managed databases and caches as IaC resources (cloud examples)"
+            - "Infracost-style cost estimates on plans"
+          lab:
+            id: C13-LAB12
+            title: "Break the platform stack: the cluster came back empty"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A single configuration creates a kind cluster and installs add-ons with the Helm provider. A seeded change
+              forces cluster replacement and the next plan fails with provider connection errors; a namespace was also
+              deleted by hand. The learner splits the stack into cluster and platform layers, restores the add-ons and
+              hands Brewbase deployment to a GitOps bootstrap. Validation: both layers plan cleanly and add-ons are Ready.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C13-D09, title: Layered stacks - cluster platform and applications, kind: architecture}
+          job_market: [terraform, kubernetes, troubleshooting]
+          deprecations: []
+          owner_links: [C15-L29, C27]
+        - id: C13-L13
+          title: Building machine images with Packer
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C13-L04]
+          objectives:
+            - Write a Packer HCL2 template with sources, builds, provisioners and post-processors
+            - Build a golden image locally with the Docker builder and describe the equivalent cloud builders
+            - Combine Packer with Ansible or shell provisioners and Terraform to implement immutable infrastructure
+            - Version, test and retire images in a golden-image pipeline
+          topics:
+            - "image baking vs boot-time configuration (cloud-init, Ansible); trade-offs"
+            - "Packer HCL2: packer block, required_plugins, source, build, variables, locals"
+            - "builders: docker, qemu, amazon-ebs, azure-arm, googlecompute"
+            - "provisioners: shell, file, ansible (with C14)"
+            - "post-processors: docker-tag, manifest; HCP Packer registry (overview)"
+            - "packer init, fmt, validate, build -var-file"
+            - "image naming, versioning, testing and deprecation; Packer licence (BSL)"
+            - "using the image in Terraform via data sources"
+          lab:
+            id: C13-LAB13
+            title: A golden image for the Brewbase worker
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Write a Packer template that builds a hardened Ubuntu-based image for the Python worker with a shell and an
+              Ansible provisioner, tag it with a version, run a smoke test, and consume it from Terraform. Optional stretch:
+              the same template with a cloud builder (cost noted). Success: Terraform runs the new image and the worker passes its health check.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D10, title: Golden image pipeline from template to running instance, kind: flow}
+          job_market: [packer, iac]
+          deprecations: [DEP-09]
+          owner_links: [C14]
+    # ================================================================== M6
+    - id: C13-M6
+      title: Quality, safety and delivery
+      summary: >-
+        Test modules, scan configurations and plans, introduce policy as code, and run IaC through a reviewed pipeline with
+        drift detection.
+      lessons:
+        - id: C13-L14
+          title: Testing infrastructure code
+          level: advanced
+          type: hands-on
+          minutes: 135
+          prerequisites: [C13-L09]
+          objectives:
+            - Build a test strategy from formatting and validation through linting, unit-style plan tests and integration tests
+            - Write terraform test (tofu test) files with run blocks, assertions, variables and expected failures
+            - Use mock providers and overrides to test modules without real infrastructure
+            - Explain where Terratest-style Go tests add value and their cost
+          topics:
+            - "test pyramid for IaC: fmt/validate, TFLint, plan tests, apply tests, end-to-end"
+            - "TFLint with provider rule sets"
+            - ".tftest.hcl files: run blocks, command = plan or apply, assert conditions, variables, expect_failures"
+            - "mock_provider, override_resource, override_data"
+            - "testing variable validation and preconditions"
+            - "integration tests against the Docker provider and cleanup"
+            - "Terratest concepts (Go) and when to use it"
+            - "check blocks as continuous assertions"
+          lab:
+            id: C13-LAB14
+            title: Test the Brewbase service module
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Add TFLint, plan-mode tests with a mock provider (naming, labels, validation failures) and one apply-mode test
+              against Docker to the LAB09 module, and run them with both terraform test and tofu test. Success: all tests
+              pass, and a deliberately introduced naming bug is caught by a failing test.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [terraform, testing]
+          deprecations: []
+          owner_links: []
+        - id: C13-L15
+          title: Static scanning and an introduction to policy as code
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C13-L14]
+          objectives:
+            - Scan Terraform code and plan JSON with Trivy and Checkov and interpret findings by severity and context
+            - Suppress a finding with a documented justification and explain the risk of blanket skips
+            - Write a Conftest (Rego) policy that rejects a plan violating an organisational rule
+            - Estimate the cost impact of a change from a plan with Infracost
+          topics:
+            - "misconfiguration scanning vs vulnerability scanning"
+            - "trivy config (tfsec merged into Trivy); Checkov frameworks; KICS as an alternative"
+            - "Terrascan archived; picking maintained scanners"
+            - "terraform show -json plan.out as scanner and policy input"
+            - "inline suppressions with reasons; baseline files"
+            - "Conftest and Rego basics: deny rules, input documents, tests for policies"
+            - "Sentinel and OPA in HCP Terraform (overview)"
+            - "Infracost breakdown and diff (FinOps depth in C27)"
+            - "where depth lives: custom scanner policies and org-wide policy in C21"
+          lab:
+            id: C13-LAB15
+            title: "Break the gate: the pull request blocked by policy"
+            tier: local
+            cost: Free
+            summary: >-
+              A pull request to the Brewbase cloud configuration fails CI with Trivy, Checkov and Conftest findings (public
+              storage, open SSH, unencrypted volume, missing cost-centre tag, a blanket skip hiding a real issue). The
+              learner fixes the real issues, justifies one acceptable suppression and adds a Rego policy for tags. Validation: all three tools pass on the final plan JSON.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [terraform, security, devsecops]
+          deprecations: [DEP-11a, DEP-11c, DEP-35]
+          owner_links: [C21-L12, C21-L18, C27]
+        - id: C13-L16
+          title: IaC pipelines and GitOps for infrastructure
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C13-L15, C13-L10]
+          objectives:
+            - Design a pipeline that formats, validates, tests, scans and plans on pull request and applies a saved plan after approval
+            - Authenticate pipelines to clouds with OIDC federation instead of stored keys
+            - Schedule drift detection that opens an issue when a plan is not empty
+            - Explain GitOps for infrastructure (pull-based reconcilers such as Crossplane or Flux-based controllers) and compare it with pipeline-driven applies
+          topics:
+            - "pipeline stages: fmt -check, validate, tflint, test, scan, plan -out, apply plan"
+            - "plan as artefact; plan file sensitivity; posting plan summaries to pull requests"
+            - "concurrency control and state locking in CI"
+            - "OIDC federation to AWS, Azure and Google Cloud (pipeline side owned by C11)"
+            - "environments and manual approval gates; separation of plan and apply credentials"
+            - "scheduled drift detection with plan -detailed-exitcode"
+            - "Atlantis and HCP Terraform VCS-driven runs as alternatives"
+            - "OpenGitOps principles applied to infrastructure; Crossplane (C23) and Flux-based Terraform/OpenTofu controllers (check maintenance status)"
+          lab:
+            id: C13-LAB16
+            title: A reviewed pipeline for the Brewbase infrastructure
+            tier: saas-free
+            cost: "Free on a public GitHub repository with GitHub-hosted runners; no cloud resources are created (the pipeline targets a kind cluster inside the runner)"
+            summary: >-
+              Build a GitHub Actions workflow that runs fmt, validate, TFLint, tests, Trivy, Checkov and a plan on pull
+              requests, posts the plan summary, applies the saved plan to a kind cluster in the runner after approval, and
+              runs a nightly drift check. Success: a PR with a policy violation is blocked, a clean PR applies after approval, and a manual drift opens an issue.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C13-D11, title: Pull-request driven IaC pipeline with drift detection, kind: flow}
+          job_market: [terraform, ci-cd, gitops]
+          deprecations: [DEP-10]
+          owner_links: [C11-L19, C11-L17, C23]
+    # ================================================================== M7
+    - id: C13-M7
+      title: Other IaC tools and choosing well
+      summary: >-
+        Comparative lessons on Pulumi, CloudFormation/CDK and Bicep, and a practical decision and migration lesson
+        covering Terraform versus OpenTofu.
+      lessons:
+        - id: C13-L17
+          title: Pulumi - infrastructure in a general-purpose language
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C13-L09, C05]
+          objectives:
+            - Explain Pulumi's model (projects, stacks, state backends, preview and up) and how it maps to Terraform concepts
+            - Build the Brewbase container stack in Python with Pulumi using a local state backend
+            - Compare HCL and general-purpose languages for readability, testing, abstraction and team skills
+          topics:
+            - "Pulumi projects, stacks, config and secrets; pulumi login --local"
+            - "preview, up, destroy, refresh; resource options (dependsOn, protect)"
+            - "component resources for reuse"
+            - "unit testing Pulumi programs with mocks"
+            - "bridged Terraform providers"
+            - "CDK for Terraform archived: migrate to HCL or Pulumi/AWS CDK"
+            - "Pulumi Cloud and self-managed backends (overview)"
+          lab:
+            id: C13-LAB17
+            title: Brewbase containers in Pulumi Python
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Re-implement the LAB04 stack in Python with Pulumi's Docker provider and a local backend, add a component
+              resource and a unit test with mocks, and write a one-page comparison with the HCL version. Success: pulumi
+              preview shows no changes on a second run and the unit test passes.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [pulumi, iac]
+          deprecations: [DEP-74]
+          owner_links: [C05]
+        - id: C13-L18
+          title: Cloud-native IaC - CloudFormation, CDK and Bicep
+          level: intermediate
+          type: mixed
+          minutes: 120
+          prerequisites: [C13-L11]
+          objectives:
+            - Describe CloudFormation stacks, change sets, drift detection and StackSets, and AWS CDK constructs that synthesise to them
+            - Describe Bicep modules, what-if, deployment scopes and Deployment Stacks, and their relation to ARM templates
+            - Translate a small network-and-VM design between HCL, CloudFormation and Bicep and lint each locally
+            - Explain when a cloud-native tool is the better choice than Terraform or OpenTofu
+          topics:
+            - "CloudFormation templates (YAML), parameters, outputs, intrinsic functions, change sets, drift detection, StackSets"
+            - "AWS CDK: constructs (L1, L2, L3), cdk synth, cdk diff"
+            - "Bicep: resources, modules, parameters files, what-if, deployment scopes, Deployment Stacks"
+            - "Azure Blueprints retirement; Google Deployment Manager end of support and Infrastructure Manager"
+            - "cfn-lint and bicep build/lint as local validation"
+            - "state-less (service-managed) vs state-file tools"
+            - "day-one support for new cloud features"
+          lab:
+            id: C13-LAB18
+            title: One design, three languages
+            tier: local
+            cost: "Free (local synth and lint only; optional deploy uses free-tier resources and must be deleted the same day)"
+            summary: >-
+              Express the LAB11 network-and-VM design as a CloudFormation template, an AWS CDK app and a Bicep file, validate
+              them with cfn-lint, cdk synth and bicep build, and compare them in a table with the HCL version. Optional stretch:
+              deploy one with a change set or what-if, then delete. Success: all three validate with no errors.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [cloudformation, bicep, iac]
+          deprecations: [DEP-67, DEP-14]
+          owner_links: [C17, C18]
+        - id: C13-L19
+          title: Choosing and migrating - Terraform, OpenTofu and the rest
+          level: advanced
+          type: mixed
+          minutes: 120
+          prerequisites: [C13-L16, C13-L17, C13-L18]
+          objectives:
+            - Compare Terraform and OpenTofu on licence, governance, features, registries, managed services and compatibility, and recommend one for a scenario
+            - Migrate a configuration and its state between Terraform and OpenTofu and verify a no-change plan
+            - Diagnose migration failures caused by version-specific features, registry addresses and encrypted state
+            - Produce a tool-selection recommendation covering team skills, cloud mix, compliance and cost
+          topics:
+            - "feature differences: state encryption, provider for_each, -exclude, early evaluation, OCI registries (OpenTofu); HCP Terraform, Stacks, newer language features (Terraform)"
+            - "compatibility window and divergence risk"
+            - "migration steps: backup state, align versions, re-init, plan with no changes"
+            - "registry addresses and provider sources in the lock file"
+            - "decision matrix: Terraform, OpenTofu, Pulumi, CloudFormation/CDK, Bicep, Crossplane"
+            - "Terraform with Ansible handoff (taught in C14)"
+          lab:
+            id: C13-LAB19
+            title: "Break the migration: the team switched tools on Friday"
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A repository half-migrated to OpenTofu: state encryption enabled with the key missing in CI, a Terraform-only
+              feature in one module, and a lock file with mixed registry addresses. The learner restores a no-change plan on
+              the chosen tool, documents the migration runbook and writes a tool recommendation. Validation: plan exits 0 with -detailed-exitcode on the target tool.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C13-D12, title: IaC tool decision map, kind: concept}
+          job_market: [terraform, opentofu, troubleshooting]
+          deprecations: [DEP-09, DEP-10, DEP-74]
+          owner_links: [C14, C23]
+  assessments:
+    knowledge: >-
+      Each lesson has a knowledge check (8-12 questions, many asking learners to predict a plan's output) and a practical
+      assignment. Plan-reading questions recur in every module because reading plans is the core safety skill. Skill
+      validations, not quizzes, demonstrate competence.
+    skill_validations:
+      - id: C13-SV1
+        title: Build a reusable module and two environments
+        level: intermediate
+        format: "120-minute hands-on task using the Docker and kind providers; checked by script"
+        task: >-
+          Write a module for a provided service, with validated inputs and tests, and use it to create dev and prod
+          environments with separate state in a pg backend.
+        pass_criteria:
+          - "terraform test passes, including one expected-failure case"
+          - "dev and prod have separate states and plan with no changes after apply"
+          - "Module is pinned by Git tag in both environments"
+          - "Configuration plans with both Terraform and OpenTofu"
+      - id: C13-SV2
+        title: Reconcile a drifted, half-imported estate
+        level: intermediate
+        format: "75-minute troubleshooting task with a seeded fault script; script plus decision-log rubric"
+        task: >-
+          Bring an environment with manual changes, unmanaged resources, renamed addresses and a stale lock back to a
+          clean, no-change plan without destroying anything.
+        pass_criteria:
+          - "Final plan exits 0 with -detailed-exitcode"
+          - "No resource was destroyed or recreated (checked by resource IDs)"
+          - "Uses import, moved or removed blocks rather than ad-hoc state edits where they apply"
+          - "Decision log explains revert vs adopt for each drift item"
+      - id: C13-SV3
+        title: Pipeline with policy gates
+        level: senior
+        format: "Take-home over 3 days; reviewed in a 20-minute walkthrough"
+        task: >-
+          Deliver a CI pipeline for a provided infrastructure repository that tests, scans, enforces one Rego policy,
+          posts plans to pull requests, applies after approval with OIDC or no cloud credentials at all, and runs scheduled
+          drift detection.
+        pass_criteria:
+          - "A non-compliant pull request is blocked with a clear message"
+          - "Apply uses the reviewed saved plan, not a fresh plan"
+          - "No long-lived cloud keys are stored in the repository or CI secrets"
+          - "Drift run produces an issue or alert when a manual change is made"
+    final: >-
+      P08 Terraform-based infrastructure: a cloud network, compute tier and managed database built from the learner's own
+      versioned modules with remote state and locking, tests, scanning and a plan-on-PR pipeline, destroyed and verified
+      after review. C13 also co-prepares P13 Multi-environment deployments (owned by C11) with the multi-environment
+      layout from M4 and the pipeline from L16.
+  projects: [P08, P13]
+  further_reading:
+    - terraform_docs
+    - opentofu_docs
+    - terraform_best_practices
+    - terraform_tutorials
+    - devops_directive_terraform
+    - tf_aws_modules
+    - terratest
+    - checkov
+    - trivy_docs
+    - opa_docs
+    - infracost
+    - pulumi_docs
+    - cloudformation_docs
+    - bicep_learn
+    - azure_verified_modules
+    - opengitops
+    - crossplane_docs
+    - gcp_terraform_foundation
+  deprecations: [DEP-09, DEP-10, DEP-11a, DEP-11b, DEP-11c, DEP-14, DEP-17, DEP-35, DEP-67, DEP-74]
+  open_questions:
+    - "C21-L12 also teaches Checkov and Trivy for IaC. Proposed split: C13-L15 owns the first scan, plan-JSON scanning, suppressions and a Conftest introduction; C21-L12 and C21-L18 own custom policies and org-wide policy. Please confirm C21 treats C13-L15 as its prerequisite."
+    - "courses.yaml lists C13 entry as intermediate with C16 required, but C13-L02/L03 rely on Docker for local providers; consider adding C12 to C13's recommends in courses.yaml (shared file, not edited)."
+    - "C11 owns P13 and pipeline OIDC; C13-L10 and L16 link to C11-L17, C11-L18 and C11-L19. C11 has no IaC pipeline lesson, so C13-L16 is the IaC pipeline owner; confirm C11 agrees."
+    - "C17-C19 should reuse C13's module and pipeline patterns in their labs rather than re-teach Terraform basics; C13-L11 links C17-L06. Azure and GCP equivalents are tabulated in C13-L11 but not separate labs."
+    - "Flux-based Terraform/OpenTofu controllers changed maintainers after the Weaveworks shutdown; verify current status before writing C13-L16 (concept only in this syllabus)."
+    - "The resource catalogue has no keys for Packer, TFLint, Conftest, Terragrunt or Atlantis docs; consider adding them for further reading."
+    - "Brewbase needs published images (web, orders-api, worker) on a public registry for local-provider labs before C13 lessons are written."

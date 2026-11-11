@@ -1,0 +1,1035 @@
+course:
+  id: C06
+  title: Bash Scripting and Command-Line Automation
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: beginner
+  exit_level: intermediate
+  estimated_hours: 56
+  summary: >-
+    Bash is the glue of operations work - CI steps, container entrypoints, health checks, log triage and the small tools
+    every team accumulates. This course turns a learner who can type commands into one who writes scripts that are
+    correct with awkward input, fail loudly, clean up after themselves, run on a schedule and are linted and tested. It
+    owns regular expressions, grep/sed/awk text processing, the YAML and JSON syntax primer used by every later course,
+    jq and yq, cron and systemd timers, ShellCheck and bats, and prepares project P02.
+  audience:
+    - Learners who completed C02 and want to automate their administration work properly
+    - DevOps, SRE and platform learners who will write CI steps, entrypoints and operational tooling
+    - Administrators whose existing scripts "mostly work" and who want to know why they sometimes do not
+    - Anyone who needs to read YAML and JSON confidently before Docker, CI/CD, Ansible or Kubernetes courses
+  outcomes:
+    - {id: C06-O1, text: "Predict how Bash will expand and split a command line, and write scripts that handle spaces, globs and empty values correctly", level: intermediate}
+    - {id: C06-O2, text: "Build command-line tools with functions, argument parsing, usage text and meaningful exit codes", level: junior}
+    - {id: C06-O3, text: "Make scripts fail safely using strict mode with its known pitfalls, traps, temporary files, locks, retries and dry-run options", level: intermediate}
+    - {id: C06-O4, text: "Write and test regular expressions and use grep, sed and awk to search, edit and summarise logs and configuration files", level: intermediate}
+    - {id: C06-O5, text: "Read, write and validate YAML and JSON, and query and modify them from scripts with jq and yq", level: junior}
+    - {id: C06-O6, text: "Schedule automation with cron and systemd timers and diagnose jobs that did not run", level: intermediate}
+    - {id: C06-O7, text: "Lint scripts with ShellCheck and shfmt and test them with bats, including mocked external commands", level: intermediate}
+    - {id: C06-O8, text: "Package a set of scripts as a maintainable toolkit that installs and runs on a clean machine, and decide when a task should move to Python", level: intermediate}
+    - {id: C06-O9, text: "Debug broken scripts systematically with bash -x, ShellCheck and environment comparison", level: intermediate}
+  prerequisites:
+    required: [C02]
+    recommended: [C09]
+    entry_checks:
+      - "Can you write and run a short script with variables, if and a for loop? (C02-L24)"
+      - "Can you write and debug a systemd service unit and read its journal? (C02-L11, C02-L12)"
+      - "Can you use pipes, redirection, find and file permissions confidently? (C02-L05, C02-L07)"
+  environment:
+    tiers: [local-vm]
+    baseline: >-
+      The ubu1 (Ubuntu Server 24.04 LTS, Bash 5.2) and rocky1 (Rocky Linux 9) VMs from C02, plus a code editor on the
+      host with SSH remote editing or a shared folder. Tools installed by the labs from distribution packages or official
+      releases - shellcheck, shfmt, jq 1.7+, yq v4 (Mike Farah's Go implementation), gawk, yamllint, bats-core with
+      bats-support and bats-assert, sysstat. A fresh throwaway VM (Multipass or a clone) is used in C06-L22. Every lab
+      records exact versions.
+    total_cost: "Free. All labs run on local VMs; no cloud account is needed."
+  modules:
+    - id: C06-M1
+      title: How the shell really works
+      summary: >-
+        The rules behind every surprising script - how Bash parses and expands a line, how variables and quoting work, and
+        how exit codes drive decisions.
+      lessons:
+        - id: C06-L01
+          title: How Bash reads a command line
+          level: intermediate
+          type: mixed
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "See how Bash splits, expands and runs a command line"
+          prerequisites: [C02-L24, C02-L03]
+          objectives:
+            - List the stages Bash applies to a command line in order, from tokenising to quote removal
+            - Predict the words a command receives after expansion, word splitting and globbing, and verify with set -x
+            - Distinguish builtins, keywords, functions, aliases and external commands and explain lookup order
+            - Choose between bash and POSIX sh for a script and explain why /bin/sh is dash on Ubuntu
+          topics:
+            - tokens, operators and words
+            - expansion order - brace, tilde, parameter, command substitution, arithmetic, word splitting, pathname expansion, quote removal
+            - IFS and word splitting
+            - globbing rules, dotfiles, nullglob and failglob
+            - set -x and PS4 for tracing
+            - type -a; builtin vs external (echo, printf, test, [)
+            - lookup order - alias, keyword, function, builtin, PATH; hash
+            - 'shells compared - bash 5.2, dash as /bin/sh, zsh on macOS, bash 3.2 on old macOS'
+            - POSIX portability and when it matters (containers with busybox sh)
+          lab:
+            id: C06-LAB01
+            title: Predict, then run
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Work through 20 provided command lines involving spaces, globs, empty variables and nested substitutions;
+              write the predicted argument list for each, then check with a provided printargs helper and set -x. Repeat
+              five under dash. Success: at least 17 correct predictions and a written explanation for every miss.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C06-D01, title: "Bash expansion pipeline from input line to argv", kind: flow}
+          job_market: [bash]
+          deprecations: []
+          owner_links: [C02-L03]
+        - id: C06-L02
+          title: Variables, quoting and parameter expansion
+          level: beginner
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Variables, quoting and parameter expansion exercises"
+          prerequisites: [C06-L01]
+          objectives:
+            - Apply single, double and ANSI-C quoting correctly and explain when each is required
+            - Use parameter expansion for defaults, required values, length, substring and pattern removal or replacement
+            - Distinguish shell variables from environment variables and pass configuration to child processes
+            - Store lists in indexed and associative arrays and iterate over them safely
+          topics:
+            - assignment rules (no spaces), naming conventions, readonly
+            - single quotes, double quotes, $'...' and backslash escapes
+            - '"$@" vs "$*" vs $@'
+            - export, env, local scope preview
+            - '${var:-default}, ${var:=default}, ${var:?message}, ${var:+alt}'
+            - '${#var}, ${var:offset:length}'
+            - '${var#prefix}, ${var%suffix}, ${var//old/new}, case modification'
+            - indexed arrays, associative arrays (declare -A), "${arr[@]}", ${#arr[@]}
+            - arithmetic with $(( )) and (( ))
+            - command substitution $( ) and trailing-newline removal
+            - printf instead of echo for predictable output
+          lab:
+            id: C06-LAB02
+            title: A filename-safe batch renamer
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write rename-receipts.sh that renames a provided directory of Brewbase receipt exports (names with spaces,
+              brackets, leading dashes and newlines) to a normalised scheme using only parameter expansion, with a
+              --dry-run mode. Success: a provided test fixture is renamed exactly as expected and running twice changes
+              nothing.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash]
+          deprecations: []
+          owner_links: []
+        - id: C06-L03
+          title: Conditions, exit codes and your first robust script
+          level: beginner
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Write a first robust script with conditions and exit codes"
+          prerequisites: [C06-L02]
+          objectives:
+            - Explain exit status conventions and use them to control flow with if, &&, || and case
+            - Choose between [[ ]], [ ] and (( )) for string, file and numeric tests
+            - Structure a script with a shebang, header, constants, main function and explicit exit codes
+            - Run ShellCheck on a script and fix the issues it reports
+          topics:
+            - exit status 0 vs non-zero; $?; true and false
+            - if/elif/else, case with patterns, && and || chains and their trap
+            - '[[ ]] string and pattern tests, -z, -n, ==, =~ preview'
+            - file tests -e, -f, -d, -r, -x, -s, -nt
+            - numeric tests -eq, -lt and (( ))
+            - '#!/usr/bin/env bash vs #!/bin/bash'
+            - script layout - header comment, constants, functions, main "$@"
+            - curl --fail, --silent, --show-error, --max-time for health checks
+            - first ShellCheck run (depth in C06-L20)
+          lab:
+            id: C06-LAB03
+            title: A health-check script for brewbase-orders
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write check-orders.sh that checks the brewbase-orders service from C02-LAB11 (systemd state, listening
+              port, /healthz response within 2 seconds) and exits 0, 1 or 2 for healthy, degraded or down with a one-line
+              message. Success: a provided harness stops, slows and breaks the stub and checks the exit code and message
+              for each case; ShellCheck reports nothing.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash, troubleshooting]
+          deprecations: []
+          owner_links: [C02-L11]
+    - id: C06-M2
+      title: Building real scripts
+      summary: >-
+        Loops, input handling, functions and argument parsing - the parts of a script that turn a one-off into a tool - and
+        how to debug scripts that work on one machine but not another.
+      lessons:
+        - id: C06-L04
+          title: Loops and reading input safely
+          level: beginner
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Loops and safe input reading"
+          prerequisites: [C06-L03]
+          objectives:
+            - Iterate over arrays, globs, ranges and command output without breaking on whitespace
+            - Read files and command output line by line with while IFS= read -r, including a last line without a newline
+            - Explain why variables set inside a pipeline loop disappear and avoid it with process substitution or mapfile
+            - Process null-delimited file lists from find safely
+          topics:
+            - for over arrays and globs; C-style for; seq vs brace ranges
+            - while and until; break and continue
+            - while IFS= read -r line; the trailing-newline case
+            - reading CSV fields with IFS=,
+            - pipelines run in subshells; lastpipe; process substitution < <(cmd)
+            - mapfile/readarray
+            - find -print0 with read -d '' and xargs -0
+            - why parsing ls output is wrong
+          lab:
+            id: C06-LAB04
+            title: Batch-process a week of logs
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A provided generator creates a directory of daily Brewbase log files (some compressed, some with spaces in
+              their names, one without a trailing newline). Write a script that counts ERROR lines per file and in total,
+              keeping the total in a variable outside the loop. Success: the output matches the provided expected report
+              exactly.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash]
+          deprecations: []
+          owner_links: []
+        - id: C06-L05
+          title: Functions, arguments and command-line interfaces
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Functions, arguments and a small command-line interface"
+          prerequisites: [C06-L04]
+          objectives:
+            - Write functions with local variables that return status codes and output data separately
+            - Parse short options with getopts and long options with a while/case loop, rejecting unknown options
+            - Provide usage text, --help and --version, and exit with documented codes
+            - Split reusable functions into a sourced library with a guard against direct execution
+          topics:
+            - function syntax; local; return vs output on stdout
+            - positional parameters, $#, shift, "$@" forwarding
+            - getopts optstring, OPTARG, OPTIND
+            - long options with while (( $# )) and case
+            - usage function writing to stderr; exit code table
+            - log functions writing to stderr with timestamps
+            - source and library files; BASH_SOURCE guard
+            - main "$@" pattern and testability (prepares C06-L21)
+          lab:
+            id: C06-LAB05
+            title: Build bb-logs, a log query CLI
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Turn the C06-LAB04 script into bb-logs with options --since DATE, --level LEVEL, --service NAME, --format
+              text|csv, -h and -V, putting shared helpers in lib/common.sh. Success: a provided harness runs 15 invocations
+              including invalid ones and checks output, stderr messages and exit codes.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash]
+          deprecations: []
+          owner_links: []
+        - id: C06-L06
+          title: Debugging scripts that break somewhere else
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Debug scripts that fail somewhere else"
+          prerequisites: [C06-L05]
+          objectives:
+            - Apply a debugging routine - reproduce, trace with bash -x and PS4, lint, compare environments, bisect the script
+            - Diagnose failures caused by CRLF line endings, the wrong interpreter, a missing execute bit and PATH differences
+            - Explain why scripts behave differently under sudo, cron, CI and containers
+            - Fix each fault at its cause and add a guard that prevents it returning
+          topics:
+            - bash -x, set -x/set +x around a section, PS4 with line numbers and function names
+            - bash -n syntax check
+            - 'CRLF and $''\r'': command not found; cat -A, file, dos2unix, .gitattributes (C09-L01)'
+            - sh script.sh running dash instead of bash
+            - missing execute bit, noexec mounts
+            - PATH, locale and HOME differences under sudo, cron and CI
+            - env -i to reproduce a minimal environment
+            - unquoted variables meeting spaces in real data
+          lab:
+            id: C06-LAB06
+            title: It works on my laptop
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Four provided scripts each work in the author's shell but fail when a setup script deploys them - one saved
+              with CRLF endings, one run with sh, one relying on an alias and a PATH entry from .bashrc, one breaking on a
+              customer name with a space. Starting from the failure messages only, the learner finds each cause, fixes it
+              and adds a guard (for example a bash-version check or a CRLF check in a pre-commit hook). Success: all four
+              pass the harness under sudo and under env -i.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C06-D02, title: "Script debugging routine", kind: flow}
+          job_market: [bash, troubleshooting]
+          deprecations: []
+          owner_links: [C09-L01]
+    - id: C06-M3
+      title: Failing safely - robust automation patterns
+      summary: >-
+        Scripts that run unattended must fail loudly, clean up, avoid overlapping and be safe to re-run. This module covers
+        strict mode honestly, including where it does not protect you.
+      lessons:
+        - id: C06-L07
+          title: Strict mode, exit codes and failure handling
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Strict mode and failure handling"
+          prerequisites: [C06-L06]
+          objectives:
+            - Explain what set -e, set -u and set -o pipefail each do and demonstrate at least four cases where set -e does not stop a script
+            - Detect and handle failures explicitly with || die, PIPESTATUS and checked command substitutions
+            - Diagnose a script that reports success while doing the wrong thing
+            - Prevent destructive commands from running with empty or unset variables
+          topics:
+            - set -e semantics and its exceptions - conditions, && / || lists, functions called from if, command substitution
+            - local var=$(cmd) masking the exit status (SC2155)
+            - inherit_errexit
+            - set -u with arrays and ${var-} defaults
+            - pipefail and PIPESTATUS
+            - a die function and consistent exit codes
+            - 'rm -rf "${dir:?}/" and other guards'
+            - when explicit checks beat strict mode
+          lab:
+            id: C06-LAB07
+            title: The backup that always succeeded
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A provided nightly backup script has been reporting success for weeks, but the archives are empty and a
+              clean-up step once deleted the wrong directory. The setup script reproduces the conditions (a tar | gzip
+              pipeline failing silently, a masked exit status, an unset variable in an rm path). The learner finds why
+              each failure was hidden, fixes the script and adds tests that prove failures now surface. Success: the
+              harness injects each failure and the script exits non-zero with a clear message every time.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C06-D03, title: "Where set -e does and does not stop a script", kind: flow}
+          job_market: [bash, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C06-L08
+          title: Here-docs, traps, locks and safe automation patterns
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Here-docs, traps and locks"
+          prerequisites: [C06-L07]
+          objectives:
+            - Generate configuration files with here-documents, choosing quoted or unquoted delimiters deliberately
+            - Clean up temporary files and child processes on exit, error and interrupt with trap and mktemp
+            - Prevent overlapping runs with flock and bound slow commands with timeout and retries with backoff
+            - Make a script idempotent with check-before-change logic and a dry-run mode, and log to the journal with logger
+          topics:
+            - here-docs <<EOF vs <<'EOF' vs <<-EOF; here-strings <<<
+            - templating config files safely; envsubst
+            - trap on EXIT, ERR, INT, TERM; cleanup functions
+            - mktemp files and directories
+            - flock on a lock file; stale locks
+            - timeout; retry loops with exponential backoff and jitter
+            - idempotency - check, then change; atomic writes with mv
+            - '--dry-run and --verbose conventions'
+            - logger and journal tagging
+          lab:
+            id: C06-LAB08
+            title: A safe release-switch script
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write switch-release.sh for the /srv/brewbase-web layout from C02-LAB05 - download a release archive from a
+              local test server with retries, unpack into a temp directory, generate a config file from a here-doc, switch
+              the current symlink atomically, and clean up on any failure. Success: the harness kills it mid-run, runs two
+              copies at once and makes the download fail twice; the site always serves either the old or the new release
+              and no temp files remain.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C06-D04, title: "Atomic release switch with traps and locks", kind: sequence}
+          job_market: [bash]
+          deprecations: []
+          owner_links: [C02-L05]
+    - id: C06-M4
+      title: Regular expressions and text processing
+      summary: >-
+        Logs and configuration are text. This module owns regular expressions and the classic text tools, used on realistic
+        Brewbase logs, and ends with a monitoring pipeline that silently misses errors.
+      lessons:
+        - id: C06-L09
+          title: Regular expressions from first principles
+          level: beginner
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Regular expression exercises with grep -E"
+          prerequisites: [C06-L03]
+          objectives:
+            - Write regular expressions using literals, character classes, anchors, quantifiers, groups and alternation
+            - Distinguish BRE, ERE and PCRE syntax and choose the flavour each tool expects
+            - Test regular expressions against positive and negative samples before using them
+            - Match and capture parts of a string in Bash with =~ and BASH_REMATCH
+          topics:
+            - literals and metacharacters; escaping
+            - '. [abc] [^abc] [a-z] and POSIX classes [[:digit:]] [[:space:]]'
+            - anchors ^ $ and word boundaries
+            - quantifiers * + ? {n,m}; greedy vs lazy (PCRE only)
+            - groups, alternation, backreferences
+            - BRE vs ERE vs PCRE; why \d fails in grep -E
+            - regex101 and a samples file for testing
+            - '[[ $s =~ $re ]] with the regex in a variable; BASH_REMATCH'
+            - patterns for IPs, timestamps, HTTP status codes, log levels - and their limits
+            - regex vs glob patterns
+          lab:
+            id: C06-LAB09
+            title: A regex test bench
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write regexes for eight log fields (ISO timestamp, IPv4 address, HTTP method and path, status code, latency
+              in ms, order ID, log level, email address) and a small Bash test bench that checks each against provided
+              should-match and should-not-match files. Success: all samples classified correctly.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash]
+          deprecations: []
+          owner_links: []
+        - id: C06-L10
+          title: Searching and slicing text - grep, cut, sort, uniq and friends
+          level: beginner
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Search and slice text with grep, cut, sort and uniq"
+          prerequisites: [C06-L09]
+          objectives:
+            - Search files and trees with grep options for case, inversion, counts, context, file lists and fixed strings
+            - Use grep's exit status correctly in scripts, including the no-match case
+            - Build pipelines with cut, sort, uniq -c, tr, head, paste and column to answer questions about a log
+            - Combine find and xargs safely for searches across many files
+          topics:
+            - grep -E -F -i -v -c -n -o -l -r -w -A -B -C --include
+            - grep exit codes 0, 1, 2 and set -e
+            - cut -d -f; tr; paste; column -t
+            - sort -n -k -t -u -h; LC_ALL=C for byte order and speed
+            - uniq -c and the sort | uniq -c | sort -rn idiom
+            - head, tail, wc, comm, join
+            - find ... -print0 | xargs -0 grep
+            - zgrep for compressed logs; ripgrep as an option
+          lab:
+            id: C06-LAB10
+            title: Questions for the access log
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Using a provided 200,000-line web access log for the Brewbase front end, answer ten questions with
+              one-line pipelines - top client IPs, status code distribution, 5xx rate per hour, slowest paths, requests
+              from a user agent. Success: the checker compares answers and requires each pipeline to finish in under five
+              seconds.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C06-D05, title: "Anatomy of a text-processing pipeline", kind: flow}
+          job_market: [bash, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C06-L11
+          title: Stream editing with sed
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Stream editing with sed"
+          prerequisites: [C06-L10]
+          objectives:
+            - Substitute, delete and print lines with sed using addresses, ranges, flags and capture groups
+            - Edit configuration files in place safely and idempotently, keeping a backup
+            - Explain GNU vs BSD sed differences that break portable scripts
+            - Decide when a task needs a structured-data tool (jq, yq, a config manager) instead of sed
+          topics:
+            - s/old/new/flags - g, I, numbered; alternative delimiters
+            - -E and capture groups \1
+            - addresses - line numbers, /regex/, ranges, $
+            - -n with p; d; i, a, c
+            - -i with backup suffix; GNU vs BSD -i
+            - idempotent edits (change if present, append if absent)
+            - redacting secrets and personal data from logs
+            - limits of sed on YAML/JSON (C06-M5) and on fleets (C14)
+          lab:
+            id: C06-LAB11
+            title: Redact and reconfigure
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write a redaction filter that masks emails, bearer tokens and card-like numbers in Brewbase logs, and an
+              idempotent script that sets three keys in an INI-style config whether or not they exist. Success: the
+              harness checks redaction against tricky samples and runs the config script three times with identical
+              results.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash, security]
+          deprecations: []
+          owner_links: [C14]
+        - id: C06-L12
+          title: Reports with awk
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Reports with awk"
+          prerequisites: [C06-L11]
+          objectives:
+            - Process records and fields with awk patterns, actions, BEGIN and END blocks
+            - Aggregate data with associative arrays and format reports with printf
+            - Join two files with NR and FNR and pass shell variables safely with -v
+            - Explain mawk vs gawk differences and choose the implementation a script needs
+          topics:
+            - records, fields, $0, $NF, NR, NF, FS, OFS
+            - -F for CSV-like and tab-separated input; the quoted-CSV limit
+            - pattern { action }; ranges; regex matches with ~
+            - BEGIN and END; counters and sums
+            - associative arrays; for (k in a); sorting output with sort or gawk asort
+            - printf formatting
+            - -v to pass variables; never interpolate shell variables into awk code
+            - NR==FNR two-file joins
+            - mawk is the default awk on Ubuntu; gawk on Rocky
+          lab:
+            id: C06-LAB12
+            title: Latency and revenue report
+            tier: local-vm
+            cost: Free
+            summary: >-
+              With awk only, produce from Brewbase logs and an orders CSV a report of request count, average and maximum
+              latency per endpoint, the share of requests over 500 ms, and revenue per menu item joined from a prices
+              file. Success: output matches the expected report under both mawk and gawk.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash]
+          deprecations: []
+          owner_links: []
+        - id: C06-L13
+          title: Troubleshooting a log-monitoring pipeline
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Repair a broken log-monitoring pipeline"
+          prerequisites: [C06-L12, C06-L07]
+          objectives:
+            - Diagnose text pipelines that silently produce wrong or empty results
+            - Identify regex flavour mismatches, locale effects, field-separator errors and line-ending problems in a pipeline
+            - Reason about grep exit codes under set -e and pipefail
+            - Prove a fix with sample input that previously failed
+          topics:
+            - '\d in ERE, unescaped dots, greedy .* swallowing fields'
+            - locale and sort/uniq results; LC_ALL=C
+            - tabs vs spaces as separators in awk
+            - CRLF in logs copied from Windows hosts
+            - grep -q returning 1 killing a strict-mode script
+            - buffering in pipelines (grep --line-buffered, stdbuf) with tail -f
+            - building a regression sample file for the pipeline
+          lab:
+            id: C06-LAB13
+            title: The alert that never fires
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A provided monitor script tails a Brewbase log and should raise an alert (a logger entry at priority err)
+              when the 5xx rate exceeds 5% in a minute. A fault generator produces bursts of errors, but no alert fires.
+              The learner finds the five planted causes (regex flavour, tab separator, CRLF lines, buffering, grep exit
+              status under set -e), fixes them and adds a regression sample. Success: the harness's error bursts each
+              produce exactly one alert and normal traffic produces none.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [troubleshooting, bash, incident-response]
+          deprecations: []
+          owner_links: []
+    - id: C06-M5
+      title: Structured data - YAML, JSON, jq and yq
+      summary: >-
+        The syntax primer every later course relies on (Compose, CI pipelines, Ansible, Kubernetes), then the tools that
+        query and change structured data from scripts.
+      lessons:
+        - id: C06-L14
+          title: YAML and JSON syntax primer
+          level: beginner
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: checker
+            mode: full
+            engine: CHK-YAML
+            summary: "Write and fix YAML and JSON documents with an instant syntax and structure checker"
+          prerequisites: [C06-L03, C01-L13]
+          objectives:
+            - Write valid JSON and explain its strict rules on quoting, commas, comments and types
+            - Write valid YAML mappings, sequences, scalars and multi-line strings with correct indentation
+            - Predict how YAML will type an unquoted value and quote values that would be misread
+            - Validate files with jq, python -m json.tool and yamllint and fix the errors they report
+          topics:
+            - JSON types - object, array, string, number, boolean, null
+            - JSON rules - double quotes only, no trailing commas, no comments
+            - YAML mappings and sequences, block and flow style
+            - indentation with spaces only; nesting lists of mappings
+            - scalars and quoting; the "no" and "on" problem (YAML 1.1 vs 1.2); version strings like 1.10
+            - multi-line strings - literal | and folded >, chomping indicators
+            - comments, multiple documents ---, anchors & and aliases *
+            - YAML as (almost) a superset of JSON
+            - where learners will meet them - Compose, GitHub Actions, GitLab CI, Ansible, Kubernetes, cloud-init
+            - yamllint configuration
+          lab:
+            id: C06-LAB14
+            title: Repair ten broken config files
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Ten provided files (a Compose file, a CI workflow, a cloud-init file, a Kubernetes-style manifest, package
+              JSON and others) fail to load; each comes with the error a tool printed. The learner fixes indentation, tabs,
+              type surprises, trailing commas and quoting so each validates and loads with the intended values. Success:
+              yamllint and jq pass and a checker compares parsed values with the intended ones.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C06-D06, title: "The same data in JSON and YAML", kind: concept}
+          job_market: []
+          deprecations: [DEP-29]
+          owner_links: [C01-L13]
+        - id: C06-L15
+          title: Querying and transforming JSON with jq
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Query and transform JSON with jq"
+          prerequisites: [C06-L14]
+          objectives:
+            - Extract fields, iterate arrays and filter with select using jq filters and pipes
+            - Reshape JSON into new objects, CSV or TSV, and produce raw output for shell use
+            - Pass shell values into jq safely with --arg and --argjson instead of string interpolation
+            - Handle missing fields and nulls, and make scripts fail on unexpected data with jq -e
+          topics:
+            - ., .key, .a.b, .[], .[0], optional ?
+            - pipes |, select(), map(), has(), keys, length
+            - object construction {name, total} and string interpolation
+            - '-r, -c, -s, @csv, @tsv, @sh'
+            - --arg, --argjson, $ENV
+            - '// alternative operator and null handling'
+            - group_by, sort_by, unique_by, add, reduce
+            - updating with |=, del(), to_entries / from_entries
+            - jq -e exit status in scripts
+            - JSON from curl, cloud CLIs and kubectl -o json (samples provided)
+          lab:
+            id: C06-LAB15
+            title: Inventory report from API JSON
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Using JSON from a local stub of the Brewbase inventory and orders APIs (and saved cloud-CLI and kubectl
+              sample outputs), produce a low-stock report, a CSV of orders by status, a list of instances without an
+              owner tag, and a modified JSON document with one field updated - all from a script using jq. Success: the
+              checker compares outputs and confirms the script fails cleanly when a field is missing.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash]
+          deprecations: []
+          owner_links: [C05]
+        - id: C06-L16
+          title: Editing YAML safely with yq
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Edit YAML safely with yq"
+          prerequisites: [C06-L15]
+          objectives:
+            - Identify which yq is installed and explain why two incompatible tools share the name
+            - Read and update YAML values in place with yq v4 expressions, including in multi-document files
+            - Convert between YAML and JSON and merge files with eval-all
+            - Make bulk configuration changes safely with validation before and after the edit
+          topics:
+            - mikefarah yq (Go, v4) vs kislyuk yq (Python jq wrapper); yq --version
+            - yq '.a.b' file; -i in-place; = and |= updates
+            - strenv() and env() for values from the shell
+            - multi-document files; select(documentIndex == n)
+            - -o json, -P; converting JSON to YAML
+            - eval-all and merging (* operator)
+            - comments and formatting preservation limits
+            - validate (yamllint, docker compose config) before committing
+          lab:
+            id: C06-LAB16
+            title: Bump versions across a repository of YAML
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A provided directory holds Compose files, Kubernetes-style manifests and GitHub Actions workflows for
+              Brewbase. Write a script with yq that bumps the orders-api image tag everywhere, removes the obsolete
+              version key from Compose files, upgrades action references to current majors, and refuses to write if any
+              file fails validation afterwards. Success: the checker compares the resulting files and confirms comments
+              in untouched sections survived.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash, ci-cd]
+          deprecations: [DEP-29, DEP-38]
+          owner_links: [C11, C12]
+    - id: C06-M6
+      title: Scheduling automation
+      summary: >-
+        Running scripts unattended with cron and systemd timers, and finding out why a scheduled job did not run or did not
+        work.
+      lessons:
+        - id: C06-L17
+          title: Scheduling with cron
+          level: beginner
+          type: hands-on
+          minutes: 90
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Schedule jobs with the browser VM's cron daemon"
+          prerequisites: [C06-L08]
+          objectives:
+            - Write crontab entries for common schedules and verify them before relying on them
+            - Explain how the cron environment differs from an interactive shell and write jobs that do not depend on it
+            - Capture job output and errors to a log or the journal instead of local mail
+            - Choose between user crontabs, /etc/cron.d and the periodic run-parts directories
+          topics:
+            - crontab syntax - five fields, ranges, steps, lists, @daily, @reboot
+            - crontab -e / -l; /etc/crontab and /etc/cron.d user field
+            - /etc/cron.daily and run-parts naming rules
+            - the cron environment - minimal PATH, SHELL=/bin/sh, HOME
+            - escaping % in crontab lines
+            - redirecting output; logger; MAILTO
+            - CRON_TZ and time zones
+            - anacron for machines that are not always on; cronie on Rocky
+          lab:
+            id: C06-LAB17
+            title: Schedule the health check
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Schedule check-orders.sh every five minutes and a nightly log summary from bb-logs with cron, logging to the
+              journal with a tag; prove both ran using journalctl. Success: the checker finds the entries, their schedules
+              and at least three tagged journal records.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash, linux]
+          deprecations: []
+          owner_links: []
+        - id: C06-L18
+          title: systemd timers
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C06-L17, C02-L11]
+          objectives:
+            - Create a timer and service unit pair and enable the timer rather than the service
+            - Write OnCalendar and monotonic schedules and verify them with systemd-analyze calendar
+            - Configure catch-up after downtime, randomised delay and resource limits for scheduled jobs
+            - Compare cron and timers and justify which to use for a given job
+          topics:
+            - .timer + .service pairs; Unit= and naming
+            - OnCalendar syntax; systemd-analyze calendar --iterations
+            - OnBootSec, OnUnitActiveSec
+            - Persistent=true, RandomizedDelaySec, AccuracySec
+            - systemctl list-timers; journalctl -u for job output
+            - Type=oneshot services with MemoryMax, Nice and sandboxing
+            - user timers with systemctl --user and loginctl enable-linger
+            - systemd-run --on-calendar for one-off jobs
+            - cron vs timers comparison
+          lab:
+            id: C06-LAB18
+            title: Move the jobs to timers
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Convert the two cron jobs to timers with catch-up, a randomised delay for the nightly job and a memory
+              limit, plus a weekly user timer that runs without an active login. Success: list-timers shows the expected
+              next runs, a simulated power-off over the nightly window triggers a catch-up run, and the old crontab entries
+              are gone.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C06-D07, title: "Timer, service and journal relationships", kind: architecture}
+          job_market: [linux, bash]
+          deprecations: []
+          owner_links: [C02-L11]
+        - id: C06-L19
+          title: Troubleshooting jobs that did not run
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Find out why a scheduled job did not run"
+          prerequisites: [C06-L18]
+          objectives:
+            - Determine whether a scheduled job did not start, started and failed, or succeeded but did the wrong thing
+            - Diagnose cron failures caused by environment, escaping, permissions and relative paths
+            - Diagnose timer failures caused by enabling the wrong unit, schedule mistakes and missing linger
+            - Prevent overlapping and silent failures with flock, exit codes and alertable log entries
+          topics:
+            - evidence - journalctl -u cron / crond, CMD lines, list-timers LAST and PASSED
+            - relative paths and the working directory under cron
+            - '% in crontab, missing newline at end of crontab'
+            - script not executable, wrong shebang
+            - service enabled but timer not; timer enabled but not started
+            - OnCalendar typos accepted as a different schedule
+            - user timers stopping at logout without linger
+            - overlapping runs and flock
+          lab:
+            id: C06-LAB19
+            title: The nightly job did not run
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A setup script installs five scheduled jobs on ubu1 and rocky1, each with a planted fault (PATH-dependent
+              command, unescaped % in a date format, relative path to a config file, enabled service instead of timer,
+              user timer without linger) and fast-forwards a test clock. Starting from "none of last night's reports
+              exist", the learner diagnoses each from evidence and fixes it. Success: the next scheduled window produces
+              all five reports and the learner's incident notes cite the evidence for each.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [troubleshooting, linux, bash]
+          deprecations: []
+          owner_links: []
+    - id: C06-M7
+      title: Quality, testing and delivery
+      summary: >-
+        Linting, formatting and testing shell code, and packaging scripts as a toolkit that works on someone else's machine -
+        the direct preparation for project P02.
+      lessons:
+        - id: C06-L20
+          title: Linting and formatting with ShellCheck and shfmt
+          level: intermediate
+          type: hands-on
+          minutes: 90
+          prerequisites: [C06-L07]
+          objectives:
+            - Interpret and fix common ShellCheck findings and explain the bug each prevents
+            - Suppress a finding correctly with a scoped directive and a justification
+            - Format scripts consistently with shfmt and agree a house style
+            - Run linting automatically in the editor and as a Git pre-commit hook
+          topics:
+            - installing shellcheck; severity levels; -x for sourced files
+            - common codes - SC2086, SC2046, SC2155, SC2164, SC2181, SC2034, SC1090/SC1091
+            - '# shellcheck disable= with a reason; .shellcheckrc'
+            - shfmt -i 2 -ci -w; formatting diffs
+            - a house style - naming, function order, error messages, comments
+            - editor integration (bash-language-server)
+            - pre-commit framework hook (Git hooks in C09-L14)
+            - linting in CI preview (C11)
+          lab:
+            id: C06-LAB20
+            title: Bring a legacy script to zero warnings
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A provided 300-line legacy provisioning script produces about 40 ShellCheck findings. Fix them all (one
+              justified suppression allowed), format with shfmt, and add a pre-commit hook. Success: shellcheck and shfmt
+              -d report nothing, the provided behaviour tests still pass, and committing a bad script is blocked.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash]
+          deprecations: []
+          owner_links: [C09-L14, C11]
+        - id: C06-L21
+          title: Testing scripts with bats
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Test scripts with bats"
+          prerequisites: [C06-L20, C06-L05]
+          objectives:
+            - Write bats-core tests that assert on exit status, stdout and stderr
+            - Test individual functions by sourcing a library and whole scripts by running them
+            - Isolate tests with setup, teardown and temporary directories
+            - Replace external commands (curl, systemctl, date) with stubs on PATH to test failure paths
+          topics:
+            - installing bats-core, bats-support, bats-assert, bats-file
+            - '@test blocks; run; $status, $output, ${lines[@]}'
+            - assert_success, assert_failure, assert_output --partial, assert_line
+            - setup, teardown, setup_file; BATS_TEST_TMPDIR
+            - testing functions via source and the BASH_SOURCE guard
+            - command stubs on PATH; recording stub calls
+            - testing time-dependent code with an injected clock
+            - TAP output and running bats in CI (C11)
+          lab:
+            id: C06-LAB21
+            title: A test suite for bb-logs and check-orders
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write at least 20 bats tests for bb-logs and check-orders.sh covering option parsing, empty input, malformed
+              lines, and curl and systemctl failures simulated with stubs. Success: the suite passes, a provided mutation
+              script introduces five bugs and the suite catches at least four.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash, ci-cd]
+          deprecations: []
+          owner_links: [C11]
+        - id: C06-L22
+          title: Shipping an automation toolkit
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C06-L21, C06-L19]
+          objectives:
+            - Organise scripts as a toolkit with bin, lib, tests, a Makefile and documentation
+            - Make a toolkit portable by checking dependencies, avoiding hard-coded paths and declaring supported platforms
+            - Diagnose why a toolkit that passes locally fails on a clean machine
+            - Decide, with stated criteria, when a script should be rewritten in Python
+          topics:
+            - layout - bin/, lib/, tests/, etc/, Makefile, README, CHANGELOG
+            - make targets - lint, fmt, test, install
+            - dependency checks with command -v and clear error messages
+            - configuration via files and environment with defaults
+            - installing to /usr/local or ~/.local/bin; uninstall
+            - GNU vs BSD tool differences; declaring Linux-only
+            - versioning and release tags (C09-L10)
+            - signs a script has outgrown Bash - data structures, JSON-heavy logic, long-lived state, unit-testable libraries (C05)
+          lab:
+            id: C06-LAB22
+            title: Works here, fails there
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Assemble bb-logs, check-orders, switch-release and the timers into a brewbase-ops toolkit with make lint test
+              install. Then install it on a fresh Ubuntu VM and on rocky1 provisioned by a provided script; it fails
+              (missing jq and yq, a hard-coded /home path, GNU-only sed flag, mawk vs gawk function, missing bats helpers).
+              The learner fixes the causes in the toolkit, not on the machines. Success: make install test passes on both
+              clean machines from a fresh clone.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C06-D08, title: "brewbase-ops toolkit structure and delivery", kind: architecture}
+          job_market: [bash, troubleshooting]
+          deprecations: []
+          owner_links: [C05, C09-L10]
+  assessments:
+    knowledge: >-
+      Each lesson's knowledge check emphasises prediction ("what will this print?", "which line fails under set -e?") and
+      reading real output, with explained answers. Checks are formative; the skill validations below and project P02 show
+      competence.
+    skill_validations:
+      - id: C06-SV1
+        title: Build a log-report tool
+        level: junior
+        format: "90-minute scripting task on a provided VM; scored by a hidden test harness and ShellCheck"
+        task: >-
+          Write a CLI that reads a provided set of Brewbase logs (plain and gzip), filters by time range and service,
+          and prints a summary of requests, error rate and slowest endpoints as text or JSON, with usage text and
+          documented exit codes.
+        pass_criteria:
+          - At least 90% of hidden harness cases pass, including invalid options and empty input
+          - ShellCheck reports no findings without suppressions
+          - The JSON output validates with jq and contains the required fields
+      - id: C06-SV2
+        title: Fix the broken automation
+        level: intermediate
+        format: "60-minute troubleshooting task with three unseen faults; script-checked plus incident notes"
+        task: >-
+          A provided VM runs a scheduled backup-and-report job that has stopped producing correct output. Three faults are
+          drawn from the course scenario bank (hidden pipeline failure, cron or timer misconfiguration, regex or field
+          separator error, CRLF or interpreter problem, missing dependency). Restore correct operation and write an
+          incident note for each.
+        pass_criteria:
+          - The next scheduled run produces the correct report and a non-empty, valid archive
+          - The repaired script exits non-zero when the harness injects each original failure again
+          - Each incident note states the symptom, the evidence and the cause
+      - id: C06-SV3
+        title: Transform structured configuration
+        level: junior
+        format: "45-minute task on a provided repository of YAML and JSON files; scored by a checker"
+        task: >-
+          Using jq and yq in a script, update image tags and resource values across a set of manifests, generate a JSON
+          summary of all services and their ports, and refuse to write any file that would fail validation.
+        pass_criteria:
+          - The resulting files match the expected values and still validate
+          - The script exits non-zero and leaves files unchanged when given an invalid input file
+      - id: C06-SV4
+        title: Ship a tested, scheduled job
+        level: intermediate
+        format: "90-minute task; scored by a harness on a clean VM"
+        task: >-
+          Package a provided half-finished script as an installable tool with a Makefile, bats tests for at least three
+          failure paths, and a systemd timer with catch-up and locking; install it from a clean clone.
+        pass_criteria:
+          - make lint test install succeeds on a clean VM
+          - The timer is active with the expected schedule and the job cannot run twice concurrently
+          - The bats suite fails when the harness introduces a regression
+    final: >-
+      Project P02 (Bash automation toolkit) is the course capstone: a linted, tested and documented toolkit of
+      operational scripts with scheduled jobs, built on the brewbase-ops structure from C06-L22.
+  projects: [P02]
+  further_reading:
+    - bashguide
+    - bash_manual
+    - shellcheck
+    - tlcl
+    - jq_manual
+    - regex101
+    - missing_semester
+    - learnxinyminutes
+    - explainshell
+    - art_of_cmdline
+    - exercism
+    - regexone
+    - systemd_docs
+    - devops_exercises
+  deprecations: [DEP-29, DEP-38]
+  open_questions:
+    - "Several labs need small original artefacts: a stub HTTP server serving Brewbase-like JSON and health endpoints, a synthetic Brewbase log generator (app and access logs), fault-injection harnesses and the C06 scenario bank used by C06-SV2. Request these in the lab-authoring phase alongside the C02 scenario bank."
+    - "bats-core plugins (bats-support, bats-assert, bats-file) are installed from Git releases rather than distribution packages on Ubuntu 24.04 and Rocky 9; confirm that installing pinned versions from their GitHub releases meets the project's 'trusted sources' rule."
+    - "Project P02 is listed for both C05 and C06 in courses.yaml (projects list says owner C06). C06 prepares the Bash half; the seed brief B2 also asks for a Python CLI. Coordinator to confirm that P02 acceptance tests will cover the Python CLI from C05 and the Bash toolkit from C06 separately."
+    - "C06-L16 updates GitHub Actions references and C06-L14 repairs a CI workflow file as syntax exercises only; C11 owns workflow semantics. C11 should link its YAML refreshers to C06-L14."
+    - "C06-L20 uses a pre-commit hook and links to C09-L14 for Git hooks; C06 is recommended to follow C09 but does not require it, so the hook step must include a short refresher for learners who have not taken C09."

@@ -1,0 +1,1306 @@
+course:
+  id: C17
+  title: AWS Cloud Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: beginner
+  exit_level: advanced
+  estimated_hours: 88
+  summary: >-
+    A scenario-driven AWS course: learners take Brewbase from one EC2 instance to a highly available, monitored,
+    secured and cost-controlled deployment, meeting each AWS service at the moment the architecture needs it. Identity
+    and networking come first because every later fault traces back to them; then compute, storage, load balancing,
+    Auto Scaling, RDS, containers (ECS on Fargate, EKS provisioning), Lambda, CloudWatch, CloudTrail, Systems Manager,
+    security services and cost control. Every module from the second onwards contains a broken-environment lab, and
+    every cloud lab declares its cost, uses a budget or spend limit created in the first lesson and ends with verified
+    cleanup.
+  audience:
+    - Learners who completed C16 and chose AWS as their first cloud (the default for most paths)
+    - Linux and network administrators moving into cloud or DevOps roles at AWS-based employers
+    - Developers who deploy to AWS and need to design, secure and troubleshoot what they deploy
+    - Engineers preparing for production work on AWS (this course does not teach to a certification exam)
+  outcomes:
+    - {id: C17-O1, text: "Secure an AWS account and organisation with MFA, least-privilege roles, temporary credentials, guardrail policies and a budget or spend limit", level: junior}
+    - {id: C17-O2, text: "Build and troubleshoot a multi-AZ VPC with public and private subnets, routing, security groups, network ACLs, endpoints and controlled egress", level: intermediate}
+    - {id: C17-O3, text: "Deploy, bootstrap, back up and recover EC2 workloads with EBS, AMIs, S3 and AWS Backup", level: intermediate}
+    - {id: C17-O4, text: "Design and operate a highly available web tier with Elastic Load Balancing, Auto Scaling and RDS Multi-AZ across availability zones", level: intermediate}
+    - {id: C17-O5, text: "Run containers on ECS with Fargate and provision an EKS cluster using access entries and Pod Identity", level: intermediate}
+    - {id: C17-O6, text: "Build an event-driven serverless component with Lambda, SQS and DynamoDB and explain its scaling and failure behaviour", level: intermediate}
+    - {id: C17-O7, text: "Instrument, audit and operate workloads with CloudWatch, CloudTrail and Systems Manager", level: intermediate}
+    - {id: C17-O8, text: "Apply KMS, Secrets Manager, GuardDuty, Security Hub and IAM Access Analyzer to detect and fix security weaknesses", level: intermediate}
+    - {id: C17-O9, text: "Diagnose IAM denials, VPC reachability faults, unhealthy targets, failing container tasks and silent alarms from evidence", level: senior}
+    - {id: C17-O10, text: "Design a multi-AZ architecture with a DR strategy that meets stated RTO and RPO and defend it in a Well-Architected review", level: senior}
+    - {id: C17-O11, text: "Find and remove AWS cost waste using tags, Cost Explorer, budgets, anomaly detection and cleanup automation", level: intermediate}
+  prerequisites:
+    required: [C16, C02, C04]
+    recommended: [C13, C12, C05]
+    entry_checks:
+      - "Can you design public and private subnets with a NAT path for a three-tier application (C16-M3)?"
+      - "Can you predict the result of a policy evaluation that includes an explicit deny (C16-L16)?"
+      - "Can you write a cloud-init file and debug a failed first boot (C16-L05, C16-L07)?"
+      - "Can you build and run a container image (C12) for the container module?"
+  environment:
+    tiers: [browser, cloud-free, cloud-paid]
+    baseline: >-
+      AWS CLI v2 (current release) on the learner's machine or AWS CloudShell; one AWS account (Free plan or Paid plan);
+      Docker or Podman for building images; eksctl and kubectl for the optional EKS lab; jq; Python 3. Terraform or
+      OpenTofu is optional (each lab has a stretch goal to rebuild it as code once C13 is done). Lab region: one region
+      chosen in C17-L01 (labs are written for a region with at least three AZs; ap-south-1 or us-east-1 are typical).
+    total_cost: >-
+      Core cloud-free labs: about USD 0-3 in total if cleaned up as instructed. Optional cloud-paid labs (load balancers,
+      Auto Scaling, Multi-AZ RDS, Fargate, EKS, capstone): about USD 15-35 in total if each is deleted the same day,
+      normally paid from the Free plan credits of a new account (up to USD 200; DEP-17). Worst cases if forgotten: an EKS
+      cluster about USD 75 per month for the control plane alone, a NAT gateway about USD 30-35 per month plus data, an
+      ALB about USD 16-25 per month. All figures are ranges; verify current pricing for your region.
+  modules:
+    - id: C17-M1
+      title: A secure AWS foundation
+      summary: >-
+        Before Brewbase gets a single server: the account as a security boundary, the Free plan and spend controls, IAM
+        users, roles and policies, workload roles and federation, multi-account organisation with guardrails, and a lab
+        that starts from five denied requests.
+      lessons:
+        - id: C17-L01
+          title: The AWS account, the Free plan and spend controls
+          level: beginner
+          type: hands-on
+          minutes: 105
+          prerequisites: [C16-L04]
+          objectives:
+            - Secure a new AWS account by protecting the root user with MFA and removing it from daily use
+            - Explain the Free plan versus the Paid plan, credits, Always Free services and what happens when the Free plan ends
+            - Create a budget (or project spend limit) with actual and forecast alerts before any resource exists
+            - Configure the AWS CLI with short-lived credentials and verify the caller identity and default region
+          topics:
+            - "the account as the strongest isolation boundary in AWS"
+            - root user tasks, MFA, alternate contacts
+            - "Free plan (since 2025-07-15): up to 6 months, up to USD 200 credits, some services restricted; Paid plan; Always Free services (DEP-17)"
+            - "new project-based sign-up rolling out since 2026-09-16: project spend limits that pause resources, email invites"
+            - "AWS Budgets: cost budgets, actual vs forecast alerts; budgets alert but do not stop spending"
+            - "Free Tier usage and credit alerts in the Billing console"
+            - "regions and AZ IDs vs AZ names; choosing a lab region"
+            - "AWS CLI v2 profiles, CloudShell (Cloud9 is closed to new customers, DEP-16)"
+            - "tagging convention used in every lab: Project=brewbase, Env, Owner, Expiry"
+          lab:
+            id: C17-LAB01
+            title: Lock down the account and set a USD 5 budget
+            tier: cloud-free
+            cost: "No charge: IAM, Budgets (at this count) and CLI use are free. Verify current Budgets pricing."
+            summary: >-
+              The learner enables MFA on the root user, creates a USD 5 monthly cost budget with alerts at 50, 80 and 100
+              percent (actual) and 100 percent (forecast), or a project spend limit where the new sign-up offers one, sets
+              up the CLI in CloudShell or locally and runs aws sts get-caller-identity and aws budgets describe-budgets.
+              Success: the CLI output shows a non-root identity and the budget.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D01, title: Brewbase AWS journey from one instance to multi-AZ, kind: architecture}
+          job_market: [aws]
+          deprecations: [DEP-17, DEP-16]
+          owner_links: [C16-L04]
+        - id: C17-L02
+          title: "IAM: users, groups, roles and policies"
+          level: beginner
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L01, C16-L16]
+          objectives:
+            - Write identity-based policies with actions, resources and conditions for a Brewbase role
+            - Explain how IAM evaluates identity policies, resource policies, permissions boundaries and SCPs together
+            - Choose between IAM Identity Center, IAM users and roles for human access in a given account setup
+            - Test a policy with the IAM policy simulator and validate it with IAM Access Analyzer
+          topics:
+            - principals, users, groups, roles; why long-lived access keys are the last resort
+            - "policy grammar: Effect, Action, Resource, Condition, NotAction pitfalls"
+            - AWS managed vs customer managed vs inline policies
+            - resource-based policies (S3 bucket, KMS key, SQS queue)
+            - "evaluation logic: explicit deny, SCP/RCP, resource policy, boundary, session policy, identity policy"
+            - "IAM Identity Center for workforce access (needs an AWS Organization; on a Free plan account joining an organisation upgrades it to the Paid plan)"
+            - "policy simulator, Access Analyzer policy validation and unused-access findings"
+            - "MFA conditions and the aws:MultiFactorAuthPresent key"
+          lab:
+            id: C17-LAB02
+            title: Least-privilege roles for the Brewbase team
+            tier: cloud-free
+            cost: "No charge: IAM and IAM Access Analyzer policy validation are free. Verify for unused-access analysers, which are charged."
+            summary: >-
+              The learner creates developer and read-only roles, an admin role requiring MFA, and an IAM user (or Identity
+              Center user on a Paid-plan organisation) who can only assume those roles. They validate policies with
+              Access Analyzer and test them in the policy simulator. Success: assuming each role allows exactly the
+              listed actions in the provided test matrix.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D02, title: IAM policy evaluation order in AWS, kind: flow}
+          job_market: [aws, iam]
+          deprecations: []
+          owner_links: [C16-L16]
+        - id: C17-L03
+          title: Roles for workloads, cross-account access and federation
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C17-L02]
+          objectives:
+            - Configure an instance profile and explain how EC2 obtains temporary credentials through IMDSv2
+            - Write a trust policy for cross-account role assumption with conditions
+            - Explain OIDC federation from a CI system to an AWS role without stored keys
+            - Diagnose expired or wrong-account credentials from STS error messages
+          topics:
+            - STS AssumeRole, session duration, role chaining
+            - trust policies vs permission policies
+            - instance profiles, IMDSv2 hop limit and required tokens
+            - "workload identities for containers and functions (task roles, execution roles, Lambda roles)"
+            - "OIDC identity providers for CI (pipeline setup owned by C11)"
+            - "external IDs and the confused-deputy problem"
+            - credential provider chain in the CLI and SDKs
+          lab:
+            id: C17-LAB03
+            title: Give Brewbase workloads identities instead of keys
+            tier: cloud-free
+            cost: "No charge: IAM and STS are free."
+            summary: >-
+              The learner creates the instance role used later by Brewbase EC2 instances, a role trusted by a GitHub Actions
+              OIDC provider scoped to one repository and branch (tested with a provided workflow if the learner has C11
+              done, otherwise inspected with aws iam get-role), and demonstrates assume-role between two CLI profiles.
+              Success: aws sts get-caller-identity shows the assumed-role ARN in each case and no access keys exist for
+              the role users.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, iam, ci-cd]
+          deprecations: []
+          owner_links: [C11-L19]
+        - id: C17-L04
+          title: "Many accounts: Organizations, SCPs and landing zones"
+          level: intermediate
+          type: mixed
+          minutes: 120
+          prerequisites: [C17-L02]
+          objectives:
+            - Design an OU and account structure for Brewbase (security, log archive, shared services, workloads by environment)
+            - Write service control policies that restrict regions, protect audit logging and prevent leaving the organisation
+            - Explain how SCPs and resource control policies limit, but never grant, permissions
+            - Compare a hand-built organisation with a Control Tower landing zone
+          topics:
+            - management account, member accounts, organisational units
+            - consolidated billing and its interaction with Free plan credits (joining an organisation upgrades a Free plan account)
+            - service control policies and resource control policies
+            - tag policies and backup policies (concept)
+            - delegated administrators for security services
+            - Control Tower landing zone and account factory (overview)
+            - "multi-account strategy: blast radius, billing, quotas"
+          lab:
+            id: C17-LAB04
+            title: Write and validate guardrail policies without creating an organisation
+            tier: cloud-free
+            cost: "No charge: Access Analyzer validate-policy is free. Creating an organisation is optional and upgrades a Free plan account to the Paid plan (credits are lost)."
+            summary: >-
+              The learner designs the Brewbase OU structure as a diagram and writes three SCPs (allowed regions, deny
+              disabling CloudTrail and GuardDuty, deny leaving the organisation), validates them with aws accessanalyzer
+              validate-policy --policy-type SERVICE_CONTROL_POLICY and predicts their effect on the C17-LAB02 roles.
+              Learners on a Paid-plan account may attach them to a test OU as a stretch goal. Success: zero validation
+              errors and correct predictions for the provided request list.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D03, title: Brewbase AWS organisation and OU layout, kind: architecture}
+          job_market: [aws, governance]
+          deprecations: [DEP-17]
+          owner_links: [C21]
+        - id: C17-L05
+          title: "Troubleshooting: five IAM denials"
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C17-L03]
+          objectives:
+            - Locate the denying policy for an AccessDenied error using the error context, CloudTrail event history and decoded authorization messages
+            - Distinguish missing allow, explicit deny, permissions-boundary limits, resource-policy denies and failed conditions
+            - Fix each denial with the narrowest change and prove it with the policy simulator
+          topics:
+            - reading AccessDenied messages (which policy type denied, when AWS includes it)
+            - "sts decode-authorization-message"
+            - CloudTrail event history (90 days, free) for errorCode filtering
+            - "iam:PassRole failures when launching resources with roles"
+            - permissions boundaries capping an otherwise correct policy
+            - S3 bucket policy and KMS key policy denies
+            - condition keys (aws:SourceIp, aws:MultiFactorAuthPresent, aws:RequestedRegion)
+          lab:
+            id: C17-LAB05
+            title: Five denied Brewbase operations
+            tier: cloud-free
+            cost: "Under USD 0.05: one S3 bucket and one customer managed KMS key that must be deleted in the lab (KMS keys are charged monthly and prorated; schedule deletion). Verify current pricing."
+            summary: >-
+              A setup script creates roles, a bucket and a key with five faults (boundary blocks s3:PutObject, missing
+              iam:PassRole, bucket policy denies non-TLS requests, key policy omits the role, region condition). From five
+              failing CLI commands the learner finds each cause and fixes it without wildcards. Success: the validation
+              script's five operations succeed and its five must-deny checks still fail; incident note written; cleanup
+              script leaves no lab-tagged resources.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [aws, iam, troubleshooting]
+          deprecations: []
+          owner_links: [C16-L18]
+    - id: C17-M2
+      title: Brewbase's network on AWS
+      summary: >-
+        Build the VPC that every later module uses: subnets across AZs, route tables, gateways, security groups and
+        network ACLs, private access to AWS services, controlled egress, Route 53 and connections between VPCs. Ends with
+        a broken VPC to repair.
+      lessons:
+        - id: C17-L06
+          title: Building a multi-AZ VPC
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L02, C16-L08]
+          objectives:
+            - Build a VPC with public and private subnets in three AZs from the C16 CIDR plan using the CLI
+            - Configure route tables and an internet gateway so that only public subnets have a direct route to the internet
+            - Explain the default VPC and why production workloads do not use it
+            - Estimate the cost of public IPv4 addresses and compare an IPv6 dual-stack alternative
+          topics:
+            - VPC CIDR, secondary CIDRs, five reserved addresses per subnet
+            - subnets per AZ; AZ IDs
+            - route tables, main vs custom, associations
+            - internet gateway; auto-assign public IPv4 and its hourly charge
+            - "dual-stack VPCs, IPv6 and egress-only internet gateway"
+            - default VPC characteristics and risks
+            - VPC IP Address Manager (concept)
+            - "VPC components themselves are free; the cost is in NAT, endpoints, IPs and traffic"
+          lab:
+            id: C17-LAB06
+            title: Build the Brewbase VPC by hand
+            tier: cloud-free
+            cost: "No charge: VPCs, subnets, route tables, internet gateways and security groups are free. No instances or NAT gateways are created."
+            summary: >-
+              With the AWS CLI the learner creates the VPC, six subnets (public and private in three AZs), an internet gateway,
+              route tables and tags, and exports the IDs to a file used by later labs. Success: a provided check script
+              confirms each subnet's route table, AZ and CIDR. Stretch: rebuild it with Terraform or OpenTofu after C13.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D04, title: Brewbase VPC across three AZs, kind: topology}
+          job_market: [aws, networking]
+          deprecations: []
+          owner_links: [C16-L08, C13]
+        - id: C17-L07
+          title: Security groups, network ACLs, endpoints and egress
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L06]
+          objectives:
+            - Write security groups for web, app and database tiers that reference each other instead of CIDR ranges
+            - Explain when a network ACL adds value and configure one without breaking return traffic
+            - Give private subnets access to S3 and Systems Manager through gateway and interface endpoints
+            - Compare NAT gateway, NAT instance, IPv6 egress-only and endpoint-only designs by cost and risk
+          topics:
+            - security group rules, references, default security group
+            - network ACL rule numbers, statelessness and ephemeral ports
+            - gateway endpoints (S3, DynamoDB) are free; interface endpoints are charged per hour and per GB
+            - NAT gateway pricing per hour and per GB processed (verify current pricing)
+            - "Session Manager access without bastions or open SSH"
+            - VPC flow logs (destination and cost)
+            - egress filtering options (concept)
+          lab:
+            id: C17-LAB07
+            title: Private subnets that still reach S3 and Systems Manager
+            tier: cloud-free
+            cost: >-
+              About USD 0.05-0.20 for two hours: three interface endpoints for Systems Manager are charged per AZ-hour
+              (verify current pricing); the S3 gateway endpoint is free. Optional NAT gateway step about USD 0.05 per hour
+              plus data, deleted immediately. Free plan credits normally cover this.
+            summary: >-
+              The learner creates tiered security groups and a network ACL for the private subnets, adds an S3 gateway
+              endpoint and SSM interface endpoints in one AZ, launches a free-tier-eligible instance with no public IP in a
+              private subnet, connects with Session Manager and copies an object from S3. Success: session established and
+              object copied with no internet route; endpoints deleted and verified at the end.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D05, title: Egress options from a private subnet, kind: topology}
+          job_market: [aws, networking, security]
+          deprecations: []
+          owner_links: [C16-L09]
+        - id: C17-L08
+          title: Route 53 and DNS for Brewbase
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C17-L06]
+          objectives:
+            - Create public and private hosted zones and explain how VPC DNS resolution uses them
+            - Choose alias vs CNAME records and explain why alias records work at the zone apex
+            - Configure weighted and failover routing with health checks and predict client behaviour from TTLs
+            - Explain Route 53 Resolver endpoints for hybrid DNS
+          topics:
+            - "hosted zones (public and private), NS and SOA records, delegation"
+            - "record types; alias records to AWS resources"
+            - "routing policies: simple, weighted, latency, failover, geolocation, multivalue"
+            - health checks and their cost
+            - VPC DNS attributes (enableDnsSupport, enableDnsHostnames)
+            - Resolver inbound/outbound endpoints (concept; hybrid in C20)
+            - domain registration and transfer (optional; costs)
+          lab:
+            id: C17-LAB08
+            title: Private DNS for Brewbase services
+            tier: cloud-paid
+            cost: >-
+              About USD 0 if the hosted zones are deleted within 12 hours of creation (Route 53 does not bill zones deleted
+              that quickly; verify current pricing); otherwise about USD 0.50 per zone per month plus queries. Registering a
+              domain is optional and costs about USD 3-15 per year.
+            summary: >-
+              The learner creates a private hosted zone brewbase.internal associated with the VPC, adds records for the
+              database and API tiers, resolves them from a private instance via Session Manager, and (with an owned domain)
+              creates a weighted record pair. Success: dig from the instance resolves the private names; both zones deleted
+              and aws route53 list-hosted-zones shows none.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, dns]
+          deprecations: []
+          owner_links: [C04]
+        - id: C17-L09
+          title: Connecting VPCs and on-premises networks
+          level: intermediate
+          type: mixed
+          minutes: 105
+          prerequisites: [C17-L07]
+          objectives:
+            - Configure VPC peering with routes and security groups and explain its non-transitivity
+            - Compare peering, Transit Gateway, PrivateLink and VPC Lattice for a stated connectivity need
+            - Design hybrid connectivity with Site-to-Site VPN and Direct Connect at concept level, including resiliency
+          topics:
+            - VPC peering, route updates, DNS resolution across peers
+            - Transit Gateway attachments, route tables and cost
+            - "PrivateLink endpoint services for exposing one service privately"
+            - VPC Lattice (service-to-service networking, overview)
+            - Site-to-Site VPN, Direct Connect, resiliency models (concepts; depth in C20)
+            - cross-AZ and inter-region data transfer charges
+          lab:
+            id: C17-LAB09
+            title: Peer a shared-services VPC with Brewbase
+            tier: cloud-free
+            cost: "Under USD 0.10: peering itself is free; two free-tier-eligible instances for one hour and small cross-AZ transfer. Verify current pricing."
+            summary: >-
+              The learner creates a small shared-services VPC, peers it with the Brewbase VPC, updates routes and security
+              groups, proves connectivity, then shows that a third VPC peered with shared services cannot reach Brewbase.
+              They also draw a Transit Gateway alternative with its monthly cost. Success: connectivity matrix matches the
+              expected table; all lab VPCs deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D06, title: Peering versus Transit Gateway, kind: topology}
+          job_market: [aws, networking]
+          deprecations: [DEP-61]
+          owner_links: [C16-L10, C20]
+        - id: C17-L10
+          title: "Troubleshooting: the private subnet that cannot talk"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C17-L07]
+          objectives:
+            - Diagnose VPC reachability faults with route tables, security group and NACL inspection, flow logs and Reachability Analyzer
+            - Distinguish security-group, NACL, route and endpoint-policy faults from flow-log records
+            - Repair three faults and document them in an incident note
+          topics:
+            - "reading flow log records: ACCEPT/REJECT, direction"
+            - Reachability Analyzer paths and its per-analysis charge
+            - route table association mistakes
+            - NACL ephemeral-port omission
+            - security group referencing the wrong group
+            - endpoint policies and private DNS on interface endpoints
+          lab:
+            id: C17-LAB10
+            title: Repair the Brewbase VPC
+            tier: cloud-free
+            cost: "About USD 0.10-0.50: two free-tier-eligible instances for two hours, flow logs to CloudWatch Logs (small volume), up to three Reachability Analyzer runs (charged per analysis; verify current pricing)."
+            summary: >-
+              A setup script builds the VPC with three faults: the private subnet is associated with the public route table,
+              the NACL lacks the ephemeral-port rule, and the database security group references the web group instead of the
+              app group. From "orders-api cannot reach PostgreSQL and package installs fail", the learner diagnoses and
+              fixes each. Success: validation script passes; incident note written; cleanup script removes everything.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [aws, networking, troubleshooting]
+          deprecations: []
+          owner_links: [C16-L11]
+    - id: C17-M3
+      title: Compute and storage for Brewbase
+      summary: >-
+        Brewbase moves from the back office onto EC2: instance choice, bootstrapping, block storage, snapshots and images,
+        S3 for menu images and backups, and AWS Backup for recovery. Ends with instances that will not start or connect.
+      lessons:
+        - id: C17-L11
+          title: EC2 instances done properly
+          level: beginner
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L07, C16-L05]
+          objectives:
+            - Choose an instance type (Graviton or x86, burstable or fixed) and AMI for each Brewbase tier and justify it
+            - Launch an instance with a launch template, user data, an instance role and IMDSv2 required
+            - Administer instances through Session Manager without SSH keys or open ports
+            - Explain On-Demand, Spot and Savings Plans at decision level and when each fits Brewbase
+          topics:
+            - instance families and naming; Graviton (Arm) vs x86; burstable credit modes
+            - "AMIs: Amazon Linux 2023, Ubuntu 24.04; Amazon Linux 2 is end of life (DEP-58)"
+            - "Free plan eligible instance types (check the 'Free tier eligible' filter; verify current list)"
+            - launch templates and versions
+            - user data with cloud-init (reusing the C16 file)
+            - "IMDSv2 required; hop limit for containers"
+            - "Session Manager, EC2 Instance Connect; key pairs as fallback"
+            - "purchase options: On-Demand, Spot, Savings Plans, Reserved Instances (decision level; depth in C27)"
+            - instance states and billing (stopped instances still pay for EBS and public IPv4)
+          lab:
+            id: C17-LAB11
+            title: Brewbase web on EC2 with a launch template
+            tier: cloud-free
+            cost: "No charge within Free plan credits or free-tier eligible usage for a few hours (one small instance, 8-30 GB gp3, one public IPv4 address about USD 0.005 per hour). Verify current pricing."
+            summary: >-
+              The learner creates a launch template (AL2023 or Ubuntu 24.04, instance role from C17-LAB03, IMDSv2 required,
+              C16 cloud-init user data) and launches Brewbase web in a public subnet behind a web security group. Success:
+              curl returns the Brewbase page, aws ec2 describe-instances shows HttpTokens required, and Session Manager
+              works. Instance kept for C17-LAB12, then terminated.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, linux]
+          deprecations: [DEP-58]
+          owner_links: [C16-L05, C27]
+        - id: C17-L12
+          title: EBS volumes, snapshots and golden AMIs
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C17-L11]
+          objectives:
+            - Choose an EBS volume type and size IOPS and throughput for the Brewbase PostgreSQL VM option
+            - Snapshot a volume, restore it in another AZ and explain incremental snapshot billing
+            - Build a golden AMI from a configured instance and explain why image pipelines replace this manual step
+          topics:
+            - "gp3, io2, st1, sc1; IOPS and throughput settings"
+            - encryption by default and KMS keys
+            - "volumes are zonal; snapshots are regional"
+            - incremental snapshots, snapshot archive, Recycle Bin
+            - Data Lifecycle Manager policies
+            - "creating AMIs; EC2 Image Builder and Packer (C13) for repeatable images"
+            - "instance store vs EBS; EFS for shared files (overview)"
+          lab:
+            id: C17-LAB12
+            title: Move a data volume to another AZ with a snapshot
+            tier: cloud-free
+            cost: "Under USD 0.10 if cleaned up the same day: a 10 GB gp3 volume and its snapshot for a few hours (verify current pricing). Orphaned snapshots and volumes are a common hidden cost."
+            summary: >-
+              The learner attaches a gp3 volume, writes test data, snapshots it, restores it as a new volume in another AZ,
+              attaches it to a second instance and verifies the data, then creates an AMI and deletes everything including
+              the AMI's snapshot. Success: checksum matches on the restored volume; final listing shows no lab volumes,
+              snapshots or AMIs.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, storage]
+          deprecations: []
+          owner_links: [C13]
+        - id: C17-L13
+          title: S3 for Brewbase assets, logs and backups
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L11, C16-L13]
+          objectives:
+            - Create a bucket with Block Public Access, Object Ownership enforced, default encryption and versioning
+            - Write a bucket policy that allows a specific role and denies non-TLS access
+            - Configure lifecycle rules across storage classes and estimate their monthly cost effect
+            - Serve private objects to users through presigned URLs or CloudFront with origin access control
+          topics:
+            - buckets, keys, prefixes; strong read-after-write consistency
+            - "Block Public Access and Object Ownership (ACLs disabled)"
+            - "bucket policies vs IAM policies; aws:SecureTransport"
+            - "SSE-S3, SSE-KMS and bucket keys"
+            - versioning, MFA delete, Object Lock (concept)
+            - storage classes, Intelligent-Tiering, lifecycle rules
+            - presigned URLs; CloudFront with origin access control (overview)
+            - "replication (same-region and cross-region) and event notifications"
+          lab:
+            id: C17-LAB13
+            title: A private, versioned, lifecycle-managed menu-images bucket
+            tier: cloud-free
+            cost: "Cents at most: a few MB stored for a day and a few hundred requests. Verify current pricing."
+            summary: >-
+              The learner creates the brewbase-menu bucket with encryption, versioning and a policy that allows only the
+              Brewbase instance role, uploads and overwrites images, restores a previous version, adds a lifecycle rule and
+              generates a presigned URL. Success: anonymous access is denied, the presigned URL works until expiry, and
+              aws s3api list-object-versions shows the restored version; bucket emptied (including versions) and deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D07, title: S3 access decision for a request, kind: flow}
+          job_market: [aws, storage, security]
+          deprecations: []
+          owner_links: [C16-L13]
+        - id: C17-L14
+          title: Backups as policy with AWS Backup
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C17-L12, C16-L22]
+          objectives:
+            - Define a backup plan with schedules, retention, tags-based selection and cross-region copy
+            - Protect backups with a vault access policy and explain vault lock (compliance vs governance)
+            - Perform and time a restore and compare it with Brewbase's RPO and RTO targets
+          topics:
+            - backup plans, rules, vaults, resource assignments by tag
+            - supported resources (EBS, EC2, RDS, S3, DynamoDB, EFS)
+            - cross-region and cross-account copies
+            - vault lock and logically air-gapped vaults (concept)
+            - restore testing feature
+            - "backup costs: storage, copies, restores (verify current pricing)"
+            - "backup engineering depth and project P14 (owned by C24)"
+          lab:
+            id: C17-LAB14
+            title: Back up and restore Brewbase's data volume on a schedule
+            tier: cloud-free
+            cost: "Under USD 0.20: backup storage for a 10 GB volume for a day and one optional cross-region copy (verify current pricing)."
+            summary: >-
+              The learner creates a vault and a plan that selects resources tagged Backup=daily, runs an on-demand job,
+              restores the volume, attaches it and verifies data, and records restore time. Success: restored data matches
+              the checksum and the measured RTO is recorded; recovery points, vault and plan deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, backup, disaster-recovery]
+          deprecations: []
+          owner_links: [C24, C16-L22]
+        - id: C17-L15
+          title: "Troubleshooting: the instance that will not start or connect"
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C17-L11, C17-L07]
+          objectives:
+            - Diagnose failed status checks, failed user data and unreachable Session Manager connections
+            - Use the EC2 serial console, console output and screenshot to investigate without network access
+            - Fix the faults and write an incident note with preventive checks
+          topics:
+            - system vs instance status checks
+            - get-console-output and instance screenshots
+            - EC2 serial console (enable per account)
+            - Session Manager prerequisites (agent, instance role, route or endpoints)
+            - user-data logs in cloud-init
+            - full root volume; wrong AMI architecture for the instance type
+          lab:
+            id: C17-LAB15
+            title: Three Brewbase instances, three faults
+            tier: cloud-free
+            cost: "About USD 0.05-0.20: three small instances for up to two hours. Verify current pricing."
+            summary: >-
+              A setup script launches three instances: one with no instance profile (Session Manager offline), one in a
+              private subnet with neither NAT nor SSM endpoints, and one with user data that fills the root volume and stops
+              NGINX starting. From "Brewbase web is down and nobody can log in", the learner fixes all three. Success:
+              validation script reaches all three; cleanup verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [aws, troubleshooting, linux]
+          deprecations: []
+          owner_links: [C16-L07]
+    - id: C17-M4
+      title: Making Brewbase highly available
+      summary: >-
+        Brewbase must survive the loss of an instance and of an AZ: Elastic Load Balancing, Auto Scaling groups, RDS
+        Multi-AZ, caching and messaging choices, multi-region DR patterns and a Well-Architected design. Ends with a load
+        balancer that returns 502s.
+      lessons:
+        - id: C17-L16
+          title: Elastic Load Balancing
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C17-L11]
+          objectives:
+            - Choose between Application, Network and Gateway Load Balancers for a stated requirement
+            - Configure an ALB with listeners, rules, target groups, health checks and an ACM certificate
+            - Explain how cross-zone load balancing, deregistration delay and health-check thresholds affect failover
+          topics:
+            - ALB vs NLB vs GWLB
+            - "listeners, rules (host, path, header), target groups (instance, IP, Lambda)"
+            - health checks on /readyz; thresholds and intervals
+            - TLS termination with ACM certificates (public certificates are free) and security policies
+            - cross-zone load balancing, deregistration delay
+            - access logs to S3
+            - "ALB pricing: hourly plus LCU, and public IPv4 per AZ (verify current pricing)"
+          lab:
+            id: C17-LAB16
+            title: Put Brewbase web behind an ALB in two AZs
+            tier: cloud-paid
+            cost: "About USD 0.10-0.30 for a two-hour lab (ALB hours, LCUs, two small instances, public IPv4). About USD 16-25 per month if left running. Optional and normally covered by Free plan credits; verify current pricing."
+            summary: >-
+              The learner launches two instances from the C17-LAB11 launch template in two AZs, creates a target group with
+              a /readyz health check and an internet-facing ALB, stops one instance and watches traffic shift. Success: a
+              curl loop shows no errors after the failing target is marked unhealthy; ALB, target group and instances deleted
+              and verified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D08, title: ALB request flow and health checks, kind: sequence}
+          job_market: [aws, load-balancing]
+          deprecations: []
+          owner_links: [C04, C16-L21]
+        - id: C17-L17
+          title: Auto Scaling groups and safe instance replacement
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C17-L16, C16-L20]
+          objectives:
+            - Configure an Auto Scaling group across AZs with ELB health checks and a target-tracking policy
+            - Roll out a new launch-template version with instance refresh and checkpoints
+            - Explain scaling cooldowns, warm-up, scheduled scaling and predictive scaling for Brewbase's morning rush
+            - Use mixed instances and Spot capacity for a fault-tolerant tier and explain the interruption risk
+          topics:
+            - desired, minimum, maximum; AZ rebalancing
+            - EC2 vs ELB health checks; grace period
+            - "target tracking, step, scheduled, predictive scaling"
+            - instance warm-up and warm pools
+            - lifecycle hooks
+            - instance refresh, checkpoints, rollback
+            - mixed instances policy; Spot allocation strategies; capacity rebalancing
+          lab:
+            id: C17-LAB17
+            title: Scale Brewbase web for the morning rush
+            tier: cloud-paid
+            cost: "About USD 0.30-1.00 for a two-to-three-hour lab (ALB plus two to four small instances). Optional; verify current pricing."
+            summary: >-
+              The learner replaces the fixed instances with an Auto Scaling group (min 2, max 4) behind the ALB, applies a
+              target-tracking policy on request count per target, generates load with a provided script, watches scale-out
+              and scale-in, then rolls out a new launch-template version with instance refresh. Success: scaling activity
+              history shows both directions, the refresh completes without failed requests, and the group is deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, autoscaling]
+          deprecations: []
+          owner_links: [C16-L20]
+        - id: C17-L18
+          title: RDS and Aurora for Brewbase's PostgreSQL
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L07, C16-L14]
+          objectives:
+            - Deploy RDS for PostgreSQL in private subnets with a subnet group, parameter group and security group
+            - Compare Multi-AZ instance, Multi-AZ cluster, read replicas and Aurora for Brewbase's RTO and RPO
+            - Restore a database to a point in time and explain automated backups, snapshots and retention
+            - Store and rotate database credentials with Secrets Manager integration and connect with TLS
+          topics:
+            - DB subnet groups, parameter groups, option groups
+            - "Multi-AZ deployments (one standby vs two readable standbys) and failover behaviour"
+            - read replicas, cross-region replicas
+            - "Aurora storage architecture and Aurora Serverless v2 (overview)"
+            - automated backups, PITR, manual snapshots
+            - RDS-managed master password in Secrets Manager; IAM database authentication
+            - RDS Proxy for connection pooling
+            - maintenance windows, minor upgrades, blue/green deployments for engine upgrades
+            - "Free plan coverage for small RDS instances (verify current terms)"
+          lab:
+            id: C17-LAB18
+            title: Brewbase orders database on RDS with point-in-time restore
+            tier: cloud-free
+            cost: >-
+              Within Free plan credits or free-tier eligible usage for a single-AZ db.t4g.micro or db.t3.micro for a few hours
+              (otherwise about USD 0.02-0.05 per hour; verify current pricing). Optional Multi-AZ failover step roughly
+              doubles the hourly cost. Snapshots left behind are charged.
+            summary: >-
+              The learner creates an RDS PostgreSQL instance with an RDS-managed secret, connects from a private instance
+              with TLS, loads Brewbase schema and orders, deletes a table by mistake, restores to a point in time before the
+              mistake and verifies the rows. Optional: convert to Multi-AZ, reboot with failover and time the outage.
+              Success: restored database contains the deleted rows; all instances and manual snapshots deleted (final
+              snapshot skipped deliberately) and verified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D09, title: RDS Multi-AZ and read replica topology for Brewbase, kind: architecture}
+          job_market: [aws, databases]
+          deprecations: []
+          owner_links: [C16-L14]
+        - id: C17-L19
+          title: Designing Brewbase for availability and disaster recovery on AWS
+          level: advanced
+          type: mixed
+          minutes: 150
+          prerequisites: [C17-L17, C17-L18, C17-L14]
+          objectives:
+            - Design a multi-AZ Brewbase architecture including cache and message broker choices and calculate its availability
+            - Select and cost a multi-region DR pattern (backup and restore, pilot light, warm standby, active-active) for stated RTO and RPO
+            - Apply static stability and cell-style thinking to avoid AZ-dependent control-plane actions during recovery
+            - Defend the design in a Well-Architected reliability and cost review
+          topics:
+            - "multi-AZ reference: ALB, Auto Scaling group, RDS Multi-AZ, ElastiCache for Valkey, Amazon MQ for RabbitMQ vs SQS"
+            - "static stability: pre-provisioned capacity vs scaling during an AZ event"
+            - "DR patterns on AWS and their RTO/RPO/cost (concepts from C16-L22)"
+            - Route 53 failover and Application Recovery Controller (overview)
+            - "data replication options: cross-region read replicas, Aurora Global Database, S3 replication, AWS Backup copies"
+            - "service quotas and region readiness"
+            - "Well-Architected Tool reviews (free)"
+            - "Brewbase HA design feeds project P19 (owned by C26)"
+          lab:
+            id: C17-LAB19
+            title: Design and price the Brewbase AWS reference architecture
+            tier: browser
+            cost: Free
+            summary: >-
+              The learner extends the C16 capstone design to AWS services, calculates composite availability, prices it in
+              the AWS Pricing Calculator for one region plus a warm-standby second region, and records a Well-Architected
+              review in the free Well-Architected Tool or a provided template. Success: design passes the provided
+              reliability checklist and the estimate lists assumptions and the top five cost drivers.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D10, title: Brewbase multi-AZ reference architecture on AWS, kind: architecture}
+            - {id: C17-D11, title: Warm-standby DR across two regions, kind: architecture}
+          job_market: [aws, architecture, disaster-recovery]
+          deprecations: [DEP-25]
+          owner_links: [C16-L22, C26]
+        - id: C17-L20
+          title: "Troubleshooting: 502s and unhealthy targets"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C17-L16, C17-L17]
+          objectives:
+            - Map ALB status codes (502, 503, 504) to their likely causes
+            - Diagnose unhealthy targets from target health reasons, access logs and instance logs
+            - Fix health-check, port, security-group and application-binding faults and confirm with a load test
+          topics:
+            - "ALB-generated vs target-generated errors"
+            - target health reason codes
+            - ALB access logs fields
+            - security group from ALB to targets
+            - "app listening on 127.0.0.1 or wrong port"
+            - health check path and matcher codes
+            - Auto Scaling replacing instances in a loop because of failing health checks
+          lab:
+            id: C17-LAB20
+            title: Brewbase returns 502 after a release
+            tier: cloud-paid
+            cost: "About USD 0.20-0.50 for a two-hour lab (ALB, Auto Scaling group with two small instances). Optional; verify current pricing."
+            summary: >-
+              A setup script deploys an ALB and Auto Scaling group with faults: the target security group allows only the
+              old ALB group, the health check expects 200 on a path returning 301, and the new launch-template version binds
+              the app to localhost, so instances are replaced in a loop. Starting from "customers get 502", the learner fixes
+              all three. Success: validation script sees 200s for five minutes and no instance churn; incident note; cleanup
+              verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [aws, troubleshooting, load-balancing]
+          deprecations: []
+          owner_links: [C16-L23]
+    - id: C17-M5
+      title: Containers and serverless on AWS
+      summary: >-
+        Brewbase's APIs move into containers and its notifications into functions: ECR, ECS on Fargate, Lambda with SQS and
+        DynamoDB, and provisioning an EKS cluster with access entries and Pod Identity. Ends with container tasks that
+        will not start.
+      lessons:
+        - id: C17-L21
+          title: ECR and ECS on Fargate
+          level: intermediate
+          type: hands-on
+          minutes: 165
+          prerequisites: [C17-L16, C12]
+          objectives:
+            - Push a Brewbase image to ECR with scanning and a lifecycle policy
+            - Define an ECS task definition with task role, execution role, secrets, logging and health checks
+            - Run an ECS service on Fargate in private subnets behind an ALB with service auto scaling
+            - Choose between ECS Service Connect, Lambda and Fargate for patterns that used App Mesh or App Runner
+          topics:
+            - "ECR repositories, immutable tags, basic and enhanced scanning, lifecycle policies, pull-through cache"
+            - ECS clusters, task definitions, services, capacity providers
+            - Fargate and awsvpc networking
+            - task role vs task execution role
+            - secrets from Secrets Manager or Parameter Store
+            - deployment circuit breaker, rolling and native blue/green deployments
+            - service auto scaling
+            - "ECS Service Connect (App Mesh discontinued, DEP-61); App Runner closed to new customers (DEP-62)"
+          lab:
+            id: C17-LAB21
+            title: Brewbase orders-api on Fargate
+            tier: cloud-paid
+            cost: >-
+              About USD 0.30-0.80 for a two-to-three-hour lab (two small Fargate tasks, ALB, VPC endpoints or a NAT gateway
+              for image pulls; ECR storage under 1 GB). Optional; verify current pricing.
+            summary: >-
+              The learner builds and pushes the orders-api image, writes the task definition with a database secret, runs
+              a two-task service in private subnets behind the ALB, triggers a deployment of a new image and watches the
+              rolling update. Success: GET /readyz through the ALB returns 200 during the deployment; service, cluster,
+              ALB, endpoints and images deleted and verified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D12, title: ECS on Fargate request and image-pull paths, kind: architecture}
+          job_market: [aws, containers, docker]
+          deprecations: [DEP-61, DEP-62]
+          owner_links: [C12, C11]
+        - id: C17-L22
+          title: Lambda and event-driven Brewbase notifications
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L03]
+          objectives:
+            - Build a Lambda function triggered by SQS that writes to DynamoDB, with a least-privilege execution role
+            - Explain Lambda concurrency, batching, partial batch failures, retries and dead-letter queues
+            - Measure cold starts and choose between provisioned concurrency, SnapStart and accepting them
+            - Expose a function through API Gateway HTTP API or a function URL and secure it
+          topics:
+            - "handlers, runtimes (supported versions only), deployment packages, container images, layers"
+            - execution role and resource-based permissions
+            - event source mappings for SQS; batch size; partial batch responses
+            - "retries, DLQs and destinations; idempotency (depth in C26)"
+            - reserved and provisioned concurrency; SnapStart
+            - "API Gateway HTTP APIs vs function URLs; authorisation"
+            - "DynamoDB basics: partition key design, on-demand capacity"
+            - "Always Free limits for Lambda, SQS and DynamoDB (verify current terms)"
+          lab:
+            id: C17-LAB22
+            title: Order notifications with SQS, Lambda and DynamoDB
+            tier: cloud-free
+            cost: "Within Always Free limits for Lambda, SQS and DynamoDB at lab volumes (verify current terms); CloudWatch Logs set to 1-day retention."
+            summary: >-
+              The learner creates an SQS queue with a DLQ, a Lambda function (Python) that records order notifications in
+              DynamoDB idempotently and reports partial batch failures, sends 1,000 test messages including malformed ones,
+              and inspects metrics. Success: valid messages appear exactly once in DynamoDB, malformed ones land in the DLQ;
+              all resources deleted and verified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D13, title: SQS to Lambda to DynamoDB with DLQ, kind: flow}
+          job_market: [aws, serverless, python]
+          deprecations: []
+          owner_links: [C05, C26]
+        - id: C17-L23
+          title: Provisioning EKS for Brewbase
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C17-L21, C15-L18]
+          objectives:
+            - Compare EKS Auto Mode, managed node groups, Karpenter and Fargate for a given workload and cost profile
+            - Provision an EKS cluster and grant access with access entries and access policies instead of the aws-auth ConfigMap
+            - Give pods AWS permissions with EKS Pod Identity and explain how it differs from IRSA
+            - Plan VPC IP capacity for the VPC CNI, the EKS upgrade cadence and the cost of extended support
+          topics:
+            - "EKS control plane pricing per cluster-hour (standard vs extended support; verify current pricing)"
+            - "compute options: Auto Mode, managed node groups, self-managed nodes, Fargate, Karpenter"
+            - "cluster authentication modes; access entries and access policies (aws-auth deprecated, DEP-63)"
+            - EKS Pod Identity vs IAM roles for service accounts
+            - VPC CNI, prefix delegation and subnet sizing
+            - "node AMIs: AL2023 or Bottlerocket (AL2 AMIs ended, DEP-58)"
+            - "AWS Load Balancer Controller and Gateway API (in-cluster routing owned by C15; ingress-nginx retired, DEP-04)"
+            - EKS add-ons and version upgrades
+            - "the in-tree cloud provider removal and why the controller is external (DEP-47)"
+          lab:
+            id: C17-LAB23
+            title: An EKS cluster with access entries and Pod Identity
+            tier: cloud-paid
+            cost: >-
+              About USD 1-3 if created and deleted the same day (control plane about USD 0.10 per hour plus two small nodes or
+              Auto Mode compute and a load balancer). About USD 75 per month for the control plane alone if forgotten.
+              Optional. Local alternative: review the eksctl config and plan with the provided checklist. Verify current
+              pricing.
+            summary: >-
+              With eksctl (or the console for Auto Mode) the learner creates a cluster in the Brewbase VPC's private subnets,
+              grants a second IAM role read-only cluster access with an access entry, deploys the Brewbase chart from C15,
+              gives the worker pod S3 read access with Pod Identity, then deletes the cluster. Success: kubectl auth can-i
+              results match the expected matrix, the worker reads from S3 without static keys, and eksctl get cluster plus a
+              load balancer listing are empty after cleanup.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D14, title: EKS access entries and Pod Identity flow, kind: sequence}
+          job_market: [aws, kubernetes]
+          deprecations: [DEP-63, DEP-58, DEP-04, DEP-47]
+          owner_links: [C15-L36, C15-L11]
+        - id: C17-L24
+          title: "Troubleshooting: container tasks that will not start"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C17-L21]
+          objectives:
+            - Diagnose ECS tasks stuck in PENDING or stopping immediately from stopped reasons, events and logs
+            - Distinguish image-pull, secret-retrieval, networking and health-check failures
+            - Fix the faults and explain the equivalent EKS symptoms (ImagePullBackOff, Unauthorized)
+          topics:
+            - ECS service events and task stopped reasons
+            - "CannotPullContainerError: execution role, ECR permissions, no route to ECR"
+            - "ResourceInitializationError for secrets"
+            - container port vs target group port
+            - essential containers and health checks
+            - "EKS equivalents: missing access entry, node role missing ECR permissions"
+          lab:
+            id: C17-LAB24
+            title: Brewbase inventory-api never becomes healthy
+            tier: cloud-paid
+            cost: "About USD 0.30-0.80 for a two-hour lab (Fargate tasks, ALB, interface endpoints). Optional; verify current pricing."
+            summary: >-
+              A setup script deploys an ECS service with faults: the execution role cannot read the secret, the private
+              subnets have no ECR or S3 endpoint and no NAT route, and the target group points at port 80 while the container
+              listens on 5000. From "inventory-api has 0 running tasks", the learner fixes all three. Success: two healthy
+              tasks for five minutes; incident note; cleanup verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [aws, containers, troubleshooting]
+          deprecations: []
+          owner_links: []
+    - id: C17-M6
+      title: Operating and securing Brewbase on AWS
+      summary: >-
+        Watching, auditing, patching and protecting what has been built: CloudWatch metrics, logs and alarms; CloudTrail
+        and AWS Config; Systems Manager for fleets; KMS, Secrets Manager and the detection services. Ends with an alarm
+        that never fired and an unexplained change.
+      lessons:
+        - id: C17-L25
+          title: CloudWatch metrics, logs and alarms
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L17]
+          objectives:
+            - Collect host metrics and logs from EC2 with the CloudWatch agent and set log retention deliberately
+            - Create metric alarms, a composite alarm and SNS notifications for Brewbase's key symptoms
+            - Query logs with CloudWatch Logs Insights and build a dashboard for the order flow
+            - Estimate CloudWatch costs (custom metrics, log ingestion, retention) and reduce them
+          topics:
+            - namespaces, dimensions, statistics, periods
+            - CloudWatch agent configuration via Parameter Store
+            - log groups, retention, metric filters, subscription filters
+            - Logs Insights query language
+            - "alarms: thresholds, datapoints to alarm, missing data treatment, composite alarms, anomaly detection"
+            - dashboards; Container Insights (overview)
+            - "OpenTelemetry on AWS (ADOT) and X-Ray tracing (overview; depth in C25)"
+            - "cost: log ingestion per GB, custom metrics, alarms (verify current pricing)"
+          lab:
+            id: C17-LAB25
+            title: Watch Brewbase with CloudWatch
+            tier: cloud-free
+            cost: "Within CloudWatch free-tier allowances at lab volumes if log retention is set to 1-3 days and the agent uses default metrics (verify current terms); instances as in C17-LAB11."
+            summary: >-
+              The learner installs the CloudWatch agent through Systems Manager on two Brewbase instances, ships NGINX and app
+              logs, creates a metric filter for 5xx responses, alarms on 5xx rate and CPU with SNS email, a composite alarm,
+              and a Logs Insights query that finds the slowest orders. Success: injecting errors with the Brewbase failure
+              switch triggers the alarm email; resources deleted and log groups removed.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, observability]
+          deprecations: []
+          owner_links: [C25, C16-L19]
+        - id: C17-L26
+          title: CloudTrail, AWS Config and auditing changes
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C17-L13, C17-L25]
+          objectives:
+            - Create a multi-region trail to an S3 bucket with log file validation and explain management vs data events
+            - Query CloudTrail logs with Athena to answer who changed what and when
+            - Use AWS Config rules to detect drift from required settings and estimate their cost
+          topics:
+            - event history (90 days) vs trails
+            - management, data and network activity events; insight events
+            - log file integrity validation; organisation trails
+            - "CloudTrail Lake closed to new customers (DEP-62): use trails plus Athena"
+            - Athena tables and partition projection for CloudTrail
+            - "AWS Config recorder, managed rules, conformance packs; per-item and per-evaluation charges"
+            - EventBridge rules on API calls for near-real-time reactions
+          lab:
+            id: C17-LAB26
+            title: Who opened port 22? Answer it with CloudTrail and Athena
+            tier: cloud-free
+            cost: "Under USD 0.20: the first copy of management events in a trail is free; S3 storage and Athena scanning a few MB are cents; optional AWS Config rule for one hour is charged per item and evaluation (verify current pricing)."
+            summary: >-
+              The learner creates a trail to a dedicated bucket, performs a series of changes (including opening SSH to the
+              world on a security group), queries the logs in Athena to identify the actor, time and source IP, and adds an
+              EventBridge rule that notifies on security-group changes. Success: the Athena query returns the change;
+              trail, bucket, Athena workgroup results and rule deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, security, audit]
+          deprecations: [DEP-62]
+          owner_links: [C21]
+        - id: C17-L27
+          title: Systems Manager for fleet operations
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C17-L11]
+          objectives:
+            - Run commands across tagged instances with Run Command and audit the output
+            - Scan and patch instances with Patch Manager and a maintenance window
+            - Store configuration and secrets in Parameter Store and consume them at boot
+            - Replace a manual runbook with an Automation document
+          topics:
+            - SSM Agent, managed nodes, Default Host Management Configuration
+            - Session Manager logging to S3 or CloudWatch
+            - Run Command and rate controls
+            - Patch Manager, patch baselines, maintenance windows
+            - Parameter Store standard vs advanced; SecureString with KMS
+            - State Manager associations; Inventory
+            - Automation runbooks
+            - "OpsWorks is end of life (DEP-59); Application Manager closed to new customers (DEP-62)"
+          lab:
+            id: C17-LAB27
+            title: Patch and reconfigure the Brewbase fleet without SSH
+            tier: cloud-free
+            cost: "No charge for Run Command, Patch Manager and standard parameters (verify current terms); instances as in C17-LAB11 for one to two hours."
+            summary: >-
+              The learner tags three instances, scans them with Patch Manager, patches them in a maintenance window, pushes a
+              new Brewbase config value through Parameter Store and restarts the service with Run Command at 50 percent
+              concurrency. Success: compliance report shows compliant instances and the app serves the new value; instances
+              and maintenance window deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, operations, linux]
+          deprecations: [DEP-59, DEP-62]
+          owner_links: [C14]
+        - id: C17-L28
+          title: Encryption, secrets and threat detection
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L26]
+          objectives:
+            - Create a customer managed KMS key with a key policy that separates key administrators from key users
+            - Choose between Secrets Manager and Parameter Store and configure secret rotation for the Brewbase database
+            - Enable GuardDuty and Security Hub CSPM, interpret sample findings and remediate three real findings
+            - Run an open-source posture scanner against the account and prioritise its results
+          topics:
+            - "KMS keys: AWS managed vs customer managed; key policies, grants, rotation, multi-region keys; per-key monthly cost"
+            - envelope encryption in AWS services
+            - "Secrets Manager rotation vs Parameter Store SecureString; cost per secret"
+            - "GuardDuty (30-day trial), finding types, suppression"
+            - "Security Hub CSPM (the original service, renamed in 2025) and the new Security Hub launched December 2025; enable whichever the account offers and verify current names"
+            - Amazon Inspector and IAM Access Analyzer external-access findings
+            - "WAF and Shield (overview)"
+            - "Prowler (open source) as a free scanner"
+          lab:
+            id: C17-LAB28
+            title: Find and fix Brewbase's security gaps
+            tier: cloud-free
+            cost: >-
+              Under USD 1 if the services are disabled at the end: GuardDuty and Security Hub CSPM offer 30-day trials,
+              one customer managed KMS key is prorated (schedule deletion), one secret for a day costs cents. Verify current
+              pricing and trial terms.
+            summary: >-
+              The learner enables GuardDuty and Security Hub CSPM, generates GuardDuty sample findings, runs Prowler from
+              CloudShell or locally, then fixes three real issues in the lab account (for example an unencrypted bucket, an
+              IAM user without MFA, a security group open to the world), and moves the RDS password to a rotated secret.
+              Success: the three checks pass on rescan; services disabled, key scheduled for deletion and secret deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, security]
+          deprecations: []
+          owner_links: [C21, C16-L17]
+        - id: C17-L29
+          title: "Troubleshooting: the alarm that never fired and the change nobody admits"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C17-L25, C17-L26]
+          objectives:
+            - Diagnose why a CloudWatch alarm stayed OK during an outage (dimension, statistic, period, missing data)
+            - Reconstruct an unexplained configuration change from CloudTrail and correlate it with the outage
+            - Write a postmortem-style incident note with a timeline built from evidence
+          topics:
+            - alarm on the wrong dimension or statistic
+            - "missing data treated as notBreaching"
+            - SNS subscription never confirmed
+            - CloudTrail lookups by resource and by user
+            - correlating timestamps across logs (UTC)
+            - "blameless incident notes (practice; process owned by C22)"
+          lab:
+            id: C17-LAB29
+            title: Brewbase was down for 40 minutes and nobody was paged
+            tier: cloud-free
+            cost: "Under USD 0.30: small instances for two hours, CloudWatch alarms, a trail. Verify current pricing."
+            summary: >-
+              A setup script deploys Brewbase with an alarm that watches the wrong load balancer dimension, treats missing
+              data as not breaching, and notifies an unconfirmed SNS subscription; it then makes an unannounced security
+              group change from a second role that breaks the app. The learner explains why no page was sent, identifies the
+              change and actor, restores service and fixes the alarm. Success: the fixed alarm fires on a repeat of the
+              fault; incident note has an evidence-based timeline; cleanup verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [aws, observability, troubleshooting, incident-response]
+          deprecations: []
+          owner_links: [C22]
+    - id: C17-M7
+      title: Cost control and the Brewbase capstone
+      summary: >-
+        AWS's native cost tools and the traps that create surprise bills, then the capstone: build Brewbase from one
+        instance to a highly available, monitored, cost-controlled deployment, and defend it in a game day.
+      lessons:
+        - id: C17-L30
+          title: AWS cost visibility and control
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C17-L25, C16-L24]
+          objectives:
+            - Activate cost allocation tags and analyse spend by tag, service and usage type in Cost Explorer
+            - Configure budgets with actions and Cost Anomaly Detection monitors
+            - Find idle and orphaned resources with Compute Optimizer, Cost Optimization Hub and a tagging-API script
+            - Explain the AWS-specific cost traps and how the Brewbase design avoids each
+          topics:
+            - Billing console, Free plan credit balance and expiry, invoices
+            - cost allocation tags (user-defined and AWS-generated) and activation delay
+            - Cost Explorer views and granularity
+            - budget types, budget actions
+            - Cost Anomaly Detection monitors and subscriptions
+            - "Compute Optimizer, Cost Optimization Hub, Trusted Advisor checks available on Basic Support"
+            - "traps: NAT processing, public IPv4, idle load balancers, unattached EBS and snapshots, log ingestion, cross-AZ traffic, EKS extended support"
+            - "Savings Plans and Reserved Instances decision basics (depth in C27)"
+            - "Cost and Usage Reports / data exports (FOCUS format, depth in C27)"
+          lab:
+            id: C17-LAB30
+            title: Brewbase cost guardrails and an orphan hunter
+            tier: cloud-free
+            cost: "No charge for tags, budgets (at this count), anomaly detection and Cost Explorer console use; Cost Explorer API calls are charged per request (verify current pricing)."
+            summary: >-
+              The learner activates Project and Env tags, creates an anomaly monitor and a budget action that applies a deny
+              policy to the lab role at 100 percent, and writes a Bash or Python script using the Resource Groups Tagging API
+              and EC2 describe calls that lists untagged resources, unattached volumes, unassociated Elastic IPs and old
+              snapshots. Success: the script finds the planted orphans from the provided setup and the budget action is
+              shown in describe-budget-actions; planted resources deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, cost, finops]
+          deprecations: [DEP-17]
+          owner_links: [C27, C16-L24]
+        - id: C17-L31
+          title: "Capstone: Brewbase from one instance to highly available, monitored and cost-controlled"
+          level: advanced
+          type: hands-on
+          minutes: 300
+          prerequisites: [C17-L19, C17-L21, C17-L25, C17-L30]
+          objectives:
+            - Build the Brewbase AWS architecture in stages from a single instance to multi-AZ with load balancing, Auto Scaling, RDS Multi-AZ and containers
+            - Instrument the deployment with alarms, a dashboard and an audit trail and prove each alarm fires
+            - Enforce cost controls (tags, budget, cleanup automation) and report the measured cost of the build
+            - Present a Well-Architected review of the result with remaining risks
+          topics:
+            - "stage 1: single instance (from C17-LAB11)"
+            - "stage 2: VPC across three AZs, ALB, Auto Scaling group"
+            - "stage 3: RDS Multi-AZ with managed secret; orders-api on Fargate"
+            - "stage 4: CloudWatch alarms and dashboard, CloudTrail, GuardDuty"
+            - "stage 5: tags, budget, cost report, teardown script with verification"
+            - "optional: rebuild everything with Terraform or OpenTofu (C13) and destroy with one command"
+            - "Well-Architected review and remaining-risk register"
+          lab:
+            id: C17-LAB31
+            title: Build, observe and cost the Brewbase AWS deployment
+            tier: cloud-paid
+            cost: >-
+              About USD 3-8 if built and destroyed within one day (ALB, NAT gateway or endpoints, small instances, RDS
+              Multi-AZ small class, Fargate tasks, CloudWatch). About USD 120-200 per month if left running. Optional, normally
+              covered by Free plan credits; verify current pricing.
+            summary: >-
+              Following staged acceptance criteria, the learner builds the Brewbase architecture, proves zone resilience by
+              terminating all instances in one AZ while a load script runs, triggers each alarm, records the bill from Cost
+              Explorer the next day and runs the teardown script. Success: fewer than 1 percent failed orders during the AZ
+              test, every alarm demonstrated, a written review, and an empty resource listing after teardown.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C17-D15, title: Brewbase capstone deployment on AWS, kind: architecture}
+          job_market: [aws, architecture, terraform]
+          deprecations: []
+          owner_links: [C13, C26]
+        - id: C17-L32
+          title: "Capstone game day: three faults in production"
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C17-L31]
+          objectives:
+            - Restore service during injected faults across networking, identity and data tiers under time pressure
+            - Use alarms, logs, CloudTrail and target health to locate each fault from symptoms
+            - Write an incident report with timeline, impact, root cause and follow-up actions
+          topics:
+            - game-day rules and safety (blast radius, abort criteria; practice owned by C22)
+            - fault injection scripts (route removal, role policy detach, database parameter change)
+            - "triage order: customer impact, recent changes, dependencies"
+            - communication during an incident
+            - follow-up actions and their owners
+          lab:
+            id: C17-LAB32
+            title: Brewbase game day on AWS
+            tier: cloud-paid
+            cost: "About USD 1-3 for a two-to-three-hour session on the capstone environment, which must be destroyed afterwards. Optional; verify current pricing."
+            summary: >-
+              A facilitator script (or a study partner) injects three hidden faults into the capstone environment: a removed
+              private-subnet route, a detached policy on the Fargate task role, and an RDS parameter that limits
+              connections. The learner restores order placement and writes the incident report. Success: all faults fixed
+              within 90 minutes, report reviewed against the rubric, environment destroyed and verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [aws, troubleshooting, incident-response]
+          deprecations: []
+          owner_links: [C22]
+  assessments:
+    knowledge: >-
+      Each lesson has 10-15 questions (scenario, policy-reading, CIDR and cost calculations, "which service" design choices)
+      with explained answers. They are practice; passing them does not complete the course.
+    skill_validations:
+      - id: C17-SV1
+        title: Secure network and identity foundation
+        level: intermediate
+        format: "90-minute hands-on task in the learner's AWS account, checked by a provided read-only verification script"
+        task: >-
+          From a written brief, build a VPC with public and private subnets in two AZs, tiered security groups, an S3
+          gateway endpoint, an instance in a private subnet reachable only through Session Manager, and least-privilege
+          roles for a developer and the instance. A budget must exist first.
+        pass_criteria:
+          - "Verification script confirms no route from private subnets to an internet gateway and no security group open to 0.0.0.0/0 except HTTP/HTTPS on the web tier"
+          - "Instance has IMDSv2 required and an instance profile; Session Manager connects"
+          - "Developer role cannot modify IAM or delete the VPC (simulator evidence)"
+          - "Teardown leaves no lab-tagged resources"
+      - id: C17-SV2
+        title: Troubleshoot a broken Brewbase deployment on AWS
+        level: senior
+        format: "90-minute timed task on an environment created by a setup script, checked by script and rubric"
+        task: >-
+          A setup script deploys Brewbase (ALB, Auto Scaling group, RDS, Fargate service) with four hidden faults across
+          IAM, networking, health checks and alarms. The learner restores order placement and documents each fault.
+        pass_criteria:
+          - "Validation script places 200 orders with at least 99 percent confirmed"
+          - "All four faults fixed with least-privilege changes (no wildcard policies, no 0.0.0.0/0 database rules)"
+          - "Incident notes give symptom, evidence, cause, fix and prevention for each fault"
+          - "Environment destroyed and verified"
+      - id: C17-SV3
+        title: Highly available architecture with DR and cost
+        level: senior
+        format: "Take-home design (4 hours) with a 20-minute oral defence"
+        task: >-
+          Design an AWS architecture for a stated workload with RTO 1 hour and RPO 5 minutes in one region and RTO 4 hours
+          for a regional disaster, including network, identity, data, monitoring and cost, and defend trade-offs.
+        pass_criteria:
+          - "Architecture survives loss of one AZ without manual action"
+          - "DR pattern meets the stated RTO/RPO with justification"
+          - "Monthly cost estimate with assumptions and three named cost-reduction options"
+          - "Answers follow-up questions on failure modes correctly"
+    final: >-
+      The capstone (C17-LAB31) and game day (C17-LAB32) form the final assessment. They prepare for projects P06 (cloud VM
+      deployment), P14 (cloud backup automation, owned by C24) and P19 (highly available cloud architecture, owned by C26).
+  projects: [P06, P14, P19]
+  further_reading:
+    - aws_docs
+    - aws_free_tier
+    - aws_well_architected
+    - aws_workshops
+    - eks_best_practices
+    - eks_workshop
+    - aws_dr_whitepaper
+    - aws_builders_library
+    - flaws_cloud
+    - prowler
+    - aws_skill_builder
+    - aws_architecture_blog
+    - aws_orr
+    - tf_aws_modules
+    - cloud_resume_challenge
+    - fcc_aws_ccp
+  deprecations: [DEP-17, DEP-16, DEP-58, DEP-59, DEP-60, DEP-61, DEP-62, DEP-63, DEP-15, DEP-04, DEP-47, DEP-25]
+  open_questions:
+    - "AWS's new project-based sign-up (announced 2026-09-16, rolling out gradually) adds per-project spend limits that pause resources, email invites instead of IAM users, and an 'advanced features' switch that turns the account into an AWS Organization. It is not yet in the deprecations data; please add a DEP record. C17-L01, L02 and L04 are written to work with both sign-up flows, but lab authors must re-check the flow at writing time."
+    - "Per the AWS Free Tier terms, enrolling a Free plan account in AWS Organizations upgrades it to the Paid plan and forfeits credits; one community guide says enabling IAM Identity Center or Control Tower does the same (not confirmed officially). C17-LAB02 and C17-LAB04 therefore avoid creating an organisation. Research should confirm the Identity Center behaviour."
+    - "The Free plan restricts some services (the FAQ does not list them). Lab authors must check that EKS, RDS Multi-AZ, Reachability Analyzer and Amazon MQ are available on the Free plan; if not, those labs state 'requires Paid plan' in their cost box."
+    - "AWS renamed the original Security Hub to Security Hub CSPM and launched a new Security Hub (GA 2025-12-02, OCSF format). Not in the deprecations data; please add a DEP record."
+    - "C17-L03 and C11-L19 both touch GitHub Actions OIDC to AWS. Proposed split: C11 owns pipeline-side configuration; C17 owns the IAM OIDC provider and trust policy. Please confirm with the C11 author."
+    - "C17-L23 deploys the Brewbase Helm chart built in C15-L18 and refreshes C15-L36 (managed Kubernetes compared). Need confirmation that the chart's Gateway resources work with a Gateway API implementation available on EKS (AWS Load Balancer Controller or another)."
+    - "C17-L14 overlaps project P14 (owned by C24). Confirm that P14 stages reuse AWS Backup from C17-LAB14 rather than re-teaching it."
+    - "Prices quoted as ranges (NAT, ALB, EKS, public IPv4, Route 53 zone 12-hour grace) must be re-verified when labs are written; there is no research record of current AWS prices."

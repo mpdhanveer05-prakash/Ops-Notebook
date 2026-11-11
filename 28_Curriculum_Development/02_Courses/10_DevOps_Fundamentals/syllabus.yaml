@@ -1,0 +1,541 @@
+course:
+  id: C10
+  title: Introduction to DevOps Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: beginner
+  exit_level: intermediate
+  estimated_hours: 34
+  summary: >-
+    Why DevOps exists, what it actually changes in how software is built and run, and how to tell whether it is working.
+    Learners study culture (CALMS, Westrum, blamelessness), flow and feedback, the CI/CD vocabulary, team structures and
+    automation, then measure delivery with the DORA metrics from real-looking data, diagnose anti-patterns in case files,
+    and follow one change end to end through a working pipeline. Examples are illustrative scenarios or cited public case studies.
+  audience:
+    - "Learners who have finished the shared foundations (C01, C09) and are starting the DevOps engineering core"
+    - "System administrators and developers moving into a DevOps, SRE or platform role who need the shared vocabulary and reasoning"
+    - "Team leads and engineers asked to 'do DevOps' who want to separate practice from buzzwords"
+    - "DevSecOps and cloud learners who need the delivery model their later courses assume"
+  outcomes:
+    - {id: C10-O1, text: "Explain the problems of siloed, large-batch software delivery and how DevOps practices address them, using a value stream", level: beginner}
+    - {id: C10-O2, text: "Assess an organisation against CALMS and the Westrum culture model and recommend specific improvements", level: junior}
+    - {id: C10-O3, text: "Apply flow, feedback and continual-learning principles (small batches, WIP limits, fast feedback, blameless review) to a delivery scenario", level: junior}
+    - {id: C10-O4, text: "Distinguish continuous integration, continuous delivery and continuous deployment, and deployment from release, with examples", level: beginner}
+    - {id: C10-O5, text: "Compare team structures (stream-aligned, platform, enabling, SRE) and predict the delivery effects of each using Conway's law", level: junior}
+    - {id: C10-O6, text: "Calculate the DORA software delivery metrics from deployment, change and incident data and interpret the results without gaming them", level: intermediate}
+    - {id: C10-O7, text: "Diagnose DevOps anti-patterns and flawed measurement from evidence, and write a prioritised improvement plan", level: intermediate}
+    - {id: C10-O8, text: "Trace a code change end to end from backlog item to production and back to learning, naming the practice and evidence at each step", level: junior}
+  prerequisites:
+    required: [C01, C09]
+    recommended: [C02, C05]
+    entry_checks:
+      - "Can you describe the stages of the software development lifecycle?"
+      - "Can you create a branch, commit, push and open a pull request?"
+      - "Can you explain what a server, an application and a deployment are in your own words?"
+      - "Can you open and edit a spreadsheet or run a short provided script?"
+  environment:
+    tiers: [local, saas-free]
+    baseline: "A spreadsheet application (LibreOffice Calc, Excel or Google Sheets) or Python 3.12+ for the metrics labs; Git; a free GitHub account for C10-LAB06 and C10-LAB12 (public template repository, GitHub-hosted runners)."
+    total_cost: "Free. Paper-and-spreadsheet labs run locally. The two GitHub labs use a public repository, where GitHub-hosted runner minutes are free; a private repository would draw on the GitHub Free plan's monthly minutes quota."
+  modules:
+    - id: C10-M1
+      title: Why DevOps exists
+      summary: >-
+        The problem before the solution: how traditional, siloed IT delivers software, what that costs, and how to see the
+        whole flow of work from idea to customer as a value stream.
+      lessons:
+        - id: C10-L01
+          title: The delivery problem DevOps answers
+          level: beginner
+          type: concept
+          minutes: 90
+          prerequisites: [C01]
+          objectives:
+            - Describe how a traditional siloed organisation moves a change from development to operations and where it slows down
+            - Explain why large batches, hand-offs and conflicting incentives increase both lead time and failure rates
+            - Summarise how the DevOps movement emerged from Agile, Lean and operations practice
+            - Distinguish DevOps as a set of practices and culture from DevOps as a job title or a toolset
+          topics:
+            - "dev and ops goals in tension: change vs stability"
+            - "the wall of confusion: tickets, hand-offs, release weekends"
+            - "batch size and its effect on risk, feedback and lead time"
+            - "cost of delay"
+            - "traditional change management (change advisory boards, ITIL-style processes) and what it optimises for"
+            - "history: Agile, Lean manufacturing ideas, early DevOpsDays (2009), Continuous Delivery"
+            - "common myths: DevOps = tools, DevOps = no ops, DevOps team as a new silo"
+            - "how DevOps relates to SRE, platform engineering and DevSecOps (overview)"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C10-D01, title: Siloed delivery vs DevOps delivery (hand-offs and feedback loops), kind: concept}
+          job_market: []
+          deprecations: []
+          owner_links: []
+        - id: C10-L02
+          title: SDLC and value streams
+          level: beginner
+          type: mixed
+          minutes: 120
+          prerequisites: [C10-L01]
+          objectives:
+            - Map the SDLC phases onto a value stream from customer request to running software
+            - Measure lead time, process time and wait time for each step of a value stream
+            - Calculate flow efficiency and percent complete and accurate, and identify the main constraint
+            - Propose two changes to a value stream and predict their effect on lead time
+          topics:
+            - "Refresher: SDLC models (waterfall, iterative, Agile) taught in C01"
+            - "value streams: from idea to value in the customer's hands"
+            - "lead time vs process time vs wait time"
+            - "flow efficiency; percent complete and accurate (%C/A)"
+            - "constraints and the theory of constraints in one page"
+            - "queues and Little's law, intuitively"
+            - "value stream mapping notation"
+            - "where automation helps and where it only speeds up waste"
+          lab:
+            id: C10-LAB02
+            title: Map the Brewbase release value stream
+            tier: local
+            cost: Free
+            summary: >-
+              From a written narrative and a timestamp log of how a fictional Brewbase team ships one change today (eleven
+              steps, four teams), draw the value stream map, compute lead time, process time and flow efficiency, and mark the
+              constraint. Success: figures within 5% of the answer key and a constraint choice justified with data.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C10-D02, title: Value stream map with process time and wait time, kind: flow}
+          job_market: []
+          deprecations: []
+          owner_links: [C01]
+    - id: C10-M2
+      title: Culture, principles and teams
+      summary: >-
+        The human core of DevOps: the CALMS model, organisational culture as DORA measures it, the principles of flow,
+        feedback and continual learning, and how team structure shapes the systems teams build.
+      lessons:
+        - id: C10-L03
+          title: CALMS and the culture that makes DevOps work
+          level: beginner
+          type: mixed
+          minutes: 120
+          prerequisites: [C10-L02]
+          objectives:
+            - Explain each CALMS dimension with observable signs of its presence or absence
+            - Classify an organisation's culture with the Westrum typology from its behaviours around information and failure
+            - Explain psychological safety and blameless review, and why they improve reliability and delivery
+            - Produce a CALMS assessment with evidence and a prioritised list of improvements
+          topics:
+            - "CALMS: Culture, Automation, Lean, Measurement, Sharing"
+            - "Westrum: pathological, bureaucratic, generative cultures"
+            - "how DORA research links generative culture to delivery and wellbeing"
+            - "psychological safety"
+            - "blameless review and just culture (practice owned by C22)"
+            - "shared ownership: you build it, you run it, with support"
+            - "knowledge sharing: documentation, inner source, communities of practice"
+            - "culture change is behaviour change, not posters"
+          lab:
+            id: C10-LAB03
+            title: CALMS assessment of a case organisation
+            tier: local
+            cost: Free
+            summary: >-
+              Read a case file for a fictional retail company (interview notes, a release calendar, an incident report and
+              chat excerpts) and score it on CALMS and Westrum with evidence for each score, then propose three improvements.
+              Success: rubric review confirms every score cites specific evidence and every improvement is actionable within
+              one quarter.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C10-D03, title: CALMS dimensions and the Westrum spectrum, kind: concept}
+          job_market: []
+          deprecations: []
+          owner_links: [C22]
+        - id: C10-L04
+          title: Flow, feedback and continual learning
+          level: beginner
+          type: mixed
+          minutes: 120
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-PIPE
+            summary: "See how batch size and work in progress change lead time in a flow simulation"
+          prerequisites: [C10-L03]
+          objectives:
+            - Apply flow practices (small batches, WIP limits, visualised work) to a team's board and predict the effect on lead time
+            - Identify the feedback loops in a delivery process and estimate how long each takes to answer its question
+            - Design shorter feedback loops for code quality, deployment safety and user value
+            - Explain how experiments, blameless reviews and game days turn incidents into learning
+          topics:
+            - "the three principles: flow, feedback, continual learning and experimentation"
+            - "small batches and single-piece flow"
+            - "visualising work: Kanban boards, WIP limits, blocked work"
+            - "feedback loops: compile, test, review, deploy, monitor, user"
+            - "shift left: quality, security and operability earlier"
+            - "telemetry as feedback (owned by C25)"
+            - "learning: retrospectives, postmortems, game days (C22)"
+            - "improvement kata: target condition, experiment, reflect"
+          lab:
+            id: C10-LAB04
+            title: WIP limit simulation
+            tier: local
+            cost: Free
+            summary: >-
+              Run a provided flow simulator (spreadsheet or small script, no programming needed) with different WIP limits and
+              batch sizes, record throughput and lead time, and explain the results with Little's law. Success: a results table
+              for at least six runs and a written explanation that matches the observed trend.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C10-D04, title: Nested feedback loops in software delivery, kind: concept}
+          job_market: []
+          deprecations: []
+          owner_links: [C22, C25]
+        - id: C10-L05
+          title: Team structures and collaboration
+          level: intermediate
+          type: mixed
+          minutes: 120
+          prerequisites: [C10-L04]
+          objectives:
+            - Explain Conway's law and predict how a team structure will shape a system's architecture
+            - Compare stream-aligned, platform, enabling and complicated-subsystem teams and their interaction modes
+            - Evaluate common DevOps team models, including the separate 'DevOps team' anti-pattern and embedded SRE
+            - Diagnose a collaboration breakdown from an incident timeline and recommend structural and practice changes
+          topics:
+            - "Conway's law and the inverse Conway manoeuvre"
+            - "team types and interaction modes (Team Topologies vocabulary)"
+            - "cognitive load as a design constraint"
+            - "DevOps team models: dev and ops collaboration, embedded ops, SRE team, platform team"
+            - "anti-pattern: the DevOps silo between dev and ops"
+            - "shared on-call and its preconditions"
+            - "ChatOps and incident communication"
+            - "platform engineering as the product approach to internal tooling (C23)"
+          lab:
+            id: C10-LAB05
+            title: The release night that went wrong
+            tier: local
+            cost: Free
+            summary: >-
+              Start from the symptom: Brewbase's Friday release caused a 3-hour checkout outage and every team says the
+              problem was someone else's. Using the provided timeline, chat log, ticket history and org chart, diagnose the
+              collaboration and structural causes (hand-offs, unclear ownership, missing feedback) and write a blameless
+              incident summary with three structural recommendations. Success: rubric review confirms causes are supported by
+              timeline evidence and no individual is blamed.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C10-D05, title: Team types and interaction modes, kind: topology}
+          job_market: [incident-response]
+          deprecations: []
+          owner_links: [C23, C22]
+    - id: C10-M3
+      title: Continuous everything - CI, CD and automation
+      summary: >-
+        The technical practices that make the culture real: continuous integration, delivery and deployment, infrastructure
+        and configuration as code, and how security, reliability and operations fit the same delivery model. Concepts here;
+        implementation in C11 onwards.
+      lessons:
+        - id: C10-L06
+          title: Continuous integration, delivery and deployment
+          level: beginner
+          type: mixed
+          minutes: 120
+          prerequisites: [C10-L05, C09]
+          objectives:
+            - Distinguish continuous integration, continuous delivery and continuous deployment by what is automated and who decides to release
+            - Explain the deployment pipeline idea, build once and deploy many, and why the main branch must stay releasable
+            - Distinguish deployment from release and explain how feature flags separate them
+            - Diagnose why a shared main branch is failing from pipeline logs and commit history, and restore it
+          topics:
+            - "continuous integration: frequent merges to trunk, automated build and tests, fix broken builds first"
+            - "trunk-based development vs long-lived branches (C09 owns branching strategies)"
+            - "continuous delivery: always releasable, push-button release"
+            - "continuous deployment: every passing change goes to production"
+            - "deployment pipeline stages and quality gates"
+            - "build once, promote the same artifact"
+            - "deployment vs release; feature flags and dark launches"
+            - "the stop-the-line rule for a red main branch"
+          lab:
+            id: C10-LAB06
+            title: Main is red
+            tier: saas-free
+            cost: "Free on a public GitHub repository (GitHub-hosted runner minutes are free for public repositories). A private copy uses the GitHub Free plan's monthly minutes."
+            summary: >-
+              Fork a provided template repository (a tiny Brewbase menu service with a GitHub Actions workflow) whose main
+              branch is failing after two merges. Read the workflow run logs and history to find which change broke it and
+              why the pull request checks did not catch it, then fix it with a revert or a forward fix through a pull request.
+              Success: main is green, the failing case is covered by a test, and branch protection now requires the check.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C10-D06, title: CI vs continuous delivery vs continuous deployment, kind: flow}
+          job_market: [ci-cd, github-actions]
+          deprecations: [DEP-38, DEP-51]
+          owner_links: [C09, C11]
+        - id: C10-L07
+          title: Infrastructure automation and everything as code
+          level: beginner
+          type: concept
+          minutes: 90
+          prerequisites: [C10-L06]
+          objectives:
+            - Explain infrastructure as code, configuration management and GitOps, and the problem each solves
+            - Compare mutable and immutable infrastructure and the 'pets vs cattle' operating models
+            - Describe how environment parity and twelve-factor configuration reduce deployment surprises
+            - Identify which parts of a manual runbook should be automated first and justify the order
+          topics:
+            - "snowflake servers and configuration drift"
+            - "infrastructure as code: declarative vs imperative (C13 owns the practice)"
+            - "configuration management (C14) and image-based delivery (C12)"
+            - "immutable infrastructure; pets vs cattle"
+            - "GitOps: Git as the source of truth, pull-based reconciliation (C15)"
+            - "policy as code, in one paragraph (C21)"
+            - "twelve-factor configuration and environment parity"
+            - "automate toil first: frequency x pain x risk"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C10-D07, title: From runbook to code (manual, scripted, declarative, reconciled), kind: concept}
+          job_market: [terraform, ansible, gitops]
+          deprecations: []
+          owner_links: [C13, C14, C15, C21]
+        - id: C10-L08
+          title: The DevOps family - security, reliability and operations
+          level: intermediate
+          type: concept
+          minutes: 90
+          prerequisites: [C10-L07]
+          objectives:
+            - Explain how DevSecOps, SRE and platform engineering extend DevOps and where their responsibilities differ
+            - Compare change advisory boards with peer review and automated controls, using DORA research findings
+            - Describe the incident lifecycle and how incident learning feeds the delivery backlog
+            - Evaluate a proposed change-management policy for its effect on speed and stability
+          topics:
+            - "DevSecOps: shift-left security, security as code (C21)"
+            - "SRE: SLOs, error budgets and toil (C22); 'class SRE implements interface DevOps'"
+            - "platform engineering and golden paths (C23)"
+            - "observability as a delivery capability (C25)"
+            - "change approval: CAB vs peer review vs automated policy; what research says"
+            - "incident lifecycle: detect, respond, recover, learn"
+            - "operability requirements in the definition of done"
+            - "compliance in continuous delivery: audit trails from pipelines"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [incident-response]
+          deprecations: []
+          owner_links: [C21, C22, C23, C25]
+    - id: C10-M4
+      title: Measuring DevOps
+      summary: >-
+        How to know whether delivery is improving: the DORA metrics computed by hand from data, other flow measures,
+        maturity and capability models, and the ways measurement goes wrong.
+      lessons:
+        - id: C10-L09
+          title: DORA metrics from raw data
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: drill
+            mode: full
+            engine: DRILL-DORA
+            summary: "Calculate the DORA metrics from the provided delivery dataset"
+          prerequisites: [C10-L08]
+          objectives:
+            - Define each DORA software delivery metric precisely, including its data source and unit
+            - Calculate deployment frequency, change lead time, change fail rate, failed deployment recovery time and rework rate from sample data
+            - Interpret the results against the current DORA research, describing performance as a profile rather than a single score
+            - Explain how metrics are gamed (Goodhart's law) and design safeguards for using them with teams
+          topics:
+            - "throughput metrics: deployment frequency, change lead time, failed deployment recovery time"
+            - "instability metrics: change fail rate, rework rate"
+            - "how the model evolved (MTTR renamed; rework rate added; reporting moved away from fixed performance tiers)"
+            - "data sources: version control, CI/CD events, incident and ticket systems"
+            - "joining commits to deployments; deployments to incidents"
+            - "medians vs means; outliers; time windows"
+            - "Goodhart's law; never compare teams by raw numbers"
+            - "the DORA capabilities that drive the metrics"
+          lab:
+            id: C10-LAB09
+            title: Calculate Brewbase's DORA metrics
+            tier: local
+            cost: Free
+            summary: >-
+              From provided CSV/JSON exports (commits, pull requests, deployments for three services over 90 days, and an
+              incident log), calculate the DORA metrics per service with a spreadsheet or an optional Python notebook, chart
+              the weekly trend and write a one-page interpretation for the team. Success: values within the answer key's
+              tolerance for all three services, and the write-up identifies the service whose instability is rising.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C10-D08, title: Where each DORA metric's data comes from, kind: flow}
+          job_market: [ci-cd]
+          deprecations: []
+          owner_links: [C05]
+        - id: C10-L10
+          title: Flow metrics, maturity and measurement pitfalls
+          level: intermediate
+          type: mixed
+          minutes: 120
+          browser:
+            runtime: drill
+            mode: practice
+            engine: DRILL-DORA
+            summary: "Spot the measurement mistakes in a flawed metrics dashboard"
+          prerequisites: [C10-L09]
+          objectives:
+            - Calculate flow metrics (flow time, WIP, throughput, flow efficiency) from a work-item export
+            - Critique maturity models and compare them with capability-based assessment using the DORA capabilities catalogue
+            - Diagnose a flawed metrics implementation from its data and definitions, and correct it
+            - Design a lightweight measurement plan for a team that avoids vanity metrics
+          topics:
+            - "flow metrics from work-tracking data"
+            - "maturity models: what they offer, why linear levels mislead"
+            - "capability-based assessment (DORA capabilities)"
+            - "developer experience and productivity frameworks such as SPACE (owned by C23)"
+            - "vanity metrics vs decision metrics"
+            - "common implementation bugs: counting pods not deployments, measuring from merge not commit, unlinked incidents"
+            - "surveys plus system data"
+            - "publishing metrics to teams, not about teams"
+          lab:
+            id: C10-LAB10
+            title: The dashboard says elite, customers say otherwise
+            tier: local
+            cost: Free
+            summary: >-
+              Start from the symptom: a team's metrics dashboard shows dozens of deployments a day and near-zero failures, but
+              customer complaints are rising. Using the provided raw data and metric definitions, find the measurement bugs
+              (each pod restart counted as a deployment, lead time measured from merge, hotfixes not linked to incidents),
+              recompute correctly and present the corrected picture. Success: all three planted defects found and corrected
+              metrics within the answer key's tolerance.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [ci-cd]
+          deprecations: []
+          owner_links: [C23]
+    - id: C10-M5
+      title: DevOps in practice
+      summary: >-
+        Bringing it together: recognising and fixing anti-patterns in real organisations, learning from cited public case
+        studies, and following one change from idea to production and back to learning.
+      lessons:
+        - id: C10-L11
+          title: Anti-patterns and how organisations improve
+          level: intermediate
+          type: mixed
+          minutes: 120
+          prerequisites: [C10-L10]
+          objectives:
+            - Recognise common DevOps anti-patterns from their symptoms in an organisation
+            - Analyse a cited public engineering case study for the practices and conditions behind its results
+            - Diagnose the root causes of slow, risky delivery in a case organisation from evidence
+            - Write a prioritised 90-day improvement plan with measurable targets
+          topics:
+            - "anti-patterns: tool-first transformation, DevOps silo, automating a broken process, hero culture"
+            - "more anti-patterns: metrics as weapons, CAB theatre, 'you build it, you run it' without support, cargo-culting big tech"
+            - "the J-curve of transformation"
+            - "start from a value stream and a constraint"
+            - "reading public engineering blogs and postmortems critically (survivorship, context)"
+            - "case study analysis template: context, problem, practice, evidence, transferability"
+            - "improvement plans: small experiments, measurable targets, review cadence"
+          lab:
+            id: C10-LAB11
+            title: Diagnose the stalled transformation
+            tier: local
+            cost: Free
+            summary: >-
+              Start from the symptom: two years after buying new CI/CD tools, a fictional insurer's releases are no faster
+              and outages have increased. From the provided dossier (survey results, pipeline statistics, org chart, change
+              policy, incident list) identify at least four anti-patterns with evidence and write a 90-day plan. Separately,
+              analyse one cited public case study from the reading list with the course template. Success: rubric review of
+              both documents.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: []
+          deprecations: []
+          owner_links: []
+        - id: C10-L12
+          title: An end-to-end DevOps workflow walkthrough
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C10-L11]
+          objectives:
+            - Trace one change from backlog item to production, naming the practice, tool category and evidence produced at each step
+            - Operate a simple trunk-based workflow with pull requests, automated checks, a tagged release and a deployment
+            - Recover from a bad release by reverting through the same pipeline and record the recovery time
+            - Calculate the lead time and recovery time for your own change from the evidence the workflow produced
+          topics:
+            - "idea and backlog item with acceptance criteria"
+            - "branch, small commits, pull request, review"
+            - "CI checks and branch protection"
+            - "artifact and release tag"
+            - "deployment to an environment and smoke test"
+            - "monitoring signal and a simulated incident"
+            - "rollback by revert; blameless note; follow-up backlog item"
+            - "where each later course (C11 to C25) deepens one step"
+          lab:
+            id: C10-LAB12
+            title: Ship a Brewbase menu change end to end
+            tier: saas-free
+            cost: "Free on a public GitHub repository (Actions minutes and GitHub Pages are free for public repositories). No cloud account is used."
+            summary: >-
+              Using a provided template repository (the Brewbase web front end with a GitHub Actions pipeline that tests,
+              builds and publishes to GitHub Pages), create an issue, implement a small menu change through a pull request,
+              tag a release and watch it deploy; then ship a deliberately faulty change, detect it with the smoke check, revert
+              it and write a five-line blameless note. Success: two deployments and one revert visible in the Actions history,
+              and lead time and recovery time computed from timestamps.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C10-D09, title: One change end to end (backlog to production to learning), kind: flow}
+          job_market: [ci-cd, github-actions]
+          deprecations: [DEP-38, DEP-51]
+          owner_links: [C09, C11]
+  assessments:
+    knowledge: >-
+      Each lesson closes with a knowledge check of scenario questions ("which practice addresses this symptom?") and
+      short calculations, with explained answers. Checks are self-diagnostic.
+    skill_validations:
+      - id: C10-SV1
+        title: DORA metrics from an unfamiliar dataset
+        level: junior
+        format: "60-minute task with a provided dataset and a spreadsheet or Python"
+        task: >-
+          Calculate the DORA software delivery metrics for two services from a new export with different field names and
+          one data-quality issue, then write a half-page interpretation for the team.
+        pass_criteria:
+          - "All metrics within the grader's tolerance"
+          - "The data-quality issue is detected and handled explicitly"
+          - "The interpretation compares trends, not teams, and names one likely capability to improve"
+      - id: C10-SV2
+        title: Diagnose a delivery organisation
+        level: intermediate
+        format: "90-minute written case analysis, rubric-graded"
+        task: >-
+          From a case file with symptoms of slow and unstable delivery, identify the anti-patterns and their evidence, map the
+          value stream, and propose a prioritised 90-day improvement plan.
+        pass_criteria:
+          - "At least four anti-patterns identified, each with cited evidence"
+          - "A value stream with lead time and flow efficiency computed correctly"
+          - "Improvements tied to measurable targets and to the identified constraint"
+          - "Blameless language throughout"
+      - id: C10-SV3
+        title: Explain the pipeline you used
+        level: junior
+        format: "20-minute recorded or live walkthrough of the C10-LAB12 repository"
+        task: >-
+          Walk an assessor through your end-to-end change, explaining each step's purpose, the evidence it produced and how
+          the revert worked.
+        pass_criteria:
+          - "Correctly distinguishes CI, continuous delivery and deployment in the walkthrough"
+          - "Shows where lead time and recovery time come from"
+          - "Names one improvement to the pipeline and justifies it"
+    final: >-
+      None beyond the skill validations; C10 feeds directly into C11, whose labs implement the practices introduced here.
+  projects: [P04, P07]
+  further_reading: [dora_capabilities, dora_report, atlassian_devops, fowler_ci, continuousdelivery_com, team_topologies, twelve_factor, trunk_based, lfs162, sre_book, phoenix_project, howtheysre, github_blog_eng, redhat_topics]
+  deprecations: [DEP-38, DEP-51]
+  open_questions:
+    - "courses.yaml lists no projects for C10, but the validator requires a non-empty projects list. Listed P04 and P07 as projects C10 prepares for: C10-LAB12 is the conceptual precursor to P04, and P07's acceptance could require the DORA metrics from C10-L09 to be emitted by the pipeline. Coordinator to confirm."
+    - "Research verification needed before writing C10-L09: the DORA model changes (failed deployment recovery time replacing MTTR, rework rate added in the 2024 report, and the 2025 report presenting team profiles rather than low/medium/high/elite tiers) are not in deprecations.json or the research notes. Confirm the current definitions against dora.dev at writing time."
+    - "Datasets to be produced with the labs: a 90-day Brewbase delivery dataset (commits, PRs, deployments, incidents) with an answer key, a flawed-dashboard variant for C10-LAB10, and three case-file dossiers (C10-LAB03, C10-LAB05, C10-LAB11). All fictional; public case studies are only cited, not retold."
+    - "Lab tier: GitHub-hosted labs are declared cloud-free because no tier exists for free SaaS developer platforms. Suggest adding a 'saas-free' tier so these are not confused with cloud-provider accounts."
+    - "Template repositories needed (owned by C10 but shared with C11): a tiny Brewbase service with a GitHub Actions workflow and a seeded broken history (C10-LAB06), and the Brewbase web front end with a Pages deployment (C10-LAB12)."
+    - "SPACE and developer-productivity measurement are owned by C23; C10-L10 only names them. C23 should reference C10-L09 and C10-L10 as prerequisites."

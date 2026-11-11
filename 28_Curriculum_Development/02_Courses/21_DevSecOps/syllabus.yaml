@@ -1,0 +1,1188 @@
+course:
+  id: C21
+  title: DevSecOps Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: intermediate
+  exit_level: advanced
+  estimated_hours: 100
+  summary: >-
+    A practical course in building security into software delivery without stopping it. Learners threat-model
+    Brewbase, add secret scanning, SAST, SCA, DAST, container and IaC scanning to its pipelines, turn findings into
+    risk decisions, then secure the supply chain end to end with SBOMs, Sigstore signing and SLSA provenance. The
+    second half moves to the cluster: admission policies with OPA Gatekeeper and Kyverno, secrets with Vault and
+    OpenBao, runtime detection with Falco, compliance evidence and security incident response, ending in the
+    complete pipeline that project P17 asks for.
+  audience:
+    - "DevOps engineers who own CI/CD pipelines and are now asked to make them secure and auditable"
+    - "Learners on the DevSecOps path (this course is core for that path)"
+    - "Platform and cloud engineers who must enforce guardrails such as signed images and no privileged pods"
+    - "Application security engineers who want to automate their checks inside delivery pipelines"
+    - "Senior engineers preparing for supply-chain security and compliance responsibilities"
+  outcomes:
+    - {id: C21-O1, text: "Produce a threat model for a multi-service application and trace each top threat to a preventive or detective control in the delivery lifecycle", level: intermediate}
+    - {id: C21-O2, text: "Integrate secret scanning, SAST, SCA, DAST, container and IaC scanning into a CI pipeline with tuned rules and explicit fail thresholds", level: intermediate}
+    - {id: C21-O3, text: "Triage scanner findings using CVSS, EPSS, known-exploited status and reachability, and record defensible exceptions and VEX statements", level: intermediate}
+    - {id: C21-O4, text: "Generate SBOMs, sign images and attach build provenance, then verify identity and provenance before deployment", level: senior}
+    - {id: C21-O5, text: "Harden a CI/CD system against the OWASP CI/CD Top 10 risks, including poisoned pipeline execution and compromised third-party actions", level: senior}
+    - {id: C21-O6, text: "Write, test and roll out policy as code with OPA/Rego, Conftest, Gatekeeper and Kyverno without breaking a running cluster", level: senior}
+    - {id: C21-O7, text: "Deliver short-lived, audited secrets to workloads with Vault or OpenBao and diagnose secret-delivery outages", level: intermediate}
+    - {id: C21-O8, text: "Apply Zero Trust and least-privilege principles to human, pipeline and workload identities and verify them with access reviews", level: senior}
+    - {id: C21-O9, text: "Detect suspicious runtime behaviour with Falco and tune rules to an acceptable false-positive rate", level: intermediate}
+    - {id: C21-O10, text: "Lead a cloud-native security incident from detection to containment, evidence preservation, eradication and a written report", level: senior}
+    - {id: C21-O11, text: "Assemble continuous compliance evidence mapped to CIS Benchmarks and NIST SSDF from pipeline and cluster outputs", level: senior}
+  prerequisites:
+    required: [C11, C12]
+    recommended: [C13, C15, C05]
+    entry_checks:
+      - "Can you write a CI workflow that builds and tests a service and publishes a container image?"
+      - "Can you explain what a container image layer is and build a multi-stage Dockerfile?"
+      - "Can you read a Terraform configuration and run plan locally?"
+      - "Can you deploy a Deployment and Service to a kind cluster and read Pod events?"
+      - "Can you explain HTTP request and response structure, including headers and cookies?"
+  environment:
+    tiers: [local, local-containers, local-k8s, saas-free]
+    baseline: "Docker Engine or Podman with Compose v2; kind (current release) with a supported Kubernetes minor; kubectl, Helm 4; a local OCI registry (registry or zot container); a local Git server with Actions-compatible runner (Forgejo) or a free public GitHub repository; scanners installed as containers or binaries with pinned versions recorded per lab."
+    total_cost: "Free. All core labs run locally. Keyless signing and artifact attestations use a free public GitHub repository (no cloud spend). Snyk and SonarQube Cloud are optional free tiers, always paired with an open-source alternative."
+  modules:
+    - id: C21-M1
+      title: Thinking like an attacker about delivery
+      summary: >-
+        Sets the frame for the course: what secure software development means in a fast-moving team, which risks
+        actually hurt applications today (OWASP Top 10:2025 and API Top 10) and how to threat-model Brewbase so that
+        every later control has a reason to exist.
+      lessons:
+        - id: C21-L01
+          title: Secure delivery as an engineering system
+          level: intermediate
+          type: concept
+          minutes: 90
+          prerequisites: [C11, C12]
+          objectives:
+            - Explain how the cost and probability of a security defect change between design, build, deploy and run
+            - Map the four NIST SSDF practice groups to concrete activities in a Brewbase pipeline
+            - Compare blocking gates, warnings and asynchronous review, and justify which to use for a given control
+            - Describe the responsibilities of developers, platform teams, security teams and security champions in a DevSecOps programme
+          topics:
+            - "shift left and shield right: why both are needed"
+            - secure SDLC stages and where controls live
+            - "NIST SSDF (SP 800-218) practice groups PO, PS, PW, RV"
+            - OWASP SAMM as a maturity yardstick
+            - the false-positive economy and developer trust
+            - gates versus guardrails versus paved roads
+            - security champions and team topology for security
+            - "what the job market asks for: IAM and secrets everywhere, scanners in dedicated roles"
+            - "regulatory drivers: EU Cyber Resilience Act, US secure-software attestations, India DPDP Act (overview)"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D01, title: Security controls across the Brewbase delivery lifecycle, kind: flow}
+          job_market: [devsecops, iam]
+          deprecations: []
+          owner_links: [C10]
+        - id: C21-L02
+          title: OWASP Top 10:2025 and API risks on a live target
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L01, C04]
+          objectives:
+            - Explain each OWASP Top 10:2025 category with a Brewbase-shaped example, including the two new categories
+            - Exploit broken access control, injection and security misconfiguration flaws in a deliberately vulnerable local application
+            - Relate OWASP API Security Top 10 risks to the Brewbase orders and inventory APIs
+            - Select the control type (design, code review, SAST, DAST, configuration) most likely to catch each risk
+          topics:
+            - "OWASP Top 10:2025 categories and what changed from 2021 (A03 supply chain failures, A10 exceptional conditions)"
+            - OWASP API Security Top 10 (BOLA, broken authentication, BOPLA, unrestricted resource consumption)
+            - OWASP ASVS as a verification checklist
+            - intercepting requests with ZAP as a manual proxy
+            - IDOR and object-level authorisation in REST APIs
+            - SQL and NoSQL injection mechanics
+            - misconfiguration through verbose errors and default credentials
+            - which risks tools can and cannot find
+          lab:
+            id: C21-LAB02
+            title: Break into a vulnerable shop before you defend Brewbase
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run OWASP Juice Shop and a seeded-vulnerable Brewbase build with Compose. Use ZAP as an intercepting proxy
+              to exploit one access-control flaw, one injection and one misconfiguration, then write a one-page finding
+              report for each with the OWASP category and a proposed control. Success is three reproducible findings
+              with request and response evidence.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops]
+          deprecations: [DEP-41, DEP-34]
+          owner_links: []
+        - id: C21-L03
+          title: Threat modelling Brewbase
+          level: advanced
+          type: mixed
+          minutes: 150
+          prerequisites: [C21-L02]
+          objectives:
+            - Draw a data-flow diagram of Brewbase with trust boundaries, data stores and external actors
+            - Identify threats per element using STRIDE and rank them with a simple likelihood and impact scale
+            - Convert the top threats into backlog items, each linked to a preventive or detective control taught later in the course
+            - Justify when a threat model must be revisited during the life of a service
+          topics:
+            - "four questions of threat modelling: what are we building, what can go wrong, what will we do, did we do a good job"
+            - data-flow diagrams and trust boundaries
+            - STRIDE per element
+            - attack trees and abuse cases
+            - risk rating and risk acceptance
+            - OWASP Threat Dragon as a lightweight tool
+            - threat models as code in the repository
+            - CI/CD and supply chain as part of the threat model
+            - lightweight threat modelling in design reviews
+          lab:
+            id: C21-LAB03
+            title: A versioned threat model for Brewbase
+            tier: local
+            cost: Free
+            summary: >-
+              Model Brewbase in OWASP Threat Dragon (desktop or container), commit the model JSON to the repository,
+              identify at least twelve threats across all six STRIDE categories and map the top eight to controls and
+              course lessons. Success is a reviewed model file and a control-mapping table that a peer can follow.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D02, title: Brewbase data-flow diagram with trust boundaries, kind: architecture}
+          job_market: [devsecops]
+          deprecations: []
+          owner_links: []
+
+    - id: C21-M2
+      title: Finding flaws in code and in the running application
+      summary: >-
+        The first layer of pipeline controls: stop secrets leaking, find insecure code with SAST, run quality and
+        security gates with SonarQube, and test the running application with ZAP. Ends with a broken pipeline whose
+        scanners pass when they should fail.
+      lessons:
+        - id: C21-L04
+          title: Secret scanning and leaked-credential response
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C21-L01, C09]
+          objectives:
+            - Configure Gitleaks as a pre-commit hook and as a CI job that scans full history
+            - Write a custom Gitleaks rule and a justified allowlist entry for a Brewbase test fixture
+            - Execute a leaked-credential runbook in the correct order of revoke, rotate, assess and clean history
+            - Compare pattern-based scanning with verified scanning (TruffleHog) and platform push protection
+          topics:
+            - how secrets leak (commits, CI logs, images, client bundles)
+            - Gitleaks rules, entropy and allowlists
+            - pre-commit framework hooks
+            - scanning full history versus the diff
+            - TruffleHog credential verification as a second opinion
+            - GitHub push protection and equivalent platform features
+            - revoke-first incident order
+            - rewriting history with git filter-repo and its limits
+            - secrets inside container image layers
+          lab:
+            id: C21-LAB04
+            title: Catch, contain and clean a leaked database password
+            tier: local
+            cost: Free
+            summary: >-
+              A Brewbase repository contains a historic commit with a PostgreSQL password and a fake cloud key. Add
+              Gitleaks pre-commit and CI scanning, find both secrets in history, rotate the database password in the
+              local Compose stack, rewrite history on a copy, and prove with a re-scan that the repository is clean.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops]
+          deprecations: []
+          owner_links: [C11]
+        - id: C21-L05
+          title: Static analysis with Semgrep Community Edition and Opengrep
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L04, C05]
+          objectives:
+            - Explain how pattern-based and taint-based SAST engines find flaws and why they produce false positives
+            - Run Semgrep CE or Opengrep against the Brewbase Node.js and Python services and triage the results
+            - Write and test a custom rule that detects an insecure Brewbase-specific pattern
+            - Publish results as SARIF and fail a pipeline only on agreed severities
+          topics:
+            - SAST mechanics (parsing, patterns, data flow, taint)
+            - "licensing change: Semgrep OSS to Semgrep Community Edition, Semgrep Rules License, Opengrep fork"
+            - rule anatomy (patterns, metavariables, pattern-not, severity, metadata)
+            - testing rules with annotated test files
+            - diff-aware scanning for pull requests
+            - SARIF output and code-scanning dashboards
+            - triage states and suppression comments with reasons
+            - language coverage limits and when to add a second engine
+          lab:
+            id: C21-LAB05
+            title: A custom rule that catches Brewbase's unsafe query builder
+            tier: local
+            cost: Free
+            summary: >-
+              Scan orders-api and the worker, classify the top findings as true or false positives, then write a rule
+              that flags string-concatenated SQL in the orders repository layer with passing rule tests. Success is a
+              CI job that fails on the seeded flaw and passes after the fix.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops]
+          deprecations: [DEP-32]
+          owner_links: []
+        - id: C21-L06
+          title: Quality and security gates with SonarQube
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C21-L05]
+          objectives:
+            - Deploy SonarQube Community Build locally and analyse the Brewbase Node.js and .NET services
+            - Configure a quality gate on new code with security, reliability and coverage conditions
+            - Distinguish vulnerabilities from security hotspots and review a hotspot to a recorded decision
+            - Compare SonarQube Community Build, SonarQube Server and SonarQube Cloud (including the free plan for open-source projects) for a team's needs
+          topics:
+            - "current names: SonarQube Server, Community Build, SonarQube Cloud, SonarQube for IDE"
+            - running Community Build in a container with PostgreSQL
+            - scanners per language (sonar-scanner, dotnet-sonarscanner)
+            - quality profiles and quality gates
+            - clean-as-you-code and the new-code period
+            - security hotspots versus vulnerabilities
+            - Community Build limits (branch analysis, pull-request decoration)
+            - SonarQube Cloud free plan for public projects as the freemium path
+          lab:
+            id: C21-LAB06
+            title: A new-code quality gate for orders-api and inventory-api
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run SonarQube Community Build with Compose, analyse both services from the pipeline, define a gate that
+              fails on new vulnerabilities and unreviewed hotspots, and show the gate failing then passing. Optional:
+              repeat on SonarQube Cloud with a public fork.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops, sonarqube]
+          deprecations: [DEP-33]
+          owner_links: []
+        - id: C21-L07
+          title: Dynamic testing with ZAP
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L02, C21-L05]
+          objectives:
+            - Run ZAP baseline, full and API scans against a running Brewbase environment from a container
+            - Configure authenticated scanning and an OpenAPI-driven scan of the orders API
+            - Define a ZAP Automation Framework plan with rule thresholds and run it in CI against an ephemeral environment
+            - Explain what DAST finds that SAST misses, and the risks of active scanning
+          topics:
+            - DAST mechanics (spidering, passive and active rules)
+            - "ZAP by Checkmarx naming and the ghcr.io/zaproxy/zaproxy images"
+            - baseline versus full versus API scan
+            - Automation Framework YAML plans
+            - authentication contexts and session handling
+            - OpenAPI import for API scanning
+            - ephemeral review environments for DAST in CI
+            - rule configuration (IGNORE, WARN, FAIL) and reporting
+            - safety (never scan systems you do not own)
+          lab:
+            id: C21-LAB07
+            title: Authenticated API scan of orders-api in the pipeline
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Start Brewbase with Compose inside the pipeline, run a ZAP Automation Framework plan that logs in, imports
+              the orders-api OpenAPI document and actively scans it, and fail the job on high-risk alerts. Success is an
+              HTML and SARIF report showing the seeded IDOR flaw and a passing run after the fix.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops]
+          deprecations: [DEP-34]
+          owner_links: []
+        - id: C21-L08
+          title: "Troubleshooting: the scanners that always pass"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C21-L04, C21-L05, C21-L06, C21-L07]
+          objectives:
+            - Diagnose why a security stage reports success while real findings exist
+            - Verify each scanner's exit-code behaviour, scan scope and configuration loading
+            - Correct the pipeline and add a canary finding that proves each stage can fail
+          topics:
+            - shallow clones hiding history from secret scanners
+            - exit codes and continue-on-error masking failures
+            - configuration files not found or overridden
+            - scan paths that exclude the real source
+            - quality gate wait and timeout behaviour
+            - DAST scanning the wrong URL or an unauthenticated page
+            - canary findings as self-tests for security stages
+          lab:
+            id: C21-LAB08
+            title: Green pipeline, vulnerable code
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A provided pipeline for Brewbase passes every security stage although the code contains a leaked token,
+              an injection flaw and an exposed admin endpoint. A setup script introduces four faults (shallow clone,
+              swallowed exit code, wrong scan path, DAST target pointing at a static page). Find and fix each fault,
+              add canary findings and write a short incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [devsecops, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C21-M3
+      title: Dependencies and vulnerability management
+      summary: >-
+        Most of Brewbase's code is other people's code. This module covers software composition analysis, malicious
+        packages and licences, and then the hard part: turning thousands of findings into prioritised, owned and
+        time-boxed decisions.
+      lessons:
+        - id: C21-L09
+          title: Software composition analysis and dependency risk
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L05]
+          objectives:
+            - Explain how SCA tools match lockfile entries to vulnerability databases and why transitive dependencies dominate risk
+            - Scan the Brewbase Node.js, .NET and Python dependencies with OSV-Scanner and Trivy and compare the results
+            - Configure automated dependency update pull requests with grouping and safe auto-merge rules
+            - Evaluate typosquatting and malicious-package risk and apply registry-level and lockfile controls
+          topics:
+            - lockfiles and transitive dependency trees
+            - "vulnerability databases: CVE, NVD, GitHub Advisory Database, OSV"
+            - OSV-Scanner and Trivy filesystem scanning
+            - OWASP Dependency-Check for JVM and .NET-heavy estates
+            - Snyk Open Source free tier as the freemium option, paired with the open tools
+            - Dependabot and Renovate update strategies
+            - malicious packages, typosquatting, install scripts and recent npm supply-chain attacks
+            - licence compliance (permissive, copyleft, unknown)
+            - registry proxies and pinning (Nexus or Artifactory refresher)
+          lab:
+            id: C21-LAB09
+            title: Three scanners, one dependency tree
+            tier: local
+            cost: Free
+            summary: >-
+              Scan all Brewbase services with OSV-Scanner and Trivy (and optionally Snyk free tier), reconcile the
+              differences, fix the two highest-risk direct upgrades, configure Renovate grouping rules, and block an
+              install-script package with npm configuration. Success is a reconciled findings table and passing scans.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops, snyk]
+          deprecations: []
+          owner_links: [C11]
+        - id: C21-L10
+          title: "Vulnerability management: triage, exceptions and VEX"
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C21-L09]
+          objectives:
+            - Prioritise findings using CVSS v4.0, EPSS, CISA known-exploited status and reachability rather than severity alone
+            - Aggregate and deduplicate findings from several scanners in DefectDojo and assign owners and SLAs
+            - Write a time-boxed exception and an OpenVEX statement for a vulnerability that is not exploitable in context
+            - Diagnose a security gate that fails every build and restore flow without hiding real risk
+          topics:
+            - "CVSS v4.0 base, threat and environmental metrics"
+            - EPSS probability scores
+            - CISA Known Exploited Vulnerabilities catalogue
+            - SSVC decision trees
+            - reachability and runtime context
+            - DefectDojo import, deduplication and SLA tracking
+            - "exceptions: owner, reason, compensating control, expiry"
+            - "VEX (OpenVEX, CycloneDX VEX) and scanner support"
+            - "programme metrics: mean time to remediate, backlog age, fix rate"
+            - vulnerability database outages and offline mirrors
+          lab:
+            id: C21-LAB10
+            title: The build that breaks every Monday
+            tier: local-containers
+            cost: Free
+            summary: >-
+              The Brewbase pipeline fails on a new critical CVE in a transitive dependency with no fixed version, an
+              expired ignore entry and a vulnerability-database download error. Diagnose each cause, set up a local
+              DB mirror, decide fix, override, VEX or exception for each finding with evidence, and load all results
+              into DefectDojo with owners and SLAs. Success is a green pipeline with every suppression documented.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C21-D03, title: Vulnerability triage decision flow, kind: flow}
+          job_market: [devsecops, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C21-M4
+      title: Container and infrastructure-code security
+      summary: >-
+        Goes past the first image scan taught in C12 and the IaC scanning introduced in C13: hardened bases, image
+        scanning at depth, custom IaC policies, and the misconfigurations scanners miss.
+      lessons:
+        - id: C21-L11
+          title: Container image security in depth
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C12, C21-L09]
+          objectives:
+            - Reduce the vulnerability and package count of a Brewbase image by changing base image strategy and build stages
+            - Scan images with Trivy for vulnerabilities, misconfigurations, secrets and licences, and compare with Grype
+            - Enforce digest pinning and a rebuild cadence for base images
+            - Justify a base-image choice among distro, slim, distroless and hardened-image catalogues
+          topics:
+            - attack surface of a container image
+            - distroless, Wolfi-based and other hardened base images (Docker Hardened Images and similar catalogues)
+            - Trivy image scanning modes and severity filters
+            - Grype as a second engine
+            - Hadolint for Dockerfile linting
+            - digest pinning and automated base-image updates
+            - "runtime hardening refresher: non-root, read-only root filesystem, dropped capabilities, seccomp"
+            - registry scanning and rescanning stored images
+            - Docker Hub pull limits and mirrors for scanners
+          lab:
+            id: C21-LAB11
+            title: Cut the CVE count of orders-api by an order of magnitude
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Measure the baseline image (size, package count, CVEs by severity), rebuild orders-api on a distroless or
+              hardened base with a multi-stage build, pin the base by digest and add a Trivy gate. Success is a before
+              and after table and a pipeline that blocks a reintroduced vulnerable base.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops, docker]
+          deprecations: [DEP-42, DEP-27]
+          owner_links: [C12]
+        - id: C21-L12
+          title: IaC security with Checkov and Trivy
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C13, C21-L11]
+          objectives:
+            - Scan Terraform, Kubernetes manifests, Helm charts and Dockerfiles with Checkov and Trivy config scanning
+            - Write custom Checkov policies in YAML and Python for Brewbase tagging and encryption rules
+            - Choose between scanning HCL source, rendered templates and plan JSON, and explain what each misses
+            - Manage suppressions with justification and expiry in code review
+          topics:
+            - IaC misconfiguration classes (public exposure, missing encryption, wide IAM, missing logging)
+            - Checkov frameworks and graph-based checks
+            - "Trivy config scanning (tfsec replaced by Trivy)"
+            - "Terrascan archived; KICS as another open alternative"
+            - scanning Terraform plan JSON
+            - rendering Helm and Kustomize before scanning
+            - custom policies and policy metadata
+            - inline suppressions versus central baselines
+          lab:
+            id: C21-LAB12
+            title: Guardrails for the Brewbase Terraform and Helm code
+            tier: local
+            cost: Free
+            summary: >-
+              Scan the Brewbase Terraform modules (plan JSON from provided fixtures, no cloud account needed) and Helm
+              chart, write two custom Checkov policies, fix the high-severity findings and add both tools to CI.
+              Success is a pipeline that fails on a public bucket and a privileged container and passes after fixes.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops, terraform]
+          deprecations: [DEP-11a, DEP-11c]
+          owner_links: [C13]
+        - id: C21-L13
+          title: "Troubleshooting: the misconfiguration nobody saw"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C21-L12]
+          objectives:
+            - Diagnose why a privileged workload and an open security rule reached a cluster despite passing scans
+            - Trace the gap between scanned artefacts and deployed artefacts
+            - Close each gap with a scanning change or a later control and document the residual risk
+          topics:
+            - values files that change rendered output
+            - skip comments that hide real issues
+            - remote modules not downloaded at scan time
+            - scanners pinned to outdated policy bundles
+            - drift between Git and the running cluster
+            - defence in depth with admission control
+          lab:
+            id: C21-LAB13
+            title: Scanned clean, deployed dangerous
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A kind cluster runs a Brewbase release that is privileged and exposes Valkey without authentication, yet
+              every IaC scan passed. A setup script introduces a production values file, a blanket skip comment, an
+              unfetched remote module and a stale policy bundle. Find each cause, fix the scans and write an incident
+              note naming which later control (admission policy) would have stopped it.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [devsecops, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C21-M5
+      title: Software supply-chain integrity
+      summary: >-
+        Proves where software came from and that nobody changed it on the way: SBOMs people can use, Sigstore
+        signing, SLSA provenance and a hardened CI/CD system. Ends with an attack on the pipeline itself.
+      lessons:
+        - id: C21-L14
+          title: SBOMs that answer real questions
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C21-L11]
+          objectives:
+            - Generate CycloneDX and SPDX SBOMs for Brewbase images and source with Syft and Trivy
+            - Compare source, build and image SBOMs and explain which to publish
+            - Answer "are we affected?" for a newly disclosed CVE across all images by scanning stored SBOMs
+            - Attach an SBOM to an image as an OCI artefact and retrieve it
+          topics:
+            - what an SBOM contains (components, versions, purls, licences, hashes)
+            - CycloneDX and SPDX formats and versions
+            - Syft and Trivy SBOM generation
+            - SBOM quality (completeness, depth, minimum elements)
+            - storing SBOMs as OCI referrers or attestations
+            - scanning SBOMs with Grype or Trivy
+            - SBOM plus VEX for consumers
+            - regulatory and customer SBOM requests
+          lab:
+            id: C21-LAB14
+            title: Are we affected? An SBOM inventory for Brewbase
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Generate SBOMs for all Brewbase images, push them to a local OCI registry alongside the images, and
+              write a script that answers whether a given package and version range is present in any deployed image.
+              Success is a correct answer for three provided CVE scenarios in under a minute each.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops]
+          deprecations: []
+          owner_links: []
+        - id: C21-L15
+          title: Signing and verifying artefacts with Sigstore
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L14]
+          objectives:
+            - Sign and verify Brewbase images with cosign using a key pair against a local registry
+            - Explain keyless signing with Fulcio certificates, OIDC identities and the Rekor transparency log
+            - Verify signatures with identity and issuer constraints rather than "any valid signature"
+            - Attach and verify in-toto attestations such as an SBOM attestation
+          topics:
+            - why signatures (integrity, authenticity, non-repudiation)
+            - "Docker Content Trust and Notary v1 retired; Sigstore and Notation as replacements"
+            - cosign key-based signing and key storage
+            - "keyless signing: Fulcio, OIDC, short-lived certificates, Rekor"
+            - certificate identity and issuer verification flags
+            - in-toto attestations and predicate types
+            - signing by digest, never by tag
+            - Notation and Ratify as the Notary Project alternative
+          lab:
+            id: C21-LAB15
+            title: Signed Brewbase images with identity-bound verification
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Sign all Brewbase images with a cosign key pair in a local registry, attach SBOM attestations and verify
+              them. Optional extension on a free public GitHub repository: keyless signing from a workflow and
+              verification bound to that workflow's identity. Success is a verify step that rejects an image signed by
+              a different identity.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D04, title: Keyless signing and verification with Sigstore, kind: sequence}
+          job_market: [devsecops]
+          deprecations: [DEP-52]
+          owner_links: []
+        - id: C21-L16
+          title: Build provenance, SLSA and a hardened CI/CD system
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C21-L15, C11]
+          objectives:
+            - Explain the SLSA build track levels and what each level protects against
+            - Generate and verify build provenance for a Brewbase image with GitHub artifact attestations or the SLSA generator
+            - Harden workflows against the OWASP CI/CD Top 10 (least-privilege tokens, pinned actions, protected triggers, isolated runners)
+            - Assess a repository with OpenSSF Scorecard and prioritise its recommendations
+          topics:
+            - "SLSA v1.x build track levels and threats addressed"
+            - provenance predicates and builder identity
+            - GitHub artifact attestations and slsa-github-generator
+            - verifying provenance before deploy (gh attestation verify, slsa-verifier)
+            - OWASP Top 10 CI/CD Security Risks
+            - pinning actions by commit SHA and update automation
+            - least-privilege workflow tokens and OIDC (refresher)
+            - pull_request_target and poisoned pipeline execution
+            - self-hosted runner isolation
+            - OpenSSF Scorecard checks
+            - reproducible and hermetic builds as a goal
+          lab:
+            id: C21-LAB16
+            title: Provenance-verified Brewbase releases
+            tier: saas-free
+            cost: "No cloud spend: uses a free public GitHub repository and hosted runners within free public-repository minutes. Nothing to clean up beyond deleting the repository if you wish."
+            summary: >-
+              Fork the Brewbase release workflow to a public repository, reduce token permissions, pin all actions by
+              SHA, generate provenance and SBOM attestations, and verify them locally before loading the image into
+              kind. Run Scorecard before and after. Success is a verified provenance check and a Scorecard improvement
+              with every change explained.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D05, title: SLSA build provenance from commit to cluster, kind: flow}
+          job_market: [devsecops, github-actions]
+          deprecations: [DEP-38, DEP-51]
+          owner_links: [C11]
+        - id: C21-L17
+          title: "Troubleshooting: an attack on the pipeline"
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L16]
+          objectives:
+            - Diagnose how an attacker obtained a pipeline secret from a deliberately vulnerable CI/CD environment
+            - Contain the compromise by revoking credentials, disabling the vulnerable trigger and identifying affected artefacts
+            - Harden the pipeline so that the same attack path fails, and prove it by replaying the attack
+          topics:
+            - poisoned pipeline execution (direct and indirect)
+            - dependency and action tag hijacking
+            - credential exposure through logs and artefacts
+            - identifying artefacts built during the compromise window
+            - rotating pipeline credentials and moving to OIDC
+            - replaying an attack as a regression test
+          lab:
+            id: C21-LAB17
+            title: Who pushed that image?
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A local deliberately vulnerable CI/CD environment (CI/CD Goat or our equivalent) has been abused: an
+              unsigned image appeared in the registry and a deploy credential was used from an unknown runner. Use logs,
+              registry metadata and signatures to reconstruct the path, contain it, harden the pipeline and replay the
+              attack to show it fails. Write an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [devsecops, incident-response, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C21-M6
+      title: Policy as code and admission control
+      summary: >-
+        Turns security rules into tested code and enforces them where they cannot be bypassed: Rego with OPA and
+        Conftest in pipelines, then Gatekeeper and Kyverno at the Kubernetes API, including signed-images-only.
+      lessons:
+        - id: C21-L18
+          title: Policy as code with OPA, Rego and Conftest
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L12, C06]
+          objectives:
+            - Write Rego rules that evaluate JSON and YAML input and explain their evaluation model
+            - Unit-test policies with opa test and lint them with Regal
+            - Enforce Brewbase rules on Terraform plans and rendered Kubernetes manifests with Conftest in CI
+            - Version and distribute policies as bundles shared by several repositories
+          topics:
+            - policy as code principles (versioned, tested, reviewed)
+            - Rego basics (rules, sets, comprehensions, default, every)
+            - "Rego v1 syntax and migration"
+            - opa eval, opa test and coverage
+            - Regal linter and the Rego Playground
+            - Conftest for Terraform plan JSON, Kubernetes YAML and Dockerfiles
+            - policy bundles and OCI distribution
+            - "OPA project status after Styra staff moved to Apple (still a CNCF graduated project)"
+          lab:
+            id: C21-LAB18
+            title: Tested Rego policies for Brewbase infrastructure
+            tier: local
+            cost: Free
+            summary: >-
+              Write five Rego policies (required tags, no public storage, approved regions, resource limits present,
+              no latest tags), with unit tests at 90 percent coverage, and run them with Conftest against provided
+              plan JSON and rendered manifests in CI. Success is a failing pipeline for each seeded violation.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops, policy-as-code]
+          deprecations: [DEP-35]
+          owner_links: [C13]
+        - id: C21-L19
+          title: Admission control with OPA Gatekeeper
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L18, C15]
+          objectives:
+            - Explain the Kubernetes admission chain and where validating and mutating webhooks and ValidatingAdmissionPolicy sit
+            - Install Gatekeeper on kind and write ConstraintTemplates and Constraints for Brewbase rules
+            - Roll out a policy safely through dryrun and warn enforcement actions using audit results
+            - Compare Gatekeeper, ValidatingAdmissionPolicy (CEL) and Pod Security Admission for a given rule
+          topics:
+            - admission control flow (authentication, authorisation, mutating, validating)
+            - "Pod Security Admission refresher (PSP retired)"
+            - ConstraintTemplate and Constraint resources
+            - audit and violation reporting
+            - enforcement actions (deny, dryrun, warn)
+            - Gatekeeper mutation and external data
+            - ValidatingAdmissionPolicy with CEL and Gatekeeper's support for it
+            - Gatekeeper policy library
+            - webhook failure policy and availability
+          lab:
+            id: C21-LAB19
+            title: Guardrails for the Brewbase namespaces with Gatekeeper
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install Gatekeeper on kind, implement allowed-registries, required-labels and no-privileged constraints,
+              roll each through dryrun and warn using audit output, then enforce. Success is that a non-compliant
+              Brewbase manifest is rejected with a clear message and existing compliant workloads keep running.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D06, title: Kubernetes admission chain with policy engines, kind: sequence}
+          job_market: [devsecops, kubernetes, policy-as-code]
+          deprecations: [DEP-03]
+          owner_links: [C15]
+        - id: C21-L20
+          title: Kyverno policies and signed-images-only
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L19, C21-L15]
+          objectives:
+            - Write Kyverno validate, mutate and generate policies for Brewbase namespaces
+            - Enforce that only images signed by the Brewbase pipeline identity, referenced by digest, can run
+            - Manage policy exceptions and read policy reports
+            - Justify a choice between Kyverno, Gatekeeper and ValidatingAdmissionPolicy for an organisation
+          topics:
+            - Kyverno ClusterPolicy and Policy resources
+            - validate, mutate and generate rules
+            - verifyImages with cosign keys and keyless identities
+            - mutating tags to digests
+            - generating default NetworkPolicies and quotas
+            - PolicyException resources and governance
+            - policy reports
+            - Kyverno CLI tests in CI
+            - CEL-based policy types in recent Kyverno releases
+          lab:
+            id: C21-LAB20
+            title: Only signed Brewbase images may run
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Using the signed images from LAB15, install Kyverno on kind and enforce signature verification bound to
+              the pipeline identity, tag-to-digest mutation, and a generated default-deny NetworkPolicy per namespace.
+              Success is that an unsigned or differently signed image is rejected and the signed Brewbase release deploys.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops, kubernetes, policy-as-code]
+          deprecations: [DEP-52]
+          owner_links: []
+        - id: C21-L21
+          title: "Troubleshooting: the cluster that rejects everything"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C21-L20]
+          objectives:
+            - Diagnose deployment failures caused by unavailable or misconfigured admission webhooks
+            - Restore cluster operations safely without disabling all policy enforcement
+            - Design webhook availability settings and namespace exclusions that prevent recurrence
+          topics:
+            - failurePolicy Fail versus Ignore trade-offs
+            - webhook timeouts and policy-engine replicas
+            - excluding system namespaces
+            - signature verification failures (tag versus digest, wrong identity, registry auth)
+            - conflicting mutation between engines
+            - break-glass procedures with audit trail
+          lab:
+            id: C21-LAB21
+            title: Nothing deploys and nobody knows why
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A setup script leaves the kind cluster with a crashed policy engine behind a fail-closed webhook, a
+              signature policy using the wrong identity, and two engines mutating the same field. Restore deployments
+              for Brewbase and kube-system, fix each fault and write an incident note with prevention actions.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [devsecops, kubernetes, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C21-M7
+      title: Secrets, identity and Zero Trust
+      summary: >-
+        Removes long-lived credentials from Brewbase: Vault or OpenBao with dynamic database credentials, secret
+        delivery to Kubernetes workloads, least privilege for people, pipelines and workloads, and a secrets outage.
+      lessons:
+        - id: C21-L22
+          title: Secrets management with Vault and OpenBao
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C21-L04]
+          objectives:
+            - Explain Vault and OpenBao architecture (storage, seal, auth methods, secrets engines, policies, audit)
+            - Configure KV v2, dynamic PostgreSQL credentials and the transit engine for Brewbase
+            - Write least-privilege policies and verify them with token capabilities
+            - Compare Vault and OpenBao licensing and compatibility, and cloud secret managers, for a given employer policy
+          topics:
+            - why static secrets fail (sprawl, rotation, attribution)
+            - "Vault BSL licence and the OpenBao fork (bao CLI)"
+            - dev mode versus production mode, initialisation, unseal and auto-unseal
+            - integrated storage (Raft)
+            - auth methods (userpass, AppRole, OIDC, Kubernetes)
+            - KV v2 versioning
+            - database secrets engine, leases, renewal and revocation
+            - transit encryption as a service
+            - policies and capabilities
+            - audit devices
+            - cloud secret managers compared (refresher to vendor courses)
+          lab:
+            id: C21-LAB22
+            title: Dynamic database credentials for orders-api
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run OpenBao (or Vault) in a production-style single node with Raft storage next to the Brewbase Compose
+              stack, configure the database engine to issue one-hour PostgreSQL users for orders-api, write policies,
+              enable audit logging and revoke a lease. Success is orders-api running on a dynamic user and an audit log
+              entry for every secret read.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D07, title: Dynamic secrets lifecycle with leases, kind: sequence}
+          job_market: [devsecops, vault]
+          deprecations: [DEP-36, DEP-09]
+          owner_links: []
+        - id: C21-L23
+          title: Delivering secrets to Kubernetes workloads
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L22, C15]
+          objectives:
+            - Configure Kubernetes auth so that Brewbase pods authenticate with their ServiceAccount tokens
+            - Compare the agent injector, Vault Secrets Operator, External Secrets Operator and Secrets Store CSI driver and choose one for a scenario
+            - Handle secret rotation without downtime
+            - Store encrypted secrets in Git for GitOps with SOPS or Sealed Secrets and explain the trade-offs
+          topics:
+            - Kubernetes Secrets limits (base64, etcd encryption, RBAC)
+            - "projected ServiceAccount tokens and the end of auto-created token Secrets"
+            - Kubernetes auth method and token review
+            - agent sidecar injection
+            - Vault Secrets Operator and External Secrets Operator
+            - Secrets Store CSI driver
+            - rotation and reload patterns
+            - SOPS with age keys and Sealed Secrets for GitOps
+          lab:
+            id: C21-LAB23
+            title: Brewbase secrets without a single static Secret manifest
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Deploy OpenBao (or Vault) on kind, configure Kubernetes auth per Brewbase service account, sync dynamic
+              database credentials with External Secrets Operator, rotate them and show orders-api reloading without
+              failed requests. Success is a cluster where no Secret object was written by hand.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops, vault, kubernetes]
+          deprecations: [DEP-48]
+          owner_links: [C15]
+        - id: C21-L24
+          title: Least privilege and Zero Trust for people, pipelines and workloads
+          level: advanced
+          type: mixed
+          minutes: 150
+          prerequisites: [C21-L23]
+          objectives:
+            - Explain the NIST SP 800-207 Zero Trust tenets and logical components using Brewbase as the example
+            - Audit Kubernetes RBAC and pipeline identities for excessive privilege and remove it without breaking workloads
+            - Design an access model with short-lived credentials, just-in-time elevation, break-glass and periodic access reviews
+            - Evaluate workload identity options (SPIFFE/SPIRE, service mesh mTLS, cloud workload identity) for service-to-service trust
+          topics:
+            - "Zero Trust tenets: never trust the network, per-request decisions, least privilege"
+            - policy decision and enforcement points
+            - "IAM governance: joiners, movers, leavers, access reviews, separation of duties"
+            - Kubernetes RBAC audit (kubectl auth can-i, rbac-tool, wildcard detection)
+            - pipeline identity with OIDC federation (refresher)
+            - cloud IAM analysers (refresher to vendor courses)
+            - SPIFFE IDs and SPIRE concepts
+            - mTLS with a service mesh (refresher)
+            - break-glass accounts and their monitoring
+          lab:
+            id: C21-LAB24
+            title: Least-privilege review of the Brewbase cluster
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A kind cluster has Brewbase deployed with over-privileged ServiceAccounts, a wildcard ClusterRole for CI
+              and a shared admin kubeconfig. Inventory access, reduce each identity to what it needs, add a namespaced
+              CI role and an expiring break-glass binding, and verify with can-i checks. Success is a before and after
+              access matrix with no workload failures.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D08, title: Zero Trust decision points around Brewbase, kind: architecture}
+          job_market: [iam, devsecops]
+          deprecations: [DEP-48]
+          owner_links: [C15, C11, C26]
+        - id: C21-L25
+          title: "Troubleshooting: the secrets outage"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C21-L23]
+          objectives:
+            - Diagnose application failures caused by sealed secret stores, expired leases and mis-bound authentication roles
+            - Restore service in a safe order and confirm with audit logs which identities were affected
+            - Define monitoring and alerts that would have warned before the outage
+          topics:
+            - sealed after restart and auto-unseal dependencies
+            - lease expiry and maximum TTL
+            - role bound to the wrong ServiceAccount or namespace
+            - token reviewer permissions
+            - reading audit logs during an incident
+            - secret-store health metrics and alerts
+          lab:
+            id: C21-LAB25
+            title: Orders are failing with "password authentication failed"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              After a node restart Brewbase orders fail. A setup script has left the secret store sealed with a broken
+              auto-unseal path, a maximum TTL shorter than the renewal interval and the worker role bound to the wrong
+              namespace. Restore service, fix root causes, add alerts and write an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [devsecops, vault, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C21-M8
+      title: Detection, compliance and response
+      summary: >-
+        Closes the loop at runtime: Falco detections, continuous compliance evidence, and a full security incident
+        on Brewbase. Finishes by assembling every control into the end-to-end pipeline that P17 builds on.
+      lessons:
+        - id: C21-L26
+          title: Runtime threat detection with Falco
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L20, C15]
+          objectives:
+            - Explain how Falco observes system calls through its eBPF driver and evaluates rules
+            - Install Falco on kind and trigger detections for shell-in-container, sensitive file reads and unexpected outbound connections
+            - Write and tune custom rules, macros and lists for Brewbase to cut false positives
+            - Route alerts with Falcosidekick to a log store and a chat or webhook receiver
+          topics:
+            - runtime security and why build-time controls are not enough
+            - system calls, kernel instrumentation and the modern eBPF driver
+            - rules, macros, lists, priorities and exceptions
+            - Kubernetes metadata enrichment
+            - Kubernetes audit log plugin
+            - Falcosidekick outputs
+            - tuning noise with baselines
+            - "alternatives: Tetragon and Tracee (overview)"
+            - "forwarding to a SIEM such as Wazuh or OpenSearch (overview)"
+          lab:
+            id: C21-LAB26
+            title: Detect an attacker inside the Brewbase worker
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install Falco and Falcosidekick on kind, run a provided attack script against the worker pod (shell,
+              credential file read, download tool, outbound connection), confirm each detection, write two Brewbase
+              custom rules and tune one noisy default. Success is four expected alerts with no false positives during a
+              ten-minute normal load run.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D09, title: Falco event pipeline from kernel to alert, kind: flow}
+          job_market: [devsecops, kubernetes]
+          deprecations: [DEP-44]
+          owner_links: []
+        - id: C21-L27
+          title: Compliance as code and audit evidence
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C21-L18, C21-L26]
+          objectives:
+            - Run CIS benchmark checks for the cluster and container host and interpret the results in context
+            - Map Brewbase pipeline and cluster controls to NIST SSDF practices and CIS controls
+            - Build an automatically refreshed evidence pack from scanner, policy and audit outputs
+            - Explain how SOC 2, ISO/IEC 27001 and PCI DSS audits use engineering evidence, and where engineers stop and auditors start
+          topics:
+            - frameworks, standards and benchmarks (what each is for)
+            - CIS Kubernetes Benchmark with kube-bench
+            - docker-bench-security and host checks
+            - Kubescape as an open alternative
+            - control mapping and traceability
+            - evidence collection automation and retention
+            - policy reports as continuous evidence
+            - "cloud posture scanning with Prowler (optional, cloud accounts)"
+            - audit preparation and auditor questions
+          lab:
+            id: C21-LAB27
+            title: An evidence pack for the Brewbase platform
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Run kube-bench and Kubescape on kind, triage results that do not apply to kind, and write a script that
+              collects scanner outputs, Kyverno policy reports, signature verification results and RBAC review output
+              into a dated evidence bundle mapped to SSDF practices. Success is a bundle a reviewer can trace from
+              control to evidence file.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [devsecops, compliance]
+          deprecations: []
+          owner_links: [C24]
+        - id: C21-L28
+          title: Security incident response for cloud-native systems
+          level: advanced
+          type: hands-on
+          minutes: 180
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-INC
+            summary: "Run a security incident tabletop as a guided simulation"
+          prerequisites: [C21-L26, C21-L25]
+          objectives:
+            - Apply the NIST SP 800-61 Rev. 3 incident response lifecycle to a container compromise
+            - Contain a compromised workload with network isolation, credential revocation and node cordoning while preserving evidence
+            - Collect forensic evidence (pod logs, container filesystem diff, Falco events, audit logs, image digest) with chain of custody
+            - Write a security incident report with timeline, root cause, impact and corrective actions
+          topics:
+            - "NIST SP 800-61 Rev. 3 and its alignment with CSF 2.0"
+            - security incidents versus reliability incidents (handover to incident management)
+            - triage and severity for security events
+            - containment in Kubernetes (isolating NetworkPolicy, labels, cordon, scale to zero)
+            - evidence preservation (checkpoint, filesystem diff, ephemeral debug containers, log export)
+            - credential revocation and secret rotation at scale
+            - eradication and recovery from a known-good signed image
+            - communication, legal and disclosure duties (overview)
+            - security postmortems
+          lab:
+            id: C21-LAB28
+            title: A crypto-miner in the Brewbase worker
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Starts from a live alert: Falco reports an unexpected outbound connection and CPU is high in the worker.
+              A setup script has planted a miner through a compromised dependency. Triage, contain without destroying
+              evidence, find the entry point, rotate affected secrets, redeploy from a verified image and write the
+              incident report.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C21-D10, title: Container compromise response timeline, kind: flow}
+          job_market: [incident-response, devsecops]
+          deprecations: []
+          owner_links: [C22]
+        - id: C21-L29
+          title: Assembling the end-to-end DevSecOps pipeline
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C21-L28, C21-L27, C21-L16]
+          objectives:
+            - Design a secure delivery pipeline for Brewbase that places each control at the stage where it is cheapest and hardest to bypass
+            - Implement the pipeline from commit to admission and runtime with documented gate policies (block, warn, report)
+            - Define and compute programme metrics such as signed-image coverage, mean time to remediate and policy violation trends
+            - Justify the developer-experience trade-offs of the design to a sceptical engineering team
+          topics:
+            - control placement and duplication on purpose (defence in depth)
+            - gate policy design and exception workflow
+            - pipeline performance (caching scanner databases, parallel stages, diff-aware scans)
+            - security automation (auto-fix pull requests, ticket creation, chat notifications)
+            - "programme metrics and dashboards"
+            - rollout plan for many repositories (reusable workflows, templates)
+            - what P12 and P17 require
+          lab:
+            id: C21-LAB29
+            title: Brewbase from commit to cluster, secured
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Combine the course controls into one pipeline for Brewbase on a local Forgejo runner (or a free public
+              GitHub repository) and kind: secrets, SAST, SCA, IaC and image scans, SBOM, signing, provenance, policy
+              checks, Kyverno admission, OpenBao secrets and Falco detection. A provided verification script pushes a
+              set of good and bad changes and checks each is handled as designed.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C21-D11, title: End-to-end DevSecOps pipeline for Brewbase, kind: architecture}
+          job_market: [devsecops]
+          deprecations: [DEP-52, DEP-41]
+          owner_links: []
+  assessments:
+    knowledge: >-
+      Each lesson ends with a knowledge check of scenario questions (which control, which tool output, which decision)
+      with explained answers. Checks are for self-study and do not count towards skill validation.
+    skill_validations:
+      - id: C21-SV1
+        title: Add security gates to a service pipeline
+        level: intermediate
+        format: "120-minute hands-on task on a provided repository and local runner"
+        task: >-
+          Given a Brewbase service repository with a working build, add secret scanning, SAST, SCA and image scanning
+          with agreed thresholds, produce SARIF output, and fix or document every high finding.
+        pass_criteria:
+          - "Each scanner stage fails on its provided canary finding and passes after the fix"
+          - "Every suppression has an owner, reason and expiry"
+          - "No secret is present in history after the task"
+          - "Pipeline run time increase stays under the stated budget"
+      - id: C21-SV2
+        title: Prove and enforce supply-chain integrity
+        level: senior
+        format: "150-minute hands-on task on a provided kind cluster and local registry"
+        task: >-
+          Produce an SBOM and provenance for a Brewbase image, sign it, and configure admission so that only images
+          signed by the pipeline identity and referenced by digest can run in the production namespace.
+        pass_criteria:
+          - "cosign verify succeeds with identity constraints for the release image"
+          - "An unsigned image and an image signed by another key are both rejected at admission"
+          - "The SBOM attestation can be retrieved and scanned"
+          - "Existing compliant workloads continue to run"
+      - id: C21-SV3
+        title: Restore a broken secure platform
+        level: senior
+        format: "90-minute troubleshooting task; the environment starts broken; graded by script and incident note rubric"
+        task: >-
+          A kind cluster with Brewbase has three injected faults across admission policy, secret delivery and a
+          security pipeline stage. Restore service and the intended security behaviour.
+        pass_criteria:
+          - "Brewbase order placement succeeds end to end"
+          - "Policy enforcement is active again (not disabled to restore service)"
+          - "The security stage fails on its canary finding"
+          - "Incident note names each root cause and a prevention action"
+      - id: C21-SV4
+        title: Lead a container compromise response
+        level: senior
+        format: "120-minute live scenario with a written report, assessed by rubric"
+        task: >-
+          Respond to a simulated compromise of a Brewbase workload from first alert to recovery, preserving evidence
+          and documenting decisions.
+        pass_criteria:
+          - "Containment happens before evidence is destroyed"
+          - "All credentials reachable from the compromised workload are rotated"
+          - "Recovery uses a verified signed image"
+          - "Report includes timeline, root cause, impact and corrective actions"
+    final: >-
+      Project P17 (Complete DevSecOps pipeline) is the course capstone. P12 (Secure CI/CD implementation) can be
+      completed after module 5 as an intermediate milestone.
+  projects: [P12, P17]
+  further_reading: [owasp_top10, nist_ssdf, owasp_cicd_top10, slsa, sigstore, trivy_docs, semgrep_docs, gitleaks, checkov, zap_docs, sonarqube_docs, opa_docs, kyverno_docs, vault_docs, falco_docs, cyclonedx, nist_800_207, owasp_api_top10, lfd121, cicd_goat]
+  deprecations: [DEP-32, DEP-33, DEP-34, DEP-35, DEP-36, DEP-09, DEP-11a, DEP-11c, DEP-41, DEP-52, DEP-03, DEP-48, DEP-38, DEP-51, DEP-42, DEP-27, DEP-44]
+  open_questions:
+    - "C11: confirm which scanners the C11 'automated security checks' lab uses (suggest Gitleaks and Trivy only, with no tuning) so C21-L04 to C21-L09 add depth instead of repeating it; also confirm C11 teaches pipeline OIDC and secrets, which C21-L16 and C21-L24 only refresh."
+    - "C12: confirm the C12 first-scan lesson uses Trivy with default settings and teaches non-root, minimal bases and capabilities, so C21-L11 can refresh rather than re-teach."
+    - "C13: confirm the lesson ID that introduces Conftest and Trivy/Checkov scanning so C21-L12 and C21-L18 can link to it; C21 assumes C13 teaches plan JSON export."
+    - "C15: confirm lesson IDs for RBAC, Pod Security Admission and NetworkPolicy; C21-L19, C21-L23 and C21-L24 depend on them. Modules 6-8 need C15 although C15 is only recommended in courses.yaml; consider making C15 required for C21 or marking modules 6-8 as needing it."
+    - "C22 owns incident management; C21-L28 hands over to it. Agree the boundary: security incident specifics in C21, roles, comms and postmortem format in C22."
+    - "Reference application: labs need a seeded-vulnerable Brewbase build (an IDOR in orders-api, string-built SQL in the orders repository layer, a historic leaked secret, an outdated transitive dependency, a privileged Helm value). Please add a 'security training' variant to Reference_Application.md."
+    - "Shared lab decision needed: which local CI system do courses use when learners have no GitHub account (Forgejo with Actions runner, Gitea, or act)? C21 assumes Forgejo for local labs."
+    - "Resource catalogue gaps (cannot be used as further-reading keys yet): OpenBao docs, Opengrep, OSV-Scanner, DefectDojo, OPA Gatekeeper docs, OWASP Threat Dragon, OWASP ASVS, kube-bench, Kubescape, NIST SP 800-61 Rev. 3, OpenSSF Scorecard, Syft/Grype, External Secrets Operator, CISA KEV, FIRST EPSS. Please add verified entries."
+    - "SIEM (Wazuh, Elastic Security) has no owner in the topic-ownership table. C21 covers forwarding Falco alerts only. Decide whether SIEM operations belong to C21 or C25."
+    - "Snyk: brief names Snyk; C21 uses the Snyk free tier only as an optional comparison in C21-LAB09 because free-tier test limits change. Confirm this is acceptable."

@@ -429,9 +429,9 @@ Estimates assume one developer working with Claude Code; content authoring runs 
 - [ ] Weekly link-check workflow opening PRs
 
 ### Phase 3: Signature interactivity (weeks 9-12)
-- [ ] Simulations: CI/CD pipeline, Kubernetes cluster, Incident/SLO (about 1 week each)
+- [ ] Simulations: CI/CD pipeline, Kubernetes cluster, Incident/SLO (about 1 week each); part of the six engines in the browser practice strategy
 - [ ] ~25 cheat sheets (printable, searchable)
-- [ ] `/practice` v2: browser-checked tasks (start with ~30: K8s YAML fix-ups, Dockerfile best-practice checks, PromQL/regex/jq, SLO maths, CIDR/subnet calculator drills)
+- [ ] **Browser practice** (decided 2026-11-11: free and serverless only). Spike first, then drills, checkers and Pyodide; the in-browser Linux terminal (v86 + Alpine, offline) for C02/C06/C09; simulation engines SIM-NET, SIM-PIPE, SIM-K8S. 148 lessons are tagged. Design: `28_Curriculum_Development/01_Master_Curriculum/Browser_Practice_Strategy.md`
 - [ ] PDF/EPUB "book edition" via Pandoc in CI
 
 ### Phase 4: Optional

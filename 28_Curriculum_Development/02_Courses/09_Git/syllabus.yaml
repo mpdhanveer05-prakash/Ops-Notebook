@@ -1,0 +1,750 @@
+course:
+  id: C09
+  title: Git and Version Control
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: foundation
+  exit_level: intermediate
+  estimated_hours: 40
+  summary: >-
+    Everything in modern operations lives in Git - application code, infrastructure, pipelines and cluster state. This
+    course starts with why version control exists and how Git stores history, then builds the everyday workflow,
+    branching, merging, rebasing and conflict resolution, remotes, and pull/merge requests with code review on GitHub,
+    GitLab and Bitbucket Cloud. It finishes with releases and semantic versioning, repairing history safely, branching
+    strategies and repository governance, and prepares project P03, a complete team development workflow.
+  audience:
+    - Learners who completed C02 and are starting any engineering path (Git is required by C10, C11 and C13)
+    - Administrators and operators who need to work in repositories for infrastructure, pipelines and GitOps
+    - Self-taught developers who use add/commit/push but panic at conflicts, rebases or a detached HEAD
+    - Team leads choosing a branching strategy and repository rules for a team
+  outcomes:
+    - {id: C09-O1, text: "Record, inspect and share changes with the everyday Git workflow and write commit messages that follow a stated convention", level: beginner}
+    - {id: C09-O2, text: "Explain Git's object model (blobs, trees, commits, tags) and refs, and use it to predict the effect of any command on the commit graph", level: intermediate}
+    - {id: C09-O3, text: "Branch, merge, rebase and cherry-pick, and resolve merge and rebase conflicts correctly", level: junior}
+    - {id: C09-O4, text: "Collaborate through remotes, forks and pull/merge requests on GitHub, GitLab and Bitbucket Cloud, including reviewing others' changes", level: junior}
+    - {id: C09-O5, text: "Tag and publish releases using semantic versioning and generate changelogs from conventional commits", level: junior}
+    - {id: C09-O6, text: "Recover from mistakes with restore, revert, reset, reflog and bisect, choosing the safe option for shared history", level: intermediate}
+    - {id: C09-O7, text: "Compare trunk-based development, GitHub flow, GitLab flow and Gitflow and justify a strategy for a given team", level: intermediate}
+    - {id: C09-O8, text: "Configure protected branches or rulesets, CODEOWNERS, templates and signed commits to enforce a team workflow", level: intermediate}
+    - {id: C09-O9, text: "Diagnose and repair broken repository states (rejected pushes, diverged branches, conflict leftovers, lost commits, leaked secrets)", level: intermediate}
+  prerequisites:
+    required: [C02]
+    recommended: []
+    entry_checks:
+      - "Can you work in a Linux shell - navigate, edit files with nano or vim, use pipes? (C02-L03, C02-L05)"
+      - "Can you create an SSH key pair and log in with it? (C02-L19)"
+      - "Can you install packages with apt or dnf? (C02-L09)"
+  environment:
+    tiers: [local, local-vm, saas-free]
+    baseline: >-
+      Git 2.4x on the learner's host (Git for Windows, Xcode tools or Homebrew on macOS, distribution package on Linux)
+      and on the ubu1 VM from C02, which also serves as a self-hosted bare-repository server over SSH. VS Code (or any
+      editor with a merge view) as merge tool. Free personal accounts on GitHub, GitLab.com and Bitbucket Cloud for the
+      platform lessons, plus the gh and glab CLIs. Every lab records exact versions.
+    total_cost: >-
+      Free. Core Git labs are local; platform labs use free personal accounts (no payment card) on GitHub, GitLab.com and
+      Bitbucket Cloud and create only small public or private repositories that the learner deletes at the end.
+  modules:
+    - id: C09-M1
+      title: Version control foundations
+      summary: >-
+        Why teams version everything, how to set Git up correctly on every operating system, the everyday loop, and what
+        Git actually stores - so that later commands are predictable instead of magic.
+      lessons:
+        - id: C09-L01
+          title: Why version control, and setting Git up properly
+          level: foundation
+          type: mixed
+          minutes: 75
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Configure Git identity and defaults"
+          prerequisites: [C02-L03]
+          objectives:
+            - Explain the problems version control solves for individuals, teams and operations work
+            - Compare centralised and distributed version control and name where each is still found
+            - Install and configure Git with identity, default branch, editor and line-ending settings on Windows, macOS and Linux
+            - Explain why line-ending and file-mode settings matter in mixed Windows and Linux teams
+          topics:
+            - final_v2_really_final - the problem in pictures
+            - what Git tracks - snapshots of a project, not file diffs
+            - centralised (Subversion) vs distributed (Git); Mercurial and Perforce by name
+            - Git in operations - infrastructure code, pipelines, configuration, GitOps (C15)
+            - installing Git 2.4x; git --version
+            - git config --global user.name, user.email, init.defaultBranch main, core.editor
+            - system, global and local config levels; git config --list --show-origin
+            - core.autocrlf and .gitattributes text=auto eol=lf
+            - core.fileMode and executable scripts
+          lab:
+            id: C09-LAB01
+            title: Configure Git on host and VM
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Install and configure Git on the host and on ubu1 with identical identity, default branch main, an editor,
+              and line-ending settings; add a .gitattributes to a test folder and prove that a shell script edited on
+              Windows keeps LF endings in the repository. Success: git config --show-origin output matches the
+              specification and file reports LF line endings for the committed script.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D01, title: "Centralised vs distributed version control", kind: architecture}
+          job_market: [git]
+          deprecations: []
+          owner_links: [C01-L16]
+        - id: C09-L02
+          title: The everyday loop - status, add, commit, log
+          level: beginner
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "The everyday status, add, commit and log loop"
+          prerequisites: [C09-L01]
+          objectives:
+            - Explain the working tree, the staging area (index) and the repository, and move changes between them
+            - Stage whole files and individual hunks, and inspect changes with diff and diff --staged
+            - Write commit messages that follow a stated convention (summary line, body, Conventional Commits types)
+            - Explore history with log options and ignore files that should not be versioned
+          topics:
+            - git init, status, add, commit
+            - working tree, index, repository - the three areas
+            - git add -p for partial staging
+            - git diff, git diff --staged, git show
+            - git log --oneline --graph --decorate --all; log -p, --stat, -S, --author, path filters
+            - git restore and git switch as the modern replacements for overloaded checkout
+            - git rm, git mv
+            - .gitignore patterns, global ignore, git check-ignore -v; never commit secrets
+            - commit message structure (50/72 guideline) and Conventional Commits (feat, fix, chore, docs)
+          lab:
+            id: C09-LAB02
+            title: Version the Brewbase ops folder
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Put the learner's C02/C06 scripts and configuration under Git on ubu1 - ignore logs and secrets files,
+              split a messy working tree into three logical commits with add -p, and answer five history questions with
+              log and show. Success: a checker verifies the commit count and content split, the ignore rules, and the
+              message convention.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D02, title: "Working tree, index and repository", kind: flow}
+          job_market: [git]
+          deprecations: []
+          owner_links: []
+        - id: C09-L03
+          title: Inside Git - objects, refs and the commit graph
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Inspect objects, refs and the commit graph with plumbing commands"
+          prerequisites: [C09-L02]
+          objectives:
+            - Describe blob, tree, commit and annotated-tag objects and how content addressing identifies them
+            - Inspect objects and refs directly with cat-file, rev-parse and the .git directory
+            - Explain branches, HEAD and detached HEAD as pointers into the commit graph
+            - Build a commit using plumbing commands and explain what each porcelain command did in the earlier lessons
+          topics:
+            - content-addressed storage; object IDs (SHA-1 default, SHA-256 repositories exist)
+            - blobs, trees, commits, annotated tags
+            - git cat-file -t / -p; git hash-object; git ls-tree
+            - .git layout - objects, refs/heads, refs/tags, HEAD, index, config
+            - refs and symbolic refs; git rev-parse; HEAD~2, HEAD^2, main@{1}
+            - the commit graph as a DAG; parents and merge commits
+            - detached HEAD and how to leave it safely
+            - plumbing vs porcelain - hash-object, update-index, write-tree, commit-tree, update-ref
+            - loose objects, packfiles and git gc in outline
+          lab:
+            id: C09-LAB03
+            title: Make a commit by hand
+            tier: local
+            cost: Free
+            summary: >-
+              In a fresh repository, create blobs, a tree and two commits with plumbing commands only, point main at them
+              with update-ref, then confirm git log and git show display them as normal commits. Explore a detached HEAD
+              and recover the work onto a branch. Success: a checker verifies the graph shape and that the plumbing
+              commits are reachable from main.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D03, title: "Git objects - commit, tree and blob", kind: concept}
+            - {id: C09-D04, title: "Branches and HEAD as pointers into the commit graph", kind: concept}
+          job_market: [git]
+          deprecations: []
+          owner_links: []
+    - id: C09-M2
+      title: Branching and integrating work
+      summary: >-
+        Parallel work and bringing it back together - merges, conflicts, rebases and cherry-picks - with the graph always
+        visible.
+      lessons:
+        - id: C09-L04
+          title: Branches and merging
+          level: beginner
+          type: hands-on
+          minutes: 105
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Branch and merge"
+          prerequisites: [C09-L03]
+          objectives:
+            - Create, switch, list, rename and delete branches
+            - Explain fast-forward and three-way merges and predict which one a merge will produce
+            - Merge branches with and without --no-ff and read the result in the graph
+            - Identify merged and unmerged branches and clean up safely
+          topics:
+            - git branch, git switch -c, git branch -m, -d vs -D
+            - fast-forward merge
+            - three-way merge and the merge base (git merge-base)
+            - merge commits and --no-ff
+            - git branch --merged / --no-merged; branch -vv
+            - visualising with log --graph and a GUI (gitk or VS Code graph)
+            - stash for switching with uncommitted work (git stash push -m, pop, list)
+          lab:
+            id: C09-LAB04
+            title: Two features, two kinds of merge
+            tier: local
+            cost: Free
+            summary: >-
+              Develop two small features for the brewbase-ops toolkit on separate branches, merge one as a fast-forward
+              and one as a three-way merge, use stash to handle an interruption, and delete merged branches. Success: the
+              checker verifies the graph shape (one merge commit, linear first feature) and that no unmerged work was
+              lost.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D05, title: "Fast-forward vs three-way merge", kind: concept}
+          job_market: [git]
+          deprecations: []
+          owner_links: []
+        - id: C09-L05
+          title: Resolving merge conflicts
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Resolve merge conflicts"
+          prerequisites: [C09-L04]
+          objectives:
+            - Explain why conflicts occur and read conflict markers, including the zdiff3 style with the common ancestor
+            - Resolve text conflicts by hand and with a merge tool, and abort or restart a merge safely
+            - Resolve delete/modify and binary conflicts and verify the result builds and passes tests before committing
+            - Diagnose a repository left mid-merge or with conflict markers committed, and repair it
+          topics:
+            - conflict causes - same lines changed, delete vs modify, rename vs modify
+            - conflict markers; merge.conflictStyle zdiff3
+            - git status during a merge; git diff in conflict state
+            - resolving by hand; git checkout --ours / --theirs for whole files
+            - git mergetool with VS Code
+            - git merge --abort; restarting a merge
+            - verifying before committing - run the tests
+            - rerere for repeated conflicts
+            - reducing conflicts - small changes, frequent integration, formatters
+          lab:
+            id: C09-LAB05
+            title: The half-finished merge
+            tier: local
+            cost: Free
+            summary: >-
+              A setup script creates a repository where a teammate left a merge half-finished - two files still
+              conflicted, one file committed earlier with conflict markers that breaks the toolkit's tests, and a
+              delete/modify conflict on a config file. Starting from "the build is red and git status looks strange", the
+              learner completes or aborts and redoes the merge correctly and removes the committed markers. Success: the
+              tests pass, no conflict markers remain in any tracked file (checked by script), and the graph shows one
+              correct merge.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [git, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C09-L06
+          title: Rebasing, cherry-picking and clean history
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Rebase, cherry-pick and clean up history"
+          prerequisites: [C09-L05]
+          objectives:
+            - Rebase a branch onto an updated main and resolve conflicts during a rebase
+            - Clean up local history with interactive rebase (squash, fixup, reword, drop, reorder) and autosquash
+            - Copy a specific fix to another branch with cherry-pick
+            - Compare merge and rebase workflows and state when rewriting history is unsafe
+          topics:
+            - git rebase main; replaying commits; new commit IDs
+            - rebase conflicts - --continue, --skip, --abort
+            - git rebase -i; pick, reword, edit, squash, fixup, drop
+            - git commit --fixup and rebase --autosquash
+            - git cherry-pick, -x, ranges; cherry-pick conflicts
+            - the golden rule - do not rewrite history others have
+            - git pull --rebase; pull.rebase and pull.ff config
+            - git push --force-with-lease (never plain --force)
+            - merge vs rebase trade-offs - true history vs readable history
+          lab:
+            id: C09-LAB06
+            title: Tidy a feature branch before review
+            tier: local
+            cost: Free
+            summary: >-
+              Take a provided feature branch with nine messy commits (typo fixes, a debug commit, a commit in the wrong
+              order), rebase it onto an updated main with one conflict, squash it into three clean commits with
+              autosquash, and cherry-pick one fix onto a release branch. Success: the checker verifies the final commit
+              count, messages, content and that the release branch has exactly the one fix.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D06, title: "Merge vs rebase on the same history", kind: concept}
+          job_market: [git]
+          deprecations: []
+          owner_links: []
+    - id: C09-M3
+      title: Remotes and hosting platforms
+      summary: >-
+        Sharing work - first with a bare repository on your own server, then on GitHub, GitLab and Bitbucket Cloud - and the
+        review process that makes shared work safe.
+      lessons:
+        - id: C09-L07
+          title: Remotes - clone, fetch, pull and push
+          level: beginner
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Clone, fetch, pull and push using local bare repositories as remotes"
+          prerequisites: [C09-L06, C02-L19]
+          objectives:
+            - Host a bare repository on a Linux server over SSH and clone it as two separate developers
+            - Explain remote-tracking branches and the difference between fetch, pull and push
+            - Set and change upstream branches and remote URLs, choosing SSH or HTTPS authentication
+            - Diagnose rejected pushes, diverged branches, missing upstreams and authentication failures
+          topics:
+            - git init --bare on ubu1; ssh://git@ubu1/srv/git/brewbase-ops.git
+            - git clone, git remote -v, add, set-url, rename
+            - origin/main and remote-tracking branches; git fetch --prune
+            - git pull as fetch plus merge or rebase
+            - git push -u; upstream tracking; push.autoSetupRemote
+            - non-fast-forward rejection and how to integrate first
+            - SSH keys vs HTTPS with a credential helper or Git Credential Manager; personal access tokens
+            - "Permission denied (publickey) and 'repository not found' errors"
+            - forks and an upstream remote
+          lab:
+            id: C09-LAB07
+            title: Two developers, one server, one broken clone
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Create a bare repository on ubu1 and two clones on the host (as "asha" and "ravi"); make both push
+              competing changes and integrate them. A setup script then gives Ravi's clone an HTTPS URL to a server that
+              only speaks SSH, a deleted upstream branch and a locally diverged main. The learner restores a working push
+              without losing any commit. Success: the checker confirms both developers' commits are on the server's main
+              and Ravi's clone tracks it over SSH.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C09-D07, title: "Local branches, remote-tracking branches and the remote", kind: architecture}
+          job_market: [git, troubleshooting]
+          deprecations: []
+          owner_links: [C02-L19]
+        - id: C09-L08
+          title: GitHub, GitLab and Bitbucket Cloud compared
+          level: beginner
+          type: hands-on
+          minutes: 120
+          prerequisites: [C09-L07]
+          objectives:
+            - Create repositories, register SSH keys and push an existing project to GitHub, GitLab.com and Bitbucket Cloud
+            - Map equivalent concepts across the three platforms (organisation/group/workspace, project, pull vs merge request, issues, built-in CI)
+            - Compare free-tier limits and self-hosting options and explain which option a given employer is likely to use
+            - Identify retired or changed Git hosting products in older tutorials and name the current alternatives
+          topics:
+            - GitHub - personal accounts, organisations, repositories, Issues, Projects, Actions (C11), gh CLI
+            - GitLab - groups and subgroups, projects, merge requests, issues, GitLab CI (C11), glab CLI; GitLab CE self-managed
+            - Bitbucket Cloud - workspaces, projects, repositories, pull requests, Jira integration, Bitbucket Pipelines (C11)
+            - Bitbucket Server end of support; Bitbucket Data Center as the remaining self-managed option
+            - AWS CodeCommit reopened to new customers; Google Cloud Source Repositories closed to new customers
+            - lightweight self-hosting (Gitea, Forgejo) and our own bare repository from C09-L07
+            - visibility - public, internal, private
+            - free-tier limits change - how to check the current terms
+            - pushing one repository to several remotes
+          lab:
+            id: C09-LAB08
+            title: One repository on three platforms
+            tier: saas-free
+            cost: "Free personal accounts on GitHub, GitLab.com and Bitbucket Cloud; no payment card; repositories deleted at the end"
+            summary: >-
+              Register an SSH key on each platform, create an empty private repository on each, push brewbase-ops to all
+              three as separate remotes, and fill in a provided concept-mapping table from what each UI shows. Cleanup
+              deletes the repositories or keeps one for later lessons. Success: git remote -v shows three remotes, git
+              ls-remote on each returns the same main commit, and the mapping table is complete.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D08, title: "Concept map across GitHub, GitLab and Bitbucket Cloud", kind: concept}
+          job_market: [git]
+          deprecations: [DEP-75, DEP-15, DEP-13]
+          owner_links: [C11]
+        - id: C09-L09
+          title: Pull requests, merge requests and code review
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C09-L08]
+          objectives:
+            - Run a change through the full pull/merge request lifecycle on each platform, from branch to merged and deleted
+            - Review a change effectively - read the diff, leave line comments and suggestions, request changes or approve
+            - Choose a merge method (merge commit, squash, rebase or fast-forward) and predict the resulting history
+            - Keep a long-running request up to date with its target branch and respond to review feedback with new commits
+          topics:
+            - PR/MR lifecycle - branch, push, open, review, update, approve, merge, delete branch
+            - draft pull requests and draft merge requests
+            - descriptions that help reviewers; linking issues and closing keywords
+            - line comments, suggested changes, resolving threads
+            - review checklist - correctness, tests, security, readability, scope
+            - merge methods on GitHub, GitLab (merge commit, squash, fast-forward) and Bitbucket Cloud strategies
+            - updating with rebase vs merge from main
+            - gh pr create / checkout / review; glab mr create
+            - status checks as a preview of CI (C11)
+            - giving and receiving review respectfully
+          lab:
+            id: C09-LAB09
+            title: The same change through three review flows
+            tier: saas-free
+            cost: "Free personal accounts; uses the repositories from C09-LAB08; no payment card"
+            summary: >-
+              Open one pull request on GitHub, one merge request on GitLab and one pull request on Bitbucket Cloud for
+              small brewbase-ops changes; review each using a second free account or a study partner (or the provided
+              review script that posts comments through the gh/glab CLIs where available), respond with fixup commits,
+              and merge with a different merge method each time. Success: three merged requests with resolved threads and
+              a written comparison of how each merge method shaped main.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D09, title: "Pull request lifecycle", kind: state}
+          job_market: [git, ci-cd]
+          deprecations: []
+          owner_links: [C11]
+    - id: C09-M4
+      title: Releases and repairing history
+      summary: >-
+        Marking what was shipped, versioning it meaningfully, and undoing mistakes without making them worse.
+      lessons:
+        - id: C09-L10
+          title: Tags, releases and semantic versioning
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Tag releases and apply semantic versioning"
+          prerequisites: [C09-L09]
+          objectives:
+            - Create, list, push and delete lightweight and annotated tags, and explain why releases use annotated tags
+            - Apply Semantic Versioning 2.0.0 rules to decide the next version from a set of changes, including pre-releases
+            - Generate a changelog from Conventional Commits and publish a release on GitHub and GitLab
+            - Maintain a patch release on a release branch while main moves on
+          topics:
+            - lightweight vs annotated tags; git tag -a, -l, git push --tags vs push origin TAG; deleting remote tags
+            - git describe
+            - SemVer 2.0.0 - MAJOR.MINOR.PATCH, pre-release (-rc.1), build metadata, 0.y.z
+            - breaking changes and feat!/BREAKING CHANGE in Conventional Commits
+            - changelog generation and release automation tools (release-please, semantic-release) in outline
+            - GitHub Releases and GitLab Releases; tags in Bitbucket Cloud
+            - release branches and hotfix tags
+            - versioning infrastructure and container images (C12, C13 use these tags)
+          lab:
+            id: C09-LAB10
+            title: Ship v1.0.0, then a hotfix
+            tier: local
+            cost: Free
+            summary: >-
+              Decide versions for three provided change sets, tag brewbase-ops v1.0.0 with an annotated tag and a
+              generated changelog, start v1.1.0 work on main, then fix a bug on a release/1.0 branch, tag v1.0.1 and bring
+              the fix back to main. Optionally publish the releases on GitHub or GitLab. Success: the checker verifies tag
+              types, tag targets, version decisions and that main contains the fix.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D10, title: "Release branch and hotfix flow with tags", kind: flow}
+          job_market: [git, ci-cd]
+          deprecations: []
+          owner_links: [C11]
+        - id: C09-L11
+          title: Undoing mistakes - restore, revert, reset, reflog and bisect
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Undo mistakes with restore, revert, reset, reflog and bisect"
+          prerequisites: [C09-L10]
+          objectives:
+            - Choose between restore, amend, revert and reset (soft, mixed, hard) for a given mistake, depending on whether it is shared
+            - Recover lost commits and deleted branches with the reflog
+            - Find the commit that introduced a bug with git bisect, manually and with bisect run
+            - Respond correctly to a secret committed and pushed - rotate it first, then remove it from history and explain the limits
+          topics:
+            - git restore and restore --staged; git commit --amend
+            - git revert, including reverting a merge with -m 1
+            - git reset --soft / --mixed / --hard and what each does to HEAD, index and working tree
+            - git reflog; HEAD@{n}; recovering a deleted branch
+            - git clean -n before -fd
+            - git bisect start / good / bad / run
+            - leaked secrets - rotate, then git filter-repo; why forks and clones keep copies
+            - push protection and secret scanning in outline (C21)
+          lab:
+            id: C09-LAB11
+            title: A bad day in the repository
+            tier: local
+            cost: Free
+            summary: >-
+              A setup script produces four problems in a copy of brewbase-ops - a hard reset that "lost" two days of
+              commits, a deleted feature branch, a regression somewhere in the last 40 commits that a provided test
+              detects, and a fake API token committed and pushed to the shared bare repository. The learner recovers the
+              commits and branch from the reflog, finds the regression with bisect run and reverts it, and removes the
+              token from history after recording that it must be rotated. Success: the checker confirms recovered work,
+              the identified commit, a passing test and no token in any reachable object.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C09-D11, title: "Which undo command? A decision guide", kind: flow}
+          job_market: [git, troubleshooting, security]
+          deprecations: []
+          owner_links: [C21]
+    - id: C09-M5
+      title: Team workflows and repository management
+      summary: >-
+        How teams agree to work - branching strategies, rules enforced by the platform, repository structure at scale - and
+        a full team rehearsal that prepares project P03.
+      lessons:
+        - id: C09-L12
+          title: Branching strategies
+          level: intermediate
+          type: mixed
+          minutes: 105
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-PIPE
+            summary: "Compare branching strategies on a simulated team timeline"
+          prerequisites: [C09-L10]
+          objectives:
+            - Describe trunk-based development, GitHub flow, GitLab flow and Gitflow, including the branches and rules each uses
+            - Explain how each strategy affects integration frequency, CI/CD and delivery performance
+            - Recommend and justify a strategy for a given team, product and release model
+            - Simulate the same features and hotfix in two strategies and compare the resulting graphs
+          topics:
+            - trunk-based development - short-lived branches, feature flags, release from trunk
+            - GitHub flow - main plus short feature branches and pull requests
+            - GitLab flow - environment or release branches
+            - Gitflow - develop, feature, release, hotfix; where it still fits (versioned, installed products)
+            - long-lived branches and merge pain
+            - feature flags and dark launches in outline
+            - merge queues
+            - strategy and DORA delivery measures in outline (C10)
+            - monorepo implications preview (C09-L14)
+          lab:
+            id: C09-LAB12
+            title: Same work, two strategies
+            tier: local
+            cost: Free
+            summary: >-
+              A provided script describes three features and one urgent hotfix over a simulated two-week period. The
+              learner executes it twice, once with trunk-based development plus a feature flag and once with Gitflow,
+              then compares the graphs, the number of merges and conflicts, and how long the hotfix took to reach
+              production. Success: both repositories match the scenario and a one-page recommendation for a stated team
+              is written.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D12, title: "Trunk-based, GitHub flow and Gitflow compared", kind: concept}
+          job_market: [git, ci-cd]
+          deprecations: []
+          owner_links: [C10]
+        - id: C09-L13
+          title: Protecting repositories - rules, owners, templates and signed commits
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C09-L12, C09-L09]
+          objectives:
+            - Configure branch protection or rulesets that require reviews, passing checks and linear history on main
+            - Write a CODEOWNERS file that routes reviews to the right people and explain the equivalent on each platform
+            - Add pull request and issue templates and a contributing guide that encode the team workflow
+            - Sign commits and tags with an SSH key and configure the platform to show and require verified commits
+          topics:
+            - GitHub rulesets vs classic branch protection rules
+            - GitLab protected branches, approval rules and push rules (tier differences)
+            - Bitbucket Cloud branch restrictions, merge checks and default reviewers (plan differences)
+            - required reviews, required status checks, linear history, no force pushes
+            - CODEOWNERS syntax and placement on GitHub and GitLab
+            - PR/MR templates, issue templates, CONTRIBUTING.md, SECURITY.md
+            - signing with SSH keys (gpg.format ssh) or GPG; git log --show-signature; verified badges
+            - dependency update bots and secret push protection in outline (C21)
+            - which protections are free and which need paid plans
+          lab:
+            id: C09-LAB13
+            title: Lock down main
+            tier: saas-free
+            cost: "Free personal accounts and free organisation/group features only; no payment card"
+            summary: >-
+              On GitHub, create a free organisation repository for brewbase-ops with a ruleset requiring one review, a
+              status check and signed commits on main, a CODEOWNERS file, PR and issue templates; then apply the closest
+              free equivalent on GitLab.com and record what Bitbucket Cloud's free plan allows. Prove the rules work by
+              attempting a direct push, an unsigned commit and a self-approval. Success: the three attempts are blocked,
+              a signed and reviewed PR merges, and the comparison table is complete.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [git, security]
+          deprecations: []
+          owner_links: [C21, C11]
+        - id: C09-L14
+          title: Repository structure at scale - monorepos, large files and hooks
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Try hooks and large-file handling in a sample repository"
+          prerequisites: [C09-L12]
+          objectives:
+            - Compare monorepo and polyrepo approaches and recommend one for a described organisation
+            - Choose between submodules and subtrees for shared code and operate the chosen one correctly
+            - Speed up work on large repositories with shallow and partial clones and sparse checkout, and store large binaries with Git LFS
+            - Automate local quality checks with client-side hooks using the pre-commit framework
+          topics:
+            - monorepo vs polyrepo trade-offs - ownership, tooling, CI scope, access control
+            - git submodule add / update --init --recursive; detached submodule HEADs
+            - git subtree in outline
+            - shallow clone --depth, partial clone --filter=blob:none, sparse-checkout
+            - Git LFS - track, pointer files, hosting quotas
+            - client-side hooks (.git/hooks), core.hooksPath, the pre-commit framework
+            - server-side checks belong in CI and platform rules
+            - repository hygiene - stale branches, large-file audits (git count-objects -vH)
+          lab:
+            id: C09-LAB14
+            title: Make a heavy repository fast and safe
+            tier: local
+            cost: Free
+            summary: >-
+              A provided generator creates a monorepo with 5,000 commits, large binary assets and three services. The
+              learner measures clone time, then uses partial clone and sparse checkout to work on one service, moves the
+              binaries to Git LFS in a copy, adds a shared library as a submodule, and installs pre-commit hooks for
+              ShellCheck, yamllint and trailing whitespace. Success: measured before/after clone sizes, a working sparse
+              checkout, and a commit blocked by a hook.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C09-D13, title: "Monorepo vs polyrepo layouts", kind: architecture}
+          job_market: [git]
+          deprecations: []
+          owner_links: [C06-L20]
+        - id: C09-L15
+          title: Team workflow rehearsal
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C09-L13, C09-L11]
+          objectives:
+            - Run a complete team workflow - issue, branch, pull request, review, merge, release and hotfix - under protected-branch rules
+            - Diagnose and recover from collaboration accidents such as a force-push over shared work and a broken main
+            - Coordinate a conflicting change with another developer through the review process
+            - Produce the repository artefacts project P03 requires and a short retrospective
+          topics:
+            - working from issues to pull requests with closing keywords
+            - a provided teammate bot that pushes, comments and occasionally misbehaves
+            - recovering from a teammate's force-push - hosted platforms do not expose server reflogs, so use local reflogs, other clones and the platform's activity view
+            - reverting a bad merge on protected main through a pull request
+            - release and hotfix under the rules from C09-L13
+            - repository README, CONTRIBUTING and release notes
+            - retrospective - what the workflow caught and what it missed
+          lab:
+            id: C09-LAB15
+            title: A week on the brewbase-ops team
+            tier: saas-free
+            cost: "Free personal account on GitHub (or GitLab.com); the bot uses a second free account or a token the learner creates; no payment card"
+            summary: >-
+              A teammate bot script (run locally with the learner's own second account token) simulates a week of work on
+              the protected repository - opening competing pull requests, requesting changes, and once force-pushing over
+              a shared release branch and merging a change that breaks main. The learner delivers two features and a
+              hotfix through the full workflow, recovers the lost release commits from their own clone, and reverts the
+              bad merge through a pull request. Success: the checker (using the platform API) confirms the release tags,
+              merged requests with reviews, restored release branch and a green main; the learner submits a retrospective.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [git, troubleshooting, ci-cd]
+          deprecations: []
+          owner_links: [C11]
+  assessments:
+    knowledge: >-
+      Each lesson's knowledge check includes graph-reading questions ("draw the graph after these commands", "which commit
+      does HEAD~2 point to?") and scenario questions about choosing commands safely, with explained answers. Checks are
+      formative; the skill validations and project P03 show competence.
+    skill_validations:
+      - id: C09-SV1
+        title: Branch, integrate and resolve
+        level: junior
+        format: "45-minute local task on a provided repository; scored by a checker script"
+        task: >-
+          Given a repository with two feature branches and an updated main, rebase one feature, merge the other with a
+          merge commit, resolve the resulting conflicts so the tests pass, and tag the result with the correct next
+          semantic version from the commit messages.
+        pass_criteria:
+          - The final graph matches the requested shape (one rebased feature, one merge commit)
+          - Tests pass and no conflict markers remain in tracked files
+          - The annotated tag has the correct version and points at the final commit
+      - id: C09-SV2
+        title: Repository rescue
+        level: intermediate
+        format: "60-minute troubleshooting task on a provided repository and bare remote; script-checked plus incident notes"
+        task: >-
+          A provided repository and its remote are in a broken state with three unseen problems drawn from the course
+          scenario bank (lost commits after a reset, a deleted branch, a diverged and rejected push, a half-finished merge
+          or rebase, a committed secret, a regression to bisect). Restore a correct, pushed main without losing anyone's
+          work and write an incident note for each problem.
+        pass_criteria:
+          - All commits listed in the hidden manifest are reachable from main or a named branch on the remote
+          - No secret remains in any reachable object and the note records that it must be rotated
+          - History on the shared branch was not rewritten except where the task requires it
+      - id: C09-SV3
+        title: Set up a team repository
+        level: junior
+        format: "60-minute task on a free GitHub or GitLab.com account; checked through the platform API and a rubric"
+        task: >-
+          Create a team repository for a described three-person team with protected main (reviews, a status check, no
+          force pushes), CODEOWNERS, pull request and issue templates and signed commits, then deliver one change through
+          a reviewed pull request and publish release v0.1.0.
+        pass_criteria:
+          - The API shows the required protection settings and CODEOWNERS file
+          - The merged change has an approving review and a verified signature
+          - The release v0.1.0 exists with an annotated tag and release notes
+    final: >-
+      Project P03 (Git collaboration workflow) is the course capstone: a team repository with protected main, required
+      reviews, CODEOWNERS, templates, conventional commits and semantic-version releases, with a simulated feature,
+      hotfix and conflict resolution.
+  projects: [P03]
+  further_reading:
+    - pro_git
+    - learn_git_branching
+    - atlassian_git
+    - github_docs
+    - gitlab_docs
+    - bitbucket_docs
+    - github_skills
+    - trunk_based
+    - semver
+    - conventional_commits
+    - git_flight_rules
+    - missing_semester
+    - gitleaks
+  deprecations: [DEP-75, DEP-15, DEP-13]
+  open_questions:
+    - "Platform labs (C09-LAB08, 09, 13, 15) need free accounts on GitHub, GitLab.com and Bitbucket Cloud. Learners who cannot or will not create accounts need a local alternative; proposal - a Forgejo instance on ubu1 (or in a container after C12) covers pull requests and branch protection but not every platform feature. Coordinator to confirm whether a local Forgejo path should be written as a supported alternative."
+    - "C09-LAB09 and C09-LAB15 need a second identity for reviews. We propose a second free account or a study partner plus a locally run teammate-bot script that uses the learner's own token; the bot is an original artefact for the lab-authoring phase. Confirm that asking learners to create a second account is acceptable under the platforms' terms (GitHub allows one free personal account per person plus machine accounts; this needs checking before the lab is written)."
+    - "Free-plan feature availability (GitHub rulesets on private repositories, GitLab approval rules, Bitbucket Cloud merge checks and branch restrictions) changes over time and is not recorded in the research data; each platform lab must check current plan limits when written and record the date."
+    - "Bitbucket Cloud's support for a CODEOWNERS-style file and a release page is not confirmed in our research; C09-L13 and C09-L10 phrase these as 'closest equivalent' until verified against bitbucket_docs."
+    - "C11 builds pipelines on C09's repositories; C11 should reference C09-L09 (status checks), C09-L10 (tags and semantic versioning) and C09-L13 (required checks) rather than re-teaching them. C10 should reference C09-L12 for branching strategy and delivery performance."
+    - "Git 3.0 is planned to change some defaults (for example the default branch name and SHA-256 object format); the research data has no DEP entry for it. Add one if it ships before the lessons are written so C09-L01 and C09-L03 can cite it."

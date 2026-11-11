@@ -1,0 +1,881 @@
+course:
+  id: C20
+  title: Multi-Cloud and Hybrid Cloud Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: advanced
+  exit_level: specialist
+  estimated_hours: 75
+  summary: >-
+    An advanced, hype-free course on running systems across more than one cloud or across cloud and on-premises.
+    Learners decide when multi-cloud is worth its cost, plan and execute a migration with the R strategies, build
+    hybrid networking and DNS, federate human and workload identity without long-lived keys, test what is really
+    portable, operate and govern several providers, and finish with health-checked DNS failover for Brewbase across two
+    clouds (project P22). Core labs run locally on containers and kind; cloud labs are optional and costed.
+  audience:
+    - "Cloud engineers who already know one provider well and now meet a second provider or an on-premises estate"
+    - "Senior DevOps and Cloud DevOps engineers involved in migrations, acquisitions or data-residency projects"
+    - "Consultants and architects who must advise whether multi-cloud is justified"
+    - "Platform engineers asked to make workloads portable across clusters and providers"
+  outcomes:
+    - {id: C20-O1, text: "Evaluate a multi-cloud or hybrid proposal against its business drivers, costs and failure modes and write a recommendation", level: specialist}
+    - {id: C20-O2, text: "Plan a migration portfolio with R strategies, dependency mapping and waves, and execute a database cutover with a rollback plan", level: senior}
+    - {id: C20-O3, text: "Design and build hybrid and cross-cloud connectivity with IPsec, BGP and non-overlapping address plans", level: senior}
+    - {id: C20-O4, text: "Configure hybrid DNS with conditional forwarding and private zones across environments", level: senior}
+    - {id: C20-O5, text: "Federate workforce identity with OIDC and SAML and workload identity across clouds with narrowly scoped trust conditions", level: specialist}
+    - {id: C20-O6, text: "Assess the portability of a workload across clusters and providers and design abstraction layers that state their limits", level: specialist}
+    - {id: C20-O7, text: "Operate a fleet of clusters with federation and GitOps fan-out and diagnose provider-specific failures", level: senior}
+    - {id: C20-O8, text: "Apply consistent governance, policy and observability across providers", level: senior}
+    - {id: C20-O9, text: "Implement and test health-checked DNS failover and justify the RTO and RPO it can actually deliver", level: senior}
+  prerequisites:
+    required: [C13, C16]
+    recommended: [C15, C17, C18, C19, C04]
+    entry_checks:
+      - "Can you build a VPC or VNet with public and private subnets, routing and a gateway in one cloud using Terraform?"
+      - "Can you explain IAM roles, policies and trust relationships in one cloud?"
+      - "Can you explain CIDR notation and plan non-overlapping subnets?"
+      - "Can you deploy a containerised service to Kubernetes with Helm?"
+      - "Can you explain DNS record types, TTLs and recursive resolution?"
+  environment:
+    tiers: [local, local-containers, local-k8s, cloud-free, cloud-paid]
+    baseline: "Linux or WSL2; Docker Engine or Podman with Compose v2; containerlab with FRRouting and strongSwan or WireGuard images for network labs; kind or k3d with a supported Kubernetes minor; kubectl, Helm 4; Terraform or OpenTofu; Keycloak in a container; PostgreSQL containers; Karmada and a DNS-based global load balancer (k8gb) for multi-cluster labs. Versions pinned per lab."
+    total_cost: "Free for all core labs (local). Optional: workload identity federation lab uses free IAM features of AWS, Azure and Google Cloud plus a free public GitHub repository (no charges if followed as written). Optional cloud VPN lab about USD 2-4 and cross-cloud DNS failover lab about USD 1-3 for a same-day run, plus a domain name if you do not have one. Every cloud lab has a budget alert, cleanup and an empty-resource-list check."
+  modules:
+    - id: C20-M1
+      title: Multi-cloud and hybrid strategy without hype
+      summary: >-
+        Defines the terms, separates real drivers from marketing, and gives learners a decision framework and
+        architecture patterns they will use for every later design choice.
+      lessons:
+        - id: C20-L01
+          title: Why, and why not, multi-cloud and hybrid
+          level: advanced
+          type: concept
+          minutes: 120
+          prerequisites: [C16, C13]
+          objectives:
+            - Define multi-cloud, hybrid cloud, distributed cloud and sovereign cloud precisely and classify real estates
+            - Separate legitimate drivers (regulation, acquisitions, data residency, capability gaps, exit planning) from weak ones
+            - Quantify the hidden costs of multi-cloud (skills, tooling, egress, lowest-common-denominator design)
+            - Analyse public cloud outage postmortems to judge which failures multi-cloud would and would not have prevented
+          topics:
+            - definitions (multi-cloud, hybrid, poly-cloud, distributed, sovereign)
+            - drivers and anti-drivers
+            - "how job postings use multi-cloud: mostly aspirational, anchored on one cloud"
+            - lowest common denominator problem
+            - skills and operational cost
+            - data gravity and egress
+            - correlated failures (DNS, identity, CDN, shared third parties)
+            - recent large provider outages and their published postmortems
+            - regulation and data residency (EU Data Act switching rules, India DPDP Act, sector regulators)
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D01, title: Multi-cloud and hybrid estate types, kind: concept}
+          job_market: [cloud, multi-cloud]
+          deprecations: []
+          owner_links: [C16]
+        - id: C20-L02
+          title: Architecture patterns and decision records
+          level: specialist
+          type: mixed
+          minutes: 150
+          prerequisites: [C20-L01]
+          objectives:
+            - Compare multi-cloud patterns (workload partitioning, primary plus recovery provider, cloud bursting, hybrid edge, SaaS deployed into many clouds)
+            - Evaluate a pattern with well-architected pillars and a cost and skills model
+            - Write an architecture decision record recommending a pattern for a Brewbase expansion scenario
+            - Justify a single-cloud answer when the evidence supports it
+          topics:
+            - partitioned workloads by capability
+            - primary plus recovery in another provider
+            - cloud bursting and why it is rare
+            - hybrid edge and on-premises data
+            - deploying a product into customers' clouds
+            - control plane and data plane placement
+            - well-architected reviews across providers
+            - architecture decision records
+          lab:
+            id: C20-LAB02
+            title: Should Brewbase go multi-cloud?
+            tier: local
+            cost: Free
+            summary: >-
+              Given a provided scenario (Brewbase wins an Indian enterprise customer requiring in-country data and an EU
+              franchise requiring EU residency), evaluate three patterns with the course decision framework and write an
+              ADR with costs, risks and a recommendation. Assessed by rubric; a single-cloud answer is acceptable if
+              justified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D02, title: Multi-cloud architecture patterns compared, kind: architecture}
+          job_market: [cloud, multi-cloud]
+          deprecations: []
+          owner_links: []
+
+    - id: C20-M2
+      title: Cloud migration
+      summary: >-
+        Plans a migration portfolio with the R strategies, then executes the hardest part, moving data with minimal
+        downtime, and repairs a cutover that went wrong.
+      lessons:
+        - id: C20-L03
+          title: Migration strategy, R strategies and wave planning
+          level: specialist
+          type: mixed
+          minutes: 150
+          prerequisites: [C20-L02]
+          objectives:
+            - Classify applications with the R strategies (retire, retain, rehost, relocate, repurchase, replatform, refactor) and justify each choice
+            - Build dependency maps and group applications into migration waves
+            - Assemble a migration business case with run-rate, one-off and dual-running costs
+            - Compare provider migration frameworks and choose what to adopt from each
+          topics:
+            - origins of the R strategies and the seven-R variant
+            - discovery and portfolio assessment
+            - dependency mapping
+            - wave planning and migration factories
+            - landing zone readiness
+            - business case and dual-running cost (refresher)
+            - provider frameworks (AWS prescriptive guidance, Microsoft Cloud Adoption Framework, Google Cloud adoption framework)
+            - "provider service closures as a migration risk (AWS services closed to new customers in 2026)"
+          lab:
+            id: C20-LAB03
+            title: Plan the migration of a 25-application portfolio
+            tier: local
+            cost: Free
+            summary: >-
+              From a provided inventory (applications, dependencies, licences, data sizes, owners), assign an R strategy
+              to each application, build a dependency graph with a script, plan three waves and estimate dual-running cost.
+              Success is a wave plan with no dependency violations and a rubric-scored justification.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D03, title: Migration decision flow across the R strategies, kind: flow}
+          job_market: [cloud, migration]
+          deprecations: [DEP-62]
+          owner_links: [C27]
+        - id: C20-L04
+          title: Executing a migration with data, cutover and rollback
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C20-L03, C12]
+          objectives:
+            - Choose a data migration method (dump and restore, logical replication, change data capture) from downtime and size constraints
+            - Migrate the Brewbase PostgreSQL database from an on-premises environment to a cloud-like environment with logical replication
+            - Write and execute a cutover runbook with DNS TTL preparation, write freeze, validation and rollback
+            - Explain the role and limits of managed database migration services
+          topics:
+            - downtime budget and data size
+            - PostgreSQL logical replication and its gaps (sequences, DDL, large objects)
+            - change data capture concept (Debezium)
+            - lowering DNS TTL ahead of cutover
+            - connection draining and application configuration switch
+            - data validation (row counts, checksums)
+            - rollback and reverse replication
+            - managed migration services (AWS DMS, Azure Database Migration Service, Google Database Migration Service) as concepts
+          lab:
+            id: C20-LAB04
+            title: Move Brewbase's database with under a minute of write downtime
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Two Compose environments represent on-premises and cloud. Set up logical replication for the orders and
+              inventory schemas, run a write load, execute the cutover runbook and switch orders-api by DNS. Success is
+              a validated row count match, measured write downtime under 60 seconds and a tested rollback path.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D04, title: Database cutover with logical replication, kind: sequence}
+          job_market: [cloud, migration, databases]
+          deprecations: []
+          owner_links: []
+        - id: C20-L05
+          title: "Troubleshooting: the cutover that went wrong"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C20-L04]
+          objectives:
+            - Diagnose post-cutover failures caused by unsynchronised sequences, stale DNS and lingering connections
+            - Decide between fixing forward and rolling back under time pressure, and justify the decision
+            - Write a cutover incident note and improve the runbook
+          topics:
+            - duplicate key errors from sequences
+            - clients still writing to the old database
+            - DNS caching beyond TTL in application runtimes and pools
+            - replication slots filling the source disk
+            - fix-forward versus rollback criteria
+          lab:
+            id: C20-LAB05
+            title: Orders fail with duplicate key errors after go-live
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Starts after a scripted cutover: new orders fail on the target, the worker still writes to the source and
+              the source disk is filling. Diagnose all three, restore order placement, decide fix-forward or rollback,
+              and write the incident note and runbook changes.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [migration, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C20-M3
+      title: Hybrid and cross-cloud networking
+      summary: >-
+        Connects networks that were never designed to meet: address planning, IPsec and BGP, interconnect options,
+        hybrid DNS, an optional real cross-cloud VPN, and a broken hybrid network.
+      lessons:
+        - id: C20-L06
+          title: Connectivity design with VPN, BGP and interconnects
+          level: specialist
+          type: hands-on
+          minutes: 180
+          prerequisites: [C20-L01, C04]
+          objectives:
+            - Design a non-overlapping address plan for on-premises and two cloud environments with room for growth
+            - Build a site-to-site IPsec tunnel with BGP route exchange between two simulated sites
+            - Compare VPN, dedicated and partner interconnects and provider-to-provider interconnect offerings on bandwidth, latency, cost and resilience
+            - Design transit topologies (hub and spoke with transit gateways, virtual WAN, network connectivity hubs) for many networks
+          topics:
+            - IP address management and overlap avoidance
+            - IPsec phases and parameters
+            - BGP sessions, ASNs, route advertisement and filtering
+            - highly available VPN designs (two tunnels, two devices)
+            - MTU and MSS clamping
+            - dedicated and partner interconnects (Direct Connect, ExpressRoute, Cloud Interconnect)
+            - cross-cloud interconnect offerings (check current availability)
+            - transit hubs in each provider
+            - containerlab topologies for local practice
+          lab:
+            id: C20-LAB06
+            title: Two sites, one tunnel, dynamic routes
+            tier: local-containers
+            cost: Free
+            summary: >-
+              With containerlab, build an "on-premises" site and a "cloud" site, each with an FRRouting router and a
+              subnet of Brewbase containers, connect them with an IPsec tunnel and BGP, and add a second tunnel for
+              failover. Success is routes learned over BGP and traffic surviving the loss of one tunnel.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D05, title: Hybrid connectivity with redundant tunnels and BGP, kind: topology}
+          job_market: [networking, cloud]
+          deprecations: []
+          owner_links: [C04, C17, C18, C19]
+        - id: C20-L07
+          title: Hybrid DNS and service discovery
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C20-L06]
+          objectives:
+            - Design name resolution across on-premises and cloud with private zones, split horizon and conditional forwarding
+            - Configure forwarders in both directions between simulated environments
+            - Explain provider resolver endpoints and private DNS features and map them to the local design
+            - Diagnose resolution failures with dig and resolver logs
+          topics:
+            - authoritative versus recursive roles
+            - private zones and split-horizon DNS
+            - conditional forwarding in both directions
+            - provider resolver endpoints and private resolvers (Route 53 Resolver, Azure DNS Private Resolver, Cloud DNS forwarding)
+            - naming conventions across environments
+            - DNS for private endpoints
+            - forwarding loops and timeouts
+          lab:
+            id: C20-LAB07
+            title: Brewbase names that resolve everywhere
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Extend the containerlab topology with an on-premises BIND or CoreDNS server and a cloud-side resolver, set
+              conditional forwarding both ways, and make orders-api reachable by name from each site. Success is a test
+              script resolving all names from both sides with no forwarding loops.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [networking, dns]
+          deprecations: []
+          owner_links: [C04]
+        - id: C20-L08
+          title: A real cross-cloud VPN with Terraform (optional cloud lesson)
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C20-L07, C13]
+          objectives:
+            - Provision a highly available VPN between two cloud providers with Terraform, including BGP
+            - Verify connectivity and route propagation between workloads in each cloud
+            - Estimate and control the cost of cross-cloud connectivity, and clean up completely
+          topics:
+            - provider VPN gateway resources and their differences
+            - BGP configuration on managed routers
+            - pre-shared keys and secret handling in Terraform
+            - testing with small instances or serverless containers
+            - hourly and data-transfer charges
+            - budget alerts and complete teardown
+          lab:
+            id: C20-LAB08
+            title: AWS to Google Cloud over HA VPN
+            tier: cloud-paid
+            cost: "About USD 2-4 if completed and destroyed within two hours (VPN connection and tunnel hours, small test instances, public IPv4 addresses). Set a budget alert before starting; the lab ends with terraform destroy and a check that both resource lists are empty."
+            summary: >-
+              Using Terraform, create networks in AWS and Google Cloud, a highly available VPN with BGP between them and a
+              test instance on each side, then verify ping and HTTP across the tunnel. Optional: one learner pair can do
+              the same with Azure. The lab is optional; LAB06 teaches the same skills locally.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, gcp, terraform, networking]
+          deprecations: [DEP-17, DEP-09]
+          owner_links: [C17, C19]
+        - id: C20-L09
+          title: "Troubleshooting: hybrid connectivity failures"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C20-L07]
+          objectives:
+            - Diagnose tunnels that are up but pass no traffic, from routing tables, BGP state and packet captures
+            - Identify overlapping address space, asymmetric routing, MTU black holes and DNS forwarding loops
+            - Fix each fault and write a hybrid network troubleshooting checklist
+          topics:
+            - "tunnel up, traffic down: layered diagnosis"
+            - missing route advertisements or filters
+            - overlapping CIDRs after an acquisition
+            - asymmetric routing and stateful firewalls
+            - MTU black holes and fragmentation
+            - DNS forwarding loops
+          lab:
+            id: C20-LAB09
+            title: The cloud cannot reach the stock database
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A setup script breaks the containerlab topology in four ways (BGP filter, overlapping subnet from a new
+              site, MTU black hole, forwarding loop). Starting from "inventory-api times out from the cloud site",
+              restore connectivity and name resolution and write an incident note and checklist.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [networking, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C20-M4
+      title: Identity federation
+      summary: >-
+        One identity across many providers: workforce federation with OIDC and SAML, workload identity federation that
+        removes long-lived keys between clouds, and the failures (and over-permissive trusts) that follow.
+      lessons:
+        - id: C20-L10
+          title: Federation fundamentals with OIDC and SAML
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C20-L01]
+          objectives:
+            - Explain identity provider, service provider and relying party roles and the trust each side holds
+            - Trace an OIDC authorisation code flow with PKCE and a SAML SP-initiated login, and read the resulting tokens and assertions
+            - Configure Keycloak as an identity provider for one OIDC application and one SAML application
+            - Design workforce federation from one identity provider into several clouds with group-based access and SCIM provisioning
+          topics:
+            - identity provider and service provider trust
+            - OIDC flows, ID tokens, access tokens, claims and JWKS
+            - SAML assertions, signatures and metadata
+            - group and role mapping
+            - SCIM provisioning and deprovisioning
+            - workforce federation into AWS IAM Identity Center, Microsoft Entra ID and Google Cloud Workforce Identity Federation
+            - central identity provider strategy and break-glass accounts
+          lab:
+            id: C20-LAB10
+            title: One login for Brewbase tools
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run Keycloak with Compose, create Brewbase groups, federate Grafana over OIDC and a sample SAML service
+              provider, map groups to roles and inspect the ID token and SAML assertion. Success is group-based access
+              working in both applications and decoded token and assertion evidence.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D06, title: OIDC and SAML login flows side by side, kind: sequence}
+          job_market: [iam, cloud]
+          deprecations: [DEP-18]
+          owner_links: [C17, C18, C19]
+        - id: C20-L11
+          title: Workload identity federation across clouds
+          level: specialist
+          type: hands-on
+          minutes: 180
+          prerequisites: [C20-L10, C11]
+          objectives:
+            - Explain how a workload exchanges an OIDC token for short-lived credentials in AWS, Azure and Google Cloud
+            - Configure a pipeline to obtain credentials in two clouds without any stored secret
+            - Write trust conditions on subject, audience and repository claims that admit only the intended workload
+            - Design cross-cloud workload access (a workload in one cloud calling another cloud) and evaluate SPIFFE-based alternatives
+          topics:
+            - the long-lived key problem
+            - AWS IAM OIDC providers and AssumeRoleWithWebIdentity
+            - Azure federated identity credentials
+            - Google Cloud workload identity pools and providers, attribute mapping and conditions
+            - pipeline OIDC (refresher)
+            - Kubernetes ServiceAccount tokens as federated identities (refresher to vendor courses)
+            - cross-cloud federation (AWS workload to Google Cloud and the reverse)
+            - over-broad subject conditions as a security flaw
+            - SPIFFE and SPIRE as provider-neutral workload identity
+          lab:
+            id: C20-LAB11
+            title: A pipeline with no cloud secrets
+            tier: cloud-free
+            cost: "No charges expected: uses IAM roles, federated credentials and workload identity pools, which are free, and a free public GitHub repository; no billable resources are created. Delete the roles, pools and app registrations at the end and verify they are gone."
+            summary: >-
+              Configure a GitHub Actions workflow that lists objects in an AWS bucket and a Google Cloud bucket (or reads
+              an Azure resource group) using only OIDC federation, with trust limited to one repository and branch. Then
+              prove that a workflow from another branch is denied. Success is both clouds accessed with zero stored
+              credentials and the negative test failing as intended.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D07, title: Workload identity federation token exchange, kind: sequence}
+          job_market: [iam, cloud, github-actions]
+          deprecations: [DEP-63, DEP-48]
+          owner_links: [C11, C21]
+        - id: C20-L12
+          title: "Troubleshooting: federation that denies everyone, or admits anyone"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C20-L11]
+          objectives:
+            - Diagnose federation failures caused by audience, issuer, clock and signing-key problems
+            - Detect trust conditions that are too broad and tighten them without breaking legitimate access
+            - Write a federation review checklist
+          topics:
+            - audience and issuer mismatches
+            - clock skew and token lifetime
+            - signing key rotation and JWKS caching
+            - expired SAML signing certificates
+            - wildcard subject conditions
+            - attribute and group mapping errors
+          lab:
+            id: C20-LAB12
+            title: Nobody can log in, and one stranger can
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A setup script breaks the Keycloak environment and a local token-exchange service that mimics cloud
+              federation: wrong audience, rotated signing key not trusted, expired SAML certificate, and a wildcard
+              subject condition that admits a foreign workload. Restore legitimate access, close the over-broad trust and
+              write an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [iam, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C20-M5
+      title: Portability and multi-cluster operations
+      summary: >-
+        Tests what is actually portable, then runs Brewbase on several clusters with federation and GitOps fan-out, and
+        repairs a manifest that works on one cluster and fails on another.
+      lessons:
+        - id: C20-L13
+          title: Portability layers and their limits
+          level: specialist
+          type: hands-on
+          minutes: 180
+          prerequisites: [C20-L02, C15]
+          objectives:
+            - Classify each Brewbase dependency as portable, portable with effort or provider-bound, with evidence
+            - Design a Terraform or OpenTofu module structure with a common interface and provider-specific implementations
+            - Deploy Brewbase to two differently configured clusters with Kustomize overlays and record every difference
+            - Write an exit plan that states effort, data transfer and contractual steps for leaving a provider
+          topics:
+            - what containers and the Kubernetes API make portable
+            - what they do not (IAM, networking, load balancer semantics, storage classes, managed data services, quotas)
+            - lowest common denominator versus provider-optimised designs
+            - Terraform provider differences and module interfaces
+            - Crossplane-style abstractions (refresher)
+            - "IaC tool currency (Deployment Manager deprecated, CDKTF archived)"
+            - data gravity and egress
+            - "exit planning and switching rules (EU Data Act, provider egress waivers for leaving)"
+          lab:
+            id: C20-LAB13
+            title: Same Brewbase, two "providers"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Two kind clusters are configured to behave like different providers (different storage classes, Gateway
+              implementations, registry mirrors and node architectures). Deploy Brewbase to both with overlays, keep a
+              difference log, and write a portability scorecard and exit plan. Success is Brewbase healthy on both with
+              every difference explained.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D08, title: Portability layers from container to managed service, kind: concept}
+          job_market: [kubernetes, terraform, multi-cloud]
+          deprecations: [DEP-14, DEP-74, DEP-09]
+          owner_links: [C23, C13]
+        - id: C20-L14
+          title: Multi-cluster management and federation
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C20-L13]
+          objectives:
+            - Compare fleet patterns (GitOps fan-out, federation control planes, Cluster API, vendor hybrid control planes)
+            - Install Karmada on kind and propagate Brewbase to member clusters with propagation and override policies
+            - Simulate a member cluster failure and verify workload rescheduling
+            - Explain multi-cluster service discovery and when a service mesh is needed across clusters
+          topics:
+            - fleet management patterns
+            - GitOps fan-out with ApplicationSets (refresher)
+            - Karmada propagation, override and failover policies
+            - Cluster API for lifecycle (concept)
+            - vendor hybrid control planes (Azure Arc, Google fleet management, AWS hybrid options) and their current status
+            - Multi-Cluster Services API
+            - cross-cluster service mesh (refresher)
+            - "CNCF status: Karmada graduated in 2026"
+          lab:
+            id: C20-LAB14
+            title: Brewbase across a federated fleet
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Create a Karmada control plane and two member clusters on kind, propagate the web and orders-api
+              workloads with per-cluster overrides, stop one member and observe failover. Success is web served from the
+              surviving cluster within the measured time and a written comparison with an ApplicationSet approach.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D09, title: Federated fleet with Karmada, kind: architecture}
+          job_market: [kubernetes, multi-cloud]
+          deprecations: [DEP-44]
+          owner_links: [C23, C26]
+        - id: C20-L15
+          title: "Troubleshooting: same manifest, different cluster"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C20-L14]
+          objectives:
+            - Diagnose workloads that run on one cluster and fail on another because of provider-specific differences
+            - Fix the manifests or overlays so both clusters run the workload without forking it
+            - Add pre-deployment checks that catch these differences
+          topics:
+            - missing storage class or gateway class
+            - registry authentication differences
+            - single-architecture images on mixed-architecture nodes
+            - different Pod Security Admission levels
+            - provider load balancer annotations
+            - conformance and policy checks per target cluster
+          lab:
+            id: C20-LAB15
+            title: Works in dev, Pending in the other cloud
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A setup script deploys Brewbase to the federated fleet with four cluster-specific faults (storage class,
+              gateway class, architecture, admission level). Diagnose from events and status, fix through overrides,
+              add a pre-deployment check and write an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [kubernetes, troubleshooting]
+          deprecations: [DEP-04, DEP-03]
+          owner_links: []
+
+    - id: C20-M6
+      title: Governing and operating many clouds
+      summary: >-
+        Keeps several providers under one set of rules and one operational view: hierarchies and guardrails, policy as
+        code across providers, shared observability, and the real cost of running more than one cloud.
+      lessons:
+        - id: C20-L16
+          title: Multi-cloud governance and landing zones
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C20-L11, C13]
+          objectives:
+            - Map resource hierarchies and guardrail mechanisms across AWS, Azure and Google Cloud
+            - Design a common governance model (account vending, naming, tagging, guardrails, identity) that each provider implements natively
+            - Enforce the same rules on Terraform plans for several providers with Conftest
+            - Assess cloud posture across providers with an open-source scanner
+          topics:
+            - "AWS Organizations, organizational units, service and resource control policies"
+            - Azure management groups, Azure Policy and subscriptions
+            - Google Cloud organisation, folders, projects and organisation policies
+            - landing zones and account vending
+            - naming, tagging and label normalisation
+            - policy as code on plans across providers (refresher)
+            - cloud security posture management with Prowler
+            - cloud centre of excellence operating models
+          lab:
+            id: C20-LAB16
+            title: One rulebook, three providers
+            tier: local
+            cost: Free
+            summary: >-
+              Write Rego policies (required tags, approved regions including Indian and EU regions, no public storage) and
+              run them with Conftest against provided Terraform plan JSON for AWS, Azure and Google Cloud. Optional:
+              run Prowler against your own account. Success is the same rule failing consistently on each provider's
+              non-compliant plan.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D10, title: Governance hierarchies compared across providers, kind: concept}
+          job_market: [cloud, governance]
+          deprecations: [DEP-67, DEP-18]
+          owner_links: [C21, C17, C18, C19]
+        - id: C20-L17
+          title: Multi-cloud observability and operations
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C20-L14]
+          objectives:
+            - Design a telemetry architecture that collects metrics, logs and traces from several environments into one view with consistent labels
+            - Diagnose missing and duplicated telemetry from a second environment
+            - Define an operating model for incidents that span providers, including provider status and support escalation
+          topics:
+            - OpenTelemetry Collector per environment and central backends (refresher)
+            - consistent resource attributes (cloud, region, cluster, team)
+            - label collisions and duplicate series
+            - egress cost of central telemetry
+            - provider health and status signals
+            - cross-provider incident runbooks and support escalation
+            - tooling sprawl and on-call load
+          lab:
+            id: C20-LAB17
+            title: The second cloud is invisible
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Starts broken: a central Grafana with Prometheus and Loki receives telemetry from one kind cluster but not
+              the other, and some series are duplicated with clashing labels. Fix the collector exporters and resource
+              attributes, build a cross-environment Brewbase dashboard and write the incident note and runbook.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [observability, multi-cloud]
+          deprecations: [DEP-21a, DEP-21b]
+          owner_links: [C25, C22]
+        - id: C20-L18
+          title: The cost of more than one cloud
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C20-L03]
+          objectives:
+            - Model total cost of single-cloud, active-passive and active-active multi-cloud designs for Brewbase
+            - Identify cross-provider cost drivers (egress, duplicated commitments, support plans, tooling, staff)
+            - Normalise billing from several providers with FOCUS to compare like with like
+          topics:
+            - egress and inter-provider transfer
+            - commitment fragmentation
+            - support plans and marketplace purchases
+            - tooling and skills cost
+            - FOCUS for multi-provider cost comparison (refresher)
+            - presenting cost trade-offs to leadership
+          lab:
+            id: C20-LAB18
+            title: What would a second cloud cost Brewbase?
+            tier: local
+            cost: Free
+            summary: >-
+              Using the course price sheet and FOCUS sample data from C27, model three Brewbase designs over three years
+              including staff and tooling, and present a one-page comparison. Success is a model whose assumptions are
+              explicit and whose totals match the checker within 5 percent.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [finops, multi-cloud]
+          deprecations: []
+          owner_links: [C27]
+
+    - id: C20-M7
+      title: Resilience and DNS failover
+      summary: >-
+        Designs resilience across regions and providers honestly, builds health-checked DNS failover locally and,
+        optionally, across two real clouds for P22, and diagnoses a failover that did not happen.
+      lessons:
+        - id: C20-L19
+          title: Resilience across regions and providers
+          level: specialist
+          type: concept
+          minutes: 120
+          prerequisites: [C20-L02, C16]
+          objectives:
+            - Compare multi-zone, multi-region and multi-provider resilience on cost, complexity and the failures each covers
+            - Select a disaster recovery strategy (backup and restore, pilot light, warm standby, active-active) that meets stated RTO and RPO
+            - Identify hidden shared dependencies (DNS, identity, CI, certificates, third parties) that defeat a multi-provider design
+            - Explain data replication and consistency choices across providers
+          topics:
+            - failure domains and blast radius
+            - multi-region before multi-cloud
+            - DR strategies and RTO/RPO (refresher)
+            - static stability
+            - control-plane dependencies
+            - cross-provider data replication and consistency (refresher)
+            - lessons from public outage postmortems
+            - testing DR (refresher)
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D11, title: Resilience options and the failures they cover, kind: concept}
+          job_market: [reliability, cloud]
+          deprecations: []
+          owner_links: [C16, C22, C26]
+        - id: C20-L20
+          title: Health-checked DNS failover
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C20-L19, C20-L14]
+          objectives:
+            - Explain DNS failover mechanics (health checks, failover, weighted and latency routing, TTL and resolver caching)
+            - Build DNS-based global load balancing for Brewbase across two local clusters
+            - Measure failover time end to end and relate it to TTL, health-check interval and client behaviour
+            - Decide when DNS failover is sufficient and when an anycast or global load balancer is needed
+          topics:
+            - DNS routing policies
+            - health checks (interval, threshold, path)
+            - TTL and resolver and client caching
+            - global server load balancing concepts
+            - k8gb on local clusters
+            - managed alternatives (Route 53, Azure Traffic Manager, Google Cloud DNS routing policies, global load balancers)
+            - measuring failover
+          lab:
+            id: C20-LAB20
+            title: Brewbase fails over between two clusters
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install a DNS-based global load balancer (k8gb) on two local clusters, publish Brewbase web with a failover
+              strategy, kill the primary and measure time until clients reach the secondary with different TTLs.
+              Success is a measured failover table and an explanation of each result.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C20-D12, title: Health-checked DNS failover sequence, kind: sequence}
+          job_market: [dns, reliability]
+          deprecations: []
+          owner_links: [C04]
+        - id: C20-L21
+          title: Cross-cloud DNS failover and a DR test (optional cloud lesson)
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C20-L20, C13]
+          objectives:
+            - Deploy the Brewbase web tier on two cloud providers from one Terraform or OpenTofu codebase
+            - Configure health-checked failover DNS records across the providers
+            - Run and document a DR test with measured RTO and a written runbook, then clean up completely
+          topics:
+            - one codebase, two providers (module layout)
+            - serverless container options on each provider
+            - "service closures to avoid on new accounts (AWS App Runner closed to new customers)"
+            - failover records and health checks
+            - certificates on both sides
+            - DR test plan, evidence and runbook
+            - cost control and teardown verification
+          lab:
+            id: C20-LAB21
+            title: Brewbase web on AWS and Google Cloud with DNS failover
+            tier: cloud-paid
+            cost: "About USD 1-3 for a same-day run (DNS hosted zone and health checks, small serverless container usage within or near free tiers), plus a domain name if you do not already control one. Budget alert first; ends with destroy and empty-resource checks in both accounts."
+            summary: >-
+              With Terraform or OpenTofu, deploy the Brewbase web container to AWS (Lambda or ECS on Fargate) and Google
+              Cloud Run, create failover DNS records with health checks, break the primary and measure failover. This is
+              the starting point for project P22; LAB20 teaches the same mechanics locally.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [aws, gcp, terraform, dns]
+          deprecations: [DEP-62, DEP-17, DEP-12]
+          owner_links: [C17, C19]
+        - id: C20-L22
+          title: "Troubleshooting: the failover that did not fail over"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C20-L20]
+          objectives:
+            - Diagnose a failover that did not happen or happened too late from health-check, DNS and client evidence
+            - Correct health checks, TTLs and client resolver behaviour and verify with a repeat test
+            - Write a DR test report with the corrected RTO
+          topics:
+            - health check on a path that stays healthy while the service is broken
+            - long TTLs and negative caching
+            - clients and connection pools that never re-resolve
+            - both sites marked unhealthy by a shared dependency
+            - DR test evidence and reporting
+          lab:
+            id: C20-LAB22
+            title: The primary was down for 20 minutes and nothing moved
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A setup script reconfigures the LAB20 environment with four faults (health check on a static path, TTL of
+              one hour, worker connection pool caching addresses, a shared dependency failing both sites). Diagnose,
+              fix and re-run the failover test, then write the DR test report.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [reliability, dns, troubleshooting]
+          deprecations: []
+          owner_links: [C22]
+  assessments:
+    knowledge: >-
+      Each lesson has scenario questions (which R strategy, which connectivity option, is this trust condition safe,
+      what failover time to expect) with explained answers, for self-study only.
+    skill_validations:
+      - id: C20-SV1
+        title: Plan and execute a migration cutover
+        level: senior
+        format: "180-minute task: written wave plan plus a hands-on database cutover on provided Compose environments"
+        task: >-
+          Assign R strategies and waves to a provided portfolio, then migrate a Brewbase database with replication and a
+          runbook, meeting a stated downtime budget.
+        pass_criteria:
+          - "Wave plan has no dependency violations"
+          - "Write downtime within the stated budget, measured by the checker"
+          - "Row counts and checksums match after cutover"
+          - "Rollback path tested"
+      - id: C20-SV2
+        title: Federate workloads without secrets
+        level: specialist
+        format: "120-minute hands-on task on Keycloak and a local token-exchange service (cloud variant optional)"
+        task: >-
+          Configure workload federation so that one specified workload can obtain credentials and every other workload
+          is denied, and document the trust design.
+        pass_criteria:
+          - "Intended workload obtains short-lived credentials"
+          - "Negative tests from other subjects, audiences and branches are denied"
+          - "No long-lived credential exists anywhere in the solution"
+      - id: C20-SV3
+        title: Restore a broken hybrid estate
+        level: senior
+        format: "90-minute troubleshooting task; the containerlab and kind environment starts broken; graded by script and incident note"
+        task: >-
+          Restore connectivity, name resolution and cross-cluster serving for Brewbase after three injected faults across
+          network, DNS and cluster configuration.
+        pass_criteria:
+          - "Inventory-api reachable by name from both sites"
+          - "Brewbase web served from both clusters"
+          - "Incident note names each root cause and a prevention action"
+      - id: C20-SV4
+        title: Multi-cloud architecture review
+        level: specialist
+        format: "Written decision memo and DR design with failover test evidence, plus a 20-minute review, assessed by rubric"
+        task: >-
+          For a provided organisation case, recommend single-cloud, hybrid or multi-cloud, with resilience design, cost
+          model, governance model and a tested failover (local or cloud).
+        pass_criteria:
+          - "Recommendation traceable to the case's drivers and constraints"
+          - "Hidden shared dependencies identified"
+          - "RTO claim supported by test evidence"
+          - "Cost model includes egress, staff and tooling"
+    final: >-
+      Project P22 (Multi-cloud infrastructure) is the capstone; C20-LAB21 (cloud) or C20-LAB20 (local) is its starting
+      point.
+  projects: [P22]
+  further_reading: [aws_well_architected, azure_caf, gcp_architecture_center, azure_architecture_center, aws_dr_whitepaper, terraform_docs, opentofu_docs, tf_aws_modules, gcp_terraform_foundation, azure_verified_modules, cloudflare_learning, messwithdns, prowler, opa_docs, nist_800_207, argocd_docs]
+  deprecations: [DEP-62, DEP-17, DEP-18, DEP-63, DEP-48, DEP-09, DEP-14, DEP-74, DEP-44, DEP-12, DEP-67, DEP-04, DEP-03, DEP-21a, DEP-21b]
+  open_questions:
+    - "courses.yaml lists C20 as requiring C13, C16 and one of C17-C19 (requires_one_of). The syllabus records C17-C19 as recommended in the schema because the field has no 'one of' form; please confirm the generator shows the requires_one_of rule from courses.yaml."
+    - "C04: confirm lesson IDs for IPsec/VPN, BGP basics and DNS; C20-L06, L07 and L20 refresh them. If C04 does not teach BGP, C20-L06 must add a short BGP primer."
+    - "C11: confirm the pipeline OIDC lesson ID that C20-L11 refreshes; C20 owns cross-cloud workload identity federation design only."
+    - "C15 and C23: confirm ApplicationSet coverage (C23-L19) and Kustomize overlays (C15) for refreshers in C20-L13 and C20-L14."
+    - "C22 and C16: confirm DR strategy (C16) and DR testing/game day (C22) lesson IDs; C20-L19 and C20-L22 refresh them."
+    - "C27: C20-LAB18 reuses the C27 FOCUS sample dataset and price sheet; the dataset must include a second-provider scenario."
+    - "Tool currency to verify before lesson writing: k8gb maintenance status (CNCF sandbox), Karmada version after graduation, provider cross-cloud interconnect offerings, vendor hybrid control-plane names (Azure Arc, Google fleet management, AWS hybrid options), and AWS service closures (DEP-62) that affect LAB21 choices."
+    - "Resource catalogue gaps: Karmada docs, containerlab docs, Keycloak docs, k8gb docs, PostgreSQL logical replication docs, provider workload identity federation docs, AWS migration strategies (7 Rs) guidance, Google Cloud adoption framework, EU Data Act guidance. Please add verified entries."
+    - "Indian context: C20-LAB02 and LAB16 use Indian and EU residency scenarios; please confirm a reviewer with knowledge of the DPDP Act rules checks the wording before publication."

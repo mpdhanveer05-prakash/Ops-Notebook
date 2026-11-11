@@ -1,0 +1,91 @@
+# Progress Tracker
+
+> Updated 2026-11-11. Persistent record of where the curriculum stands, so work can continue across sessions.
+> Status vocabulary: `planned` → `draft` → `reviewed` → `validated` (every command executed) → `ready`. Nothing in this folder has been executed yet, so nothing is `validated`.
+
+## Phases
+
+| Phase | Deliverable | Status | Where |
+|---|---|---|---|
+| 1 | Research analysis | **Done** (draft) | `00_Research_Analysis/Existing_Research_Analysis.md`, `Curriculum_Gap_Analysis.md` |
+| 2 | Reference website analysis | **Done** (draft) | `00_Research_Analysis/Reference_Website_Analysis.md` |
+| 3 | Master curriculum design | **Done** (draft) | `00_Research_Analysis/Curriculum_Design_Principles.md`, `01_Master_Curriculum/*` |
+| 4 | Course syllabuses (28) | **Done** (draft; all pass validation) | `02_Courses/*/syllabus.yaml` + README, overview, prerequisites, generated syllabus, objectives, further reading |
+| 5 | Original theory content (lessons) | Not started | `02_Courses/*/lessons/` |
+| 6 | Practical labs | Designed in syllabuses (603) plus browser practice for 148 lessons; not written | `02_Courses/*/labs/`, `03_Practical_Labs/` (incl. `Browser_Practice_Catalogue.md`) |
+| 7 | Projects (P01-P24) | Index only | `04_Projects/README.md` |
+| 8 | Career roadmaps (7) | Stage mapping only | `01_Master_Curriculum/Learning_Progression.md`; `07_Career_Roadmaps/` empty |
+| 9 | Assessments, interview preparation | 102 course skill validations designed; job-readiness gates and interview bank not started | `06_Assessments/Skill_Validation_Index.md`, `08_Interview_Preparation/` |
+| 10 | Quality review | Checklist and log ready; syllabuses self-reviewed by validator and coordinator only | `10_Content_Quality_Reviews/` |
+
+## Curriculum at a glance (from the syllabuses)
+
+| Measure | Count |
+|---|---|
+| Courses | 28 (all with syllabuses) |
+| Modules | 195 |
+| Lessons designed | 629 (0 written) |
+| Labs designed | 603: local-vm 151 · local-containers 114 · local 111 · local-k8s 111 · cloud-free 64 · cloud-paid 25 (all optional) · saas-free 21 · browser 6 |
+| Broken-environment (troubleshooting) labs | 184 |
+| Lessons with browser practice (free, serverless) | 148: 59 fully in the browser, 89 practice companions (linux 54 · simulation 41 · drill 21 · python 20 · checker 5 · linux-net 5 · sql 2) |
+| Diagrams planned | 394 (0 drawn) |
+| Course skill validations | 102 (beginner 3 · junior 19 · intermediate 41 · senior 32 · specialist 7) |
+| Study hours (lessons + labs + assignments) | ~2,013 across all courses; shared core ~429; DevOps path core ~965 |
+| Open questions in syllabuses | 205 (`10_Content_Quality_Reviews/Open_Questions_Register.md`) |
+
+## Per course
+
+| Course | Syllabus | Lessons written | Labs written | Diagrams | Skill validations | Notes |
+|---|---|---|---|---|---|---|
+| C01 IT Fundamentals | draft | 0/18 | 0/15 | 0 | designed | |
+| C02 Linux Administration | draft | 0/25 | 0/24 | 0 | designed | Needs scenario bank |
+| C03 Windows Server | draft | 0/21 | 0/19 | 0 | designed | Evaluation VMs only |
+| C04 Networking | draft | 0/25 | 0/24 | 0 | designed | Needs netlab scripts |
+| C05 Python | draft | 0/22 | 0/22 | 0 | designed | Needs Python mocks and log datasets |
+| C06 Bash | draft | 0/22 | 0/22 | 0 | designed | |
+| C07 PowerShell | draft | 0/20 | 0/20 | 0 | designed | |
+| C08 Go | draft | 0/15 | 0/15 | 0 | designed | |
+| C09 Git | draft | 0/15 | 0/15 | 0 | designed | Q4 (second accounts), R2 |
+| C10 DevOps Fundamentals | draft | 0/12 | 0/9 | 0 | designed | Needs DORA dataset; R3 DORA definitions |
+| C11 CI/CD | draft | 0/29 | 0/29 | 0 | designed | Q4 (runners); all 10 brief practicals mapped |
+| C12 Docker | draft | 0/20 | 0/20 | 0 | designed | |
+| C13 Terraform & IaC | draft | 0/19 | 0/19 | 0 | designed | |
+| C14 Ansible | draft | 0/16 | 0/15 | 0 | designed | |
+| C15 Kubernetes | draft | 0/37 | 0/37 | 0 | designed | R1 object store |
+| C16 Cloud Fundamentals | draft | 0/27 | 0/26 | 0 | designed | |
+| C17 AWS | draft | 0/32 | 0/32 | 0 | designed | Free-tier rules re-check (R5) |
+| C18 Azure | draft | 0/28 | 0/28 | 0 | designed | Q3 (India free offer) |
+| C19 Google Cloud | draft | 0/24 | 0/24 | 0 | designed | |
+| C20 Multi-Cloud | draft | 0/22 | 0/20 | 0 | designed | |
+| C21 DevSecOps | draft | 0/29 | 0/28 | 0 | designed | Needs vulnerable Brewbase build |
+| C22 SRE | draft | 0/22 | 0/20 | 0 | designed | |
+| C23 Platform Engineering | draft | 0/25 | 0/22 | 0 | designed | |
+| C24 Infrastructure Engineering | draft | 0/22 | 0/20 | 0 | designed | Q1 (32 GB), Q5 (AD CS) |
+| C25 Observability | draft | 0/23 | 0/22 | 0 | designed | R1 object store |
+| C26 Distributed Systems | draft | 0/21 | 0/20 | 0 | designed | |
+| C27 FinOps | draft | 0/19 | 0/18 | 0 | designed | Needs billing dataset |
+| C28 Advanced Engineering | draft | 0/19 | 0/18 | 0 | designed | Q2 (P25); emerging only |
+
+## Known gaps and risks
+
+- **No lesson, lab, diagram or project content exists yet.** Syllabuses are designs.
+- Syllabuses were written by seven parallel authors and checked by the validator and one coordinator pass (coverage of the brief, consistency, tiers). They have **not** had a full human technical review.
+- Cross-course links still partly point to course IDs instead of lesson IDs (R6).
+- Shared assets (Brewbase, scenario bank, datasets, environment guides) must exist before labs can be validated.
+- Research tasks R1-R5 in `01_Master_Curriculum/Coordinator_Decisions.md`.
+- Volatile facts (free tiers, prices, plan limits) must be re-checked when each lesson is written.
+
+## Next steps (recommended order)
+
+1. Decide Q1-Q5 (`Coordinator_Decisions.md`).
+2. R6 link pass and R1-R4 research tasks.
+3. Build shared assets: Brewbase skeleton, scenario-bank structure, environment guides.
+4. Write lessons in prerequisite order, starting with the shared core: C01 → C02 → C04 → C09 → C06 → C05 → C16. Each lesson: draft → review → execute every command → `validated`.
+5. Browser practice spike (v86 + Alpine snapshot, check loop) before building any browser labs; see `01_Master_Curriculum/Browser_Practice_Strategy.md` §7.
+6. Project specifications P01-P06 alongside the shared core; career roadmaps (Phase 8) once Stage 1-3 courses have lessons.
+
+## Regenerate
+
+```bash
+python 28_Curriculum_Development/_tools/build_curriculum.py
+```

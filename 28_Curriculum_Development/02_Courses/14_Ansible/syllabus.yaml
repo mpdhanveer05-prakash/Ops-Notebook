@@ -1,0 +1,696 @@
+course:
+  id: C14
+  title: Configuration Management with Ansible
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: beginner
+  exit_level: intermediate
+  estimated_hours: 40
+  summary: >-
+    Configure fleets of Linux and Windows servers repeatably with Ansible. Learners build a small local estate of VMs,
+    then progress from ad-hoc commands to playbooks, Jinja2 templates, roles and collections, Ansible Vault, dynamic
+    inventories, testing with ansible-lint and Molecule, execution environments and ansible-navigator, Windows hosts
+    over WinRM and SSH, and the handoff between Terraform/OpenTofu and Ansible. The Brewbase web tier, APIs and
+    PostgreSQL are the systems being configured, and every module from the second onward has a broken-environment lab.
+  audience:
+    - "Learners on the Infrastructure path (core) and DevOps path (recommended), especially those targeting IT-services employers"
+    - "Linux and Windows administrators who repeat the same configuration steps on many servers"
+    - "DevOps engineers who provision with Terraform and need a reliable way to configure what they provision"
+    - "Engineers maintaining existing Ansible code who want to test and modernise it"
+  outcomes:
+    - {id: C14-O1, text: "Explain configuration management, convergence and idempotence and how agentless push-based Ansible works over SSH and WinRM", level: beginner}
+    - {id: C14-O2, text: "Organise managed hosts in static and dynamic inventories with group and host variables", level: junior}
+    - {id: C14-O3, text: "Write idempotent playbooks using modules, handlers, variables, facts, conditionals, loops, blocks and Jinja2 templates", level: junior}
+    - {id: C14-O4, text: "Perform rolling, health-checked updates across a server group with serial, delegation and error handling", level: intermediate}
+    - {id: C14-O5, text: "Package automation as roles and collections with declared dependencies and versions", level: intermediate}
+    - {id: C14-O6, text: "Protect secrets with Ansible Vault and external secret lookups and keep them out of logs", level: intermediate}
+    - {id: C14-O7, text: "Test roles with ansible-lint and Molecule, including idempotence checks, and run them in CI", level: intermediate}
+    - {id: C14-O8, text: "Run automation reproducibly in execution environments with ansible-navigator and explain the AWX and Ansible Automation Platform landscape", level: intermediate}
+    - {id: C14-O9, text: "Configure Windows Server hosts with Ansible over WinRM or SSH", level: intermediate}
+    - {id: C14-O10, text: "Diagnose connection, privilege, variable, templating, idempotence and performance problems in Ansible runs", level: intermediate}
+    - {id: C14-O11, text: "Combine Terraform/OpenTofu provisioning with Ansible configuration and compare Ansible with Puppet, Chef and Salt", level: intermediate}
+  prerequisites:
+    required: [C02, C06]
+    recommended: [C05, C04, C09]
+    entry_checks:
+      - "Can you log in to a Linux server with an SSH key and use sudo?"
+      - "Can you install packages, manage systemd services and edit configuration files on Ubuntu and Rocky Linux?"
+      - "Can you read and write YAML with nested lists and maps without indentation errors?"
+      - "Can you write a short Bash script with variables, loops and exit codes?"
+      - "Can you explain what NGINX does as a reverse proxy?"
+  environment:
+    tiers: [local-vm, local-containers]
+    baseline: >-
+      A Linux or WSL2 control node with Python 3 and a current ansible-core release installed with pipx (the course is
+      planned against the 2.19+ line and its stricter templating; each lab records versions), ansible-lint, Molecule
+      with the Podman or Docker driver, ansible-navigator and ansible-builder. Managed nodes: three local VMs created with
+      Multipass, VirtualBox or Hyper-V (two Ubuntu Server 24.04, one Rocky Linux 9), about 1 GB RAM each. Module 5 adds a
+      Windows Server 2025 (or 2022) evaluation VM with 4 GB RAM.
+    total_cost: "Free. All labs run on local VMs and containers; Windows Server is used under its evaluation licence."
+  modules:
+    # ================================================================== M1
+    - id: C14-M1
+      title: Configuration management and the Ansible model
+      summary: >-
+        Why servers drift and how configuration management fixes it, then Ansible's agentless architecture,
+        installation, configuration, inventories and ad-hoc commands against a local three-VM estate.
+      lessons:
+        - id: C14-L01
+          title: Configuration drift and how configuration management fixes it
+          level: beginner
+          type: mixed
+          minutes: 105
+          prerequisites: [C02-L19, C02-L11]
+          objectives:
+            - Explain configuration drift and the problems of hand-configured and script-configured servers
+            - Describe desired-state convergence and idempotence and show the difference with a re-run script
+            - Describe Ansible's architecture (control node, managed nodes, inventory, modules, plugins, SSH/WinRM transport, Python on targets)
+            - Build a three-VM lab estate with SSH key access from the control node
+          topics:
+            - "drift, snowflakes and the 'one admin knows' problem"
+            - "push vs pull models; agentless vs agent-based tools"
+            - "idempotence and convergence; check mode as a preview"
+            - "control node, managed nodes, inventory, modules, plugins, collections"
+            - "transport: SSH on Linux, WinRM or SSH on Windows; Python requirement on Linux targets"
+            - "where Ansible fits next to Terraform/OpenTofu, Packer and GitOps"
+            - "Multipass or VirtualBox lab VMs; cloud-init to seed SSH keys"
+            - "supported targets: Ubuntu 24.04 and Rocky Linux 9 (not CentOS 7 or Ubuntu 20.04)"
+          lab:
+            id: C14-LAB01
+            title: Build the lab estate and compare script vs desired state
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Create two Ubuntu 24.04 VMs and one Rocky Linux 9 VM with cloud-init SSH keys, configure an SSH config for
+              the control node, then configure a message-of-the-day and a user with a Bash loop and re-run it twice.
+              Success: SSH works to all three hosts without passwords and the script's second run shows its non-idempotent side effects.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C14-D01, title: Ansible control node managed nodes and transport, kind: architecture}
+          job_market: [ansible, configuration-management]
+          deprecations: [DEP-20, DEP-40a]
+          owner_links: [C02-L19, C13-L01]
+        - id: C14-L02
+          title: Installing Ansible, configuration and inventories
+          level: beginner
+          type: hands-on
+          minutes: 105
+          prerequisites: [C14-L01, C06-L14]
+          objectives:
+            - Install ansible-core and collections with pipx and distinguish the ansible-core and community ansible packages
+            - Configure Ansible with ansible.cfg and explain the configuration search order
+            - Write INI and YAML inventories with groups, child groups, host and group variables and connection settings
+            - Inspect an inventory with ansible-inventory --graph and --list
+          topics:
+            - "ansible-core vs the ansible community package; collections; pipx install and inject"
+            - "ansible.cfg search order: ANSIBLE_CONFIG, ./ansible.cfg, ~/.ansible.cfg, /etc/ansible/ansible.cfg; ansible-config dump --only-changed"
+            - "inventory formats: INI and YAML; ranges; aliases"
+            - "groups, children, all and ungrouped"
+            - "host_vars/ and group_vars/ directories"
+            - "connection variables: ansible_host, ansible_user, ansible_port, ansible_ssh_private_key_file, ansible_python_interpreter"
+            - "privilege escalation settings: become, become_method, become_user"
+            - "host key checking and known_hosts"
+            - "project layout for the course repository"
+          lab:
+            id: C14-LAB02
+            title: An inventory for Brewbase servers
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Install ansible-core with pipx, create a project ansible.cfg, and write a YAML inventory with web, api and db
+              groups, a dev environment parent group, and group_vars for each. Success: ansible-inventory --graph shows the
+              expected tree and ansible all -m ansible.builtin.ping succeeds for all hosts.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ansible]
+          deprecations: []
+          owner_links: [C06-L14]
+        - id: C14-L03
+          title: Ad-hoc commands and modules
+          level: beginner
+          type: hands-on
+          minutes: 90
+          prerequisites: [C14-L02]
+          objectives:
+            - Run ad-hoc commands with modules against hosts and groups, using become and limits
+            - Choose between command, shell and raw and explain why purpose-built modules are preferred
+            - Use ansible-doc to read module documentation and fully qualified collection names
+            - Preview changes with --check and --diff
+          topics:
+            - "ansible <pattern> -m <module> -a <args>; patterns, --limit"
+            - "ansible.builtin modules: ping, setup, command, shell, raw, package, apt, dnf, service, systemd_service, copy, file, user, lineinfile"
+            - "changed vs ok vs failed; return values"
+            - "command vs shell (pipes, redirection) vs raw (no Python)"
+            - "FQCN (ansible.builtin.copy) and ansible-doc -l / -s"
+            - "--become, --become-user, -K"
+            - "--check and --diff; modules that do not support check mode"
+            - "forks and parallel execution"
+          lab:
+            id: C14-LAB03
+            title: First changes across the estate
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Use ad-hoc commands to install packages on Ubuntu and Rocky hosts with the right module, create a brewbase
+              service user, distribute a file and restart a service, with --check --diff before every change. Success:
+              re-running every command reports ok rather than changed.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ansible]
+          deprecations: []
+          owner_links: [C02-L09, C02-L06]
+    # ================================================================== M2
+    - id: C14-M2
+      title: Playbooks
+      summary: >-
+        Turn ad-hoc work into reviewed, idempotent playbooks: plays and handlers, variables and facts, Jinja2 templates,
+        control flow and rolling updates, and systematic troubleshooting of failed runs.
+      lessons:
+        - id: C14-L04
+          title: Writing your first playbooks
+          level: beginner
+          type: hands-on
+          minutes: 120
+          prerequisites: [C14-L03]
+          objectives:
+            - Write playbooks with plays, tasks, become and handlers that configure a service idempotently
+            - Run playbooks with syntax checks, check mode, diff, tags, limits and step mode
+            - Control change reporting with changed_when and failed_when for command-style tasks
+            - Prove idempotence by showing a second run reports zero changes
+          topics:
+            - "playbook, play, task, module; YAML structure refresher"
+            - "hosts, become, gather_facts, vars at play level"
+            - "handlers and notify; handler ordering and flush_handlers"
+            - "ansible-playbook --syntax-check, --check, --diff, --list-tasks, --list-hosts, --tags, --skip-tags, --limit, --start-at-task, --step"
+            - "changed_when and failed_when; creates/removes for command"
+            - "naming tasks well; idempotent second run as the acceptance test"
+            - "Brewbase web tier: NGINX serving the static React build"
+          lab:
+            id: C14-LAB04
+            title: Configure the Brewbase web servers
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write a playbook that installs NGINX on the web group, deploys the Brewbase static site, configures the
+              firewall and reloads NGINX through a handler only when configuration changes. Success: the site is served
+              from both web hosts and a second run reports changed=0.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C14-D02, title: Playbook execution - plays tasks and handlers, kind: flow}
+          job_market: [ansible]
+          deprecations: []
+          owner_links: [C04-L19]
+        - id: C14-L05
+          title: Variables, facts and precedence
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C14-L04]
+          objectives:
+            - Define variables in inventories, group_vars, host_vars, plays, roles and the command line and predict which value wins
+            - Gather, filter and use facts, and set custom and cached facts
+            - Register task results and use them in later tasks
+            - Use magic variables such as hostvars, groups and inventory_hostname to configure one host from another's data
+          topics:
+            - "variable sources and a simplified precedence ladder (role defaults lowest, extra vars highest)"
+            - "group_vars/all, group_vars/<group>, host_vars/<host>"
+            - "facts: setup module, gather_subset, ansible_facts namespace vs injected fact variables"
+            - "set_fact, custom facts in /etc/ansible/facts.d"
+            - "register and result structures (rc, stdout, changed, results for loops)"
+            - "magic variables: hostvars, groups, group_names, inventory_hostname, play_hosts"
+            - "--extra-vars with JSON and files"
+            - "debug module with var and msg"
+          lab:
+            id: C14-LAB05
+            title: Let the API servers find the database
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Configure orders-api hosts with database connection settings taken from the db group's host variables and
+              facts, register a service status check, and complete a precedence quiz by predicting then verifying the value
+              of five variables. Success: API configuration files contain the db host's real IP and all predictions are explained.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C14-D03, title: Variable precedence ladder simplified, kind: concept}
+          job_market: [ansible]
+          deprecations: []
+          owner_links: []
+        - id: C14-L06
+          title: Templates with Jinja2
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: python
+            mode: practice
+            summary: "Practise Jinja2 templates and filters in the in-browser Python"
+          prerequisites: [C14-L05]
+          objectives:
+            - Generate configuration files with the template module using variables, loops, conditionals and filters
+            - Validate generated files before they replace live configuration
+            - Control whitespace and escaping so that templates produce valid YAML, INI and NGINX syntax
+            - Adapt templates and conditionals to the stricter templating rules of recent ansible-core releases
+          topics:
+            - "template module vs copy; templates/ directory; ansible_managed header"
+            - "Jinja2 expressions, statements, comments; for, if, set"
+            - "filters: default, mandatory, join, to_nice_yaml, to_json, regex_replace, ipaddr-style network filters"
+            - "tests: defined, is succeeded, is version"
+            - "whitespace control (-%}) and trim_blocks"
+            - "validate parameter (nginx -t -c %s, visudo -cf %s)"
+            - "ansible-core 2.19+ templating changes: conditionals must be booleans, untrusted strings are not templated"
+            - "TLS configuration for NGINX with a self-signed or local CA certificate"
+          lab:
+            id: C14-LAB06
+            title: Template an NGINX reverse proxy with TLS
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Template an NGINX reverse-proxy configuration that routes /api/orders and /api/inventory to the API hosts
+              from inventory groups, enables TLS with a locally generated CA certificate and is validated before reload.
+              Success: HTTPS requests reach both APIs, and a deliberately broken template is rejected by validation without taking the site down.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ansible]
+          deprecations: []
+          owner_links: [C04-L15, C04-L19]
+        - id: C14-L07
+          title: Control flow, error handling and rolling updates
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C14-L06]
+          objectives:
+            - Use when, loop, until/retries and loop_control to express conditional and repeated work
+            - Handle failures with block, rescue and always, and stop a run safely with any_errors_fatal and max_fail_percentage
+            - Perform a rolling update with serial, delegate_to and health checks that removes, updates and re-adds each server behind a load balancer
+            - Use run_once, delegate_to and local_action correctly
+          topics:
+            - "when with facts and registered results; multiple conditions"
+            - "loop over lists and dicts; loop_control label and index_var"
+            - "until, retries, delay for health checks (uri module)"
+            - "block, rescue, always; ignore_errors vs handled failures"
+            - "serial (numbers, percentages, lists), max_fail_percentage, any_errors_fatal"
+            - "delegate_to the load balancer; run_once"
+            - "strategy linear vs free"
+            - "HAProxy backend drain via the runtime API or configuration"
+          lab:
+            id: C14-LAB07
+            title: Zero-downtime rollout of orders-api
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Deploy a new orders-api release (systemd service) to two API hosts behind HAProxy, one host at a time:
+              drain, update, health-check with retries, re-enable, and roll back that host in a rescue block if the check
+              fails. Success: a curl loop through HAProxy records no failed requests during a good rollout, and a bad release stops after the first host.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C14-D04, title: Rolling update with serial drain health check and rescue, kind: sequence}
+          job_market: [ansible]
+          deprecations: []
+          owner_links: [C04-L20, C11-L21]
+        - id: C14-L08
+          title: Troubleshooting playbook runs
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C14-L07]
+          objectives:
+            - Diagnose unreachable hosts, authentication failures and privilege-escalation errors from verbose output
+            - Diagnose undefined variables, type errors, YAML errors and template failures
+            - Find and fix non-idempotent tasks and handlers that never fire
+            - Use verbosity levels, the debug module, the debugger strategy and callback plugins to collect evidence
+          topics:
+            - "UNREACHABLE vs FAILED; -v to -vvvv; SSH debug output"
+            - "host key verification, wrong user or key, become password and sudoers problems"
+            - "Python interpreter discovery failures on minimal images"
+            - "undefined variable and 'conditional result was not boolean' errors"
+            - "YAML parse errors and quoting of Jinja2 expressions"
+            - "shell tasks always reporting changed; handlers not notified because the task did not change"
+            - "debug module, playbook debugger (debugger: on_failed), ANSIBLE_STDOUT_CALLBACK and profile_tasks"
+            - "writing an incident note for an automation failure"
+          lab:
+            id: C14-LAB08
+            title: "Break the automation: the Friday release playbook fails"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A setup script changes the estate and the repository: a host key changed, the Rocky host lacks a sudoers rule,
+              a group_vars file has a YAML error, a variable was renamed, a shell task always reports changed, and a handler
+              never fires. Starting from the failed run log, the learner fixes each and writes an incident note. Validation: clean run, then changed=0 on re-run.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C14-D05, title: Ansible run failure triage flow, kind: flow}
+          job_market: [ansible, troubleshooting]
+          deprecations: []
+          owner_links: [C02-L20, C02-L08]
+    # ================================================================== M3
+    - id: C14-M3
+      title: Reuse, secrets and scale
+      summary: >-
+        Package automation as roles and collections, keep secrets safe, and manage changing and larger fleets with dynamic
+        inventories and performance tuning.
+      lessons:
+        - id: C14-L09
+          title: Roles and collections
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C14-L08]
+          objectives:
+            - Structure automation as roles with defaults, vars, tasks, handlers, templates, files and meta
+            - Choose between role defaults and role vars and design a role's public interface
+            - Install and pin roles and collections from Galaxy and Git with requirements.yml
+            - Package a role inside a collection and use it by its fully qualified name
+          topics:
+            - "role layout: defaults/, vars/, tasks/, handlers/, templates/, files/, meta/; ansible-galaxy role init"
+            - "role interface: documented defaults, argument_specs validation in meta/argument_specs.yml"
+            - "import_role vs include_role; import_tasks vs include_tasks (static vs dynamic)"
+            - "role dependencies in meta/main.yml"
+            - "collections: namespace.name, galaxy.yml, plugins and roles inside a collection"
+            - "requirements.yml with versions, Git sources; ansible-galaxy install -r"
+            - "Ansible Galaxy vs private Automation Hub; trusting community content"
+            - "reusing hardening content (DevSec hardening collection) critically"
+          lab:
+            id: C14-LAB09
+            title: Refactor Brewbase automation into roles
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Split the M2 playbooks into common, webserver, brewbase_api and postgresql roles with argument specs, place
+              them in a brewbase.platform collection, and pin an external collection version in requirements.yml. Success:
+              site.yml is under 30 lines, the estate converges, and an invalid role argument fails fast with a clear message.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C14-D06, title: Role and collection structure, kind: concept}
+          job_market: [ansible]
+          deprecations: []
+          owner_links: [C09-L10]
+        - id: C14-L10
+          title: Secrets with Ansible Vault and external stores
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C14-L09]
+          objectives:
+            - Encrypt files and individual variables with Ansible Vault and use them in playbooks
+            - Manage multiple vault IDs and password sources for different environments without storing passwords in the repository
+            - Prevent secrets from appearing in output and logs with no_log and diff control
+            - Retrieve secrets at run time from an external store (HashiCorp Vault or OpenBao) with a lookup plugin
+          topics:
+            - "ansible-vault create, edit, encrypt, decrypt, view, rekey, encrypt_string"
+            - "vault IDs (dev@prompt, prod@file) and --vault-id; vault password client scripts"
+            - "vars file split: vars.yml referencing vault.yml"
+            - "no_log, diff: false; secrets in registered variables and callback output"
+            - "community.hashi_vault lookup; OpenBao as an open-source alternative"
+            - "rotating a database password with Ansible"
+            - "where secrets management depth lives (C21)"
+          lab:
+            id: C14-LAB10
+            title: Protect the Brewbase database credentials
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Move PostgreSQL and API credentials into vault-encrypted files with separate dev and prod vault IDs, rotate the
+              database password across db and API hosts in one run, and fetch one secret from a local OpenBao dev server
+              container. Success: git grep finds no plaintext secret, run output shows no secret values, and the APIs reconnect after rotation.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ansible, security]
+          deprecations: [DEP-36]
+          owner_links: [C21-L22]
+        - id: C14-L11
+          title: Dynamic inventories and running at scale
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C14-L10]
+          objectives:
+            - Build inventories from external sources with inventory plugins and group hosts with keyed_groups and compose
+            - Combine static and dynamic sources and the constructed plugin in one inventory directory
+            - Tune run time with forks, pipelining, fact caching, gather_subset and strategies, measuring the effect
+            - Diagnose missing hosts and slow runs
+          topics:
+            - "inventory plugins vs legacy inventory scripts; plugin configuration files (*.aws_ec2.yml, *.azure_rm.yml, *.gcp_compute.yml)"
+            - "keyed_groups, groups, compose, filters"
+            - "community.docker.docker_containers and constructed plugins for local practice"
+            - "inventory caching; ansible-inventory --graph to debug"
+            - "forks, pipelining (and requiretty), ControlPersist, fact caching (jsonfile, redis-compatible)"
+            - "gather_facts: false and gather_subset; async and poll for long tasks"
+            - "callback profile_tasks and timer to measure"
+          lab:
+            id: C14-LAB11
+            title: "Break the scale-out: twelve hosts, half missing, forty minutes"
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Twelve SSH-enabled containers labelled by role and environment are discovered with the docker_containers and
+              constructed plugins. The provided configuration silently drops half the hosts (wrong label key, filter typo)
+              and runs slowly (forks 5, no pipelining, full fact gathering, serial sleeps). The learner restores all hosts and
+              cuts run time, recording before/after timings. Validation: all twelve hosts in correct groups and run time at least 50% lower.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [ansible, troubleshooting]
+          deprecations: []
+          owner_links: [C17]
+    # ================================================================== M4
+    - id: C14-M4
+      title: Quality and operations
+      summary: >-
+        Test automation like software with ansible-lint and Molecule, and run it reproducibly with execution environments,
+        ansible-navigator and automation controllers.
+      lessons:
+        - id: C14-L12
+          title: Testing roles with ansible-lint and Molecule
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C14-L11]
+          objectives:
+            - Lint playbooks and roles with ansible-lint profiles and yamllint and fix or justify findings
+            - Create Molecule scenarios that create, converge, check idempotence, verify and destroy test instances
+            - Write verification tests with Ansible assertions or testinfra
+            - Run lint and Molecule in a CI pipeline on every pull request
+          topics:
+            - "ansible-lint profiles (min to production), rules, skip_list vs noqa with reason"
+            - "yamllint configuration"
+            - "Molecule scenarios: molecule.yml, create, converge, idempotence, verify, destroy, molecule test"
+            - "Podman or Docker driver with systemd-capable images; multiple platforms (Ubuntu and Rocky)"
+            - "verify with ansible.builtin.assert or pytest-testinfra"
+            - "testing role argument specs and failure paths"
+            - "CI integration (pipeline depth in C11)"
+          lab:
+            id: C14-LAB12
+            title: "Break the role: it passes once and fails the second time"
+            tier: local-containers
+            cost: Free
+            summary: >-
+              The provided webserver role converges on Ubuntu but fails on Rocky, fails Molecule's idempotence step, and has
+              ansible-lint violations hidden by a blanket skip. The learner adds a two-platform Molecule scenario, fixes the
+              role, writes verify tests and wires lint and Molecule into a CI workflow. Validation: molecule test passes on both platforms and ansible-lint passes at the production profile.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C14-D07, title: Molecule test sequence, kind: sequence}
+          job_market: [ansible, testing, ci-cd]
+          deprecations: []
+          owner_links: [C11-L05]
+        - id: C14-L13
+          title: Execution environments, ansible-navigator and automation controllers
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C14-L12, C12-L07]
+          objectives:
+            - Build an execution environment image with ansible-builder that pins ansible-core, collections and Python dependencies
+            - Run playbooks inside the execution environment with ansible-navigator and inspect runs with replay artefacts
+            - Explain AWX's release pause, Red Hat Ansible Automation Platform and other controllers, and what a controller adds (RBAC, schedules, credentials, audit)
+            - Describe event-driven automation with rulebooks and where it fits
+          topics:
+            - "dependency drift between control nodes; why execution environments exist"
+            - "execution-environment.yml (version 3), base images, collection and Python requirements, ansible-builder build"
+            - "ansible-navigator run, --mode stdout/interactive, --eei, settings file, replay of artefacts"
+            - "AWX: releases paused since 24.6.1 (2024-07-02); Ansible Automation Platform (subscription, trials, Red Hat interactive labs)"
+            - "other controllers and runners: Semaphore UI, CI pipelines, Rundeck (overview)"
+            - "controller concepts: projects, inventories, credentials, job templates, workflows, schedules, RBAC"
+            - "Event-Driven Ansible: rulebooks, sources, rules, actions (overview)"
+          lab:
+            id: C14-LAB13
+            title: A pinned execution environment for Brewbase automation
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Build an execution environment containing the pinned ansible-core version and the collections the course uses,
+              run site.yml through ansible-navigator against the VM estate, and replay the run artefact to investigate a task.
+              Success: the same image runs identically from two different control machines (or a CI runner).
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C14-D08, title: Execution environment and controller architecture, kind: architecture}
+          job_market: [ansible, aap]
+          deprecations: [DEP-76]
+          owner_links: [C12-L07]
+    # ================================================================== M5
+    - id: C14-M5
+      title: Windows, provisioning tools and the wider landscape
+      summary: >-
+        Manage Windows Server with the same workflow, combine Ansible with Terraform/OpenTofu and Packer, and compare
+        Ansible with Puppet, Chef and Salt.
+      lessons:
+        - id: C14-L14
+          title: Managing Windows hosts
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C14-L09, C03-L17]
+          objectives:
+            - Prepare a Windows Server host for Ansible over WinRM (HTTPS) or OpenSSH and choose authentication (NTLM, Kerberos, certificate)
+            - Configure Windows features, services, files, registry settings and updates with the ansible.windows and community.windows collections
+            - Use become runas and PowerShell-based modules, and apply DSC resources where no module exists
+            - Diagnose common WinRM and SSH connection failures
+          topics:
+            - "connection options: winrm (HTTPS 5986), psrp, ssh with PowerShell or cmd shell"
+            - "enabling WinRM over HTTPS with a certificate; firewall rules; why not HTTP basic auth"
+            - "authentication: NTLM, Kerberos with domain accounts, CredSSP risks"
+            - "ansible.windows: win_feature, win_service, win_copy, win_template, win_regedit, win_updates, win_package, win_user"
+            - "microsoft.ad collection for Active Directory objects (overview)"
+            - "become_method runas; win_shell vs win_command vs win_powershell"
+            - "win_dsc for Desired State Configuration resources"
+            - "update sources: Windows Update, WSUS (deprecated), Azure Update Manager (overview)"
+          lab:
+            id: C14-LAB14
+            title: Configure IIS for the Brewbase inventory API on Windows Server
+            tier: local-vm
+            cost: Free (Windows Server evaluation licence)
+            summary: >-
+              Configure a Windows Server evaluation VM for WinRM over HTTPS (and optionally OpenSSH), then install IIS and
+              the ASP.NET Core Hosting Bundle, deploy the inventory-api, set a firewall rule and a registry setting, and apply
+              updates in a maintenance window. Success: the API answers over HTTPS from the control node and a second run reports no changes.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C14-D09, title: Ansible to Windows over WinRM HTTPS and SSH, kind: topology}
+          job_market: [ansible, windows]
+          deprecations: [DEP-19, DEP-40b]
+          owner_links: [C03-L15, C07-L14, C07-L17]
+        - id: C14-L15
+          title: Ansible with Terraform, OpenTofu and Packer
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C14-L11, C13-L09]
+          objectives:
+            - Divide responsibilities between provisioning (Terraform/OpenTofu), image baking (Packer) and configuration (Ansible) for a given system
+            - Hand off from provisioning to configuration with generated or plugin-based inventories and wait-for-connection logic
+            - Use Ansible as a Packer provisioner to bake images and compare baked and boot-time configuration
+            - Diagnose handoff failures (empty inventory, SSH not yet ready, stale outputs)
+          topics:
+            - "immutable vs mutable configuration; when to bake, when to configure at boot, when to converge continuously"
+            - "handoff patterns: terraform output -json to inventory, cloud.terraform inventory plugin, cloud inventory plugins with tags"
+            - "wait_for_connection and cloud-init status checks"
+            - "local-exec provisioners and why to avoid them"
+            - "Packer ansible provisioner (taught with Packer in C13)"
+            - "pipelines that run apply then playbook; idempotent re-runs"
+            - "Brewbase: OpenTofu Docker or VM resources configured by Ansible roles"
+          lab:
+            id: C14-LAB15
+            title: "Break the handoff: provisioned but never configured"
+            tier: local-containers
+            cost: Free
+            summary: >-
+              OpenTofu creates SSH-enabled Brewbase host containers and an inventory is generated from its outputs. The
+              provided pipeline script fails: the inventory is empty after an output rename, the playbook runs before SSH is
+              ready, and a destroyed host remains in a stale inventory file. The learner fixes the handoff and documents the
+              division of responsibilities. Validation: one command provisions and configures from scratch with changed=0 on re-run.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C14-D10, title: Provision bake configure - handoff between tools, kind: flow}
+          job_market: [ansible, terraform, troubleshooting]
+          deprecations: []
+          owner_links: [C13-L13, C13-L19]
+        - id: C14-L16
+          title: Configuration management tools compared
+          level: intermediate
+          type: concept
+          minutes: 75
+          prerequisites: [C14-L15]
+          objectives:
+            - Compare Ansible, Puppet, Chef and Salt on model (push or pull, agent or agentless), language, state handling and ecosystem
+            - Explain the current status of each tool (OpenVox fork, Chef under Progress, Salt under Broadcom with new package locations, AWX pause)
+            - Recommend a tool, or a migration path, for a given estate and team
+          topics:
+            - "Puppet: agents, catalogs, manifests and modules; Perforce licensing and the OpenVox fork"
+            - "Chef Infra: cookbooks, recipes, Chef Infra Server and client; Progress ownership; AWS OpsWorks end of life"
+            - "Salt: master/minion, states, event bus; Broadcom ownership and moved package repositories"
+            - "agentless push vs agent-based pull: scale, drift correction, network requirements"
+            - "migrating from Puppet or Chef to Ansible: inventory mapping, incremental adoption"
+            - "where cloud-native approaches (immutable images, containers, GitOps) reduce the need for continuous CM"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C14-D11, title: Configuration management tool comparison map, kind: concept}
+          job_market: [ansible, puppet, chef, configuration-management]
+          deprecations: [DEP-31, DEP-77, DEP-59, DEP-76]
+          owner_links: [C24-L21]
+  assessments:
+    knowledge: >-
+      Each lesson ends with a knowledge check (8-12 questions, including "predict the run output" and "which variable
+      wins" items) and a practical assignment. The idempotent second run is the acceptance test used throughout.
+      Skill validations, not quizzes, show competence.
+    skill_validations:
+      - id: C14-SV1
+        title: Configure a three-tier estate with roles
+        level: intermediate
+        format: "120-minute hands-on task on provided VMs; checked by script"
+        task: >-
+          Write roles that configure a web tier (NGINX with TLS reverse proxy), an application service and PostgreSQL across
+          a provided inventory with dev and prod groups, with secrets in Ansible Vault.
+        pass_criteria:
+          - "Application reachable over HTTPS through the web tier"
+          - "Second run reports changed=0 on every host"
+          - "No secret appears in plaintext in the repository or the run output"
+          - "Role defaults and argument specs document every input"
+      - id: C14-SV2
+        title: Fix a failing automation run
+        level: junior
+        format: "60-minute troubleshooting task with a seeded fault script; script plus incident-note rubric"
+        task: >-
+          Starting from a failed playbook log, restore a run that fails for connection, privilege, variable, templating and
+          idempotence reasons, without weakening security settings.
+        pass_criteria:
+          - "Playbook completes on all hosts and a re-run reports changed=0"
+          - "Host key checking and become restrictions remain enabled"
+          - "Incident note identifies each cause with the evidence used (rubric score at least 3 of 5)"
+      - id: C14-SV3
+        title: A tested, reproducible role
+        level: intermediate
+        format: "Take-home over 2 days; reviewed in a 15-minute walkthrough"
+        task: >-
+          Deliver a role in a collection with a two-platform Molecule scenario, verify tests, ansible-lint at the production
+          profile, CI on pull requests, and an execution environment definition that runs it.
+        pass_criteria:
+          - "molecule test passes on Ubuntu 24.04 and Rocky Linux 9 including the idempotence step"
+          - "ansible-lint passes at the production profile with no unexplained skips"
+          - "CI runs lint and Molecule on every pull request"
+          - "ansible-navigator runs the role from the built execution environment"
+    final: >-
+      P09 Ansible automation: roles that configure Brewbase web, API, database and monitoring-agent hosts across dev and
+      prod inventories, with Vault-protected secrets, Molecule tests, linting in CI, an execution environment and an
+      optional Windows host, demonstrated by a clean build and an idempotent re-run.
+  projects: [P09]
+  further_reading:
+    - ansible_docs
+    - ansible_for_devops
+    - redhat_interactive_labs
+    - devsec_hardening
+    - vault_docs
+    - windows_server_docs
+    - puppet_docs
+    - chef_docs
+    - salt_docs
+    - learnxinyminutes
+  deprecations: [DEP-19, DEP-20, DEP-31, DEP-36, DEP-40a, DEP-40b, DEP-59, DEP-76, DEP-77]
+  open_questions:
+    - "The resource catalogue has no keys for Molecule, ansible-lint, ansible-navigator/ansible-builder or Event-Driven Ansible documentation; consider adding them (they are central to M4)."
+    - "C24-L21 (infrastructure automation for hybrid estates) and C14 overlap; proposed split: C14 owns Ansible itself, C24-L21 applies it at enterprise scale and should list C14-L09 and C14-L11 as prerequisites."
+    - "Windows over SSH support in Ansible has been changing; verify current support status for the ssh connection with Windows targets before writing C14-L14."
+    - "C14-L13 positions AWX as paused (DEP-76). If AWX resumes releases or is formally retired before lessons are written, the lesson and DEP record need updating."
+    - "courses.yaml lists P09 only; Ansible also appears in C13-L13 (Packer provisioner) and C24. Confirm P09 includes the Terraform/OpenTofu handoff from C14-L15 as a stretch stage."
+    - "Brewbase needs non-container (systemd) builds of orders-api and inventory-api for VM-based Ansible labs, and an IIS-hostable build of inventory-api for C14-L14."

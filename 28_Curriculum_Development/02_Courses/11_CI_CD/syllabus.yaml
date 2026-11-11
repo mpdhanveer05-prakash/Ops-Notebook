@@ -1,0 +1,1262 @@
+course:
+  id: C11
+  title: CI/CD Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: beginner
+  exit_level: advanced
+  estimated_hours: 120
+  summary: >-
+    Designing, building, securing, optimising and troubleshooting delivery pipelines for a real multi-language system.
+    Learners build CI for Brewbase's Node.js orders-api, .NET inventory-api, React web front end and Python worker across
+    GitHub Actions, GitLab CI/CD, Jenkins, Azure Pipelines and Bitbucket Pipelines, publish artifacts to Nexus Repository
+    Community Edition, promote one artifact through environments with secrets and OIDC handled properly, and release with
+    blue-green and canary strategies on containers and VMs. The course ends with a production-style pipeline that gates on
+    security checks and rolls back automatically.
+  audience:
+    - "Learners on the DevOps, Platform, DevSecOps and Cloud DevOps paths, where CI/CD is core"
+    - "Engineers targeting Indian IT services and enterprises, where Jenkins and Azure DevOps dominate"
+    - "Developers who maintain pipelines informally and want to design them deliberately and fix them quickly"
+    - "SREs who own release safety and need deployment strategies and automated rollback"
+  outcomes:
+    - {id: C11-O1, text: "Design a pipeline architecture (triggers, stages, gates, artifacts, environments) for a multi-component system and justify each stage", level: junior}
+    - {id: C11-O2, text: "Build CI pipelines for Node.js, .NET, React and Python services with caching, test reports, coverage gates and versioned artifacts", level: junior}
+    - {id: C11-O3, text: "Implement equivalent pipelines in GitHub Actions, GitLab CI/CD, Jenkins, Azure Pipelines and Bitbucket Pipelines, translating concepts between them", level: intermediate}
+    - {id: C11-O4, text: "Operate Nexus Repository Community Edition as a proxy and hosted repository for npm, NuGet, PyPI and container images, and compare it with JFrog Artifactory", level: intermediate}
+    - {id: C11-O5, text: "Install, configure as code, secure and troubleshoot a Jenkins controller with agents, and deliver a complete CI/CD pipeline with shared libraries", level: intermediate}
+    - {id: C11-O6, text: "Promote a single immutable artifact through dev, staging and production environments with approvals, environment-scoped variables and secrets", level: intermediate}
+    - {id: C11-O7, text: "Replace long-lived pipeline credentials with OIDC workload identity federation and least-privilege tokens", level: intermediate}
+    - {id: C11-O8, text: "Implement rolling, blue-green and canary deployments on containers and VMs, with automated health and metric analysis and rollback", level: senior}
+    - {id: C11-O9, text: "Harden pipelines against the OWASP CI/CD Top 10 risks and add automated secret, dependency, code and image security checks that gate releases", level: intermediate}
+    - {id: C11-O10, text: "Optimise pipeline duration and cost with measured caching, parallelism and selective execution", level: intermediate}
+    - {id: C11-O11, text: "Diagnose and fix broken pipelines, runners, artifact repositories and deployments systematically, and document the incident", level: senior}
+    - {id: C11-O12, text: "Assemble and defend a production-style delivery pipeline with release management, security gates, progressive delivery and automated rollback", level: senior}
+  prerequisites:
+    required: [C09, C10]
+    recommended: [C12, C06, C05, C04]
+    entry_checks:
+      - "Can you branch, open a pull request, resolve a merge conflict and tag a release in Git?"
+      - "Can you explain the difference between continuous integration, continuous delivery and continuous deployment?"
+      - "Can you write a Dockerfile and run a multi-container application with docker compose? (needed from module 2)"
+      - "Can you read and write YAML without indentation mistakes?"
+      - "Can you read a shell script that uses variables, exit codes and set -euo pipefail?"
+  environment:
+    tiers: [local, local-vm, local-containers, saas-free]
+    baseline: "Ubuntu 24.04 LTS host or WSL2 with 16 GB RAM recommended (8 GB minimum; the Jenkins + Gitea + Nexus stack needs about 6 GB); Docker Engine or Podman with Compose v2; Multipass, VirtualBox or Hyper-V for two or three Ubuntu 24.04 VMs; Git; Node.js LTS, .NET LTS SDK and Python 3.12+ for local builds; free accounts on GitHub, GitLab.com, Bitbucket Cloud and Azure DevOps Services. Jenkins LTS on Java 21 (jdk21 images), Nexus Repository Community Edition, Gitea and OpenBao run in local containers."
+    total_cost: "Free. Jenkins, Nexus CE, Gitea, OpenBao, NGINX, Prometheus and all deployment targets run locally. Hosted CI uses free tiers, with self-hosted runners/agents on your machine wherever hosted minutes are scarce (GitLab.com compute minutes, Bitbucket Cloud's 50 build minutes per month, Azure Pipelines' hosted parallel-job grant). Optional cloud OIDC stretch on AWS IAM creates no billable resources."
+  modules:
+    - id: C11-M1
+      title: Pipeline foundations and a first real CI pipeline
+      summary: >-
+        What a delivery pipeline is made of and why, done first by hand and then in GitHub Actions, ending with complete CI
+        for the Node.js orders-api (brief item 1).
+      lessons:
+        - id: C11-L01
+          title: Anatomy of a delivery pipeline
+          level: beginner
+          type: mixed
+          minutes: 90
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-PIPE
+            summary: "Run a pipeline stage by stage and switch steps off to see what fails"
+          prerequisites: [C10-L06]
+          objectives:
+            - Describe the building blocks shared by all CI/CD systems (triggers, stages, jobs, steps, runners, workspaces, artifacts, caches, environments)
+            - Design a pipeline for one service that fails fast, builds once and promotes the same artifact
+            - Run the build, test and package stages by hand with a Makefile and measure each stage's duration
+            - Compare the main CI/CD tools and hosting models and select one for a given organisation
+          topics:
+            - "Refresher: CI vs continuous delivery vs continuous deployment (C10-L06)"
+            - "pipeline as code vs click-configured jobs"
+            - "triggers: push, pull request, tag, schedule, manual, upstream pipeline"
+            - "stages, jobs, steps; sequential vs parallel; fail fast; feedback-time targets"
+            - "runners and agents: hosted vs self-hosted, ephemeral vs persistent"
+            - "artifacts vs caches; build once, deploy many"
+            - "tool landscape: GitHub Actions, GitLab CI/CD, Jenkins, Azure Pipelines, Bitbucket Pipelines; cloud-native CodePipeline/CodeBuild and Cloud Build (C17, C19); Tekton and Argo Workflows (C15, C23)"
+            - "what changed: AWS CodeStar retired, Bitbucket Server retired, Docker Hub Automated Builds deprecated, CodeCommit open again"
+          lab:
+            id: C11-LAB01
+            title: Be the pipeline - build orders-api by hand
+            tier: local
+            cost: Free
+            summary: >-
+              Clone Brewbase and write a Makefile with lint, test, build and package targets for orders-api, run them in
+              order, time each stage and record which failures you would want to see first. Success: make ci exits non-zero
+              on a planted lint error and on a failing test, and a timing table is committed for comparison with later
+              automated runs.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D01, title: Anatomy of a delivery pipeline (trigger to environment), kind: flow}
+          job_market: [ci-cd]
+          deprecations: [DEP-60, DEP-75, DEP-53, DEP-15]
+          owner_links: [C10-L06]
+        - id: C11-L02
+          title: GitHub Actions fundamentals
+          level: beginner
+          type: hands-on
+          minutes: 120
+          prerequisites: [C11-L01, C09]
+          objectives:
+            - Write workflows with events, jobs, steps, runners and expressions, and explain how GitHub schedules them
+            - Use marketplace actions at a pinned version and explain the action runtime and versioning model
+            - Pass data between steps and jobs with outputs and the GITHUB_OUTPUT file
+            - Set least-privilege permissions for GITHUB_TOKEN at workflow and job level
+          topics:
+            - "workflow files, events (push, pull_request, workflow_dispatch, schedule) and filters"
+            - "jobs, needs, steps, runs-on (ubuntu-24.04), shell defaults"
+            - "contexts and expressions; if conditions; status functions"
+            - "actions: JavaScript (Node 24 runtime), composite and container actions; version tags vs SHAs"
+            - "outputs via GITHUB_OUTPUT and state via GITHUB_STATE (set-output is deprecated)"
+            - "GITHUB_TOKEN and the permissions key"
+            - "logs, re-runs, debug logging (ACTIONS_STEP_DEBUG)"
+            - "free usage: public repositories vs the private-repository minutes quota; act for local iteration and its limits"
+          lab:
+            id: C11-LAB02
+            title: A first workflow on Brewbase
+            tier: saas-free
+            cost: "Free on a public GitHub repository (hosted-runner minutes are free for public repositories). Private repositories consume the GitHub Free plan's monthly minutes quota; check the current figure."
+            summary: >-
+              Create a workflow with two jobs that prints environment information, passes a computed version from one job
+              to another with outputs, runs on push and pull_request, and has read-only permissions. Success: the run graph
+              shows both jobs, the second job prints the first job's output, and a pull request from a branch triggers it.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D02, title: How a GitHub Actions run is scheduled and executed, kind: sequence}
+          job_market: [github-actions, ci-cd]
+          deprecations: [DEP-38, DEP-51]
+          owner_links: []
+        - id: C11-L03
+          title: Node.js CI for orders-api
+          level: beginner
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L02]
+          objectives:
+            - Build a CI workflow for a Node.js service with dependency caching, lint, unit tests and coverage thresholds
+            - Run integration tests against PostgreSQL using service containers
+            - Publish test results as annotations and artifacts, and test across supported Node.js LTS versions with a matrix
+            - Enforce the workflow as a required status check on the protected main branch
+          topics:
+            - "actions/setup-node with built-in npm cache; npm ci vs npm install; lock-file discipline"
+            - "ESLint and Prettier checks"
+            - "unit tests (node:test or Jest), coverage thresholds that fail the build"
+            - "JUnit reports, check annotations, upload-artifact v4"
+            - "matrix over Node.js LTS versions; fail-fast and include/exclude"
+            - "service containers: PostgreSQL and RabbitMQ for integration tests; health options"
+            - "required checks and branch protection or rulesets (C09)"
+            - "status badges and what a green build promises"
+          lab:
+            id: C11-LAB03
+            title: Complete CI for orders-api
+            tier: saas-free
+            cost: "Free on a public GitHub repository; about 15-25 runner minutes per full run on a private repository."
+            summary: >-
+              Build the orders-api CI workflow: lint, unit tests with an 80 percent coverage gate, integration tests against
+              PostgreSQL as a service container, a two-version Node.js LTS matrix and JUnit annotations. Protect main with
+              the check. Success: a pull request with a failing test cannot be merged, a cache hit is visible on the second
+              run, and the test report artifact downloads and opens.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [github-actions, ci-cd]
+          deprecations: [DEP-51, DEP-38]
+          owner_links: [C09]
+    - id: C11-M2
+      title: Build, test and artifact management
+      summary: >-
+        Turning source into trustworthy, versioned artifacts: reproducible builds and image builds, a test strategy that
+        fits a pipeline, and an artifact repository (Nexus Repository Community Edition, with Artifactory compared) that
+        proxies, stores and retains what pipelines produce.
+      lessons:
+        - id: C11-L04
+          title: Reproducible builds and container images in CI
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C11-L03, C12-L07, C12-L09, C12-L16]
+          objectives:
+            - Make builds reproducible with lock files, pinned toolchains and hermetic steps
+            - Version build outputs with semantic versions, build metadata and commit SHAs
+            - Build and push multi-platform container images from CI with Buildx, using immutable tags and digests
+            - Explain why mutable tags such as latest break promotion and rollback
+          topics:
+            - "reproducibility: lock files, toolchain pinning, clean workspaces"
+            - "version schemes: semver from tags, build metadata, SHA, date-based"
+            - "docker/setup-buildx-action and docker/build-push-action; multi-platform images (C12 owns Dockerfiles)"
+            - "OCI labels and annotations: source, revision, version"
+            - "tags vs digests; immutable tags; promoting by digest"
+            - "pushing to GitHub Container Registry with GITHUB_TOKEN packages:write"
+            - "build in CI, not in the registry (Docker Hub Automated Builds deprecated)"
+            - "Docker Hub pull limits and authenticated pulls in CI"
+          lab:
+            id: C11-LAB04
+            title: Build and publish the orders-api image
+            tier: saas-free
+            cost: "Free on a public GitHub repository; public GHCR packages are free."
+            summary: >-
+              Extend the orders-api workflow to build a linux/amd64 and linux/arm64 image on main and on tags, label it
+              with source and revision, and push it to GHCR with SHA and semver tags. Success: docker buildx imagetools
+              inspect shows both platforms, the digest printed by the workflow matches the registry, and rebuilding the
+              same commit reuses the cache.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ci-cd, docker, github-actions]
+          deprecations: [DEP-53, DEP-42]
+          owner_links: [C12-L09, C12-L16]
+        - id: C11-L05
+          title: Test automation strategy in pipelines
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C11-L04, C12-L14]
+          objectives:
+            - Design a test portfolio (unit, integration, contract, end-to-end) for a multi-service system and place each type in the pipeline
+            - Run integration and end-to-end tests against an ephemeral Compose environment inside the pipeline
+            - Detect, quarantine and fix flaky tests without hiding real failures
+            - Define quality gates that block releases on meaningful signals
+          topics:
+            - "test pyramid vs test trophy; cost and speed of each layer"
+            - "ephemeral test environments with docker compose in CI"
+            - "contract tests between web and orders-api (consumer-driven contracts in one lesson)"
+            - "Playwright end-to-end smoke tests, headless, with traces as artifacts"
+            - "flaky tests: detection, quarantine, retry policy, ownership"
+            - "test data and isolation"
+            - "quality gates: coverage, test pass rate, static analysis (SonarQube is covered in C21)"
+            - "test impact: which tests to run on which change"
+          lab:
+            id: C11-LAB05
+            title: Integration and end-to-end tests in the pipeline
+            tier: saas-free
+            cost: "Free on a public GitHub repository; the same Compose environment also runs locally."
+            summary: >-
+              Add a job that starts orders-api, inventory-api, worker, PostgreSQL and RabbitMQ with Compose, runs API
+              integration tests and a Playwright order-placement smoke test against web, and uploads traces on failure.
+              Success: the job passes on main, fails with a readable trace when DROP_READINESS is set, and tears the
+              environment down in an always() step.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ci-cd, testing]
+          deprecations: [DEP-29]
+          owner_links: [C12-L14, C21-L06]
+        - id: C11-L06
+          title: Artifact repositories with Nexus Repository Community Edition
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L05]
+          objectives:
+            - Explain why teams run an artifact repository (caching, immutability, provenance, retention, outage protection)
+            - Configure hosted, proxy and group repositories in Nexus CE for npm, NuGet, PyPI and Docker formats
+            - Publish and consume packages and images from pipelines using scoped tokens instead of personal passwords
+            - Compare Nexus with JFrog Artifactory, cloud registries and Harbor, and choose for a given organisation
+          topics:
+            - "why: dependency proxying, build reproducibility, release immutability, audit"
+            - "Nexus CE in a container: storage volume, memory sizing, admin bootstrap"
+            - "Community Edition usage limits and what happens when you exceed them"
+            - "hosted, proxy and group repositories; npm, NuGet, PyPI, Docker and raw formats"
+            - ".npmrc, nuget.config and pip.conf pointing at a group repository"
+            - "users, roles, tokens; anonymous access off"
+            - "cleanup policies, retention, blob stores, backup"
+            - "Artifactory equivalents (local, remote, virtual repositories) and free/cloud options; Harbor, GHCR and GitLab registry compared"
+          lab:
+            id: C11-LAB06
+            title: Run Nexus CE as Brewbase's artifact repository
+            tier: local-containers
+            cost: "Free (Nexus Repository Community Edition; allocate about 4 GB RAM)."
+            summary: >-
+              Start Nexus CE with Compose, create npm, NuGet and PyPI proxy, hosted and group repositories plus a Docker
+              hosted repository, configure orders-api and inventory-api builds to resolve through the groups, and publish an
+              npm package and an image from a local build. Success: a second clean build with internet blocked for the
+              build container still resolves dependencies from Nexus, and the published package and image are listed with
+              their versions.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D03, title: Hosted, proxy and group repositories in an artifact flow, kind: architecture}
+          job_market: [ci-cd, nexus]
+          deprecations: []
+          owner_links: []
+        - id: C11-L07
+          title: Diagnosing broken builds and artifact flows
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C11-L06]
+          objectives:
+            - Apply a systematic method to a failed build - first error, scope, recent change, reproduce, fix, prevent
+            - Reproduce a CI failure locally in the same container image the runner used
+            - Diagnose authentication, registry, cache and lock-file faults between pipelines and an artifact repository
+            - Write an incident note that prevents the same failure recurring
+          topics:
+            - "read from the first error, not the last"
+            - "scope: one job, one runner, all pipelines?"
+            - "reproduce locally with the runner's image and environment"
+            - "401/403 from registries: token scope, expired credentials, wrong realm"
+            - "429 from Docker Hub and why a proxy repository helps"
+            - "stale or poisoned caches; cache keys that never change"
+            - "lock-file drift and 'works on my machine'"
+            - "disk-full runners and Nexus blob stores"
+          lab:
+            id: C11-LAB07
+            title: The build that only fails in CI
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A setup script breaks the C11-LAB06 environment. Symptom: orders-api builds pass on a laptop but fail in the
+              pipeline with E401, then with ETARGET for a version that exists, and the image push hangs. Learners find an
+              expired Nexus token, a group repository with the wrong member order serving a stale proxy cache, and a full
+              blob store, fix them and write an incident note. Success: the pipeline is green twice in a row from a clean
+              cache, and the note lists symptom, cause, fix and prevention.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C11-D04, title: Pipeline troubleshooting method (symptom to prevention), kind: flow}
+          job_market: [ci-cd, troubleshooting, nexus]
+          deprecations: [DEP-42]
+          owner_links: []
+    - id: C11-M3
+      title: GitLab CI/CD and Bitbucket Pipelines
+      summary: >-
+        Translating the same concepts to two more platforms with different models: GitLab's stages, rules and runners
+        for the React front end (brief item 3), Bitbucket Pipelines for the Python worker, and a broken-pipeline lab
+        across all three hosted tools.
+      lessons:
+        - id: C11-L08
+          title: GitLab CI/CD for the React web front end
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L07]
+          objectives:
+            - Write a .gitlab-ci.yml with stages, rules, needs and artifacts for a React (Vite) application
+            - Register and run a self-hosted GitLab Runner with the Docker executor using the current runner authentication-token workflow
+            - Build, lint and test a front end, publish the static bundle and an NGINX image to the GitLab container registry
+            - Distinguish GitLab caches from artifacts and use each correctly
+          topics:
+            - "stages, jobs, script, image, rules vs only/except, needs (DAG)"
+            - "merge request pipelines vs branch pipelines and avoiding duplicates"
+            - "GitLab Runner: Docker executor, runner authentication tokens (legacy registration tokens deprecated), tags"
+            - "cache (node_modules, keyed by lock file) vs artifacts (dist/)"
+            - "Vite build, ESLint, Vitest with JUnit reports"
+            - "Playwright smoke test against the built bundle served by NGINX"
+            - "container registry and CI_JOB_TOKEN"
+            - "CI/CD variables: masked, protected, file-type; GitLab.com free compute minutes vs your own runner"
+          lab:
+            id: C11-LAB08
+            title: React pipeline on GitLab with a local runner
+            tier: saas-free
+            cost: "Free on GitLab.com's Free tier. Jobs run on your own local runner, so they do not use the monthly compute-minutes quota; check the current quota if you use shared runners."
+            summary: >-
+              Mirror the Brewbase web component to a GitLab.com project, register a local Docker-executor runner, and build
+              a pipeline that lints, unit-tests, builds the bundle, runs a Playwright smoke test and pushes an NGINX image
+              to the project registry on main. Success: merge-request pipelines run without duplicate branch pipelines, the
+              dist artifact and JUnit report appear on the pipeline page, and the image runs locally and serves the menu.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gitlab, ci-cd]
+          deprecations: []
+          owner_links: [C12-L07]
+        - id: C11-L09
+          title: Bitbucket Pipelines for the Python worker
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C11-L08, C05-L16]
+          objectives:
+            - Write a bitbucket-pipelines.yml with default, branch and pull-request pipelines, steps, caches and artifacts
+            - Run steps in parallel and use Pipes for common tasks
+            - Configure repository and deployment variables and Bitbucket deployment environments
+            - Run builds on a self-hosted Linux runner to stay within the free plan's build minutes
+          topics:
+            - "Bitbucket Cloud only: Bitbucket Server is retired; Data Center for self-managed"
+            - "image, pipelines (default, branches, pull-requests, tags, custom), steps"
+            - "parallel steps, caches (pip, docker), artifacts between steps"
+            - "Pipes: what they are and pinning their versions"
+            - "repository, workspace and deployment variables; secured variables"
+            - "deployment environments (test, staging, production) and permissions"
+            - "self-hosted runners (Linux Docker) and runs-on labels"
+            - "free plan limits: 50 build minutes per month on Atlassian infrastructure"
+          lab:
+            id: C11-LAB09
+            title: Worker CI on Bitbucket with a self-hosted runner
+            tier: saas-free
+            cost: "Free on Bitbucket Cloud's Free plan. Steps run on your local self-hosted runner, so they do not use the 50 monthly build minutes; check current plan limits."
+            summary: >-
+              Mirror the Brewbase worker to Bitbucket Cloud and build pipelines that run ruff, mypy and pytest in parallel,
+              build the worker image, and record a deployment to a test environment on main. Success: a pull-request
+              pipeline fails on a planted type error, the main pipeline shows a deployment to test, and the build-minutes
+              counter for the workspace does not increase.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ci-cd]
+          deprecations: [DEP-75]
+          owner_links: [C05-L16, C05-L17]
+        - id: C11-L10
+          title: Translating pipelines and fixing broken YAML
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: checker
+            mode: practice
+            engine: CHK-WORKFLOW
+            summary: "Fix broken pipeline YAML with an instant workflow checker"
+          prerequisites: [C11-L09]
+          objectives:
+            - Map pipeline concepts between GitHub Actions, GitLab CI/CD, Jenkins, Azure Pipelines and Bitbucket Pipelines
+            - Validate pipeline definitions before pushing with actionlint, the GitLab CI lint API and schema-aware editors
+            - Diagnose YAML, expression, rule and path faults that stop pipelines from starting or running the right jobs
+            - Choose between rewriting by hand and using migration tooling when moving between CI systems
+          topics:
+            - "concept mapping table: workflow/pipeline/Jenkinsfile, job/stage, runner/agent, variables, artifacts, environments"
+            - "YAML traps in pipelines: on and yes as booleans, anchors and merge keys, multi-line scripts, tabs"
+            - "expression syntax differences: GitHub expressions, GitLab predefined variables, Azure template vs runtime expressions"
+            - "rules and filters that silently skip jobs (paths, branches, changes)"
+            - "working directories, checkout depth and missing tags"
+            - "linting: actionlint, GitLab CI Lint, Bitbucket validator, Azure Pipelines YAML schema"
+            - "migration tooling (for example GitHub Actions Importer) and its limits"
+          lab:
+            id: C11-LAB10
+            title: Three pipelines, three silent failures
+            tier: saas-free
+            cost: "Free on the public/free tiers used in C11-LAB03, C11-LAB08 and C11-LAB09 (jobs on your self-hosted runners)."
+            summary: >-
+              Start from three broken branches with symptoms: the GitHub workflow never triggers on pull requests, the GitLab
+              pipeline runs no test job on merge requests, and the Bitbucket pipeline passes without running tests. Learners
+              find the cause in each (an unquoted on key and wrong path filter, a rules clause that never matches, a step
+              whose script swallows the exit code), fix them, add linting and write a short note. Success: all three
+              pipelines run and fail on a planted failing test, and the linters run locally.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C11-D05, title: Same pipeline, five tools (concept mapping), kind: concept}
+          job_market: [ci-cd, troubleshooting, gitlab, github-actions]
+          deprecations: [DEP-75]
+          owner_links: [C06]
+    - id: C11-M4
+      title: Jenkins in depth
+      summary: >-
+        Jenkins remains the most requested CI tool in Indian IT services. Learners run a controller and agents locally,
+        configured entirely as code, write declarative pipelines and shared libraries, build a complete CI/CD pipeline
+        (brief item 4) and operate and troubleshoot Jenkins like a platform team would.
+      lessons:
+        - id: C11-L11
+          title: Jenkins architecture and a controller configured as code
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C11-L07, C12-L13]
+          objectives:
+            - Explain the controller, agent, executor and plugin architecture and why builds should not run on the controller
+            - Run a Jenkins LTS controller on Java 21 with persistent storage and one or more agents in containers
+            - Configure Jenkins entirely as code with Configuration as Code (JCasC) and a pinned plugin list
+            - Connect Jenkins to a local Git server (Gitea) with webhooks
+          topics:
+            - "controller, agents, executors, labels; zero executors on the controller"
+            - "Java baseline: Java 21 or 25 required by current LTS; jdk21 images"
+            - "JENKINS_HOME layout and why it must be persisted and backed up"
+            - "plugins: update centre, dependency chains, plugins.txt and the plugin installation manager"
+            - "Configuration as Code (jenkins.yaml): security realm, authorisation, agents, credentials references"
+            - "inbound (WebSocket) vs SSH agents; Docker-based agents"
+            - "Gitea as a local SCM and webhook source (no public exposure)"
+            - "initial hardening: no anonymous access, CSRF protection, agent-to-controller security"
+          lab:
+            id: C11-LAB11
+            title: Jenkins, agents and Gitea from one Compose file
+            tier: local-containers
+            cost: "Free (about 3 GB RAM for Jenkins, two agents and Gitea)."
+            summary: >-
+              Bring up a Jenkins LTS controller (jdk21 image) configured only through JCasC and a plugins list, two inbound
+              agents with Node.js and .NET tool images, and Gitea hosting the Brewbase repository with a webhook to Jenkins.
+              Success: destroying and recreating the controller container restores identical configuration, the controller
+              has zero executors, and a push to Gitea triggers a test job on an agent.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D06, title: Jenkins controller, agents, Gitea and Nexus on one host, kind: topology}
+          job_market: [jenkins, ci-cd]
+          deprecations: [DEP-39]
+          owner_links: [C12-L13]
+        - id: C11-L12
+          title: Declarative pipelines and multibranch projects
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L11]
+          objectives:
+            - Write declarative Jenkinsfiles with agents, stages, steps, post conditions, options and parameters
+            - Run stages in purpose-built containers and in parallel
+            - Use the credentials binding plugin so secrets never appear in logs or Jenkinsfiles
+            - Configure multibranch pipelines that build branches and pull requests automatically
+          topics:
+            - "pipeline, agent, stages, stage, steps, post (always, success, failure, cleanup)"
+            - "environment, parameters, when, options (timeout, timestamps, buildDiscarder, disableConcurrentBuilds)"
+            - "agent docker and per-stage agents; parallel and matrix"
+            - "withCredentials and credentials() helpers; masking limits"
+            - "stash/unstash, archiveArtifacts, junit, recordCoverage"
+            - "multibranch pipelines and Gitea branch sources; pull-request builds"
+            - "declarative vs scripted pipeline; the Groovy sandbox"
+            - "Blue Ocean is no longer developed: use the standard pipeline views"
+          lab:
+            id: C11-LAB12
+            title: Multibranch CI for orders-api and inventory-api
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Write Jenkinsfiles for orders-api and inventory-api that lint, test in parallel, publish JUnit and coverage,
+              and archive build outputs, running every stage on agents with credentials injected from the Jenkins store.
+              Success: feature branches and pull requests in Gitea get their own builds, a failing test marks the PR as
+              failed in Gitea, and no secret appears in any console log.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [jenkins, ci-cd]
+          deprecations: []
+          owner_links: []
+        - id: C11-L13
+          title: A complete CI/CD pipeline in Jenkins
+          level: intermediate
+          type: hands-on
+          minutes: 240
+          prerequisites: [C11-L12, C11-L06]
+          objectives:
+            - Factor shared pipeline logic into a versioned shared library with vars and src
+            - Build a pipeline that tests, scans, publishes to Nexus, deploys to staging, waits for approval and deploys to production
+            - Deploy to remote hosts from Jenkins over SSH with scoped credentials and verify the deployment with smoke tests
+            - Notify on results through a webhook and record each deployment as a build artifact
+          topics:
+            - "shared libraries: vars/ steps, src/ classes, resources/, versioned with @Library"
+            - "build once: publish the npm package and image to Nexus with immutable versions"
+            - "image scan stage with Trivy (single scanner; depth in C21)"
+            - "deploy over SSH (sshagent) to Docker Compose hosts; pull by digest"
+            - "input step for approvals with submitter restrictions and timeouts"
+            - "smoke tests and post-deployment verification"
+            - "lock and milestone to avoid overlapping deployments"
+            - "webhook notifications (C05-L14 receiver) and deployment records"
+          lab:
+            id: C11-LAB13
+            title: orders-api from commit to production with Jenkins
+            tier: local-vm
+            cost: "Free (Jenkins stack in containers plus two Ubuntu 24.04 VMs as staging and production hosts)."
+            summary: >-
+              Build the complete orders-api pipeline on Jenkins using a shared library: test, scan, publish to Nexus,
+              deploy to the staging VM, smoke test, approval by a named user, deploy the same digest to the production VM
+              and notify the webhook receiver. Success: one build log shows every stage, production runs exactly the digest
+              tested in staging, a non-approver cannot approve, and a second concurrent build waits for the lock.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D07, title: Complete Jenkins CI/CD flow for orders-api, kind: flow}
+          job_market: [jenkins, ci-cd, nexus]
+          deprecations: [DEP-39]
+          owner_links: [C21-L11, C05-L14]
+        - id: C11-L14
+          title: Operating and troubleshooting Jenkins
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C11-L13]
+          objectives:
+            - Upgrade Jenkins and its plugins safely using LTS releases, staged plugin updates and backups
+            - Back up and restore JENKINS_HOME and verify the restore
+            - Diagnose offline agents, plugin failures, sandbox rejections, stuck builds and disk exhaustion
+            - Monitor a Jenkins controller and plan agent scaling
+          topics:
+            - "LTS cadence; reading the changelog and upgrade guide"
+            - "plugin upgrades: dependency failures and rollback"
+            - "backup and restore of JENKINS_HOME; what not to back up"
+            - "agent connectivity: WebSocket vs TCP port, Java version mismatch, workspace permissions"
+            - "script security: sandbox rejections and approving signatures safely"
+            - "stuck and zombie builds; thread dumps"
+            - "disk usage: build discarders, workspace cleanup"
+            - "metrics (Prometheus plugin, C25) and agents on Kubernetes or cloud (C15, C17)"
+          lab:
+            id: C11-LAB14
+            title: Jenkins is down on release day
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A fault script breaks the Jenkins stack after an 'upgrade'. Symptom: the controller starts with failed
+              plugins, both agents are offline and queued builds pile up. Learners find an agent image still on Java 17, a
+              plugin that needs a newer core, a full JENKINS_HOME volume and a shared-library method rejected by the
+              sandbox, recover service, restore one deleted job from backup and write an incident note. Success: agents are
+              online, the queued builds complete, the restored job's history is intact and the note lists prevention steps.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [jenkins, troubleshooting]
+          deprecations: [DEP-39]
+          owner_links: [C25, C15]
+    - id: C11-M5
+      title: Azure Pipelines
+      summary: >-
+        Azure DevOps is widespread in enterprises and Indian IT services. Learners run Azure Pipelines with a local
+        self-hosted agent, build .NET CI for inventory-api (brief item 2) and a multi-stage YAML pipeline with
+        environments, approvals and checks deploying to local VMs (brief item 5).
+      lessons:
+        - id: C11-L15
+          title: Azure DevOps and Azure Pipelines fundamentals
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C11-L10]
+          objectives:
+            - Set up an Azure DevOps organisation and project and connect a pipeline to a GitHub or Azure Repos repository
+            - Write YAML pipelines with triggers, stages, jobs, steps, tasks and scripts
+            - Install and register a self-hosted agent and explain hosted parallel-job grants and limits
+            - Use predefined variables, variables and variable groups at the correct scope
+          topics:
+            - "Azure DevOps Services: organisations, projects, Repos, Pipelines, Artifacts, Boards"
+            - "YAML pipeline structure: trigger, pr, stages, jobs, steps; tasks vs script steps"
+            - "Microsoft-hosted agents and the free parallel-job grant request; self-hosted parallel job"
+            - "self-hosted agent in a local container or VM; agent pools and capabilities/demands"
+            - "predefined variables, variables, variable groups, runtime parameters"
+            - "service connections to GitHub; permissions and pipeline authorisation"
+            - "classic build and release pipelines: legacy, and new organisations can disable them"
+          lab:
+            id: C11-LAB15
+            title: Azure Pipelines with a local agent
+            tier: saas-free
+            cost: "Free: Azure DevOps Services free organisation (up to 5 Basic users) with one self-hosted parallel job; no Azure subscription required."
+            summary: >-
+              Create an organisation and project, connect the Brewbase repository, register a self-hosted agent running in a
+              local container and run a two-stage hello pipeline that uses a variable group and a runtime parameter.
+              Success: the run shows the self-hosted agent name, the variable group value is used, and a demand that the
+              agent cannot meet keeps a job queued with a clear message.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure-devops, ci-cd]
+          deprecations: []
+          owner_links: [C18]
+        - id: C11-L16
+          title: .NET CI for inventory-api
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L15, C12-L08]
+          objectives:
+            - Build, test and package a .NET service with locked NuGet restore, analyzers and formatting checks
+            - Publish test results and code coverage to the pipeline summary
+            - Produce a versioned container image with dotnet publish container support or a Dockerfile, and a NuGet package to a feed
+            - Diagnose restore, SDK-version and test-discovery failures in a .NET pipeline
+          topics:
+            - "global.json and the UseDotNet task; .NET LTS support policy"
+            - "dotnet restore --locked-mode with packages.lock.json; NuGet caching with the Cache task"
+            - "feeds: Azure Artifacts (free storage allowance) or the Nexus NuGet group; nuget.config and authentication"
+            - "dotnet build with warnings as errors; dotnet format --verify-no-changes"
+            - "dotnet test with TRX results, coverlet coverage, PublishTestResults and PublishCodeCoverageResults"
+            - "dotnet publish: framework-dependent vs self-contained; container images without a Dockerfile"
+            - "versioning from Git tags"
+            - "typical failures: wrong SDK, 401 from a private feed, tests not discovered, file-locking on agents"
+          lab:
+            id: C11-LAB16
+            title: Fix and finish the inventory-api pipeline
+            tier: saas-free
+            cost: "Free (Azure DevOps free organisation, self-hosted agent, Nexus NuGet feed or the free Azure Artifacts allowance)."
+            summary: >-
+              Start from a provided inventory-api pipeline that fails. Symptoms: the restore returns 401, after that the
+              build picks the wrong SDK, and finally zero tests run while the stage is green. Learners fix the feed
+              authentication, pin the SDK with global.json, fix the test project discovery, then add coverage publishing
+              and an image build. Success: the pipeline summary shows test results and coverage, a planted failing test
+              fails the run, and the image tag matches the pipeline's version.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [azure-devops, ci-cd, troubleshooting]
+          deprecations: []
+          owner_links: [C12-L08]
+        - id: C11-L17
+          title: Multi-stage YAML CD with environments, approvals and checks
+          level: intermediate
+          type: hands-on
+          minutes: 240
+          prerequisites: [C11-L16]
+          objectives:
+            - Build a multi-stage pipeline that promotes one artifact from build to dev, staging and production
+            - Use Azure Pipelines environments with VM resources, deployment jobs, approvals and checks
+            - Govern pipelines with stage, job and step templates and extends templates
+            - Roll back by redeploying a previous run's artifact and explain the deployment strategies deployment jobs support
+          topics:
+            - "stages and dependsOn; conditions; pipeline artifacts between stages"
+            - "deployment jobs and lifecycle hooks (preDeploy, deploy, routeTraffic, postRouteTraffic, on failure/success)"
+            - "strategies: runOnce, rolling, canary in deployment jobs"
+            - "environments with Virtual machine resources registered by an agent on each VM"
+            - "approvals and checks: manual approval, branch control, business hours, required template"
+            - "templates and extends for governance; template expressions vs runtime expressions"
+            - "service connections with workload identity federation for Azure (owned by C18)"
+            - "deployment history and redeploying a previous run"
+          lab:
+            id: C11-LAB17
+            title: Promote inventory-api through three environments
+            tier: local-vm
+            cost: "Free (Azure DevOps free organisation; dev, staging and production are local Ubuntu 24.04 VMs registered as environment resources; no Azure subscription)."
+            summary: >-
+              Extend the inventory-api pipeline into build, dev, staging and production stages using shared templates, with
+              deployments to VM resources running the service under systemd, automatic deployment to dev, a branch-control
+              check on staging and manual approval for production. Success: production runs the same artifact version as
+              staging, a pipeline from a feature branch cannot reach staging, and redeploying the previous run restores the
+              previous version within five minutes.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D08, title: Multi-stage Azure pipeline with environments and checks, kind: flow}
+          job_market: [azure-devops, ci-cd]
+          deprecations: [DEP-18]
+          owner_links: [C18, C02]
+    - id: C11-M6
+      title: Environments, secrets and release management
+      summary: >-
+        Delivery beyond a single build: environment-based deployments with promotion of one artifact (brief item 6),
+        pipeline secrets and OIDC workload identity, and the release-management practices that decide what ships and when.
+      lessons:
+        - id: C11-L18
+          title: Variables, configuration and environment-based deployments
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L17, C11-L04]
+          objectives:
+            - Separate configuration from artifacts and choose where each environment's values live
+            - Explain variable scopes and precedence across GitHub Actions, GitLab, Jenkins and Azure Pipelines
+            - Implement GitHub environments with protection rules, environment variables and secrets, and deployment branch policies
+            - Promote one image digest from dev to staging to production with approvals, using an ephemeral self-hosted runner safely
+          topics:
+            - "twelve-factor configuration; config files vs variables vs a config service"
+            - "variable scopes and precedence: organisation, repository, environment, job, step"
+            - "GitHub environments: required reviewers, wait timers, deployment branch and tag policies, environment secrets"
+            - "plan limits for environments in private repositories (check current GitHub plans)"
+            - "promotion by digest; environment parity; drift between environments"
+            - "self-hosted runners: ephemeral mode, never for untrusted fork PRs on public repositories"
+            - "deployment status, deployment history and environment URLs"
+            - "preview environments per pull request (concept)"
+          lab:
+            id: C11-LAB18
+            title: dev, staging and production for orders-api
+            tier: local-vm
+            cost: "Free (public GitHub repository; an ephemeral self-hosted runner in a local VM deploys to three local Compose environments)."
+            summary: >-
+              Configure dev, staging and production GitHub environments with their own variables and secrets, run an
+              ephemeral self-hosted runner in a local VM restricted to deployment jobs, and build a workflow that deploys the
+              orders-api digest automatically to dev, to staging after tests, and to production after a required reviewer
+              approves. Fork pull requests cannot reach the runner. Success: all three environments report the same digest
+              at /version, production shows an approval in the deployment history, and a workflow from a feature branch is
+              refused by the branch policy.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D09, title: Promoting one artifact through environments, kind: flow}
+          job_market: [github-actions, ci-cd]
+          deprecations: [DEP-38]
+          owner_links: [C12-L14]
+        - id: C11-L19
+          title: Pipeline secrets and OIDC workload identity
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L18]
+          objectives:
+            - Classify pipeline secrets and explain how they leak (logs, artifacts, forks, caches, process lists, debug output)
+            - Store and scope secrets in each CI tool and rotate them without downtime
+            - Explain the OIDC token exchange (issuer, subject, audience and custom claims) and write trust conditions that bind a token to a repository, branch and environment
+            - Replace a static credential with OIDC federation to a local OpenBao server, with an optional AWS IAM variant
+          topics:
+            - "secret types: registry tokens, deploy keys, cloud keys, signing keys; blast radius"
+            - "masking limits: transformed values, structured secrets, base64; never echo secrets"
+            - "secret storage per tool: GitHub secrets, GitLab masked/protected variables, Jenkins credentials, Azure secret variables and Key Vault-linked groups, Bitbucket secured variables"
+            - "external secret managers: Vault and OpenBao (C21 owns them in depth)"
+            - "OIDC in CI: id-token permission, JWT claims, audience, subject formats per event"
+            - "trust policies: subject conditions per repository, branch and environment; avoiding wildcards"
+            - "GitHub to AWS IAM roles, Azure workload identity federation, Google workload identity federation (C17-C19); GitLab id_tokens"
+            - "short-lived credentials and rotation; detecting leaked secrets (C21-L04)"
+          lab:
+            id: C11-LAB19
+            title: Remove the static key, fix the trust
+            tier: local-containers
+            cost: "Free (OpenBao in a local container; the ephemeral self-hosted runner from C11-LAB18). Optional stretch: AWS IAM OIDC provider and role, which have no charge; follow the cleanup steps."
+            summary: >-
+              Start from a broken setup. Symptom: the deploy job's static token appears in a debug log artifact, and a new
+              OIDC-based job fails with 'permission denied'. Learners find the leak path, revoke and remove the static
+              secret, then fix the OpenBao JWT role whose bound subject and audience do not match the job's token (wrong
+              environment and audience), and prove that a job from another branch is refused. Success: the deploy job reads a
+              short-lived secret through OIDC, the token claims are documented, no long-lived secret remains in the
+              repository settings, and the refusal is shown in the OpenBao audit log.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C11-D10, title: OIDC token exchange from pipeline to secrets store or cloud, kind: sequence}
+          job_market: [ci-cd, iam, troubleshooting]
+          deprecations: [DEP-36, DEP-18]
+          owner_links: [C21-L04, C21-L22, C21-L24, C17, C18, C19]
+        - id: C11-L20
+          title: Release management
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C11-L19]
+          objectives:
+            - Automate versioning, changelogs and release notes from Conventional Commits
+            - Choose a release model (continuous, release train, release branches) and a hotfix process for a team's context
+            - Separate deployment from release with feature flags managed through an open standard
+            - Design change-management evidence that comes from the pipeline rather than meetings
+          topics:
+            - "Refresher: semantic versioning and tags (C09)"
+            - "Conventional Commits; release-please and semantic-release compared"
+            - "GitHub Releases and attaching artifacts and checksums"
+            - "release models: continuous, trains, release branches; hotfix and backport flows"
+            - "feature flags: OpenFeature with flagd locally; flag lifecycle and debt"
+            - "change management: automated change records, peer review as control, freeze windows"
+            - "deployment markers and release annotations for observability (C25)"
+            - "versioning across services: independent vs lockstep"
+          lab:
+            id: C11-LAB20
+            title: Automated releases and a feature flag for orders-api
+            tier: saas-free
+            cost: "Free on a public GitHub repository; flagd runs locally in a container."
+            summary: >-
+              Add release-please to orders-api so merged Conventional Commits produce a release PR, a tag, a changelog and a
+              GitHub Release with the image digest, then put a new order-cancellation endpoint behind an OpenFeature flag
+              served by flagd. Success: two merged commits produce the correct next version, and the endpoint can be enabled
+              and disabled without redeploying.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ci-cd, github-actions]
+          deprecations: []
+          owner_links: [C09, C25]
+    - id: C11-M7
+      title: Deployment strategies on containers and VMs
+      summary: >-
+        How to change production without breaking it: rolling, blue-green (brief item 7) and canary (brief item 8)
+        releases of orders-api behind NGINX on containers and VMs, database changes that survive them, and a
+        troubleshooting lab for deployments that go wrong. Kubernetes-native progressive delivery follows in C15.
+      lessons:
+        - id: C11-L21
+          title: Deployment strategies and safe database changes
+          level: advanced
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-PIPE
+            summary: "Compare rolling, blue-green and canary releases on the same failing build"
+          prerequisites: [C11-L20, C04]
+          objectives:
+            - Compare recreate, rolling, blue-green, canary, shadow and feature-flag releases by risk, cost, speed and rollback
+            - Implement a rolling update behind a load balancer that gates on readiness checks
+            - Plan database schema changes with the expand and contract pattern so old and new versions run together
+            - Decide between rollback and roll-forward for a given failure
+          topics:
+            - "recreate, rolling, blue-green, canary, shadow (dark) traffic, A/B testing"
+            - "Refresher: reverse proxies and load balancing with NGINX (C04)"
+            - "readiness vs liveness for deployments (/readyz, /healthz)"
+            - "connection draining and graceful shutdown"
+            - "database migrations: expand and contract, backward-compatible changes, migration tooling in pipelines"
+            - "sessions, caches and queues during a deployment"
+            - "rollback vs roll-forward; what cannot be rolled back"
+            - "Kubernetes-native progressive delivery with Argo Rollouts (C15-L31)"
+          lab:
+            id: C11-LAB21
+            title: Rolling update with health gating
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run three orders-api replicas behind NGINX with Compose and write a deployment script, driven from the
+              pipeline, that replaces one replica at a time, waits for readiness and drains connections, while a k6 load
+              script runs. Then apply an expand-only migration. Success: zero failed requests in the k6 summary during the
+              rollout, and a version with a failing readiness check stops the rollout after the first replica.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D11, title: Deployment strategies compared (traffic over time), kind: concept}
+          job_market: [ci-cd]
+          deprecations: []
+          owner_links: [C04, C15-L31, C15-L05]
+        - id: C11-L22
+          title: Blue-green deployment
+          level: advanced
+          type: hands-on
+          minutes: 180
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-PIPE
+            summary: "Switch traffic between blue and green and roll back"
+          prerequisites: [C11-L21]
+          objectives:
+            - Implement a blue-green release with two identical stacks and an atomic traffic switch at the proxy
+            - Run smoke tests against the idle colour before switching and verify the switch from outside
+            - Roll back by switching back, and explain what makes that rollback safe or unsafe
+            - Evaluate the cost and data-consistency trade-offs of blue-green for a given service
+          topics:
+            - "two environments, one router: NGINX upstream switch with config test and reload"
+            - "idle-colour smoke tests and synthetic transactions"
+            - "the switch as a pipeline stage; recording the active colour"
+            - "long-lived connections, keep-alive and in-flight requests at switch time"
+            - "shared database and schema compatibility across colours"
+            - "rollback by switching back; keeping the old colour warm"
+            - "cost: double capacity, and when that is unaffordable"
+          lab:
+            id: C11-LAB22
+            title: Blue-green release of orders-api
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Using the C11-LAB18 workflow and runner, deploy a new orders-api version to the idle colour, smoke-test it on
+              a private port, switch NGINX atomically, verify /version from outside, and provide a rollback job that
+              switches back. Success: k6 shows no failed requests across the switch and the rollback, and the pipeline
+              refuses to switch if the idle colour's smoke test fails.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D12, title: Blue-green switch and rollback states, kind: state}
+          job_market: [ci-cd]
+          deprecations: []
+          owner_links: []
+        - id: C11-L23
+          title: Canary deployment with automated analysis
+          level: advanced
+          type: hands-on
+          minutes: 210
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-PIPE
+            summary: "Tune canary steps and analysis thresholds against simulated error rates"
+          prerequisites: [C11-L22]
+          objectives:
+            - Implement weighted traffic splitting between stable and canary versions at the proxy
+            - Define canary success criteria from error rate and latency and query them from Prometheus
+            - Automate progressive steps with analysis between them, aborting and rolling back on failure
+            - Explain the statistical limits of canary analysis at low traffic and how to compensate
+          topics:
+            - "weighted upstreams in NGINX (or HAProxy) and sticky routing caveats"
+            - "Refresher: Prometheus scraping and PromQL rates and quantiles (C25)"
+            - "success criteria: error ratio, p95 latency, saturation; comparing canary with baseline"
+            - "progressive steps (5, 25, 50, 100 percent) with bake time"
+            - "automated analysis script as a pipeline stage; abort and rollback"
+            - "low-traffic statistics; synthetic load; minimum sample sizes"
+            - "canary vs feature flags vs blue-green"
+            - "how Argo Rollouts automates this on Kubernetes (C15-L31)"
+          lab:
+            id: C11-LAB23
+            title: Canary release that rolls itself back
+            tier: local-containers
+            cost: Free
+            summary: >-
+              With a provided Prometheus container scraping orders-api and NGINX, and k6 generating traffic, build a pipeline
+              stage that shifts canary weight in steps and runs an analysis query between steps. Release a good version (it
+              reaches 100 percent) and then a version with the INVENTORY_LATENCY_MS failure switch set (the analysis fails
+              and traffic returns to stable). Success: both runs behave as specified, and the abort happens before the canary
+              reaches 50 percent, shown in the pipeline log and Prometheus.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D13, title: Canary progression with analysis gates, kind: flow}
+          job_market: [ci-cd, prometheus]
+          deprecations: []
+          owner_links: [C25-L03, C25-L04, C15-L31]
+        - id: C11-L24
+          title: Troubleshooting deployments
+          level: advanced
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-PIPE
+            summary: "Diagnose failed deployments in guided scenarios"
+          prerequisites: [C11-L23]
+          objectives:
+            - Diagnose deployments that report success but serve the wrong version or the wrong traffic split
+            - Diagnose rollbacks that fail because the artifact or the schema changed underneath them
+            - Use proxy logs, version endpoints, registry digests and metrics as evidence
+            - Write an incident note with a prevention item for each fault
+          topics:
+            - "verify, do not trust: /version, response headers, proxy access logs"
+            - "proxy config not reloaded; reload vs restart; config test failures ignored"
+            - "keep-alive connections pinned to the old colour"
+            - "analysis queries that select the wrong labels and always pass"
+            - "mutable tags overwritten: rollback pulls the broken image"
+            - "a contract migration that breaks the previous version"
+            - "evidence collection and timeline"
+          lab:
+            id: C11-LAB24
+            title: Green pipeline, broken production
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A fault script corrupts the deployment environment from C11-LAB22 and C11-LAB23. Symptoms: after a 'successful'
+              blue-green switch, half the users still see the old version; a canary passed analysis while errors rose; the
+              rollback job restores a broken build. Learners find the stale NGINX reload, a keep-alive pinning issue, an
+              analysis query filtering on the wrong job label and a reused mutable tag, fix each and add a guard to the
+              pipeline. Success: all four guards are in place and a replay of the faults is caught by the pipeline.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [ci-cd, troubleshooting]
+          deprecations: []
+          owner_links: []
+    - id: C11-M8
+      title: Secure, fast, production-grade pipelines
+      summary: >-
+        Hardening the pipeline itself, gating releases on automated security checks (brief item 9), making pipelines
+        fast and cheap, and assembling everything into a production-style pipeline with automated rollback (brief item 10),
+        followed by a cross-tool troubleshooting capstone.
+      lessons:
+        - id: C11-L25
+          title: Pipeline security and the OWASP CI/CD Top 10
+          level: advanced
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: checker
+            mode: practice
+            engine: CHK-WORKFLOW
+            summary: "Find the security problems in a workflow with the checker's security rules"
+          prerequisites: [C11-L19]
+          objectives:
+            - Threat-model a pipeline across source control, CI system, runners, dependencies, artifacts and deployment credentials
+            - Map pipeline weaknesses to the OWASP Top 10 CI/CD Security Risks
+            - Prevent poisoned pipeline execution and script injection in workflows that handle untrusted input
+            - Harden workflows with least-privilege tokens, SHA-pinned actions, automated dependency updates and protected environments
+          topics:
+            - "OWASP Top 10 CI/CD Security Risks (CICD-SEC-1 to 10) with examples"
+            - "poisoned pipeline execution: direct and indirect; pull_request_target and workflow_run pitfalls"
+            - "script injection through untrusted event fields; passing them via environment variables"
+            - "GITHUB_TOKEN permissions; default read-only; job-level elevation"
+            - "pinning actions and Pipes to full commit SHAs; Dependabot or Renovate for updates"
+            - "public, cited supply-chain incidents in CI (for example the 2025 compromise of a popular third-party GitHub Action)"
+            - "self-hosted runner isolation; secrets exposure to forks"
+            - "workflow static analysis (zizmor, actionlint); Jenkins and GitLab equivalents"
+          lab:
+            id: C11-LAB25
+            title: Harden a deliberately vulnerable workflow
+            tier: saas-free
+            cost: "Free on a public GitHub repository; analysis tools run locally."
+            summary: >-
+              A provided repository contains workflows with six weaknesses (script injection from an issue title, a
+              pull_request_target checkout of fork code, write-all permissions, tag-pinned third-party actions, secrets
+              passed to a fork-triggered job and a self-hosted runner label on PR jobs). Learners exploit one safely in their
+              own fork, then fix all six. Success: zizmor and actionlint report no high-severity findings, and the provided
+              exploit PR no longer runs privileged code.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D14, title: Pipeline threat model and OWASP CI/CD risks, kind: architecture}
+          job_market: [ci-cd, github-actions]
+          deprecations: [DEP-38]
+          owner_links: [C21-L16, C21-L17]
+        - id: C11-L26
+          title: Automated security checks in the pipeline
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L25]
+          objectives:
+            - Add secret scanning, dependency scanning, static analysis and image scanning stages to a pipeline
+            - Generate an SBOM for each image and store it with the artifact
+            - Define gating policy (severity thresholds, fixed-only rules, time-limited exceptions) that blocks releases without blocking everything
+            - Publish findings in SARIF to code scanning and triage the results
+          topics:
+            - "where each check runs: pre-commit, pull request, main, release"
+            - "secret scanning with Gitleaks (C21-L04)"
+            - "dependency scanning: npm audit, dotnet list package --vulnerable, Trivy filesystem or OSV-Scanner (C21-L09)"
+            - "SAST with Semgrep Community Edition or Opengrep (C21-L05)"
+            - "image scanning with Trivy (C21-L11); IaC config scanning with Trivy (C13)"
+            - "SBOM generation in CycloneDX (C21-L14); signing is C21-L15"
+            - "gating policy and exceptions with expiry dates"
+            - "SARIF upload, code scanning alerts, and noise management"
+          lab:
+            id: C11-LAB26
+            title: Security gates for orders-api and inventory-api
+            tier: saas-free
+            cost: "Free on a public GitHub repository (code scanning is free for public repositories); scanners also run locally."
+            summary: >-
+              Add a security stage to both service pipelines: Gitleaks, Semgrep CE, dependency and image scanning with Trivy,
+              and a CycloneDX SBOM attached to the build. Plant a fake secret, a vulnerable dependency and an injection flaw
+              on a branch. Success: each planted issue fails the pull request at the right stage with a SARIF alert, an
+              approved time-limited exception lets one medium finding pass, and main stays green.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ci-cd, devsecops]
+          deprecations: [DEP-32, DEP-11a]
+          owner_links: [C21-L04, C21-L05, C21-L09, C21-L11, C21-L14, C21-L15]
+        - id: C11-L27
+          title: Pipeline optimisation
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C11-L26]
+          objectives:
+            - Measure pipeline duration, queue time, failure rate and cost, and find the critical path
+            - Apply dependency caching and container layer caching correctly in GitHub Actions, GitLab and Jenkins
+            - Parallelise work with matrices, DAGs and test sharding, and skip work with path filters in a monorepo
+            - Prevent wasted runs with concurrency groups and cancellation, and justify each optimisation with before/after data
+          topics:
+            - "metrics: duration, queue time, success and flaky rates, cost per run"
+            - "critical path analysis of a job graph"
+            - "dependency caches (actions/cache v4, setup-* caches, GitLab cache keys, Jenkins workspace caches)"
+            - "Docker layer caches: BuildKit cache-to and cache-from with gha or registry backends"
+            - "matrices, needs/DAGs, parallel stages, test sharding"
+            - "monorepo selective builds: paths filters, rules:changes, changesets"
+            - "concurrency groups and cancel-in-progress; fail fast"
+            - "runner sizing and autoscaling self-hosted runners (Actions Runner Controller in C15/C23)"
+          lab:
+            id: C11-LAB27
+            title: Halve the Brewbase monorepo pipeline
+            tier: saas-free
+            cost: "Free on a public GitHub repository."
+            summary: >-
+              Start from a provided monorepo workflow that builds and tests every Brewbase component on every push in about
+              25 minutes. Measure it, then apply caching, path filters, a DAG and test sharding. Success: a change to web
+              alone completes in under the stated target, a full run is at least 40 percent faster than the baseline, and a
+              before/after table with run links is committed.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ci-cd, github-actions]
+          deprecations: [DEP-51]
+          owner_links: [C12-L10]
+        - id: C11-L28
+          title: A production-style pipeline with automated rollback
+          level: advanced
+          type: hands-on
+          minutes: 300
+          prerequisites: [C11-L24, C11-L26, C11-L27]
+          objectives:
+            - Assemble a pipeline that builds once, gates on tests and security, promotes by digest and releases progressively
+            - Implement automated rollback to the last known-good release triggered by post-deployment health and metric checks
+            - Emit deployment events that allow DORA metrics to be calculated from the pipeline's own data
+            - Write the runbook and a design note that justify each stage, gate and rollback decision
+          topics:
+            - "end-to-end design: PR checks, main build, security gates, publish, dev, staging, production"
+            - "artifact immutability and provenance: digest pinning; signing hand-off to C21"
+            - "staging blue-green, production canary with analysis"
+            - "automated rollback: last known-good record, triggers, idempotent rollback job"
+            - "database migration stage with expand and contract"
+            - "deployment events and markers for observability and DORA (C10-L09)"
+            - "notifications and on-call hand-off"
+            - "runbook: manual override, freeze, break-glass"
+          lab:
+            id: C11-LAB28
+            title: Ship orders-api like production
+            tier: local-vm
+            cost: "Free (public GitHub repository and ephemeral self-hosted runner; staging and production are local VMs with NGINX, Compose and Prometheus)."
+            summary: >-
+              Build the full orders-api delivery pipeline: PR checks, security gates, image publish by digest, automatic dev
+              deployment, blue-green staging with smoke tests, approval, canary production with Prometheus analysis, and
+              automatic rollback to the last known-good digest. Release one good version and one version with the
+              BAD_CONFIG_KEY failure switch. Success: the good release reaches 100 percent, the bad release rolls back
+              without manual action within the stated time, deployment events give the four DORA metrics for the run
+              history, and the runbook is reviewed against a rubric. This lab is stage 1 of project P07.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C11-D15, title: Production-style delivery pipeline with rollback paths, kind: architecture}
+          job_market: [ci-cd, github-actions, prometheus]
+          deprecations: [DEP-38, DEP-51]
+          owner_links: [C10-L09, C21-L15, C25-L06]
+        - id: C11-L29
+          title: Pipeline troubleshooting capstone
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C11-L28]
+          objectives:
+            - Diagnose unfamiliar pipeline failures across five CI tools under time pressure using a consistent method
+            - Distinguish platform changes (retired runtimes, runner images, Java baselines, rate limits) from code faults
+            - Collect evidence from logs, runner diagnostics and tool debug modes without leaking secrets
+            - Write concise incident notes with prevention actions that a team would accept
+          topics:
+            - "the method: symptom, scope, change, evidence, hypothesis, test, fix, prevent"
+            - "debug modes: ACTIONS_RUNNER_DEBUG, GitLab CI_DEBUG_TRACE caveats, Jenkins logs and thread dumps, Azure system.debug"
+            - "platform drift: actions on retired Node runtimes, retired artifact and cache action versions, removed runner images"
+            - "Jenkins Java baseline changes and agent images"
+            - "registry pull limits and authentication expiry"
+            - "permissions: GITHUB_TOKEN 403s, protected variables not available on unprotected branches"
+            - "timeouts, hung jobs and orphaned containers"
+            - "flaky versus broken: reruns as evidence, not as a fix"
+          lab:
+            id: C11-LAB29
+            title: The broken-pipeline bank
+            tier: local-containers
+            cost: "Free (local Jenkins, Gitea and Nexus stack plus the free-tier hosted projects created earlier)."
+            summary: >-
+              A timed set of eight broken pipelines across GitHub Actions, GitLab, Jenkins, Azure Pipelines and Bitbucket,
+              each with only a symptom, including an action pinned to a version whose Node runtime was removed, an
+              upload-artifact v3 step, a Jenkins agent image on an old Java, a protected variable missing on a feature
+              branch and a Docker Hub rate limit. Success: at least six of eight fixed within the time box, each with an
+              incident note naming evidence, cause and prevention.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C11-D16, title: Pipeline failure triage decision tree, kind: flow}
+          job_market: [ci-cd, troubleshooting, jenkins, github-actions, gitlab, azure-devops]
+          deprecations: [DEP-38, DEP-51, DEP-39, DEP-42]
+          owner_links: []
+  assessments:
+    knowledge: >-
+      Each lesson has a knowledge check mixing concept questions, "read this pipeline" questions (predict which jobs run
+      and in what order), log-reading questions and short design scenarios, with explained answers. They are
+      self-diagnostic; completion is judged by the skill validations and projects.
+    skill_validations:
+      - id: C11-SV1
+        title: CI for an unfamiliar service
+        level: junior
+        format: "90-minute hands-on task; learner chooses GitHub Actions, GitLab CI/CD or Azure Pipelines; provided repository and self-hosted runner/agent"
+        task: >-
+          Build CI for a provided Node.js or .NET service the learner has not seen: lint, unit and integration tests,
+          coverage gate, cached dependencies, a versioned image pushed to the provided Nexus Docker repository, and a
+          required check on main.
+        pass_criteria:
+          - "A planted failing test blocks the merge"
+          - "The second run shows a dependency cache hit"
+          - "The image in Nexus carries the commit SHA and semver tags and its digest matches the pipeline log"
+          - "No credentials are hard-coded in the pipeline definition"
+      - id: C11-SV2
+        title: Jenkins pipeline from an empty controller
+        level: intermediate
+        format: "120-minute hands-on task on a provided Compose stack (Jenkins configured as code, Gitea, Nexus, one target VM)"
+        task: >-
+          Add an agent and the required plugins through configuration as code, then build a multibranch pipeline using a
+          provided shared library that tests, publishes to Nexus and deploys to the target VM after an approval.
+        pass_criteria:
+          - "Recreating the controller container restores the configuration"
+          - "Builds run only on agents; the controller has zero executors"
+          - "The deployed version on the VM matches the Nexus artifact"
+          - "Only the named approver can approve the deployment"
+      - id: C11-SV3
+        title: Broken pipelines under time pressure
+        level: intermediate
+        format: "90-minute troubleshooting task with five broken pipelines across at least three tools"
+        task: >-
+          Diagnose and fix five pipelines given only symptoms, and write an incident note for each.
+        pass_criteria:
+          - "At least four of five pipelines fixed and green"
+          - "Each note states symptom, evidence, cause, fix and prevention"
+          - "No fix disables a check, a test or a security control to make the pipeline pass"
+      - id: C11-SV4
+        title: Progressive delivery with automated rollback
+        level: senior
+        format: "150-minute hands-on task on a provided environment (NGINX, two orders-api versions, Prometheus, self-hosted runner)"
+        task: >-
+          Implement a blue-green or canary release of a new version with automated health or metric analysis, then
+          release a provided faulty version and show that the pipeline rolls back on its own.
+        pass_criteria:
+          - "Zero failed requests during a successful release under the provided load"
+          - "The faulty release is rolled back without manual action within 5 minutes"
+          - "Rollback restores the previous digest, verified at /version"
+          - "A short design note justifies thresholds and step sizes"
+      - id: C11-SV5
+        title: Secure a delivery workflow
+        level: intermediate
+        format: "75-minute hands-on task on a provided repository with an insecure deployment workflow"
+        task: >-
+          Replace a static deployment credential with OIDC, reduce token permissions, pin third-party actions, remove an
+          injection path and add a security scanning gate.
+        pass_criteria:
+          - "The deploy job authenticates through OIDC with a subject bound to the repository and environment"
+          - "No long-lived deployment secret remains"
+          - "All third-party actions are pinned to full SHAs and permissions are least-privilege"
+          - "A planted vulnerable dependency fails the pull request"
+    final: >-
+      The course culminates in projects rather than a single exam: P04 (basic CI pipeline) after module 1, P07 (complete
+      CI/CD pipeline, starting from C11-LAB28 and re-implemented in Jenkins or Azure Pipelines) after module 8, and P13
+      (multi-environment deployments with promotion) after module 6. P12 (secure CI/CD, owned by C21) continues from
+      C11-L26.
+  projects: [P04, P07, P12, P13]
+  further_reading: [gha_docs, jenkins_docs, gitlab_ci_docs, azure_pipelines_docs, bitbucket_docs, fowler_ci, fowler_bluegreen, continuousdelivery_com, nexus_docs, artifactory_docs, owasp_cicd_top10, gha_security_hardening, azure_devops_docs, jenkins_zero_to_hero, trivy_docs, gitleaks, semver, harbor_docs, cicd_goat, argo_rollouts]
+  deprecations: [DEP-38, DEP-39, DEP-51, DEP-53, DEP-60, DEP-75, DEP-15, DEP-42, DEP-29, DEP-32, DEP-11a, DEP-36, DEP-18, DEP-52, DEP-27]
+  open_questions:
+    - "Lab tier vocabulary: hosted CI services (GitHub, GitLab.com, Bitbucket Cloud, Azure DevOps Services) on free plans are declared cloud-free for lack of a better value. Suggest adding a 'saas-free' tier so cost boxes are not confused with cloud-provider accounts."
+    - "Free-tier limits must be re-verified when labs are written and recorded in each lab: GitHub environment protection rules on private repositories, GitHub Free minutes quota, GitLab.com compute minutes and the runner authentication-token workflow, Bitbucket Cloud's 50 build minutes and self-hosted runner billing, Azure Pipelines' hosted parallel-job grant request, Nexus Repository Community Edition usage limits, and JFrog's current free/cloud offering for the Artifactory comparison."
+    - "Brewbase deliverable request (C11 is the heaviest user): a monorepo with orders-api, inventory-api, web and worker, each with lint/test/build scripts, Dockerfiles, a /version endpoint, Prometheus metrics, and the failure switches; plus mirrors suitable for GitLab and Bitbucket, a deliberately vulnerable workflow repository (C11-LAB25), a slow monorepo workflow (C11-LAB27) and fault-injection scripts for C11-LAB07, C11-LAB14, C11-LAB24 and C11-LAB29."
+    - "Self-hosted runners on public repositories are risky. C11-LAB18 onwards uses an ephemeral runner in a VM restricted to deployment jobs with fork-PR approval required. Coordinator to confirm this design is acceptable for a public course, or require learners to use private repositories (which changes the GitHub environment limits above)."
+    - "Overlap with C21: C11-L25 and C11-L26 teach pipeline hardening and run single scanners and SBOM generation as gates; C21 owns scanner depth, signing (C21-L15), provenance and SLSA (C21-L16). C21-L29 should list C11-L26 as a prerequisite so P12 builds on it."
+    - "Overlap with C15: C11-L21 to C11-L23 cover deployment strategies on containers and VMs; C15-L31 (Argo Rollouts) should list C11-L23 as a prerequisite rather than re-teaching canary analysis."
+    - "C25-L03 and C25-L04 are used as refreshers for the Prometheus queries in C11-LAB23 and C11-LAB28, but C11 comes before C25 in most paths. The lab ships a pre-configured Prometheus and the analysis queries; confirm this is acceptable."
+    - "courses.yaml lists P12 under C11's projects although C21 owns it; kept in projects as 'prepares for'. P13 was re-scoped to intermediate multi-environment promotion and is anchored on C11-L17 to C11-L20."
+    - "Cloud-native CI services (AWS CodePipeline/CodeBuild, Google Cloud Build) are only mentioned in C11-L01; confirm C17 and C19 cover them hands-on."

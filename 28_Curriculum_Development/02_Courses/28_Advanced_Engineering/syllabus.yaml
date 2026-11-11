@@ -1,0 +1,816 @@
+course:
+  id: C28
+  title: Advanced Cloud-Native and Emerging Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: specialist
+  exit_level: specialist
+  estimated_hours: 80
+  summary: >-
+    An optional specialist course in two clearly separated tracks. The established-specialist track (modules 1-2) covers
+    fleet-scale and multi-cluster Kubernetes operations, eBPF and Cilium, modern platform architecture and recent
+    cloud-native security advances. The emerging track (modules 3-8) covers infrastructure for machine learning and LLMs -
+    the MLOps lifecycle, MLflow, ML pipelines on Kubernetes, model serving with KServe, GPU infrastructure, LLM serving with
+    vLLM, LLMOps, model monitoring, data platform infrastructure and AI-assisted operations. Nothing here is required for a
+    first job; every emerging lesson states its maturity and the evidence behind it.
+  audience:
+    - Experienced platform, SRE and DevOps engineers asked to run ML or LLM workloads on Kubernetes
+    - Engineers at AI product companies and research labs whose clusters run GPUs
+    - Senior engineers who operate several Kubernetes clusters and want eBPF-based networking and observability
+    - Architects who must evaluate emerging cloud-native and AI infrastructure technologies before adopting them
+  outcomes:
+    - {id: C28-O1, text: "Operate a fleet of Kubernetes clusters with GitOps fan-out and evaluate multi-cluster management options", level: specialist}
+    - {id: C28-O2, text: "Deploy Cilium as the cluster dataplane and diagnose identity-based and L7 policy drops with Hubble", level: specialist}
+    - {id: C28-O3, text: "Evaluate modern platform and security building blocks (Knative, virtual clusters, SPIFFE/SPIRE, CEL admission policy) for an organisation", level: specialist}
+    - {id: C28-O4, text: "Explain the ML lifecycle and the infrastructure each stage needs, and distinguish MLOps from DevOps practice", level: senior}
+    - {id: C28-O5, text: "Run experiment tracking, a model registry and a training pipeline on Kubernetes with batch quotas", level: specialist}
+    - {id: C28-O6, text: "Serve, roll out and troubleshoot models on Kubernetes with KServe against latency and availability objectives", level: specialist}
+    - {id: C28-O7, text: "Design GPU capacity on Kubernetes using device plugins, the GPU Operator, Dynamic Resource Allocation and sharing modes, with cost estimates", level: specialist}
+    - {id: C28-O8, text: "Calculate the memory and throughput of LLM serving and operate a vLLM-based endpoint with token-level metrics", level: specialist}
+    - {id: C28-O9, text: "Implement model and data monitoring that distinguishes real drift from broken pipelines", level: specialist}
+    - {id: C28-O10, text: "Design guarded AI-assisted operations and justify the adoption or rejection of an emerging technology with evidence", level: specialist}
+  prerequisites:
+    required: [C15, C05]
+    recommended: [C25, C22, C23, C26, C21]
+    entry_checks:
+      - "Can you operate a Kubernetes cluster - install CRD-based operators with Helm, debug Pending pods and write RBAC rules?"
+      - "Can you write Python that uses third-party libraries in a virtual environment and packages it in a container?"
+      - "Can you instrument and monitor a service with Prometheus and Grafana?"
+      - "Can you define an SLO and an alert for a service?"
+      - "Can you explain what a NetworkPolicy does and how a CNI plugin fits into a cluster?"
+  environment:
+    tiers: [local, local-containers, local-k8s, cloud-paid]
+    baseline: >-
+      kind (multi-node, and one cluster without a default CNI for Cilium) with a currently supported Kubernetes minor
+      (v1.34 or later for Dynamic Resource Allocation), kubectl, Helm 4, Argo CD, Cilium with Hubble, Python 3.12+ with
+      scikit-learn, MLflow 3.x, Argo Workflows and Kueue, KServe, Evidently, a small open-weight LLM runnable on CPU
+      (llama.cpp server or vLLM CPU backend), pgvector on PostgreSQL. 16 GB RAM recommended; 32 GB makes the ML labs
+      comfortable. No GPU is needed for any required lab.
+    total_cost: >-
+      Free for all required labs (local CPU only). One optional cloud-paid lab (C28-LAB14) runs a single-GPU node on a
+      managed Kubernetes service: about USD 3-6 for a 3-hour session including the control plane, if deleted the same day;
+      many new cloud accounts need a GPU quota request first. A budget alert and cleanup verification are mandatory steps.
+  modules:
+    - id: C28-M1
+      title: Advanced Kubernetes operations (established specialist track)
+      summary: >-
+        Track - established specialist. Running many clusters as a fleet, replacing iptables-era networking with eBPF and
+        Cilium, and using eBPF for zero-code observability and deep troubleshooting. These tools are production-proven but
+        appear in few postings (eBPF 0 percent of India postings in our sample), so they are specialisation, not core.
+      lessons:
+        - id: C28-L01
+          title: Operating Kubernetes as a fleet
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C15]
+          objectives:
+            - Justify single-cluster versus multi-cluster topologies using blast radius, tenancy, region and compliance requirements
+            - Deploy one application to several clusters with Argo CD ApplicationSets and cluster generators
+            - Compare fleet tools (Cluster API, Karmada, Argo CD, Flux) and multi-cluster service discovery approaches
+            - Plan a fleet-wide Kubernetes minor-version upgrade including API deprecation scanning and version skew
+          topics:
+            - reasons for many clusters (isolation, regions, compliance, upgrade safety)
+            - cluster-as-cattle and cluster lifecycle with Cluster API
+            - GitOps fan-out with ApplicationSets and cluster generators
+            - Karmada (CNCF graduated) propagation and override policies
+            - Multi-Cluster Services API and cross-cluster networking options
+            - fleet upgrades, version skew policy and removed-API scanning
+            - fleet observability and policy consistency
+            - cost of fleet sprawl (link to C27)
+          lab:
+            id: C28-LAB01
+            title: One Git repository, three clusters
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Create three kind clusters (dev, staging-in, staging-sg), register them in Argo CD and roll Brewbase out with an
+              ApplicationSet that applies per-cluster overrides. Then rehearse a minor-version upgrade of one cluster with a
+              removed-API scan. Success is all three clusters Synced and Healthy with the expected overrides.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D01, title: GitOps fan-out to a cluster fleet, kind: topology}
+          job_market: [kubernetes, gitops]
+          deprecations: [DEP-44, DEP-30b]
+          owner_links: [C15, C23]
+        - id: C28-L02
+          title: eBPF and Cilium for cluster networking and security
+          level: specialist
+          type: hands-on
+          minutes: 170
+          prerequisites: [C28-L01, C04]
+          objectives:
+            - Explain eBPF programs, maps, the verifier and the main kernel hook points
+            - Deploy Cilium as the CNI with kube-proxy replacement on a kind cluster
+            - Write identity-based and L7-aware network policies and observe flows with Hubble
+            - Diagnose policy drops (including DNS) from Hubble flow logs and fix them
+          topics:
+            - eBPF fundamentals (programs, maps, verifier, JIT, CO-RE)
+            - hook points (XDP, tc, socket, kprobes, tracepoints)
+            - Cilium architecture (agent, operator, identities)
+            - kube-proxy replacement and the end of IPVS mode
+            - CiliumNetworkPolicy, L7 HTTP and DNS-aware policies
+            - Hubble flow observability
+            - Cilium Cluster Mesh overview
+            - kernel and cgroup v2 requirements
+          lab:
+            id: C28-LAB02
+            title: The policy that broke DNS
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              On a kind cluster without a default CNI, install Cilium and Hubble, deploy Brewbase and apply a provided
+              zero-trust policy set. Orders now fail. Use hubble observe to find the dropped DNS and RabbitMQ flows, fix the
+              policies, and add an L7 rule that only allows the worker to POST to inventory-api's reservations route.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C28-D02, title: Packet path with iptables kube-proxy versus eBPF, kind: flow}
+          job_market: [ebpf, kubernetes, networking]
+          deprecations: [DEP-49, DEP-06]
+          owner_links: [C15, C26-L15]
+        - id: C28-L03
+          title: eBPF-based observability and deep troubleshooting
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C28-L02, C25-L21]
+          objectives:
+            - Use bpftrace and BCC-style tools to measure latency and errors inside the kernel without changing applications
+            - Deploy zero-code eBPF instrumentation to produce RED metrics and traces for uninstrumented services
+            - Evaluate overhead, kernel-version requirements and security implications of eBPF agents
+          topics:
+            - bpftrace one-liners and probes
+            - Inspektor Gadget for Kubernetes-aware eBPF tools
+            - zero-code eBPF instrumentation (Grafana Beyla, donated to OpenTelemetry as OpenTelemetry eBPF Instrumentation - check current status)
+            - eBPF continuous profiling (Pyroscope, Parca) refresher from C25
+            - privileges and the security surface of eBPF agents
+            - overhead measurement
+            - when eBPF observability complements and when it replaces SDK instrumentation
+          lab:
+            id: C28-LAB03
+            title: Observe a service nobody instrumented
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Turn off Brewbase's OpenTelemetry SDKs, deploy eBPF-based instrumentation and Inspektor Gadget, and recover RED
+              metrics and traces into the C25 stack; use bpftrace on a kind node to find slow disk writes in PostgreSQL. Success
+              is a dashboard built only from eBPF-sourced data.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [ebpf, observability]
+          deprecations: []
+          owner_links: [C25-L21, C02]
+    - id: C28-M2
+      title: Modern platform architecture and cloud-native security advances (established specialist track)
+      summary: >-
+        Track - established specialist, with emerging items flagged. Platform building blocks beyond the core (serverless
+        containers, virtual clusters, control-plane APIs, WebAssembly) and recent security capabilities (workload identity,
+        CEL admission policies, runtime enforcement, AI supply-chain security).
+      lessons:
+        - id: C28-L04
+          title: Modern platform architecture
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C28-L01, C23]
+          objectives:
+            - Compare platform architecture patterns (shared cluster, cluster-per-team, virtual clusters, cells) for tenancy and cost
+            - Deploy Knative Serving for scale-to-zero workloads and vCluster for tenant isolation on kind
+            - Evaluate emerging runtimes such as WebAssembly workloads on Kubernetes against containers
+          topics:
+            - platform reference architecture refresher (owned by C23)
+            - Kubernetes as a universal control plane (Crossplane, operators, compositions)
+            - serverless containers with Knative (CNCF graduated)
+            - virtual clusters for tenancy
+            - cell-based platforms and blast radius
+            - WebAssembly on Kubernetes (emerging - maturity assessment)
+            - data sovereignty and regional platforms
+            - build-versus-buy for platform components
+          lab:
+            id: C28-LAB04
+            title: Scale to zero and a tenant in a box
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install Knative Serving and run Brewbase's menu service with scale-to-zero, measure cold-start latency, then give
+              a tenant a vCluster with its own API server and show isolation from the host cluster. Success is a short
+              architecture decision record comparing the two patterns.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D03, title: Tenancy patterns from shared cluster to virtual cluster, kind: concept}
+          job_market: [platform-engineering, kubernetes]
+          deprecations: [DEP-44]
+          owner_links: [C23]
+        - id: C28-L05
+          title: Cloud-native security advances
+          level: specialist
+          type: hands-on
+          minutes: 160
+          prerequisites: [C28-L02, C21]
+          objectives:
+            - Issue and verify workload identities with SPIFFE/SPIRE and explain how they replace network-location trust
+            - Write ValidatingAdmissionPolicy rules in CEL and compare them with webhook-based policy engines
+            - Explain runtime enforcement with eBPF (Tetragon, Falco) and confidential-computing concepts
+            - Identify security risks specific to AI workloads (model supply chain, model signing, prompt injection)
+            - Diagnose a workload that fails SPIRE attestation
+          topics:
+            - SPIFFE IDs, SVIDs and SPIRE server/agent attestation
+            - ValidatingAdmissionPolicy and CEL (built into Kubernetes) vs Kyverno/Gatekeeper (owned by C21)
+            - runtime enforcement with Tetragon and detection with Falco
+            - confidential computing and confidential containers (concepts)
+            - AI supply chain (model provenance, model signing with OpenSSF tooling, scanning model files)
+            - OWASP guidance for LLM applications (prompt injection, excessive agency)
+            - supply-chain security refresher (SLSA, Sigstore; owned by C21)
+          lab:
+            id: C28-LAB05
+            title: The workload SPIRE would not trust
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Deploy SPIRE on kind and register orders-api and worker. The worker fails attestation because its registration
+              selector does not match its service account. Fix it, verify SVIDs, then add a CEL admission policy that rejects
+              pods without resource limits.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C28-D04, title: SPIRE attestation and SVID issuance, kind: sequence}
+          job_market: [security, kubernetes]
+          deprecations: []
+          owner_links: [C21]
+    - id: C28-M3
+      title: MLOps foundations (emerging track)
+      summary: >-
+        Track - emerging. What machine-learning systems need from infrastructure, experiment tracking and model registries
+        with MLflow, and ML pipelines and training jobs on Kubernetes. Explicit MLOps asks are rare in our job sample
+        (5.7 percent India, 9.1 percent international), but growing at AI-focused employers.
+      lessons:
+        - id: C28-L06
+          title: The ML lifecycle for infrastructure engineers
+          level: advanced
+          type: mixed
+          minutes: 110
+          prerequisites: [C05]
+          objectives:
+            - Describe each stage of the ML lifecycle and the infrastructure and artefacts it needs
+            - Explain how ML systems differ from conventional software (data dependence, non-determinism, silent degradation)
+            - Map DevOps practices onto MLOps and identify where they do not transfer directly
+            - Train, evaluate and package a small model reproducibly in a container
+          topics:
+            - lifecycle (data collection, preparation, features, training, evaluation, registration, deployment, monitoring, retraining)
+            - roles (data scientist, ML engineer, MLOps/platform engineer) and handoffs
+            - artefacts (datasets, features, model files, metrics, lineage)
+            - reproducibility (data versions, seeds, pinned environments)
+            - continuous training vs continuous delivery
+            - MLOps maturity levels
+            - honest market picture for MLOps and AI-infrastructure roles
+          lab:
+            id: C28-LAB06
+            title: Train Brewbase's demand-forecast model in a container
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Train a small scikit-learn model that forecasts hourly drink demand per store from a provided dataset, inside a
+              pinned container, twice, and show the two runs are reproducible. Success is identical metrics and a packaged model artefact.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D05, title: ML lifecycle and the infrastructure behind each stage, kind: flow}
+          job_market: [mlops]
+          deprecations: []
+          owner_links: [C10]
+        - id: C28-L07
+          title: Experiment tracking and model registry with MLflow
+          level: specialist
+          type: hands-on
+          minutes: 140
+          prerequisites: [C28-L06]
+          objectives:
+            - Deploy an MLflow tracking server with a database backend and an artefact store
+            - Log parameters, metrics and models from training runs and compare runs
+            - Register model versions and promote them with aliases rather than legacy stages
+            - Design access control, backup and retention for a shared MLflow service
+          topics:
+            - MLflow components (tracking, models, registry) and MLflow 3 changes
+            - backend store (PostgreSQL) and artefact store options for local labs
+            - runs, experiments, parameters, metrics and artefacts
+            - model flavours and the MLmodel format
+            - model registry versions and aliases (stages deprecated)
+            - serving a registered model for testing
+            - operating MLflow as a platform service (auth, backup, upgrades)
+          lab:
+            id: C28-LAB07
+            title: A shared MLflow for the forecasting team
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run MLflow with PostgreSQL and a local artefact volume on Compose, log ten training runs with different
+              parameters, register the best model and set a champion alias. Success is the alias resolving to the expected
+              version through the API.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [mlops]
+          deprecations: [DEP-55, DEP-27]
+          owner_links: []
+        - id: C28-L08
+          title: ML pipelines and training on Kubernetes
+          level: specialist
+          type: hands-on
+          minutes: 170
+          prerequisites: [C28-L07, C15]
+          objectives:
+            - Compare Kubeflow components, Argo Workflows and Kubernetes Jobs for ML pipelines and training
+            - Run a multi-step training pipeline on kind that logs to MLflow
+            - Configure Kueue queues and quotas for fair sharing of training capacity
+            - Diagnose training jobs stuck in Pending because of quotas, requests or node selection
+          topics:
+            - Kubeflow (CNCF graduated 2026) components - Pipelines, Trainer, Katib, Notebooks
+            - Argo Workflows for DAG pipelines
+            - Kubernetes Jobs, JobSet and batch patterns
+            - Kueue (ClusterQueue, LocalQueue, ResourceFlavor, admission)
+            - distributed training concepts (data parallel, checkpoints, restarts)
+            - data and model versioning (DVC, lakeFS concepts)
+            - continuous training triggers
+            - resource cost of a full Kubeflow install and lighter alternatives
+          lab:
+            id: C28-LAB08
+            title: Training jobs that never start
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A provided Argo Workflows pipeline (prepare, train, evaluate, register) is queued through Kueue but its training
+              step stays Pending. Diagnose a ClusterQueue quota smaller than the job's request and a missing ResourceFlavor
+              label, fix them, and run the pipeline to a registered model in MLflow.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C28-D06, title: Training pipeline with Kueue admission, kind: flow}
+          job_market: [mlops, kubernetes]
+          deprecations: [DEP-44]
+          owner_links: [C15]
+    - id: C28-M4
+      title: Model serving on Kubernetes (emerging track)
+      summary: >-
+        Track - emerging. Serving models as reliable services with KServe (CNCF incubating since 2025), and applying SLOs,
+        autoscaling and progressive rollout to inference.
+      lessons:
+        - id: C28-L09
+          title: Model serving patterns and KServe
+          level: specialist
+          type: hands-on
+          minutes: 160
+          prerequisites: [C28-L07, C28-L08]
+          objectives:
+            - Compare online, batch and streaming inference and choose a pattern for a use case
+            - Deploy an InferenceService in KServe's raw (standard) deployment mode serving a registered model
+            - Explain the Open Inference Protocol and model storage options including OCI model images
+            - Configure a canary rollout of a new model version
+          topics:
+            - inference patterns (online, batch, streaming, edge)
+            - model servers (MLServer, Triton, vLLM) and runtimes
+            - KServe architecture, InferenceService, ServingRuntime
+            - raw/standard deployment vs Knative-based serverless mode
+            - Open Inference Protocol (V2)
+            - model storage (storage initializer, PVC, OCI images)
+            - canary traffic for models
+            - KServe project status (CNCF incubating)
+          lab:
+            id: C28-LAB09
+            title: Serve the demand-forecast model with KServe
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install KServe in standard mode on kind, serve the MLflow-registered model, call it with the V2 protocol, then
+              canary a retrained version at 10 percent. Success is predictions from both versions in the expected ratio.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D07, title: KServe InferenceService request path, kind: architecture}
+          job_market: [mlops, kubernetes]
+          deprecations: []
+          owner_links: []
+        - id: C28-L10
+          title: Reliable inference - SLOs, scaling and rollout
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C28-L09, C22-L03]
+          objectives:
+            - Define latency and availability SLOs for an inference service and implement them in PromQL
+            - Explain cold starts, model-loading time and batching and their effect on latency and cost
+            - Configure autoscaling for inference on concurrency or queue depth
+            - Diagnose an InferenceService that never becomes Ready
+          topics:
+            - inference SLIs (latency per request, error rate, throughput) and model-quality signals
+            - cold starts and model download and load time
+            - request batching and its latency trade-off
+            - autoscaling (HPA, KEDA, Knative concurrency)
+            - shadow deployments and A/B tests for models
+            - rollback of models vs rollback of code
+            - cost per thousand predictions
+          lab:
+            id: C28-LAB10
+            title: The model that never got Ready
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A new InferenceService stays not Ready. Diagnose a wrong storage URI, a container OOM-killed while loading the
+              model and a readiness timeout shorter than load time; fix all three, add an SLO dashboard and an autoscaling rule.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [mlops, slo, troubleshooting]
+          deprecations: []
+          owner_links: [C22-L03, C22-L06]
+    - id: C28-M5
+      title: GPU infrastructure (emerging track; conceptual plus local simulation)
+      summary: >-
+        Track - emerging. How GPUs work from an infrastructure point of view and how Kubernetes schedules and shares them.
+        Required labs simulate devices locally; real GPU hardware is used only in the optional costed lab in module 6.
+      lessons:
+        - id: C28-L11
+          title: GPU fundamentals for infrastructure engineers
+          level: advanced
+          type: mixed
+          minutes: 120
+          prerequisites: [C28-L06]
+          objectives:
+            - Explain GPU architecture features that matter to operators (memory capacity and bandwidth, interconnects)
+            - Describe the GPU software stack from driver to container toolkit and where version mismatches break workloads
+            - Interpret GPU utilisation, memory and health metrics from DCGM data
+            - Estimate GPU cost and availability constraints for a workload across instance types
+          topics:
+            - why accelerators (parallel throughput) and memory as the usual limit
+            - GPU memory (HBM), bandwidth and interconnects (NVLink, InfiniBand/RoCE)
+            - software stack (driver, CUDA, container toolkit, CDI)
+            - other accelerators (AMD ROCm, TPUs, cloud-vendor inference chips)
+            - DCGM metrics (utilisation, memory used, SM activity, XID errors)
+            - instance types, quotas, spot capacity and pricing
+            - power and cooling constraints in data centres (overview)
+          lab:
+            id: C28-LAB11
+            title: Read a GPU fleet from its metrics
+            tier: local
+            cost: Free
+            summary: >-
+              Load a provided DCGM-exporter dataset from a simulated 16-GPU training and inference fleet into Prometheus and
+              Grafana, and answer questions about idle GPUs, memory pressure and a failing card (XID errors). Checked by script.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D08, title: GPU software stack from hardware to pod, kind: architecture}
+          job_market: [gpu]
+          deprecations: []
+          owner_links: [C25]
+        - id: C28-L12
+          title: GPUs on Kubernetes - device plugins, the GPU Operator and DRA
+          level: specialist
+          type: hands-on
+          minutes: 160
+          prerequisites: [C28-L11, C28-L08]
+          objectives:
+            - Explain the device plugin model and the components the NVIDIA GPU Operator installs
+            - Compare GPU sharing options (time-slicing, MPS, MIG) by isolation and utilisation
+            - Request devices through Dynamic Resource Allocation (DeviceClass, ResourceClaim) and explain why it supersedes counted extended resources for many cases
+            - Diagnose GPU workloads stuck in Pending due to claims, taints or quotas
+          topics:
+            - extended resources and the device plugin API
+            - NVIDIA GPU Operator (driver, container toolkit, device plugin, GPU feature discovery, DCGM exporter, MIG manager)
+            - node labelling, taints and tolerations for GPU pools
+            - Dynamic Resource Allocation (GA in Kubernetes v1.34) and DRA drivers
+            - time-slicing, MPS and MIG trade-offs
+            - Kueue quotas for GPU fair sharing
+            - autoscaling GPU node pools and scale-to-zero
+            - GPU cost allocation (OpenCost)
+          lab:
+            id: C28-LAB12
+            title: Pending GPUs on a cluster with no GPUs
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              On kind, install the Kubernetes DRA example driver to simulate GPUs. A provided inference workload stays Pending.
+              Diagnose a DeviceClass selector mismatch and a missing toleration for the GPU taint, fix them, then share one
+              simulated device between two pods and enforce a Kueue quota.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C28-D09, title: Device plugin versus DRA allocation flow, kind: sequence}
+          job_market: [gpu, kubernetes]
+          deprecations: [DEP-37]
+          owner_links: [C15, C27]
+    - id: C28-M6
+      title: LLM serving and LLMOps (emerging track)
+      summary: >-
+        Track - emerging and fast-moving. The mechanics of LLM inference, serving engines such as vLLM, Kubernetes-native
+        LLM serving (KServe, llm-d, Gateway API Inference Extension), and operating LLM applications with evaluation,
+        retrieval infrastructure and guardrails. Re-verify project status before each lesson is written.
+      lessons:
+        - id: C28-L13
+          title: LLM inference fundamentals on a laptop
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C28-L11]
+          objectives:
+            - Explain prefill and decode phases, the KV cache and why decode is memory-bandwidth bound
+            - Calculate model and KV-cache memory for a given model size, precision, context length and concurrency
+            - Run a small open-weight model behind an OpenAI-compatible API and measure TTFT, inter-token latency and throughput
+            - Compare serving engines (vLLM, SGLang, llama.cpp) and quantisation options
+          topics:
+            - tokens, context windows and sampling parameters
+            - prefill vs decode and KV cache
+            - memory arithmetic (parameters times bytes per parameter plus KV cache)
+            - quantisation (FP8, INT8, INT4, GGUF) and its quality trade-off
+            - continuous batching and paged attention
+            - serving engines and OpenAI-compatible endpoints
+            - token-level metrics (TTFT, ITL/TPOT, tokens per second, queue time)
+            - scraping engine metrics into Prometheus
+          lab:
+            id: C28-LAB13
+            title: Measure an LLM endpoint on CPU
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run a sub-1B-parameter open-weight model on CPU (llama.cpp server or vLLM CPU backend) in Compose, drive it with a
+              provided Python load script at increasing concurrency, scrape its metrics and plot TTFT and throughput.
+              Success is a memory estimate that matches observed memory within 20 percent.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D10, title: Prefill and decode with the KV cache, kind: sequence}
+          job_market: [genai, gpu]
+          deprecations: []
+          owner_links: [C25]
+        - id: C28-L14
+          title: LLM serving on Kubernetes at scale
+          level: specialist
+          type: hands-on
+          minutes: 180
+          prerequisites: [C28-L13, C28-L12, C28-L09]
+          objectives:
+            - Design an LLM serving platform on Kubernetes with KServe or llm-d and the Gateway API Inference Extension
+            - Explain prefix-cache-aware routing, disaggregated prefill/decode and multi-GPU parallelism at a conceptual level
+            - Configure autoscaling for LLM endpoints on queue depth or KV-cache utilisation rather than CPU
+            - Estimate cost per million tokens for self-hosted and API-based options
+          topics:
+            - KServe with vLLM runtimes for generative models
+            - llm-d (CNCF sandbox since 2026) and its components
+            - Gateway API Inference Extension (InferencePool, endpoint picker)
+            - prefix-cache-aware and load-aware routing
+            - tensor and pipeline parallelism and multi-node serving (concepts)
+            - model loading at scale (OCI images, node-local caches)
+            - autoscaling signals for LLMs
+            - AI gateways (token-based rate limits, fallbacks between providers)
+            - cost per million tokens and utilisation
+          lab:
+            id: C28-LAB14
+            title: Optional costed lab - a single-GPU LLM endpoint on managed Kubernetes
+            tier: cloud-paid
+            cost: >-
+              About USD 3-6 for a 3-hour session (one small-GPU node plus managed control plane) if deleted the same day;
+              GPU quota may need to be requested; costs continue until the node pool and cluster are deleted
+            summary: >-
+              Optional. Create a budget alert, a managed cluster with one GPU node, install the GPU Operator and serve a 7-8B
+              model with vLLM behind the Inference Extension; load-test and record TTFT and cost per million tokens; delete
+              everything and verify the cloud resource list is empty. Free alternative - repeat the routing exercise with two
+              CPU replicas on kind using the provided simulator.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D11, title: LLM serving platform with inference-aware gateway, kind: architecture}
+          job_market: [genai, gpu, kubernetes]
+          deprecations: []
+          owner_links: [C17, C18, C19, C27]
+        - id: C28-L15
+          title: Operating LLM applications - evaluation, retrieval and guardrails
+          level: specialist
+          type: hands-on
+          minutes: 160
+          prerequisites: [C28-L13, C25-L13]
+          objectives:
+            - Build an evaluation suite that catches regressions when a model, prompt or index changes
+            - Operate retrieval-augmented generation infrastructure (embeddings pipeline, vector store, re-indexing)
+            - Trace LLM calls with OpenTelemetry and report tokens, latency and cost per request
+            - Diagnose a quality regression caused by an infrastructure change rather than the model
+          topics:
+            - LLMOps scope (prompts, models, indexes and evaluations as versioned artefacts)
+            - offline evaluation sets and regression gates in CI
+            - RAG architecture (chunking, embeddings, vector search) and pgvector, Qdrant, Milvus compared
+            - re-indexing and embedding model versioning
+            - guardrails (input/output filtering, PII redaction, policy)
+            - OpenTelemetry GenAI semantic conventions (in development - check status)
+            - provider outages, rate limits and fallbacks
+            - data privacy and logging of prompts
+          lab:
+            id: C28-LAB15
+            title: Answers went wrong after the re-index
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A Brewbase menu assistant (local CPU model plus pgvector) started giving wrong allergen answers after a nightly
+              re-index. Using traces and the evaluation suite, find that the index was rebuilt with a different embedding model
+              than queries use, fix the pipeline, and add an evaluation gate that would have blocked the change.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C28-D12, title: RAG pipeline with evaluation gate, kind: flow}
+          job_market: [genai, mlops]
+          deprecations: []
+          owner_links: [C25-L13, C11]
+    - id: C28-M7
+      title: Model monitoring and data platform infrastructure (emerging track)
+      summary: >-
+        Track - emerging. Watching models after deployment (drift, quality, skew) and the data platforms that feed them -
+        lakehouse storage, orchestration, streaming and feature stores, with their operational concerns.
+      lessons:
+        - id: C28-L16
+          title: Model monitoring - drift, skew and quality
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C28-L10]
+          objectives:
+            - Distinguish data drift, concept drift, prediction drift and training-serving skew
+            - Compute drift statistics for numeric and categorical features and set alert thresholds
+            - Export model-quality metrics to Prometheus and alert on them alongside operational SLOs
+            - Diagnose a drift alert that is actually a broken upstream data pipeline
+          topics:
+            - why models degrade silently
+            - drift types and label delay
+            - statistical tests and distances (PSI, KS, chi-squared, Jensen-Shannon)
+            - Evidently reports and metrics export
+            - training-serving skew and feature validation
+            - feedback loops and retraining triggers
+            - fairness and bias monitoring (overview)
+            - who owns model alerts (on-call design with data scientists)
+          lab:
+            id: C28-LAB16
+            title: The drift alert that was a unit change
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              The demand-forecast model's drift alert fires. Using Evidently reports and pipeline logs, discover that an upstream
+              job started sending temperature in Fahrenheit; fix the pipeline, add a schema/unit validation step and tune the
+              alert so it separates data bugs from real drift.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [mlops, observability]
+          deprecations: []
+          owner_links: [C25, C22]
+        - id: C28-L17
+          title: Data platform infrastructure
+          level: specialist
+          type: hands-on
+          minutes: 160
+          prerequisites: [C28-L06, C26-L10]
+          objectives:
+            - Explain lakehouse storage (object storage, Parquet, open table formats) and its operational concerns
+            - Compare batch and streaming processing engines and orchestrators and their Kubernetes operators
+            - Deploy a minimal local lakehouse and feature store and serve online features from Valkey
+            - Design data-quality checks and lineage capture for a pipeline
+          topics:
+            - data lake, warehouse and lakehouse
+            - Parquet and open table formats (Apache Iceberg, Delta Lake, Apache Hudi)
+            - batch vs streaming (Apache Spark, Apache Flink) and their Kubernetes operators
+            - orchestration (Apache Airflow 3, Dagster, Argo Workflows)
+            - feature stores (Feast) - offline and online stores
+            - data quality checks and contracts
+            - lineage (OpenLineage)
+            - cost and governance of data platforms
+            - Kafka as the streaming backbone refresher (owned by C26)
+          lab:
+            id: C28-LAB17
+            title: A lakehouse on a laptop
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Write Brewbase order history into Iceberg tables on a local filesystem catalogue, query them with DuckDB, define
+              Feast features for demand forecasting and materialise them to a Valkey online store. Success is the model fetching
+              online features at inference time.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D13, title: Data platform from events to features, kind: architecture}
+          job_market: [data-platform]
+          deprecations: [DEP-55, DEP-25]
+          owner_links: [C26-L10, C26-L12]
+    - id: C28-M8
+      title: AI-assisted engineering and adopting emerging technology (emerging track)
+      summary: >-
+        Track - emerging. Using AI assistants and agents in operations safely, and a disciplined method for deciding when
+        any emerging technology in this course is ready for your organisation.
+      lessons:
+        - id: C28-L18
+          title: AI-assisted operations - uses, limits and guardrails
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C28-L15, C22-L21]
+          objectives:
+            - Evaluate where AI assistance helps in operations (summaries, query drafting, code review) and where it is unsafe
+            - Design least-privilege tool access, human approval and audit for an operations agent
+            - Diagnose and mitigate a prompt-injection path through untrusted data such as logs
+            - Measure assistant usefulness with an evaluation set instead of anecdotes
+          topics:
+            - AI coding assistants for IaC and scripts and the review discipline they require
+            - AIOps (anomaly detection, alert correlation) claims vs evidence
+            - LLM-assisted incident triage and summarisation
+            - agents and tool protocols (for example the Model Context Protocol) and least privilege
+            - prompt injection through logs, tickets and web content
+            - human-in-the-loop approval, audit logs and kill switches
+            - organisational policy for AI use (data handling, accountability)
+            - findings of industry research on AI-assisted delivery (DORA 2025)
+          lab:
+            id: C28-LAB18
+            title: The assistant that obeyed a log line
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A provided triage assistant (local CPU model) summarises Alertmanager alerts and recent logs and can call a
+              restart tool. A crafted log line makes it restart the database. Reproduce the injection, then fix the design -
+              read-only tools by default, approval for actions, input isolation and an audit log - and show the attack no longer works.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C28-D14, title: Guarded operations agent with approval and audit, kind: flow}
+          job_market: [genai, automation]
+          deprecations: []
+          owner_links: [C22-L21, C21]
+        - id: C28-L19
+          title: Evaluating and adopting emerging technology
+          level: specialist
+          type: concept
+          minutes: 110
+          prerequisites: [C28-L18]
+          objectives:
+            - Assess the maturity of a technology using project lifecycle stage, licence, governance, release cadence and community health
+            - Build a technology radar entry with evidence, risks and an exit plan
+            - Justify an adoption recommendation for an AI platform for Brewbase with cost, skills and operational impact
+          topics:
+            - hype vs evidence and reading job-market and survey data critically
+            - CNCF and foundation maturity stages and what they do and do not mean
+            - licence changes and forks as adoption risks (examples from this programme's deprecation list)
+            - proofs of concept with success criteria
+            - total cost (people, operations, hardware) not just licences
+            - reversibility and exit plans
+            - staying current (release notes, deprecation tracking)
+            - capstone recommendation for a Brewbase AI platform
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C28-D15, title: Emerging technology adoption decision flow, kind: flow}
+          job_market: [architecture]
+          deprecations: [DEP-44, DEP-24, DEP-25, DEP-55]
+          owner_links: [C23]
+  assessments:
+    knowledge: >-
+      Each lesson has a knowledge check of 8-12 questions. Emerging-track checks include calculation questions (GPU and
+      KV-cache memory, cost per million tokens) and "is this claim supported?" questions that test evidence-based judgement.
+    skill_validations:
+      - id: C28-SV1
+        title: Serve and roll out a model on Kubernetes
+        level: senior
+        format: "90-minute hands-on task on a provided kind cluster with MLflow and KServe installed"
+        task: >-
+          Register a provided model in MLflow, serve it with KServe, add an SLO dashboard and alert, and canary a new version
+          at 20 percent, then promote or roll back based on its error and latency data.
+        pass_criteria:
+          - "InferenceService Ready and answering V2 protocol requests"
+          - "Traffic split observed within 5 percent of target"
+          - "Promotion or rollback decision justified from SLO data"
+      - id: C28-SV2
+        title: Troubleshoot an ML platform incident
+        level: specialist
+        format: "75-minute troubleshooting task on kind with two injected faults across the ML stack"
+        task: >-
+          Predictions are failing and a training pipeline is stuck. Diagnose and fix faults such as a quota-blocked training job,
+          a model that cannot load, or a feature pipeline sending bad data, and write an incident note.
+        pass_criteria:
+          - "Both faults fixed and verified by the checker"
+          - "Incident note distinguishes infrastructure causes from model or data causes"
+          - "A preventive control (validation, quota alert or readiness setting) is added"
+      - id: C28-SV3
+        title: GPU and LLM serving capacity plan
+        level: specialist
+        format: "Written plan (3 pages maximum) and 20-minute review"
+        task: >-
+          Plan GPU capacity on Kubernetes for a stated LLM workload (model size, context length, peak concurrency, latency
+          target), including memory arithmetic, sharing or partitioning choice, autoscaling signals, cost per million tokens and
+          a comparison with an API provider.
+        pass_criteria:
+          - "Memory and throughput arithmetic shown and within reasonable bounds of the reference"
+          - "Scheduling, sharing and scaling choices justified"
+          - "Cost comparison includes utilisation assumptions"
+      - id: C28-SV4
+        title: eBPF network policy troubleshooting
+        level: specialist
+        format: "60-minute hands-on task on a kind cluster running Cilium"
+        task: >-
+          A set of Cilium policies breaks two Brewbase flows and allows one flow that should be denied. Use Hubble to find and
+          fix all three, and add an L7 rule restricting one API route.
+        pass_criteria:
+          - "Both broken flows restored; the forbidden flow denied (verified by checker)"
+          - "L7 rule allows only the intended method and path"
+          - "Hubble evidence included for each fix"
+    final: >-
+      Optional capstone: an adoption recommendation and working proof of concept of an ML or LLM platform slice for Brewbase
+      (C28-L19), assessed by rubric. No curriculum project is owned by this course yet; see open questions.
+  projects: [P15, P20]
+  further_reading: [cilium_docs, k8s_docs, k8s_blog, argocd_docs, cncf_platforms_whitepaper, crossplane_docs, falco_docs, keda, otel_docs, opencost, kafka_docs, gregg_linuxperf, k8s_multitenancy, cncf_youtube]
+  deprecations: [DEP-06, DEP-24, DEP-25, DEP-27, DEP-30b, DEP-37, DEP-44, DEP-49, DEP-55]
+  open_questions:
+    - "courses.yaml lists no projects for C28, but the syllabus schema requires a non-empty list. P15 and P20 are listed as projects this course extends (multi-cluster/eBPF and eBPF observability). Proposal - add an optional advanced project P25 'ML/LLM serving platform slice on Kubernetes' owned by C28, or confirm P15/P20 as the link."
+    - "Research GAP - resources.json has no MLOps, model-serving, GPU or LLM-serving entries. Candidates to verify and add before lessons are written - Kubeflow docs, KServe docs, MLflow docs, vLLM docs, llm-d, Gateway API Inference Extension, NVIDIA GPU Operator docs, Kubernetes DRA docs and dra-example-driver, Kueue, Evidently, Feast, Apache Iceberg, Airflow, SPIFFE/SPIRE, Tetragon, Karmada, Cluster API, Knative, vCluster, OWASP Top 10 for LLM Applications, DORA 2025 AI report."
+    - "Currency facts used here and checked on 2026-11-11 against official/primary pages - DRA GA in Kubernetes v1.34; KServe CNCF incubating (accepted 2025); llm-d CNCF sandbox (March 2026). From the deprecations data - Kubeflow and Karmada CNCF graduated (DEP-44). Items to re-verify when lessons are written - Beyla/OBI status, KServe deployment-mode naming, OTel GenAI semantic conventions and profiles signal maturity, Kubeflow Trainer naming, MLflow major version."
+    - "No DEP entries exist for Kafka ZooKeeper removal, MLflow registry stages deprecation, or ingress-style LLM routing changes; consider adding them to the deprecations dataset."
+    - "Reference_Application.md: C28 needs a Brewbase demand-forecast dataset (hourly orders per store with weather), a small menu-assistant (RAG) companion service and a triage-assistant sample; these are additions to the Brewbase spec."
+    - "Hardware: the emerging-track labs (MLflow, Argo Workflows, Kueue, KServe, a CPU LLM) are the heaviest in the programme; 16 GB RAM is the minimum, 32 GB recommended. Coordinator may want a browser or cloud-free alternative for low-spec learners."
+    - "Path roles: C28 is optional on all paths; keep it out of every job-readiness gate as the brief requires."

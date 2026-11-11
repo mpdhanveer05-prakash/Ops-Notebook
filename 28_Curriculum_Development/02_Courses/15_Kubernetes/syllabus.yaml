@@ -1,0 +1,1607 @@
+course:
+  id: C15
+  title: Kubernetes Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: intermediate
+  exit_level: advanced
+  estimated_hours: 112
+  summary: >-
+    A beginner-to-advanced Kubernetes course that takes learners from "why orchestration" to running a
+    production-style platform: workloads, networking with Gateway API, storage, Helm and Kustomize, RBAC, Pod Security
+    Admission and NetworkPolicy, scheduling and autoscaling, observability hooks, GitOps with Argo CD and Flux,
+    progressive delivery with Argo Rollouts, operators, and cluster administration with kubeadm. Every module from the
+    second onward has a broken-cluster lab, and a dedicated troubleshooting module drills the failures engineers meet
+    on call. All core labs run free on local kind clusters or VMs; managed Kubernetes (EKS, AKS, GKE) is compared,
+    while vendor provisioning is taught in C17-C19.
+  audience:
+    - "Learners who completed Docker (C12), Linux (C02) and networking (C04) on the DevOps, SRE, Platform or Cloud DevOps paths"
+    - "Developers and operators who deploy to Kubernetes but cannot yet debug it or explain what it is doing"
+    - "Engineers preparing for on-call duty for Kubernetes-hosted services"
+    - "Platform engineers who need GitOps, operators and cluster administration before C23"
+    - "Learners preparing for CKA/CKAD-style hands-on work (the course is not exam-specific)"
+  outcomes:
+    - {id: C15-O1, text: "Explain the Kubernetes control loop and the role of each control-plane and node component, and predict which component is at fault from a symptom", level: junior}
+    - {id: C15-O2, text: "Deploy, configure, update and roll back multi-service applications with Deployments, StatefulSets, Jobs, ConfigMaps, Secrets, probes and resource settings", level: junior}
+    - {id: C15-O3, text: "Expose applications inside and outside the cluster with Services, EndpointSlices, CoreDNS and Gateway API routes, and explain how CNI plugins move pod traffic", level: intermediate}
+    - {id: C15-O4, text: "Provision persistent storage with StorageClasses, PVCs and StatefulSets, and protect stateful data with snapshots and backups", level: intermediate}
+    - {id: C15-O5, text: "Package applications as Helm charts and Kustomize overlays for multiple environments and debug failed releases", level: intermediate}
+    - {id: C15-O6, text: "Secure workloads and access with RBAC, ServiceAccounts, Pod Security Admission, securityContext and default-deny NetworkPolicies", level: intermediate}
+    - {id: C15-O7, text: "Control placement and capacity with affinity, taints, topology spread, priorities, HPA, VPA, KEDA, PodDisruptionBudgets and node-autoscaling concepts", level: intermediate}
+    - {id: C15-O8, text: "Diagnose failed workloads and cluster faults (CrashLoopBackOff, Pending, ImagePullBackOff, DNS, NetworkPolicy, RBAC and admission denials, NotReady nodes) using a systematic method", level: senior}
+    - {id: C15-O9, text: "Deliver applications with GitOps (Argo CD and Flux), promote between environments by pull request and run metric-gated canary releases with Argo Rollouts", level: senior}
+    - {id: C15-O10, text: "Extend the API with CRDs and operate operators, and build, upgrade, back up and restore a kubeadm cluster", level: senior}
+    - {id: C15-O11, text: "Compare EKS, AKS and GKE and justify a managed or self-managed choice for a given workload and organisation", level: senior}
+    - {id: C15-O12, text: "Design and review a production-style Kubernetes environment against a readiness checklist covering availability, security, observability, upgrades and recovery", level: senior}
+  prerequisites:
+    required: [C12, C04, C02]
+    recommended: [C06, C09]
+    entry_checks:
+      - "Can you build an image from a Dockerfile, push it to a registry and run it with environment variables and a published port?"
+      - "Can you explain what a container's PID 1 is and what exit code 137 means?"
+      - "Can you read and write YAML with nested maps and lists without indentation errors?"
+      - "Can you explain DNS resolution, TCP ports, NAT and what a load balancer does?"
+      - "Can you use Git to clone, branch, commit and open a pull request?"
+  environment:
+    tiers: [local-vm, local-k8s]
+    baseline: >-
+      kind (current release) on Docker Engine or Podman, with a currently supported Kubernetes minor (the course is
+      planned against the v1.36/v1.37 line; each lab records the exact version), kubectl matching the cluster minor,
+      Helm 4, Kustomize (built into kubectl), k9s or Headlamp, and cloud-provider-kind for LoadBalancer Services.
+      Module 10 uses three Ubuntu Server 24.04 VMs (Multipass, VirtualBox or Hyper-V; 2 vCPU / 2-4 GB each) for
+      kubeadm. A free GitHub account or a local Git server container for GitOps. 16 GB host RAM recommended for
+      the monitoring and GitOps labs; 8 GB works with single-node clusters.
+    total_cost: >-
+      Free. All core labs run on kind or local VMs. The managed-Kubernetes comparison lesson includes an optional
+      stretch exercise on one cloud (roughly USD 0.10/hour control plane plus nodes, about USD 3-5 if deleted the
+      same day); provisioning itself is taught in C17-C19.
+  modules:
+    # ================================================================== M1
+    - id: C15-M1
+      title: How Kubernetes thinks
+      summary: >-
+        The orchestration problem, the declarative model and reconciliation, the architecture of a cluster, and fluent
+        use of the API through kubectl. Learners create multi-node kind clusters and look inside the control plane.
+      lessons:
+        - id: C15-L01
+          title: From containers to orchestration
+          level: intermediate
+          type: mixed
+          minutes: 105
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Break pods and nodes and watch the control loop restore desired state"
+          prerequisites: [C12-L20]
+          objectives:
+            - Explain the scheduling, self-healing, discovery and rollout problems that appear when containers run on many hosts by hand
+            - Contrast imperative commands with declarative desired state and describe a reconciliation loop
+            - Create a multi-node kind cluster from a configuration file and deploy and scale a first workload
+            - Compare Kubernetes distributions (upstream, k3s, RKE2, OpenShift, managed services) and the release and support cadence
+          topics:
+            - "what Compose cannot do: multi-host placement, self-healing, rolling updates, service discovery across hosts"
+            - "desired state vs current state; control loops; level-triggered reconciliation"
+            - "a cluster in one picture: API server, etcd, scheduler, controllers, kubelets"
+            - "kind cluster config: nodes (control-plane, worker), extraPortMappings, kubeadmConfigPatches"
+            - "kind vs k3d vs minikube for local practice"
+            - "kubectl create deployment, scale, get pods -o wide, delete pod and watch it come back"
+            - "release cadence (three minors a year, about 14 months of patch support) and the version skew policy in brief"
+            - "distributions: upstream kubeadm, k3s, RKE2 (RKE1 end of life), OpenShift, EKS/AKS/GKE"
+            - "CNCF landscape and graduated vs incubating projects"
+          lab:
+            id: C15-LAB01
+            title: Your first multi-node cluster
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Create a three-node kind cluster from a config file, deploy NGINX with three replicas, delete pods and a
+              worker container and observe reconciliation. Success: `kubectl get pods -o wide` shows three ready
+              replicas spread over workers after each disruption.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D01, title: The reconciliation loop - desired state observed state action, kind: flow}
+          job_market: [kubernetes]
+          deprecations: [DEP-71, DEP-44]
+          owner_links: [C12-L20]
+        - id: C15-L02
+          title: Cluster architecture - control plane and nodes
+          level: intermediate
+          type: mixed
+          minutes: 135
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Follow an object from kubectl through the API server, etcd, scheduler and kubelet"
+          prerequisites: [C15-L01, C12-L03]
+          objectives:
+            - Describe the responsibilities of kube-apiserver, etcd, kube-scheduler, kube-controller-manager, cloud-controller-manager, kubelet, the container runtime and kube-proxy
+            - Trace what happens between kubectl apply and a running container, naming each component and API object involved
+            - Inspect static pod manifests, the CRI runtime with crictl, and etcd keys on a kind control-plane node
+            - Predict which component is failing from a symptom such as "pods stay Pending" vs "pods are scheduled but never start"
+          topics:
+            - "kube-apiserver: authentication, authorization, admission, validation, persistence to etcd"
+            - "etcd as the only stateful component; Raft quorum basics"
+            - "kube-scheduler filtering and scoring (overview); kube-controller-manager controllers"
+            - "cloud-controller-manager and the removal of in-tree cloud providers"
+            - "kubelet, the CRI, containerd 2.x and CRI-O; dockershim removal"
+            - "cgroup v2 and the systemd cgroup driver as node requirements"
+            - "kube-proxy and CNI as node networking components (detail in module 3)"
+            - "static pods in /etc/kubernetes/manifests; mirror pods"
+            - "watch and informers; why controllers are eventually consistent"
+            - "crictl ps, crictl logs; etcdctl get /registry --prefix --keys-only"
+          lab:
+            id: C15-LAB02
+            title: Look inside the control plane
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Exec into a kind control-plane node, list static pod manifests, use crictl to find the API server container,
+              read keys from etcd for a Deployment you created, then stop the scheduler (move its manifest) and observe
+              new pods stay Pending until it returns. Success: a trace table mapping each step of a pod's creation to a component.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D02, title: Kubernetes cluster architecture, kind: architecture}
+            - {id: C15-D03, title: From kubectl apply to a running container, kind: sequence}
+          job_market: [kubernetes]
+          deprecations: [DEP-02, DEP-06, DEP-47, DEP-50]
+          owner_links: [C12-L03]
+        - id: C15-L03
+          title: Working with the API - objects, manifests and kubectl
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: checker
+            mode: practice
+            engine: CHK-K8S
+            summary: "Write manifests and have them validated against the Kubernetes API schema"
+          prerequisites: [C15-L02, C06-L14]
+          objectives:
+            - Write manifests with apiVersion, kind, metadata and spec and read status, using kubectl explain to discover fields
+            - Apply, diff and dry-run changes with client-side and server-side apply and explain field ownership
+            - Select and query objects with labels, selectors, field selectors, JSONPath and custom columns
+            - Manage kubeconfig contexts and namespaces safely across several clusters
+          topics:
+            - "object anatomy: apiVersion, kind, metadata (name, namespace, labels, annotations, ownerReferences), spec, status"
+            - "API groups and versions; kubectl api-resources, api-versions, explain --recursive"
+            - "kubectl apply vs create vs replace; kubectl diff; --dry-run=client|server"
+            - "server-side apply and managedFields; conflicts and --force-conflicts"
+            - "labels and selectors (equality and set-based); recommended app.kubernetes.io labels"
+            - "-o yaml, -o jsonpath, -o custom-columns, --sort-by, kubectl get -w"
+            - "kubeconfig: clusters, users, contexts; kubectl config use-context; namespace defaults"
+            - "API deprecation policy and removed API versions"
+            - "UIs: k9s and Headlamp (the Kubernetes Dashboard is archived)"
+            - "YAML pitfalls refresher (indentation, booleans, multi-document files)"
+          lab:
+            id: C15-LAB03
+            title: Drive the API like an operator
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Generate manifests with --dry-run=client -o yaml, refine them with kubectl explain, apply with server-side
+              apply, show a field-ownership conflict, and answer ten query tasks with JSONPath and custom columns. Install
+              Headlamp or k9s. Success: an automated checker verifies the ten query answers.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [kubernetes]
+          deprecations: [DEP-07]
+          owner_links: [C06-L14]
+    # ================================================================== M2
+    - id: C15-M2
+      title: Running workloads
+      summary: >-
+        Pods and their lifecycle, Deployments and rollouts, configuration and secrets, health and resource management,
+        and batch and per-node workloads, applied to the Brewbase services built in C12.
+      lessons:
+        - id: C15-L04
+          title: Pods - the unit of scheduling
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C15-L03]
+          objectives:
+            - Write Pod specs with multiple containers, init containers and native sidecar containers and explain when each pattern fits
+            - Describe pod phases, container states and restart policies and read them from kubectl describe and events
+            - Inspect and debug running pods with logs, exec, port-forward and ephemeral debug containers
+            - Configure graceful termination with terminationGracePeriodSeconds and preStop hooks
+          topics:
+            - "why pods, not containers: shared network and IPC namespaces, shared volumes"
+            - "init containers vs native sidecar containers (initContainers with restartPolicy Always)"
+            - "pod phases (Pending, Running, Succeeded, Failed, Unknown) vs container states (Waiting, Running, Terminated)"
+            - "restartPolicy and back-off; reason fields (CrashLoopBackOff, Completed, Error)"
+            - "kubectl logs -c, --previous, -f; kubectl exec -it; kubectl port-forward"
+            - "kubectl debug with ephemeral containers and --profile"
+            - "termination sequence: SIGTERM, preStop, grace period, SIGKILL; endpoint removal race"
+            - "imagePullPolicy and image references by digest"
+          lab:
+            id: C15-LAB04
+            title: Pods with helpers
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Run orders-api in a pod with an init container that waits for PostgreSQL and a native sidecar that tails a
+              log file, debug a distroless container with kubectl debug, and tune graceful shutdown. Success: zero failed
+              requests from a curl loop while the pod is deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D04, title: Pod lifecycle and container states, kind: state}
+          job_market: [kubernetes]
+          deprecations: []
+          owner_links: [C12-L04]
+        - id: C15-L05
+          title: Deployments, ReplicaSets and rolling updates
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Run rolling updates with different surge and unavailability settings"
+          prerequisites: [C15-L04]
+          objectives:
+            - Deploy a stateless service with a Deployment and explain how it manages ReplicaSets through the pod-template hash
+            - Tune rolling updates with maxSurge, maxUnavailable, minReadySeconds and progressDeadlineSeconds
+            - Roll out, pause, inspect history and roll back with kubectl rollout
+            - Choose between RollingUpdate and Recreate strategies for a given service
+          topics:
+            - "Deployment, ReplicaSet and Pod ownership chain; ownerReferences and garbage collection"
+            - "selector immutability; pod-template-hash label"
+            - "strategy RollingUpdate (maxSurge, maxUnavailable) vs Recreate"
+            - "minReadySeconds, progressDeadlineSeconds, revisionHistoryLimit"
+            - "kubectl rollout status, history, undo --to-revision, pause, resume, restart"
+            - "kubectl set image vs editing manifests; change-cause annotation"
+            - "scaling manually; preview of autoscaling"
+            - "Brewbase orders-api and inventory-api as Deployments"
+          lab:
+            id: C15-LAB05
+            title: Ship and roll back the orders API
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Deploy orders-api v1, roll out v2 while a load loop runs, roll out a broken v3 that never becomes ready,
+              observe the stalled rollout and roll back. Success: the load loop records no 5xx during the v2 rollout and
+              rollout history shows the undo.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D05, title: Rolling update with maxSurge and maxUnavailable, kind: sequence}
+          job_market: [kubernetes]
+          deprecations: []
+          owner_links: [C11-L21]
+        - id: C15-L06
+          title: Configuration and Secrets
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C15-L05]
+          objectives:
+            - Supply configuration to pods from ConfigMaps and Secrets as environment variables and mounted files
+            - Explain which update paths reach running pods (mounted files) and which require a restart (environment variables, subPath)
+            - Explain why base64 Secrets are not encryption and list the controls that protect them (RBAC, encryption at rest, external stores)
+            - Expose pod metadata with the Downward API and combine sources with projected volumes
+          topics:
+            - "ConfigMap: literal, file and env-file sources; data vs binaryData"
+            - "env, envFrom, valueFrom configMapKeyRef/secretKeyRef; optional keys"
+            - "volume mounts, subPath caveat, update propagation delay"
+            - "immutable ConfigMaps and Secrets"
+            - "Secret types: Opaque, kubernetes.io/tls, dockerconfigjson, service-account-token"
+            - "base64 encoding vs encryption; who can read Secrets via RBAC"
+            - "Downward API fields and resourceFieldRef; projected volumes"
+            - "rolling a Deployment on config change (checksum annotations, kubectl rollout restart)"
+          lab:
+            id: C15-LAB06
+            title: Configure Brewbase without rebuilding images
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Move Brewbase API settings into ConfigMaps and the database credentials into Secrets, add the pod name via
+              the Downward API, change a setting and show which pods see it without a restart. Success: validation
+              script finds no credentials in Deployment specs and the APIs report the new setting.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [kubernetes]
+          deprecations: []
+          owner_links: []
+        - id: C15-L07
+          title: Health, resources and quality of service
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "See probes, requests, limits and QoS classes decide what gets restarted or evicted"
+          prerequisites: [C15-L06]
+          objectives:
+            - Configure startup, readiness and liveness probes and explain how each affects traffic and restarts
+            - Set CPU and memory requests and limits and explain scheduling, CPU throttling and OOM kill behaviour
+            - Classify pods into QoS classes and predict eviction order under node pressure
+            - Apply LimitRange and ResourceQuota to a namespace
+            - Diagnose restart loops and unready pods caused by probe and resource misconfiguration
+          topics:
+            - "probe types: httpGet, tcpSocket, exec, grpc; initialDelaySeconds vs startupProbe"
+            - "readiness removes endpoints; liveness restarts containers; common anti-patterns (liveness checking dependencies)"
+            - "requests for scheduling, limits for enforcement; millicores and Mi/Gi"
+            - "CPU throttling (CFS quota) vs memory OOMKilled (exit 137)"
+            - "QoS classes: Guaranteed, Burstable, BestEffort; node-pressure eviction"
+            - "in-place Pod resize (resize subresource) and when a restart is still needed"
+            - "LimitRange defaults and ResourceQuota for compute and object counts"
+            - "Brewbase failure switches DROP_READINESS and ORDERS_MEMORY_LEAK"
+          lab:
+            id: C15-LAB07
+            title: "Break the cluster: the API keeps restarting"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Brewbase is deployed with a liveness probe on the wrong port, a too-short startup window for the .NET API,
+              ORDERS_MEMORY_LEAK enabled under a tight memory limit, and a namespace quota that blocks the worker.
+              Starting from "orders fail intermittently", the learner fixes all four and sets sensible requests and
+              limits. Validation: zero restarts over 5 minutes of load and all pods Ready.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C15-D06, title: Probes and their effect on traffic and restarts, kind: flow}
+          job_market: [kubernetes, troubleshooting]
+          deprecations: []
+          owner_links: [C12-L06]
+        - id: C15-L08
+          title: Jobs, CronJobs and DaemonSets
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C15-L07]
+          objectives:
+            - Run one-off and parallel batch work with Jobs using completions, parallelism, backoffLimit and podFailurePolicy
+            - Schedule recurring work with CronJobs and choose concurrencyPolicy, timeZone and history limits
+            - Run one pod per node with DaemonSets and control their rollout and node coverage
+          topics:
+            - "Job completions, parallelism, completionMode Indexed, backoffLimit, activeDeadlineSeconds"
+            - "podFailurePolicy and successPolicy; ttlSecondsAfterFinished"
+            - "CronJob schedule syntax, timeZone, concurrencyPolicy (Allow, Forbid, Replace), startingDeadlineSeconds"
+            - "suspending Jobs and CronJobs"
+            - "DaemonSet use cases: log collectors, node exporters, CNI agents"
+            - "DaemonSet updateStrategy (RollingUpdate maxUnavailable/maxSurge) and tolerations for control-plane nodes"
+            - "Brewbase database migration Job and nightly stock-report CronJob"
+          lab:
+            id: C15-LAB08
+            title: Migrations, reports and node agents
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Run the Brewbase schema migration as a Job gated before the APIs start, add a nightly CronJob in a fixed
+              time zone that writes a report, and deploy a DaemonSet node agent on every node including the control
+              plane. Success: the Job completes once, the CronJob runs on a forced trigger, the DaemonSet has one pod per node.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [kubernetes]
+          deprecations: []
+          owner_links: []
+    # ================================================================== M3
+    - id: C15-M3
+      title: Networking - Services, CNI and Gateway API
+      summary: >-
+        How pods get addresses and reach each other, how Services and DNS give them stable names, and how traffic enters
+        the cluster through Gateway API now that the community ingress-nginx controller is retired.
+      lessons:
+        - id: C15-L09
+          title: Services, EndpointSlices and cluster DNS
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Route traffic through Services and EndpointSlices as pods come and go"
+          prerequisites: [C15-L05, C04-L12]
+          objectives:
+            - Expose workloads with ClusterIP, NodePort, LoadBalancer, headless and ExternalName Services and choose between them
+            - Explain how selectors, readiness and EndpointSlices determine which pods receive traffic
+            - Explain how kube-proxy implements Services in iptables and nftables modes
+            - Resolve Services and pods through CoreDNS and explain search domains and ndots
+          topics:
+            - "Service types: ClusterIP, NodePort, LoadBalancer (cloud-provider-kind locally), ExternalName, headless (clusterIP None)"
+            - "port vs targetPort vs nodePort; named ports"
+            - "EndpointSlices replace the deprecated Endpoints API; kubectl get endpointslices -l kubernetes.io/service-name"
+            - "kube-proxy modes: iptables, nftables; IPVS deprecated; eBPF replacements (overview)"
+            - "sessionAffinity, internalTrafficPolicy, externalTrafficPolicy Local and source IPs, trafficDistribution"
+            - "CoreDNS: <svc>.<ns>.svc.cluster.local, pod resolv.conf, search list and ndots:5"
+            - "dual-stack Services (overview)"
+          lab:
+            id: C15-LAB09
+            title: Give Brewbase stable names
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Create Services for each Brewbase component, inspect EndpointSlices as pods scale and fail readiness,
+              expose web via a LoadBalancer Service with cloud-provider-kind, inspect the nftables rules kube-proxy
+              writes, and resolve names with dig from a netshoot pod. Success: order flow works across Services and the learner explains each DNS lookup.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D07, title: Service to EndpointSlice to pod with kube-proxy rules, kind: architecture}
+          job_market: [kubernetes, networking]
+          deprecations: [DEP-05, DEP-49]
+          owner_links: [C04-L12, C04-L18]
+        - id: C15-L10
+          title: The pod network - CNI plugins under the hood
+          level: advanced
+          type: mixed
+          minutes: 135
+          prerequisites: [C15-L09, C12-L11]
+          objectives:
+            - State the Kubernetes network model requirements and explain how a CNI plugin satisfies them
+            - Trace a packet between pods on the same node and on different nodes through veth pairs, bridges or eBPF, and routes or overlays
+            - Install a cluster with the default CNI disabled and add Calico or Cilium, then verify pod connectivity and NetworkPolicy support
+            - Compare overlay and native routing, and iptables-based and eBPF-based data planes, for performance and operability
+          topics:
+            - "network model: every pod gets an IP; pod-to-pod without NAT; agents on a node reach its pods"
+            - "CNI specification: plugin binaries, /etc/cni/net.d, IPAM"
+            - "kindnet, Flannel, Calico, Cilium; Weave Net archived after the Weaveworks shutdown"
+            - "veth pairs, host routes, VXLAN/Geneve overlays vs BGP/native routing; MTU"
+            - "Cilium eBPF data plane and kube-proxy replacement; Hubble flow visibility"
+            - "pod CIDR, service CIDR, node CIDR allocation"
+            - "tracing with ip route, ip neigh, tcpdump on the node, cilium/hubble observe"
+          lab:
+            id: C15-LAB10
+            title: Swap the CNI and follow a packet
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Create a kind cluster with disableDefaultCNI, observe nodes NotReady, install Cilium (or Calico), then trace
+              a request between pods on different nodes with tcpdump on both nodes and Hubble. Success: annotated packet
+              path from source pod to destination pod with every hop identified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D08, title: Cross-node pod traffic with a CNI overlay, kind: topology}
+          job_market: [kubernetes, networking]
+          deprecations: [DEP-08]
+          owner_links: [C04-L07, C04-L09]
+        - id: C15-L11
+          title: Gateway API - getting traffic into the cluster
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C15-L09]
+          objectives:
+            - Explain the Gateway API role model (GatewayClass, Gateway, Routes) and how it improves on Ingress
+            - Deploy a maintained Gateway API implementation and route traffic by host, path and header with HTTPRoute
+            - Split traffic between two versions with weighted backendRefs and allow cross-namespace references with ReferenceGrant
+            - Terminate TLS at a Gateway with certificates issued by cert-manager
+            - Migrate an existing Ingress to Gateway API with ingress2gateway and explain the ingress-nginx retirement
+          topics:
+            - "Ingress API status (frozen, not removed) and ingress-nginx retirement in March 2026"
+            - "maintained options: Envoy Gateway, Cilium, Istio, NGINX Gateway Fabric, Traefik, kgateway, cloud controllers"
+            - "GatewayClass (infrastructure provider), Gateway (cluster operator), HTTPRoute (application team)"
+            - "listeners, hostnames, allowedRoutes, parentRefs and route attachment status"
+            - "HTTPRoute matches (path, header, query), filters (redirect, rewrite, header modifiers), weighted backends"
+            - "GRPCRoute; TLSRoute and TCPRoute status (experimental channel)"
+            - "ReferenceGrant for cross-namespace backends and secrets"
+            - "cert-manager: Issuer/ClusterIssuer, Certificate, self-signed and ACME issuers; gateway-shim annotations"
+            - "ingress2gateway for migration; finding ingress-nginx in a cluster"
+          lab:
+            id: C15-LAB11
+            title: Route Brewbase through a Gateway
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install Envoy Gateway and cert-manager on kind, publish web at brewbase.localtest.me with TLS, route /api/orders
+              and /api/inventory to the two APIs, send 10% of order traffic to a v2 Deployment, and convert a provided
+              Ingress with ingress2gateway. Success: curl checks for host/path routing, TLS and an approximately 90/10 split pass.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D09, title: Gateway API roles and resource attachment, kind: architecture}
+          job_market: [kubernetes, networking]
+          deprecations: [DEP-04]
+          owner_links: [C04-L15, C04-L19]
+        - id: C15-L12
+          title: Troubleshooting Service and Gateway traffic
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C15-L11, C15-L10]
+          objectives:
+            - Apply an outside-in method (Gateway, Route status, Service, EndpointSlice, pod, container port) to find where traffic stops
+            - Diagnose selector mismatches, wrong targetPorts, unready backends, unattached routes and DNS search-path issues from status conditions and events
+            - Write an incident note that identifies the failing hop and the evidence for it
+          topics:
+            - "outside-in vs inside-out debugging; bisecting the path with curl from a debug pod"
+            - "Service with no EndpointSlice endpoints: selector typos, readiness, wrong namespace"
+            - "targetPort vs containerPort mismatches; named-port typos"
+            - "HTTPRoute status conditions Accepted and ResolvedRefs; parentRef and listener hostname mismatches"
+            - "missing ReferenceGrant; TLS secret in the wrong namespace"
+            - "CoreDNS errors, ndots-induced latency and external name resolution"
+            - "kubectl get events --field-selector, kubectl describe, Hubble or tcpdump"
+          lab:
+            id: C15-LAB12
+            title: "Break the cluster: brewbase.localtest.me returns 404 and 503"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A setup script deploys Brewbase with five networking faults (selector typo, targetPort mismatch, route
+              attached to the wrong listener, missing ReferenceGrant, CoreDNS configuration error). The learner starts
+              from the symptom only, restores traffic and writes an incident note. Validation: scripted end-to-end order succeeds over HTTPS.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C15-D10, title: Outside-in traffic debugging path, kind: flow}
+          job_market: [kubernetes, troubleshooting, networking]
+          deprecations: []
+          owner_links: []
+    # ================================================================== M4
+    - id: C15-M4
+      title: Storage and stateful applications
+      summary: >-
+        Volumes, persistent storage and dynamic provisioning, StatefulSets for databases and queues, operators as the
+        modern way to run data services, and protecting and recovering stateful data.
+      lessons:
+        - id: C15-L13
+          title: Volumes, PersistentVolumes and StorageClasses
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C15-L06, C12-L12]
+          objectives:
+            - Choose among ephemeral volumes (emptyDir, configMap, projected, generic ephemeral) and persistent volumes for a workload
+            - Provision storage dynamically with PVCs and StorageClasses and explain binding, access modes and reclaim policies
+            - Explain how CSI drivers, volumeBindingMode WaitForFirstConsumer and topology interact on multi-zone clusters
+            - Expand a volume and take a VolumeSnapshot where the driver supports it
+          topics:
+            - "emptyDir (medium Memory, sizeLimit), hostPath risks, generic ephemeral volumes"
+            - "PersistentVolume, PersistentVolumeClaim, binding and the PVC lifecycle"
+            - "access modes RWO, ROX, RWX, RWOP; volumeMode Filesystem vs Block"
+            - "reclaimPolicy Retain vs Delete; default StorageClass"
+            - "CSI architecture (controller and node plugins); in-tree drivers removed"
+            - "volumeBindingMode WaitForFirstConsumer and zonal topology"
+            - "allowVolumeExpansion; VolumeSnapshotClass and VolumeSnapshot"
+            - "fsGroup and fsGroupChangePolicy for non-root access"
+            - "local-path-provisioner on kind; csi-driver-host-path for snapshot practice"
+          lab:
+            id: C15-LAB13
+            title: Persistent storage on kind
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Inspect kind's default StorageClass, create PVCs for PostgreSQL, compare Retain vs Delete by deleting
+              claims, install the CSI hostpath driver to take and restore a VolumeSnapshot, and expand a volume. Success:
+              data restored from snapshot into a new PVC matches the original checksum.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D11, title: PVC to PV to CSI driver dynamic provisioning, kind: sequence}
+          job_market: [kubernetes, storage]
+          deprecations: [DEP-47]
+          owner_links: []
+        - id: C15-L14
+          title: StatefulSets, databases and operators
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C15-L13]
+          objectives:
+            - Deploy a StatefulSet with a headless Service and volumeClaimTemplates and explain stable identity and ordered operations
+            - Perform partitioned rolling updates and configure PVC retention on scale-down and delete
+            - Run PostgreSQL with an operator (CloudNativePG) and compare it with a hand-built StatefulSet for failover and backups
+            - Justify when a database should run in-cluster versus as a managed cloud service
+          topics:
+            - "stable network IDs (pod-0.svc), stable storage, ordered vs Parallel podManagementPolicy"
+            - "volumeClaimTemplates and persistentVolumeClaimRetentionPolicy"
+            - "updateStrategy RollingUpdate with partition; OnDelete"
+            - "RabbitMQ and Valkey as StatefulSets for Brewbase"
+            - "operators for data services: CloudNativePG, RabbitMQ Cluster Operator"
+            - "Bitnami catalogue change: avoid unmaintained images and charts; use upstream or operator-provided images"
+            - "in-cluster vs managed databases: operations burden, backups, failover, cost"
+          lab:
+            id: C15-LAB14
+            title: Stateful Brewbase - PostgreSQL, RabbitMQ and Valkey
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Run RabbitMQ and Valkey as StatefulSets and PostgreSQL through CloudNativePG with two instances, kill the
+              primary and watch failover, then do a partitioned update of RabbitMQ. Success: orders placed before and after
+              failover are all present, and only pods above the partition were updated.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D12, title: StatefulSet identity and per-pod volumes, kind: architecture}
+          job_market: [kubernetes, storage, databases]
+          deprecations: [DEP-27]
+          owner_links: [C26]
+        - id: C15-L15
+          title: Stateful failure modes - diagnosing storage and protecting data
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C15-L14]
+          objectives:
+            - Diagnose PVCs stuck Pending, pods stuck ContainerCreating on volume attach, permission errors and full volumes
+            - Back up and restore a namespace's objects and volumes and verify the restore
+            - Design a backup schedule for Brewbase data that states RPO and RTO
+          topics:
+            - "PVC Pending: no default StorageClass, wrong class name, WaitForFirstConsumer misread, zone mismatch"
+            - "Multi-Attach and volume attachment errors (VolumeAttachment objects)"
+            - "permission denied on mounts; fsGroup; non-root images"
+            - "disk-full detection: kubelet volume stats, df inside the pod"
+            - "finalizers keeping PVCs and PVs in Terminating"
+            - "Velero concepts: Backup, Restore, Schedule, file-system backup vs CSI snapshots, object-storage targets"
+            - "choosing an S3-compatible target now that MinIO community binaries are archived"
+            - "RPO/RTO refresher (owned by C16/C22)"
+          lab:
+            id: C15-LAB15
+            title: "Break the cluster: the database will not come back"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              After a simulated maintenance, PostgreSQL pods are Pending or crash with permission errors (missing default
+              StorageClass, wrong class name, fsGroup removed, a full volume). The learner restores service without data
+              loss, then backs up the brewbase namespace, deletes it and restores it. Validation: order count matches the pre-incident count.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [kubernetes, troubleshooting, storage]
+          deprecations: [DEP-55]
+          owner_links: [C24-L13, C16-L22]
+    # ================================================================== M5
+    - id: C15-M5
+      title: Packaging and configuration - Kustomize and Helm
+      summary: >-
+        Manage one application across environments with Kustomize overlays, consume and build Helm 4 charts, and debug
+        releases that fail or drift.
+      lessons:
+        - id: C15-L16
+          title: Kustomize - bases, overlays and components
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C15-L08]
+          objectives:
+            - Structure manifests as a base with dev, staging and prod overlays using kustomization.yaml
+            - Change images, replicas, labels and configuration per environment with generators, transformers and patches
+            - Apply strategic-merge and JSON 6902 patches and reuse optional features with components
+            - Render and diff overlays before applying them with kubectl kustomize and kubectl diff -k
+          topics:
+            - "kustomization.yaml: resources, namespace, namePrefix/nameSuffix, labels, images, replicas"
+            - "configMapGenerator and secretGenerator with hash suffixes and rollout on change"
+            - "patches: strategic merge vs JSON 6902; target selectors"
+            - "components for optional features (e.g. debug sidecar, HPA)"
+            - "kubectl apply -k, kubectl kustomize, standalone kustomize CLI and version differences"
+            - "directory layout: base/, overlays/<env>/, components/"
+            - "Kustomize vs Helm: templating vs patching; using both together"
+          lab:
+            id: C15-LAB16
+            title: Brewbase in three environments with Kustomize
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Convert the Brewbase manifests into a base plus dev, staging and prod overlays (different replicas, image
+              tags, resources and a prod-only PodDisruptionBudget component), render them and deploy dev and prod to
+              separate namespaces. Success: kubectl diff -k is empty after apply and the overlays differ only where intended.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D13, title: Kustomize base overlays and components, kind: concept}
+          job_market: [kubernetes, kustomize]
+          deprecations: []
+          owner_links: []
+        - id: C15-L17
+          title: Using Helm 4 - charts, releases and repositories
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C15-L16]
+          objectives:
+            - Install, upgrade, roll back and uninstall releases with Helm 4 and inspect what a release deployed
+            - Override chart values with files and flags and predict the effective values from the precedence rules
+            - Pull charts from OCI registries and classic repositories, find maintained charts on Artifact Hub and assess their quality
+            - Explain the Helm 4 changes relevant to users and the Helm 3 support timeline
+          topics:
+            - "chart, release, revision, repository; release records stored as Secrets"
+            - "helm install/upgrade --install/rollback/uninstall/history/status"
+            - "values precedence: chart defaults, -f files in order, --set, --set-string, --set-file"
+            - "helm template, helm get values/manifest/notes, helm show values"
+            - "OCI registries (oci://), helm registry login; classic index.yaml repositories"
+            - "Artifact Hub; evaluating maintainers, update cadence and image sources"
+            - "Helm 4: server-side apply by default, improved wait behaviour, plugin and SDK changes; Helm 3 security fixes until 2027-02-10"
+            - "Helm 2, Tiller and the old stable repository as history only"
+            - "Bitnami chart and image changes and alternatives"
+          lab:
+            id: C15-LAB17
+            title: Install platform add-ons with Helm
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install metrics-server and the RabbitMQ Cluster Operator from their upstream charts (one from OCI), override
+              values with layered files, upgrade, roll back and inspect release history and stored manifests. Success:
+              the learner predicts the effective values for three override combinations before checking with helm get values.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [kubernetes, helm]
+          deprecations: [DEP-30a, DEP-30b, DEP-27]
+          owner_links: []
+        - id: C15-L18
+          title: Building Helm charts
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C15-L17]
+          objectives:
+            - Build a chart for a multi-service application with templates, helpers, values and a values.schema.json
+            - Use Go templating (include, tpl, range, with, required, default) and named templates without producing invalid YAML
+            - Add chart dependencies, hooks and helm test, and lint and test charts with helm lint and chart-testing
+            - Package, version and publish a chart to an OCI registry following semantic versioning
+          topics:
+            - "chart layout: Chart.yaml (apiVersion v2, version vs appVersion), values.yaml, templates/, charts/, _helpers.tpl, NOTES.txt"
+            - "Go templates and Sprig functions; whitespace control; toYaml | nindent"
+            - "named templates for labels and selectors; immutable selector pitfalls"
+            - "values.schema.json for validation and documentation"
+            - "dependencies and conditions; subchart values; library charts"
+            - "hooks (pre-install, pre-upgrade, post-install) and hook-delete-policy; helm test pods"
+            - "helm lint, helm template | kubeconform, chart-testing (ct lint/install)"
+            - "helm package, helm push to OCI; chart versioning with SemVer"
+            - "Brewbase umbrella chart vs per-service charts: trade-offs"
+          lab:
+            id: C15-LAB18
+            title: Write the Brewbase Helm chart
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Build a Brewbase chart (web, two APIs, worker, Gateway route, ConfigMaps, Secrets references, optional HPA)
+              with a values schema, a pre-upgrade migration hook and a helm test, publish it to a local OCI registry and
+              install it in two namespaces with different values. Success: helm lint and ct lint pass, helm test passes in both releases.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D14, title: Helm values templates and release rendering, kind: flow}
+          job_market: [kubernetes, helm]
+          deprecations: []
+          owner_links: [C09-L10]
+        - id: C15-L19
+          title: Debugging releases and safe upgrades
+          level: advanced
+          type: hands-on
+          minutes: 105
+          prerequisites: [C15-L18]
+          objectives:
+            - Diagnose failed and stuck Helm releases (pending-upgrade, failed hooks, render errors, immutable-field conflicts)
+            - Detect silently ignored values and configuration drift between a release and the live cluster
+            - Design an upgrade procedure with rendering, diffing, waiting and automatic rollback on failure
+          topics:
+            - "release states: deployed, failed, pending-install, pending-upgrade, superseded"
+            - "recovering a stuck release (history, rollback) without deleting release Secrets blindly"
+            - "render errors and --debug; nil pointer and type errors in templates"
+            - "typos in values that are silently ignored; catching them with values.schema.json"
+            - "immutable fields (selectors, StatefulSet volumeClaimTemplates) and replacement strategies"
+            - "failed hook Jobs and hook-delete-policy"
+            - "helm-diff plugin and kubectl diff for pre-upgrade review"
+            - "--wait, timeouts and rollback-on-failure behaviour in Helm 4"
+          lab:
+            id: C15-LAB19
+            title: "Break the cluster: the release that will not upgrade"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Four seeded release problems: an upgrade stuck in pending-upgrade, a migration hook that fails, a renamed
+              selector label that cannot be applied, and a mistyped value that silently disables the readiness probe.
+              The learner restores a healthy release and adds guardrails. Validation: helm status deployed, schema rejects the typo, helm test passes.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [kubernetes, helm, troubleshooting]
+          deprecations: [DEP-30b]
+          owner_links: []
+    # ================================================================== M6
+    - id: C15-M6
+      title: Security - identity, access and isolation
+      summary: >-
+        Who can do what in the cluster (authentication, RBAC, ServiceAccounts), what pods are allowed to do (security
+        contexts, Pod Security Admission, admission policies), and which traffic and secrets they can reach.
+      lessons:
+        - id: C15-L20
+          title: Authentication, ServiceAccounts and RBAC
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Ask 'can this identity do this?' against RBAC rules you write"
+          prerequisites: [C15-L03]
+          objectives:
+            - Explain how the API server authenticates users (client certificates, OIDC) and workloads (ServiceAccount tokens)
+            - Grant least-privilege access with Roles, ClusterRoles, RoleBindings and ClusterRoleBindings, including aggregated roles
+            - Verify permissions with kubectl auth can-i --as and kubectl auth whoami
+            - Issue short-lived ServiceAccount tokens with kubectl create token and disable token automounting where not needed
+          topics:
+            - "authentication vs authorization vs admission"
+            - "users are external: client certificates in kubeconfig, OIDC providers, cloud IAM mappings"
+            - "ServiceAccounts, bound projected tokens, audience and expiry; legacy token Secrets no longer auto-created"
+            - "automountServiceAccountToken: false"
+            - "Role/ClusterRole rules: apiGroups, resources, subresources (pods/log, pods/exec), verbs, resourceNames"
+            - "RoleBinding to a ClusterRole for namespace reuse; default roles view, edit, admin, cluster-admin"
+            - "aggregated ClusterRoles for CRDs"
+            - "kubectl auth can-i --list, --as, --as-group; kubectl auth whoami"
+            - "dangerous permissions: escalate, bind, impersonate, pods/exec, secrets list, nodes/proxy"
+            - "a least-privilege CI deployer identity (pipeline side in C11)"
+          lab:
+            id: C15-LAB20
+            title: Team access for Brewbase
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Create client-certificate users for a developer and an on-call engineer, a CI deployer ServiceAccount
+              limited to the brewbase namespaces, and a read-only auditor via ClusterRole aggregation. Prove each
+              permission boundary with can-i and real requests. Success: an automated checker runs 20 can-i assertions and all pass.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D15, title: API request authentication authorization admission, kind: sequence}
+          job_market: [kubernetes, security]
+          deprecations: [DEP-48]
+          owner_links: [C11-L19]
+        - id: C15-L21
+          title: Pod security - securityContext, Pod Security Admission and admission policies
+          level: advanced
+          type: hands-on
+          minutes: 135
+          prerequisites: [C15-L20, C12-L18]
+          objectives:
+            - Harden pods with securityContext settings (non-root, read-only root filesystem, no privilege escalation, dropped capabilities, seccomp RuntimeDefault)
+            - Enforce the baseline and restricted Pod Security Standards per namespace using enforce, audit and warn labels
+            - Write a ValidatingAdmissionPolicy in CEL that enforces an organisational rule
+            - Explain why PodSecurityPolicy was removed and where Kyverno and OPA Gatekeeper fit
+          topics:
+            - "pod and container securityContext fields; runAsUser, runAsGroup, fsGroup"
+            - "capabilities drop ALL; allowPrivilegeEscalation false; privileged, hostPath, hostNetwork risks"
+            - "seccompProfile RuntimeDefault; AppArmor fields"
+            - "Pod Security Standards levels: privileged, baseline, restricted"
+            - "pod-security.kubernetes.io/enforce, audit, warn labels and version pinning; dry-run with kubectl label --dry-run=server"
+            - "PodSecurityPolicy removed in v1.25"
+            - "ValidatingAdmissionPolicy and bindings with CEL expressions; MutatingAdmissionPolicy status"
+            - "user namespaces for pods (hostUsers false) and their status"
+            - "policy engines Kyverno and OPA Gatekeeper (taught in C21)"
+          lab:
+            id: C15-LAB21
+            title: Make Brewbase pass the restricted profile
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Label the Brewbase namespace warn=restricted, collect the warnings, fix every workload's securityContext,
+              then switch to enforce=restricted. Add a ValidatingAdmissionPolicy that rejects images not from the course
+              registry. Success: all pods run under enforce=restricted and a test pod from Docker Hub is rejected with the policy message.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [kubernetes, security]
+          deprecations: [DEP-03]
+          owner_links: [C21-L19, C21-L20, C12-L18]
+        - id: C15-L22
+          title: NetworkPolicy and protecting Secrets
+          level: advanced
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Predict which connections NetworkPolicies allow, then check"
+          prerequisites: [C15-L21, C15-L10]
+          objectives:
+            - Implement default-deny ingress and egress NetworkPolicies and open only the flows an application needs, including DNS
+            - Explain how policy selection, namespaceSelector and ipBlock combine and why enforcement depends on the CNI
+            - Configure encryption at rest for Secrets and explain KMS v2 providers
+            - Compare Sealed Secrets, SOPS and External Secrets Operator for keeping secrets out of Git
+            - Diagnose application failures caused by missing policy rules or RBAC denials
+          topics:
+            - "NetworkPolicy semantics: isolation, additive allow rules, policyTypes Ingress/Egress"
+            - "podSelector, namespaceSelector (kubernetes.io/metadata.name), combined vs separate selectors"
+            - "allowing DNS egress to kube-system CoreDNS; ipBlock for external services"
+            - "CNI enforcement: kindnet, Calico, Cilium; Cilium network policies and AdminNetworkPolicy (overview)"
+            - "testing policies with netshoot and Hubble flow logs"
+            - "EncryptionConfiguration (aescbc, secretbox, kms v2); rotating keys"
+            - "Sealed Secrets, SOPS with age, External Secrets Operator; Vault/OpenBao taught in C21"
+            - "RBAC denials (403 Forbidden) as an application failure mode"
+          lab:
+            id: C15-LAB22
+            title: "Break the cluster: default deny broke the coffee shop"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A teammate applied default-deny policies to Brewbase and a tighter RBAC role for the worker. Orders fail.
+              The learner finds the missing flows (DNS egress, worker to RabbitMQ, worker to inventory-api, monitoring
+              scrape) and the RBAC denial, fixes them with least privilege, and turns on Secret encryption at rest on the
+              kind control plane. Validation: order flow works, a test pod outside the allowed set is blocked, etcd shows ciphertext.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C15-D16, title: Brewbase allowed traffic flows under default deny, kind: topology}
+          job_market: [kubernetes, security, troubleshooting]
+          deprecations: []
+          owner_links: [C21-L22, C21-L23]
+    # ================================================================== M7
+    - id: C15-M7
+      title: Scheduling, scaling and resilience
+      summary: >-
+        Place pods deliberately, scale pods on CPU, memory and events, understand node autoscaling, and keep services
+        available through voluntary disruptions.
+      lessons:
+        - id: C15-L23
+          title: Scheduling - placing pods deliberately
+          level: advanced
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Place pods with affinity, taints and priorities in a scheduler simulation"
+          prerequisites: [C15-L07]
+          objectives:
+            - Explain the scheduler's filter and score phases and read the reasons a pod is unschedulable
+            - Constrain placement with nodeSelector, node affinity, pod affinity and anti-affinity, and topologySpreadConstraints
+            - Reserve and protect nodes with taints and tolerations and rank workloads with PriorityClasses and preemption
+            - Diagnose Pending pods caused by resources, taints, affinity, volume topology and quotas
+          topics:
+            - "scheduling cycle: filtering (NodeResourcesFit, TaintToleration, NodeAffinity, VolumeBinding) and scoring"
+            - "FailedScheduling events: 0/3 nodes are available ... messages decoded"
+            - "nodeSelector; requiredDuringScheduling vs preferredDuringScheduling node affinity"
+            - "pod affinity/anti-affinity and topologyKey; topologySpreadConstraints maxSkew and whenUnsatisfiable"
+            - "taints (NoSchedule, PreferNoSchedule, NoExecute) and tolerations; node.kubernetes.io taints"
+            - "PriorityClass, preemption and system-cluster-critical"
+            - "node labels for zones (topology.kubernetes.io/zone) simulated on kind"
+            - "descheduler (overview); scheduler profiles"
+          lab:
+            id: C15-LAB23
+            title: "Break the cluster: everything is Pending"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              On a four-node kind cluster with simulated zones, Brewbase pods are Pending for five seeded reasons
+              (untolerated taint, impossible anti-affinity, oversized requests, zone-bound volume, exhausted quota). The
+              learner fixes each, then spreads the APIs across zones. Validation: all pods Running and spread across at least two zones.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C15-D17, title: Scheduler filter and score pipeline, kind: flow}
+          job_market: [kubernetes, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C15-L24
+          title: Autoscaling pods - HPA, VPA and KEDA
+          level: advanced
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: drill
+            mode: practice
+            engine: DRILL-CAPACITY
+            summary: "Work out HPA replica counts from metrics and targets"
+          prerequisites: [C15-L23, C15-L17]
+          objectives:
+            - Configure the Horizontal Pod Autoscaler (autoscaling/v2) on resource and custom metrics with scaling behaviour policies
+            - Explain the metrics pipeline (metrics-server, custom and external metrics APIs) that autoscalers depend on
+            - Use the Vertical Pod Autoscaler in recommendation mode to right-size requests and explain its update modes
+            - Scale the Brewbase worker on RabbitMQ queue depth with KEDA, including scale to zero
+          topics:
+            - "metrics-server and kubectl top; resource metrics API"
+            - "HPA v2: targets (Utilization, AverageValue), multiple metrics, behavior scaleUp/scaleDown stabilizationWindowSeconds and policies"
+            - "why HPA needs requests; HPA and replicas in manifests and GitOps"
+            - "custom and external metrics APIs; Prometheus Adapter (overview)"
+            - "VPA components; updateMode Off, Initial, Recreate, InPlaceOrRecreate; conflicts with HPA on CPU"
+            - "KEDA ScaledObject and ScaledJob; RabbitMQ scaler; minReplicaCount 0"
+            - "load generation with a simple tool (hey, k6) for repeatable tests"
+          lab:
+            id: C15-LAB24
+            title: Scale Brewbase on load and queue depth
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Add an HPA to orders-api with a tuned scale-down window, run a load test and chart replica count, run VPA
+              in Off mode to get request recommendations, and scale the worker from zero on queue depth with KEDA.
+              Success: orders-api scales out and back within the configured windows and the worker scales to zero when the queue is empty.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D18, title: Autoscaling layers - pods nodes and events, kind: concept}
+          job_market: [kubernetes, autoscaling]
+          deprecations: []
+          owner_links: [C26]
+        - id: C15-L25
+          title: Node autoscaling and managing disruption
+          level: advanced
+          type: mixed
+          minutes: 120
+          prerequisites: [C15-L24]
+          objectives:
+            - Compare Cluster Autoscaler and Karpenter models for adding and removing nodes, including consolidation
+            - Protect availability during voluntary disruptions with PodDisruptionBudgets, replicas and spread constraints
+            - Cordon and drain nodes safely and explain why a drain can hang
+            - Simulate node autoscaling locally with KWOK and evaluate its scaling decisions
+          topics:
+            - "Cluster Autoscaler: node groups, scale-up on Pending pods, scale-down utilisation thresholds"
+            - "Karpenter: NodePools, NodeClasses, consolidation, disruption budgets, spot handling; supported providers"
+            - "managed equivalents: EKS Auto Mode, AKS node auto-provisioning, GKE node auto-provisioning (names only; detail in C17-C19)"
+            - "KWOK fake nodes for simulating scale locally"
+            - "PodDisruptionBudget minAvailable/maxUnavailable; unhealthyPodEvictionPolicy"
+            - "kubectl cordon, drain --ignore-daemonsets --delete-emptydir-data, uncordon; eviction API"
+            - "drains blocked by single-replica PDBs; graceful node shutdown"
+            - "over-provisioning with low-priority placeholder pods"
+          lab:
+            id: C15-LAB25
+            title: Drain without downtime and simulate node scaling
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Add PDBs and spread constraints to Brewbase, drain each worker in turn while a load loop runs, find the PDB
+              that blocks a drain and fix it, then run Karpenter (or Cluster Autoscaler) against KWOK nodes and observe
+              scale-up and consolidation. Success: no failed requests during drains and a written comparison of the scaling decisions.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [kubernetes, autoscaling]
+          deprecations: []
+          owner_links: []
+    # ================================================================== M8
+    - id: C15-M8
+      title: Observability and troubleshooting
+      summary: >-
+        Deploy a monitoring stack and read the signals Kubernetes provides, then build a systematic troubleshooting method
+        and drill it on broken clusters: workload failures first, then platform-level faults.
+      lessons:
+        - id: C15-L26
+          title: Observability hooks and a cluster monitoring stack
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C15-L24, C15-L17]
+          objectives:
+            - Use events, container logs, kubectl top and resource conditions as first-line signals
+            - Deploy kube-prometheus-stack with Helm and scrape Brewbase metrics through ServiceMonitor and PodMonitor resources
+            - Read cluster health from kube-state-metrics and node-exporter dashboards and write one PrometheusRule alert
+            - Collect pod logs cluster-wide with a DaemonSet agent (Grafana Alloy or the OpenTelemetry Collector)
+          topics:
+            - "kubectl events (sorting, --for), kubectl logs -l, --all-containers, --previous"
+            - "metrics-server vs Prometheus: different jobs"
+            - "kube-prometheus-stack: Prometheus Operator, Prometheus, Alertmanager, Grafana, kube-state-metrics, node-exporter"
+            - "ServiceMonitor, PodMonitor, PrometheusRule CRDs; label selection pitfalls"
+            - "key cluster metrics: kube_pod_container_status_restarts_total, kube_deployment_status_replicas_available, node pressure conditions"
+            - "Prometheus 3.x changes that break old examples"
+            - "log agents: Grafana Alloy or OpenTelemetry Collector (Promtail and Grafana Agent are end of life)"
+            - "Headlamp and k9s as live views"
+            - "where depth lives: PromQL, alert design and tracing in C25; SLOs in C22"
+          lab:
+            id: C15-LAB26
+            title: Monitor Brewbase and the cluster
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install kube-prometheus-stack with a trimmed values file, add ServiceMonitors for the Brewbase APIs, build a
+              small dashboard (request rate, restarts, queue depth), add an alert for a crash-looping pod and trigger it.
+              Success: the alert fires in Alertmanager within 5 minutes of enabling WORKER_CRASH_RATE.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D19, title: Monitoring stack on Kubernetes - operator CRDs and scrape flow, kind: architecture}
+          job_market: [kubernetes, observability, prometheus]
+          deprecations: [DEP-21a, DEP-21b, DEP-43, DEP-07]
+          owner_links: [C25-L16, C25-L06]
+        - id: C15-L27
+          title: A systematic method for failing workloads
+          level: advanced
+          type: hands-on
+          minutes: 165
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Diagnose CrashLoopBackOff, Pending and ImagePullBackOff scenarios"
+          prerequisites: [C15-L26, C15-L22]
+          objectives:
+            - Apply a repeatable workflow (scope, status, describe, events, logs, exec or debug, compare with known-good) to any failing workload
+            - Diagnose CrashLoopBackOff, ImagePullBackOff and ErrImagePull, CreateContainerConfigError, OOMKilled, Pending and stuck Terminating pods from their evidence
+            - Fix private-registry pull failures with imagePullSecrets and explain the effect of registry rate limits
+            - Record findings in an incident note with timeline, cause, fix and prevention
+          topics:
+            - "status reasons and where they come from (kubelet vs scheduler vs controller)"
+            - "CrashLoopBackOff: exit codes, --previous logs, command/args errors, missing config"
+            - "ImagePullBackOff/ErrImagePull: wrong tag, private registry, imagePullSecrets, Docker Hub limits, architecture mismatch"
+            - "CreateContainerConfigError: missing ConfigMap/Secret keys"
+            - "OOMKilled vs evicted; lastState in pod status"
+            - "Pending (link to scheduling lesson); ContainerCreating (volumes, CNI)"
+            - "stuck Terminating: finalizers, unreachable nodes; when force deletion is acceptable"
+            - "kubectl debug pod --copy-to, --share-processes; debug node"
+            - "known-good comparison: kubectl diff, rollout history, recent changes"
+          lab:
+            id: C15-LAB27
+            title: "Break the cluster: eight failing workloads"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A scenario runner deploys eight independent broken workloads, one per failure class, with a timer and hints
+              that cost points. The learner fixes each from symptoms and writes a one-paragraph incident note per
+              scenario. Validation script checks each workload is healthy and that notes name the correct cause.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C15-D20, title: Workload troubleshooting decision tree, kind: flow}
+          job_market: [kubernetes, troubleshooting]
+          deprecations: [DEP-42]
+          owner_links: [C12-L06, C12-L16]
+        - id: C15-L28
+          title: Troubleshooting the platform - DNS, policy, access, admission and nodes
+          level: advanced
+          type: hands-on
+          minutes: 165
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-K8S
+            summary: "Diagnose DNS, policy, RBAC and admission failures"
+          prerequisites: [C15-L27]
+          objectives:
+            - Diagnose cluster-wide faults in CoreDNS, the CNI, kube-proxy and NetworkPolicy from application symptoms
+            - Diagnose RBAC Forbidden errors, Pod Security Admission rejections and failing admission webhooks
+            - Diagnose NotReady nodes (kubelet down, container runtime failure, disk or memory pressure, expired certificates)
+            - Prioritise and communicate during a multi-fault incident using a simple incident-command structure
+          topics:
+            - "DNS failures: CoreDNS scaled to zero, broken Corefile, upstream resolvers, ndots"
+            - "NetworkPolicy and CNI failures: missing DNS egress, CNI pods crashing, MTU problems"
+            - "RBAC: reading 403 messages, kubectl auth can-i --as=system:serviceaccount:ns:sa"
+            - "admission: PSA violations, webhook failurePolicy and timeouts blocking all deployments"
+            - "node conditions: Ready, MemoryPressure, DiskPressure, PIDPressure; kubelet and containerd logs via journalctl"
+            - "kubeadm certificate expiry symptoms"
+            - "control-plane component failures on a kind node (static pod manifest errors)"
+            - "incident roles and communication refresher (owned by C22)"
+          lab:
+            id: C15-LAB28
+            title: "Break the cluster: a bad Monday on the platform"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A multi-fault game day on a shared kind cluster: CoreDNS misconfigured, an admission webhook with
+              failurePolicy Fail pointing at a deleted Service, a worker node's kubelet stopped, a CI ServiceAccount
+              losing a RoleBinding, and a restricted PSA label on a namespace with privileged agents. The learner restores
+              the platform in priority order and writes a postmortem draft. Validation: health script passes all checks.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [kubernetes, troubleshooting, incident-response]
+          deprecations: []
+          owner_links: [C22-L08, C04-L23]
+    # ================================================================== M9
+    - id: C15-M9
+      title: GitOps and progressive delivery
+      summary: >-
+        Make Git the source of truth for cluster state with Argo CD and Flux, promote between environments by pull
+        request, handle secrets safely, and release with metric-gated canaries.
+      lessons:
+        - id: C15-L29
+          title: GitOps principles and Argo CD
+          level: advanced
+          type: hands-on
+          minutes: 165
+          prerequisites: [C15-L18, C15-L16, C09-L09]
+          objectives:
+            - Explain the four OpenGitOps principles and contrast pull-based reconciliation with push-based CI deployment
+            - Install Argo CD and deploy applications from Git with Application resources, sync policies, pruning and self-heal
+            - Order deployments with sync waves and hooks and interpret health and sync status
+            - Manage many applications and environments with the app-of-apps pattern and ApplicationSet generators
+            - Restrict teams with Argo CD Projects and RBAC
+          topics:
+            - "OpenGitOps: declarative, versioned and immutable, pulled automatically, continuously reconciled"
+            - "push (CI runs kubectl/helm) vs pull (in-cluster agent); credentials and blast radius"
+            - "Argo CD architecture: API server, repo-server, application-controller, ApplicationSet controller, Redis"
+            - "Application: source (Git path, Helm chart, Kustomize), destination, syncPolicy automated, prune, selfHeal"
+            - "sync waves, hooks (PreSync, Sync, PostSync), sync options (ServerSideApply, CreateNamespace)"
+            - "health checks and custom health for CRDs; drift and diffing customisations"
+            - "app-of-apps; ApplicationSet generators (list, git directory, cluster, matrix)"
+            - "AppProject source/destination restrictions; SSO and RBAC (overview)"
+            - "Argo CD 3.x defaults and upgrade notes"
+          lab:
+            id: C15-LAB29
+            title: Brewbase from Git with Argo CD
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install Argo CD on kind, create a GitOps repository with platform add-ons and Brewbase per environment,
+              bootstrap with an app-of-apps, generate dev and staging Applications with an ApplicationSet, then make a
+              manual kubectl change and watch self-heal revert it. Success: all Applications Synced and Healthy and a Git revert rolls the app back.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D21, title: Pull-based GitOps reconciliation with Argo CD, kind: architecture}
+          job_market: [kubernetes, gitops, argocd]
+          deprecations: []
+          owner_links: [C11-L17]
+        - id: C15-L30
+          title: Flux, environment promotion and secrets in GitOps
+          level: advanced
+          type: hands-on
+          minutes: 165
+          prerequisites: [C15-L29, C15-L22]
+          objectives:
+            - Bootstrap Flux and reconcile Kustomizations and HelmReleases from Git and OCI sources with dependencies
+            - Design a repository layout and a pull-request-based promotion flow from dev to staging to production
+            - Store encrypted secrets in Git with SOPS and age and decrypt them in-cluster
+            - Diagnose failing reconciliations (source errors, dependency order, missing CRDs, decryption failures)
+            - Compare Argo CD and Flux and justify a choice for a given team
+          topics:
+            - "Flux controllers: source, kustomize, helm, notification, image-reflector and image-automation"
+            - "GitRepository, OCIRepository, HelmRepository; Kustomization (dependsOn, healthChecks, prune); HelmRelease"
+            - "flux bootstrap git against any Git server; flux get, flux reconcile, flux events, flux logs"
+            - "Flux after the Weaveworks shutdown: CNCF graduated project with continuing releases"
+            - "repo layouts: monorepo clusters/apps/infrastructure vs repo per team; environment branches anti-pattern"
+            - "promotion by PR: image tag bumps, Kustomize overlays, image update automation"
+            - "SOPS with age; Sealed Secrets and External Secrets Operator as alternatives"
+            - "Argo CD vs Flux: UI, multi-tenancy model, Helm handling, scale"
+          lab:
+            id: C15-LAB30
+            title: "Break the cluster: Flux will not reconcile"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Bootstrap Flux against a local Git server container, promote a Brewbase image from dev to staging by pull
+              request, and add a SOPS-encrypted database secret. Then a seeded commit breaks reconciliation four ways
+              (wrong path, CRD applied after its custom resources, missing decryption key, HelmRelease values error). The
+              learner restores reconciliation using flux CLI evidence. Validation: all Kustomizations and HelmReleases Ready.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C15-D22, title: GitOps repository layout and promotion flow, kind: flow}
+          job_market: [kubernetes, gitops, flux]
+          deprecations: [DEP-08]
+          owner_links: [C21-L23, C09-L09]
+        - id: C15-L31
+          title: Progressive delivery with Argo Rollouts
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C15-L30, C15-L26, C15-L11]
+          objectives:
+            - Replace a Deployment with an Argo Rollouts Rollout using canary and blue-green strategies
+            - Shift traffic in steps through Gateway API using the Argo Rollouts traffic-routing plugin
+            - Gate promotion on Prometheus metrics with AnalysisTemplates and prove that a bad release aborts automatically
+            - Integrate rollouts with GitOps so that Git remains the source of truth during a canary
+          topics:
+            - "progressive delivery concepts refresher (blue-green and canary owned by C11)"
+            - "Rollout CRD; canary steps (setWeight, pause, analysis), blue-green activeService/previewService"
+            - "traffic routing: replica-based vs Gateway API plugin weights"
+            - "AnalysisTemplate, AnalysisRun, Prometheus provider; success and failure conditions"
+            - "abort, retry, promote; kubectl argo rollouts plugin and dashboard"
+            - "Argo CD and Rollouts together: health, sync and ignoreDifferences"
+            - "Flagger as the Flux-ecosystem alternative (overview)"
+          lab:
+            id: C15-LAB31
+            title: Canary the orders API on real metrics
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Convert orders-api to a Rollout with 10/30/60/100 canary steps through Envoy Gateway, add an analysis on
+              error rate and latency from Prometheus, release a good version (promoted) and a version with
+              INVENTORY_LATENCY_MS set (aborted and rolled back). Success: AnalysisRun results show one success and one failure with automatic rollback.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D23, title: Canary steps with metric analysis and automatic rollback, kind: sequence}
+          job_market: [kubernetes, gitops, progressive-delivery]
+          deprecations: []
+          owner_links: [C11-L23]
+    # ================================================================== M10
+    - id: C15-M10
+      title: Extending and administering clusters
+      summary: >-
+        Extend the API with CRDs and controllers, then work below the abstraction: build a cluster with kubeadm, upgrade
+        it, renew certificates, and back up and restore etcd.
+      lessons:
+        - id: C15-L32
+          title: CRDs, controllers and operators
+          level: advanced
+          type: hands-on
+          minutes: 165
+          prerequisites: [C15-L14, C15-L29]
+          objectives:
+            - Define a CustomResourceDefinition with an OpenAPI schema, CEL validation rules, a status subresource and printer columns
+            - Explain the controller pattern (watch, reconcile, requeue, finalizers, owner references) and operator capability levels
+            - Scaffold and run a minimal controller with Kubebuilder that reconciles a custom resource into Deployments and Services
+            - Evaluate a third-party operator for production use (maintenance, CRD versioning, upgrades, permissions)
+          topics:
+            - "CRD structure: group, versions, served/storage, scope, schema; x-kubernetes-validations (CEL)"
+            - "status subresource, additionalPrinterColumns, conversion webhooks (overview)"
+            - "controller-runtime: Reconcile, idempotency, requeue, finalizers, ownerReferences and garbage collection"
+            - "operator capability levels from install to autopilot"
+            - "Kubebuilder project layout, make install run, RBAC markers"
+            - "Go is recommended (C08); a read-along path is provided for learners without Go"
+            - "operators already used in the course: cert-manager, CloudNativePG, Prometheus Operator, RabbitMQ"
+            - "operator risks: cluster-wide RBAC, CRD deletion deleting data, upgrade ordering"
+          lab:
+            id: C15-LAB32
+            title: A BrewbaseShop custom resource and its controller
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Define a BrewbaseShop CRD (shop name, replicas, menu ConfigMap) with CEL rules, then scaffold a Kubebuilder
+              controller that creates and updates a Deployment, Service and ConfigMap per shop and reports status.
+              Success: creating, editing and deleting a BrewbaseShop produces, updates and garbage-collects the right objects; invalid specs are rejected.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D24, title: Operator reconcile loop with custom resources, kind: flow}
+          job_market: [kubernetes, operators, go]
+          deprecations: []
+          owner_links: [C08]
+        - id: C15-L33
+          title: Building a cluster with kubeadm
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C15-L28]
+          objectives:
+            - Prepare Linux nodes for Kubernetes (cgroup v2, swap policy, kernel modules, sysctls, containerd 2.x with the systemd cgroup driver)
+            - Install kubeadm, kubelet and kubectl from pkgs.k8s.io and bootstrap a control plane and workers with a kubeadm configuration file
+            - Install a CNI and verify the cluster with conformance-style smoke tests
+            - Compare stacked and external etcd high-availability topologies and the load balancer the API server needs
+          topics:
+            - "node prerequisites: unique hostnames/MACs/product_uuid, ports, swap behaviour, overlay and br_netfilter, ip_forward"
+            - "containerd 2.x config: SystemdCgroup, sandbox image from registry.k8s.io"
+            - "package repositories at pkgs.k8s.io per minor version; legacy apt/yum.kubernetes.io removed"
+            - "kubeadm init with ClusterConfiguration and InitConfiguration; kubeadm join tokens and discovery hashes"
+            - "kubeadm phases; certificates under /etc/kubernetes/pki; admin.conf"
+            - "installing Calico or Cilium; kube-proxy nftables mode"
+            - "HA topologies: stacked vs external etcd; control-plane endpoint and load balancer"
+            - "smoke tests: DNS, cross-node pod traffic, Service, PVC"
+          lab:
+            id: C15-LAB33
+            title: Three VMs, one cluster
+            tier: local-vm
+            cost: Free
+            summary: >-
+              On three Ubuntu 24.04 VMs, prepare nodes, install containerd 2.x and Kubernetes packages from pkgs.k8s.io,
+              bootstrap with a kubeadm config file, join two workers, install a CNI and run smoke tests. Success: all
+              nodes Ready, smoke-test script passes, and the learner documents every version used.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D25, title: kubeadm cluster topology - stacked etcd and HA endpoint, kind: topology}
+          job_market: [kubernetes, linux, cka]
+          deprecations: [DEP-45, DEP-46, DEP-06, DEP-50, DEP-49]
+          owner_links: [C02-L11, C02-L16]
+        - id: C15-L34
+          title: Upgrades, certificates and node maintenance
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C15-L33, C15-L25]
+          objectives:
+            - Plan an upgrade using the version skew policy, release notes and a deprecated-API scan
+            - Upgrade a kubeadm cluster one minor version (control plane, then nodes one at a time) without application downtime
+            - Check and renew control-plane certificates and rotate kubelet certificates
+            - Write an upgrade runbook with pre-checks, rollback limits and verification steps
+          topics:
+            - "version skew policy (API server, kubelet, kubectl); one minor at a time"
+            - "reading release notes and deprecation guides; finding removed APIs with kubent or pluto"
+            - "switching the pkgs.k8s.io repository per minor; kubeadm upgrade plan and apply; kubeadm upgrade node"
+            - "drain, upgrade kubelet/kubectl, restart, uncordon; PDBs protecting workloads"
+            - "add-on upgrades (CNI, CoreDNS, metrics-server) and Helm-managed add-ons"
+            - "kubeadm certs check-expiration and renew; kubelet serverTLSBootstrap and rotation"
+            - "why downgrades are not supported; etcd snapshot before upgrading"
+            - "managed-cluster upgrades and extended support pricing (comparison in L36)"
+          lab:
+            id: C15-LAB34
+            title: Upgrade the kubeadm cluster with Brewbase running
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Scan the cluster for deprecated APIs, take an etcd snapshot, upgrade the LAB33 cluster by one minor version
+              node by node while a load loop runs against Brewbase, then check and renew certificates. Success: all
+              nodes report the new version, the load loop shows no failed orders, and a runbook is submitted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D26, title: Minor-version upgrade sequence for a kubeadm cluster, kind: sequence}
+          job_market: [kubernetes, cka]
+          deprecations: [DEP-45]
+          owner_links: []
+        - id: C15-L35
+          title: etcd backup, restore and control-plane recovery
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C15-L34, C15-L15]
+          objectives:
+            - Take and verify etcd snapshots with etcdctl and restore them with etcdutl on a kubeadm control plane
+            - Recover from control-plane failures such as a corrupted static pod manifest or lost etcd data
+            - Distinguish cluster-state backup (etcd) from application backup (Velero, volume snapshots) and design both for Brewbase
+          topics:
+            - "what etcd holds and what it does not (volume data, external state)"
+            - "etcdctl snapshot save with TLS flags; etcdutl snapshot status and restore"
+            - "restoring into a new data directory and pointing the static pod at it"
+            - "quorum loss in multi-member etcd and member replacement (overview)"
+            - "control-plane failure symptoms and recovery from static pod logs (crictl logs)"
+            - "scheduling and storing snapshots off-node; encryption of backups"
+            - "GitOps as a recovery mechanism vs backups: what each restores"
+            - "DR concepts refresher (RPO/RTO owned by C16; game days by C22)"
+          lab:
+            id: C15-LAB35
+            title: "Break the cluster: the control plane forgot everything"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              On the kubeadm cluster, the learner schedules etcd snapshots, then a fault script corrupts the API server
+              manifest and later wipes the brewbase namespace. The learner recovers the control plane, restores etcd from
+              the latest snapshot and reconciles the difference with GitOps. Validation: API healthy, namespace objects restored, incident note submitted.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C15-D27, title: Cluster state vs application data backup and restore paths, kind: concept}
+          job_market: [kubernetes, troubleshooting, cka]
+          deprecations: []
+          owner_links: [C24-L18, C22-L17, C16-L22]
+    # ================================================================== M11
+    - id: C15-M11
+      title: Production Kubernetes
+      summary: >-
+        Compare managed Kubernetes services and assemble everything into a production-style environment that is reviewed
+        against a readiness checklist and hardened through a fault-seeded review.
+      lessons:
+        - id: C15-L36
+          title: Managed Kubernetes compared - EKS, AKS and GKE
+          level: advanced
+          type: mixed
+          minutes: 135
+          prerequisites: [C15-L34, C16-L02]
+          objectives:
+            - Compare EKS, AKS and GKE on control-plane responsibility, node management modes, networking, identity, upgrades, support windows and pricing
+            - Map cluster features used in this course (StorageClasses, LoadBalancer Services, Gateway API, autoscaling, workload identity) to each provider's implementation
+            - Adapt a Helm chart's values for each provider and validate the rendered manifests offline
+            - Justify a managed or self-managed choice for a given organisation, workload and team size
+          topics:
+            - "shared responsibility for managed control planes; what you still own (nodes, add-ons, upgrades, workloads)"
+            - "node modes: EKS managed node groups, Fargate and Auto Mode; AKS node pools and Automatic; GKE Standard and Autopilot"
+            - "networking: VPC CNI, Azure CNI (overlay), GKE VPC-native and Dataplane V2; load balancer integration"
+            - "identity: EKS Pod Identity and access entries (aws-auth ConfigMap deprecated), AKS workload identity with Entra ID, GKE Workload Identity Federation"
+            - "storage classes and CSI drivers per cloud; Gateway API support per cloud"
+            - "versions and support: standard vs extended support and their cost; node OS images (Amazon Linux 2 end of life)"
+            - "pricing model: control-plane fee, free tiers, node and egress costs"
+            - "OpenShift, Rancher-managed RKE2 and on-prem options"
+            - "provisioning with Terraform/OpenTofu and vendor CLIs (taught in C13 and C17-C19)"
+          lab:
+            id: C15-LAB36
+            title: One chart, three clouds - an offline comparison
+            tier: local-k8s
+            cost: "Free (optional cloud stretch: about USD 3-5 if deleted the same day)"
+            summary: >-
+              Create values files that adapt the Brewbase chart for EKS, AKS and GKE (storage class, load balancer
+              annotations, workload identity annotations, Gateway class), render each with helm template and validate them
+              with kubeconform against the target Kubernetes version, then fill a decision matrix for a given scenario.
+              Optional stretch: deploy to one provider's free-tier or trial cluster using C17-C19 instructions, with budget alert and verified cleanup.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C15-D28, title: Responsibility split - self-managed vs managed vs autopilot modes, kind: concept}
+          job_market: [kubernetes, eks, aks, gke]
+          deprecations: [DEP-63, DEP-58, DEP-47]
+          owner_links: [C17-L23, C18, C19]
+        - id: C15-L37
+          title: A production-style Kubernetes environment and readiness review
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C15-L36, C15-L31, C15-L35]
+          objectives:
+            - Assemble a production-style environment for Brewbase combining GitOps, Gateway API with TLS, policies, autoscaling, monitoring and backups
+            - Review a cluster and application against a production-readiness checklist and prioritise the gaps by risk
+            - Diagnose and fix seeded readiness defects and record them as findings with evidence
+            - Estimate per-namespace resource cost with OpenCost and propose right-sizing actions
+          topics:
+            - "readiness checklist: replicas and PDBs, spread constraints, probes, requests/limits, PSA restricted, NetworkPolicies, RBAC review"
+            - "TLS and DNS automation: cert-manager, external-dns (concept)"
+            - "multi-environment layout with namespaces vs clusters; ResourceQuotas per team (multi-tenancy depth in C23)"
+            - "observability: dashboards, alerts on restarts, saturation and certificate expiry"
+            - "backups and restore drills; upgrade plan and version support dates"
+            - "cost visibility with OpenCost (Kubecost acquired by IBM); requests vs usage (FinOps depth in C27)"
+            - "secure supply chain hooks: image digests, signature verification (C21)"
+            - "writing a readiness review report"
+          lab:
+            id: C15-LAB37
+            title: "Break the cluster: the go-live review"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Bootstrap a multi-node kind cluster entirely from a GitOps repository (Gateway with TLS, PSA, policies,
+              monitoring, KEDA, Rollouts, Brewbase), then audit a provided "almost ready" environment with ten seeded
+              defects (single replica, no PDB, missing limits, wildcard RBAC, no egress policy, expiring certificate,
+              untested backup and more). Validation: readiness script passes and the review report ranks fixes by risk.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C15-D29, title: Production-style Brewbase platform on Kubernetes, kind: architecture}
+          job_market: [kubernetes, gitops, sre, platform]
+          deprecations: [DEP-37, DEP-04]
+          owner_links: [C22-L12, C23, C27, C21-L15]
+  assessments:
+    knowledge: >-
+      Each lesson ends with a knowledge check of 8-12 questions, including "read this kubectl output" and "predict what
+      the controller does next" items, plus a practical assignment. Module checkpoints reuse retired lab scenarios as
+      timed drills. Knowledge checks never replace the environment-based skill validations below.
+    skill_validations:
+      - id: C15-SV1
+        title: Deploy and expose a multi-service application
+        level: junior
+        format: "75-minute hands-on task on a provided kind cluster; checked by script"
+        task: >-
+          Deploy a three-service application (web, API, database) from provided images with Deployments, a StatefulSet,
+          ConfigMaps, Secrets, probes and resource settings, and expose the web tier over HTTPS through a Gateway API
+          HTTPRoute.
+        pass_criteria:
+          - "kubectl rollout status succeeds for every Deployment and the StatefulSet is Ready"
+          - "End-to-end request through the Gateway over HTTPS returns 200"
+          - "No credentials appear in Deployment or StatefulSet specs"
+          - "Every container has readiness and liveness probes and CPU/memory requests"
+          - "Database data survives deleting its pod"
+      - id: C15-SV2
+        title: Package and secure an application
+        level: intermediate
+        format: "120-minute task; learner submits a chart repository and applies it to a provided cluster"
+        task: >-
+          Write a Helm chart with a values schema for the SV1 application, deploy it to dev and prod namespaces with
+          different values, enforce the restricted Pod Security Standard, apply default-deny NetworkPolicies with the
+          minimum allow rules, and create a least-privilege deployer ServiceAccount.
+        pass_criteria:
+          - "helm lint and chart-testing pass; helm test passes in both namespaces"
+          - "Both namespaces enforce restricted and all pods are Running"
+          - "Allowed flows work and a probe pod outside the policy is blocked"
+          - "kubectl auth can-i checks for the deployer ServiceAccount match the specification exactly"
+      - id: C15-SV3
+        title: Broken-cluster troubleshooting
+        level: intermediate
+        format: "90-minute timed scenario on a provided cluster with six hidden faults; script plus incident-note rubric"
+        task: >-
+          Starting from the symptom "customers cannot place orders and deployments are failing", restore a Brewbase
+          cluster with faults spanning workloads (CrashLoopBackOff, ImagePullBackOff), scheduling (Pending), DNS,
+          NetworkPolicy and RBAC, and write incident notes.
+        pass_criteria:
+          - "Health script reports all six checks passing"
+          - "Fixes do not weaken security (no deleted NetworkPolicies, no cluster-admin grants, no PSA downgrade)"
+          - "Incident notes identify each root cause with the evidence used (rubric score at least 4 of 6)"
+      - id: C15-SV4
+        title: GitOps delivery with a metric-gated canary
+        level: senior
+        format: "Take-home over 1 week; reviewed live in a 30-minute demo"
+        task: >-
+          Manage a cluster's add-ons and two application environments from Git with Argo CD or Flux, promote a release
+          from staging to production by pull request, and release it with an Argo Rollouts canary gated on Prometheus
+          metrics. Demonstrate an automatic abort for a bad release.
+        pass_criteria:
+          - "The cluster can be rebuilt from an empty kind cluster by applying one bootstrap manifest"
+          - "No secrets are stored unencrypted in Git"
+          - "Promotion happens only through a merged pull request"
+          - "A bad release is aborted and rolled back automatically by analysis, with evidence shown"
+      - id: C15-SV5
+        title: Cluster administration - upgrade and restore
+        level: senior
+        format: "120-minute hands-on task on provided kubeadm VMs; checked by script and runbook review"
+        task: >-
+          Upgrade a kubeadm cluster by one minor version without application downtime, then restore etcd from a snapshot
+          after a simulated loss of cluster state, and submit the runbook used.
+        pass_criteria:
+          - "All nodes report the target version and all workloads are Ready"
+          - "A continuous probe records no failed requests during the upgrade"
+          - "Cluster objects deleted after the snapshot are restored and the API server is healthy"
+          - "Runbook includes pre-checks, order of operations, verification and rollback limits"
+    final: >-
+      Capstone through the owned projects: P10 Kubernetes application platform (intermediate: Brewbase with a custom Helm
+      chart, Gateway API, HPA, PDBs, RBAC and five documented failure scenarios), P15 Production-grade Kubernetes platform
+      (advanced: readiness-reviewed cluster with policies, backups, monitoring and a documented upgrade), and P16 GitOps
+      deployment platform (advanced: app-of-apps or Flux, PR promotion, encrypted secrets and metric-gated canaries).
+  projects: [P10, P15, P16]
+  further_reading:
+    - k8s_docs
+    - kind
+    - learnk8s_troubleshooting
+    - gateway_api
+    - helm_docs
+    - kustomize_docs
+    - k8s_security_checklist
+    - argocd_docs
+    - flux_docs
+    - opengitops
+    - argo_rollouts
+    - kube_prometheus
+    - kubebuilder_book
+    - k8s_hard_way
+    - k8s_failure_stories
+    - k8s_patterns_ebook
+    - keda
+    - karpenter
+    - cilium_docs
+    - velero_docs
+  deprecations: [DEP-02, DEP-03, DEP-04, DEP-05, DEP-06, DEP-07, DEP-08, DEP-21a, DEP-21b, DEP-27, DEP-30a, DEP-30b, DEP-37, DEP-42, DEP-43, DEP-44, DEP-45, DEP-46, DEP-47, DEP-48, DEP-49, DEP-50, DEP-55, DEP-58, DEP-63, DEP-71]
+  open_questions:
+    - "C21 owns Kyverno/OPA Gatekeeper, Vault/OpenBao, image signing and admission verification; C15-L21, L22, L30 and L37 now link to C21-L15, L19, L20, L22 and L23. C21-L19/L20 should list C15-L21 (Pod Security Admission, ValidatingAdmissionPolicy) as a prerequisite, and C21-L23 should build on the SOPS/Sealed Secrets/ESO overview in C15-L22 and L30 rather than repeat it."
+    - "Overlap: C25-L16 (Monitoring Kubernetes with the Prometheus Operator) and C15-L26 both install an operator-based monitoring stack. Proposed split: C15-L26 installs kube-prometheus-stack, adds ServiceMonitors and one alert; C25-L16 lists C15-L26 as a prerequisite and goes deep on rules, dashboards and scaling."
+    - "C22 owns incident management, postmortems, DR testing and game days; C15-L28 and L35 refresh them. C24 owns backup engineering (Velero depth?); confirm whether Velero hands-on belongs to C24 or stays a concept in C15-L15."
+    - "C23 owns multi-tenancy and GitOps at platform scale; C15-L37 only covers namespace quotas. Confirm C23 builds on C15-L29/L30."
+    - "C11-L23 (canary with automated analysis) and C15-L31 (Argo Rollouts) both do metric-gated canaries; C15-L31 should be the Kubernetes-native follow-on and C11-L23 should stay on VMs/containers. Please confirm C11-L23 does not use Argo Rollouts."
+    - "C17-C19 own managed-cluster provisioning; C15-L36 needs each cloud course to include a free-tier-friendly cluster creation and cleanup lab that the optional stretch can point to."
+    - "C15-L32 uses Kubebuilder (Go). C08 is not required on the Kubernetes paths; a read-along path is planned. Decide whether a Python operator framework alternative should be offered."
+    - "Velero labs need an S3-compatible object store; MinIO community binaries are archived (DEP-55). A course-wide choice of a maintained local S3-compatible store is needed (shared with C24, C25)."
+    - "Brewbase needs Kubernetes-ready manifests or a reference chart only after learners write their own (C15-L18); the reference solution must not be published before the lab."
+    - "Lesson-level links to C02, C04, C16, C17 and C21 use lesson IDs; links to C18, C19, C23 and C27 use course IDs until those syllabuses publish lesson IDs; all other links use lesson IDs."
+    - "Hours are high (about 112). Learners on the Cloud path (C15 recommended) could stop after module 8; consider marking M9-M11 as an 'advanced track' in path views."

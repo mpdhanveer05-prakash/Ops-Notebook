@@ -1,0 +1,976 @@
+course:
+  id: C25
+  title: Monitoring and Observability Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: intermediate
+  exit_level: advanced
+  estimated_hours: 78
+  summary: >-
+    Build, operate and troubleshoot the telemetry systems that tell engineers what production is doing.
+    Learners instrument the Brewbase reference application, then run metrics (Prometheus 3), dashboards (Grafana),
+    logs (Loki with Grafana Alloy, and OpenSearch/Elastic), traces (OpenTelemetry, Jaeger v2, Tempo) and profiles,
+    first on Docker Compose and then on a kind cluster. The course ends with architecture, cardinality and cost
+    decisions, including a vendor-neutral comparison of commercial platforms.
+  audience:
+    - DevOps and cloud engineers who can run containers and want to own monitoring and alerting
+    - Aspiring SREs (C25 is required before C22 Site Reliability Engineering)
+    - Platform engineers who will offer observability as a self-service capability
+    - Developers who need to instrument services and debug them in production
+    - Operations engineers moving from host-based monitoring (Nagios/Zabbix style) to cloud-native telemetry
+  outcomes:
+    - {id: C25-O1, text: "Explain the differences between metrics, logs, traces and profiles and choose the right signal for a given operational question", level: junior}
+    - {id: C25-O2, text: "Instrument a multi-language service set with Prometheus client libraries and OpenTelemetry SDKs following semantic conventions", level: intermediate}
+    - {id: C25-O3, text: "Write PromQL, LogQL and TraceQL queries that answer rate, error, latency and saturation questions about a running system", level: intermediate}
+    - {id: C25-O4, text: "Configure recording rules, alerting rules and Alertmanager routing, and unit-test them with promtool", level: intermediate}
+    - {id: C25-O5, text: "Build dashboards as code that move from service overview to root-cause drill-down", level: intermediate}
+    - {id: C25-O6, text: "Deploy and operate a log pipeline with Grafana Alloy and Loki, and compare it with an OpenSearch or Elastic pipeline", level: intermediate}
+    - {id: C25-O7, text: "Configure OpenTelemetry Collector pipelines (agent and gateway) including sampling, enrichment and export to Jaeger v2 and Tempo", level: senior}
+    - {id: C25-O8, text: "Deploy a full observability stack on Kubernetes with the Prometheus Operator, Alloy and the OpenTelemetry Operator", level: intermediate}
+    - {id: C25-O9, text: "Diagnose broken telemetry pipelines and application failures by correlating metrics, logs, traces and profiles", level: senior}
+    - {id: C25-O10, text: "Calculate series cardinality and telemetry cost, and apply relabelling, sampling and retention controls to reduce them", level: senior}
+    - {id: C25-O11, text: "Design and justify an observability architecture, including build-versus-buy against commercial platforms such as Datadog and New Relic", level: senior}
+  prerequisites:
+    required: [C02, C12]
+    recommended: [C15, C05, C04]
+    entry_checks:
+      - "Can you start a multi-container application with docker compose and read its logs?"
+      - "Can you find a process's CPU and memory use on Linux with top, ps or /proc?"
+      - "Can you explain what an HTTP 5xx status code means and how to see it with curl?"
+      - "Can you read and edit YAML without breaking indentation?"
+      - "(For module 6) Can you create a kind cluster and install a Helm chart?"
+  environment:
+    tiers: [local-containers, local-k8s]
+    baseline: >-
+      Docker Engine (or Podman/Rancher Desktop) with Compose v2; kind with a currently supported Kubernetes minor; kubectl;
+      Helm 4 (Helm 3.x acceptable until its support ends); Prometheus 3.x, Grafana 12.x, Loki 3.x, Grafana Alloy,
+      OpenTelemetry Collector (contrib distribution), Jaeger v2, Tempo, OpenSearch 2.x/3.x single node, Grafana Pyroscope.
+      Exact versions are recorded in each lab. 16 GB RAM recommended for modules 4-7 (OpenSearch and the full kind stack);
+      8 GB works if labs are run one stack at a time.
+    total_cost: "Free. All labs run locally. Commercial platforms are taught conceptually; free trials are optional and not required."
+  modules:
+    - id: C25-M1
+      title: Seeing a system - signals, questions and instrumentation
+      summary: >-
+        Starts from the operator's questions (is it up, is it slow, why) and works backwards to the four telemetry signals,
+        the golden-signals/RED/USE methods and an instrumentation plan for Brewbase. Learners first answer the questions
+        with nothing but curl, docker stats and raw logs, so they feel why telemetry exists.
+      lessons:
+        - id: C25-L01
+          title: The questions production asks, and the signals that answer them
+          level: intermediate
+          type: mixed
+          minutes: 100
+          prerequisites: [C12, C02]
+          objectives:
+            - Distinguish monitoring (known failure modes) from observability (asking new questions of a running system)
+            - Compare metrics, logs, traces, profiles and events by cost, cardinality, retention and the questions each answers
+            - Apply the four golden signals, RED and USE methods to classify what to measure for a service and a resource
+            - Diagnose a simple Brewbase slowdown using only raw tools, and list what telemetry would have shortened the search
+          topics:
+            - operator questions (is it up, is it slow, is it correct, what changed, who is affected)
+            - monitoring vs observability and known-unknowns vs unknown-unknowns
+            - the four signals (metrics, logs, traces, profiles) plus events and their trade-offs
+            - four golden signals (latency, traffic, errors, saturation)
+            - RED for request-driven services and USE for resources
+            - white-box vs black-box (synthetic) monitoring
+            - telemetry pipeline stages (generate, collect, process, store, query, alert)
+            - first look at cardinality and why it drives cost
+            - Brewbase architecture tour and its /healthz, /readyz and /metrics endpoints
+          lab:
+            id: C25-LAB01
+            title: Flying blind - investigate Brewbase with curl, docker stats and raw logs
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Start Brewbase on Compose with INVENTORY_LATENCY_MS set, reproduce a slow order with curl timing, and try to find
+              the slow component using only docker stats, docker logs and the raw /metrics text. Success is a written
+              diagnosis plus a list of five telemetry signals that would have found it faster.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D01, title: The telemetry pipeline from instrumented code to an alert, kind: flow}
+            - {id: C25-D02, title: Brewbase components and where each signal is emitted, kind: architecture}
+          job_market: [observability, troubleshooting]
+          deprecations: []
+          owner_links: [C01, C04]
+        - id: C25-L02
+          title: Telemetry data models and an instrumentation plan
+          level: intermediate
+          type: mixed
+          minutes: 130
+          prerequisites: [C25-L01, C05]
+          objectives:
+            - Choose between counters, gauges, histograms and summaries for a given measurement and justify the choice
+            - Design structured log events with stable field names, levels and correlation identifiers
+            - Explain spans, trace context and exemplars and how they link the signals together
+            - Design an instrumentation plan for a multi-service application covering RED, USE and business metrics
+          topics:
+            - counter, gauge, histogram (classic and native) and summary semantics
+            - metric naming, units and base units, label design
+            - push vs pull collection models
+            - structured logging (JSON, logfmt), levels and event fields
+            - correlation and trace IDs in logs
+            - spans, parent/child relationships and span attributes
+            - exemplars linking a metric sample to a trace
+            - OpenTelemetry semantic conventions as a shared vocabulary
+            - auto (zero-code) vs manual instrumentation
+            - business metrics (orders placed, orders rejected) vs technical metrics
+            - instrumentation plan template for Brewbase services
+          lab:
+            id: C25-LAB02
+            title: Hand-instrument a tiny Python service, then compare with the client library
+            tier: local-containers
+            cost: Free
+            summary: >-
+              First expose a counter and a latency histogram by printing the Prometheus text format by hand, then replace it
+              with the official Python client and JSON logs that carry a request ID. Success is a /metrics endpoint that
+              passes promtool check metrics and log lines that parse with jq.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D03, title: How counters, gauges and histograms record the same traffic, kind: concept}
+          job_market: [observability, python]
+          deprecations: []
+          owner_links: [C05]
+    - id: C25-M2
+      title: Metrics and alert mechanics with Prometheus
+      summary: >-
+        The Prometheus 3 data model, scraping and service discovery, PromQL, exporters for the infrastructure under Brewbase,
+        and the mechanics of recording rules, alerting rules and Alertmanager. What to page on is decided in C22; this module
+        teaches how to implement and test any alert correctly.
+      lessons:
+        - id: C25-L03
+          title: Prometheus architecture, scraping and service discovery
+          level: intermediate
+          type: hands-on
+          minutes: 130
+          prerequisites: [C25-L02]
+          objectives:
+            - Explain how Prometheus discovers targets, scrapes them and stores samples in its TSDB
+            - Configure static, file-based and Docker service discovery with relabelling to shape target labels
+            - Diagnose failed scrapes using the targets page, the up metric and scrape_* metrics
+            - Identify the Prometheus 3.0 changes that break older configurations and tutorials
+          topics:
+            - Prometheus components (server, TSDB, rule evaluator, web UI, Alertmanager, exporters)
+            - time series identity (metric name plus label set)
+            - scrape configuration, intervals and timeouts
+            - service discovery (static, file_sd, docker_sd, kubernetes_sd preview)
+            - relabel_configs vs metric_relabel_configs
+            - job and instance labels, the up metric and staleness
+            - TSDB blocks, WAL, retention by time and size
+            - Prometheus 3 changes (new UI, UTF-8 metric names, OTLP receiver, left-open range selectors, removed flags)
+            - native histograms overview
+            - securing /metrics endpoints (network placement, basic auth, TLS)
+          lab:
+            id: C25-LAB03
+            title: Scrape every Brewbase service with discovery and relabelling
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Add Prometheus to the Brewbase Compose stack, discover services through Docker labels, relabel to add service and
+              environment labels, and drop a noisy internal metric. Success is all targets UP with the expected labels and a
+              promtool check config that passes.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D04, title: Prometheus scrape, store and evaluate loop, kind: architecture}
+          job_market: [prometheus]
+          deprecations: [DEP-43]
+          owner_links: []
+        - id: C25-L04
+          title: PromQL for operators
+          level: intermediate
+          type: hands-on
+          minutes: 160
+          prerequisites: [C25-L03]
+          objectives:
+            - Write instant and range queries that compute request rate, error ratio and percentiles from Brewbase metrics
+            - Explain counter resets, rate versus irate versus increase, and the effect of range-window size
+            - Apply aggregation and vector matching to combine series from different metrics correctly
+            - Calculate latency percentiles from histograms and explain their accuracy limits
+          topics:
+            - instant vectors, range vectors and scalars
+            - label matchers including regex and negative matchers
+            - rate, irate and increase and counter resets
+            - choosing range windows relative to scrape interval
+            - aggregation operators with by and without
+            - binary operators, one-to-one and many-to-one matching (on, ignoring, group_left)
+            - histogram_quantile on classic and native histograms
+            - offset, subqueries and the @ modifier
+            - absent and absent_over_time for missing data
+            - common mistakes (averaging percentiles, rate of a gauge, summing rates of ratios)
+          lab:
+            id: C25-LAB04
+            title: The PromQL question bank - twenty questions about Brewbase under load
+            tier: local-containers
+            cost: Free
+            summary: >-
+              With a provided load generator running against Brewbase, answer twenty graded questions (busiest endpoint, error
+              ratio per service, p95 latency by route, queue growth rate) with PromQL. A checker script compares answers with
+              expected values within a tolerance.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D05, title: How rate() turns a counter into a per-second value, kind: concept}
+          job_market: [prometheus]
+          deprecations: [DEP-43]
+          owner_links: []
+        - id: C25-L05
+          title: Exporters and infrastructure metrics
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C25-L04]
+          objectives:
+            - Deploy node, PostgreSQL, RabbitMQ and blackbox exporters and select the metrics that matter from each
+            - Configure blackbox probes for HTTP, TCP and TLS-certificate expiry checks
+            - Build a small custom exporter in Python for a metric no exporter provides
+            - Justify when a Pushgateway or textfile collector is appropriate for batch jobs and when it is not
+          topics:
+            - the exporter pattern and choosing maintained exporters
+            - node_exporter and the USE method for hosts
+            - cAdvisor and container metrics
+            - postgres_exporter (connections, locks, replication lag)
+            - RabbitMQ built-in Prometheus plugin (queue depth, consumers, unacked messages)
+            - blackbox_exporter probes and multi-target pattern
+            - TLS certificate expiry monitoring
+            - textfile collector and Pushgateway for batch jobs
+            - writing a custom collector with the Python client
+            - exporter security and resource cost
+          lab:
+            id: C25-LAB05
+            title: Instrument the infrastructure under Brewbase
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Add node_exporter, cAdvisor, postgres_exporter, RabbitMQ metrics and blackbox probes to the stack, and write a
+              Python exporter that reports the age of the oldest PENDING order. Success is a query that shows database
+              connections, queue depth and oldest-order age side by side.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [prometheus, python]
+          deprecations: []
+          owner_links: []
+        - id: C25-L06
+          title: Recording rules, alerting rules and Alertmanager
+          level: advanced
+          type: hands-on
+          minutes: 160
+          prerequisites: [C25-L05]
+          objectives:
+            - Write recording rules that follow the level:metric:operations naming convention and speed up dashboards and alerts
+            - Configure alerting rules with for, keep_firing_for, labels, annotations and a runbook link
+            - Design an Alertmanager routing tree with grouping, inhibition, silences and multiple receivers
+            - Unit-test recording and alerting rules with promtool before deployment
+            - Diagnose why an alert never fires, fires constantly or never reaches a receiver
+          topics:
+            - rule groups and evaluation interval
+            - recording rule naming and pre-aggregation
+            - alert states (inactive, pending, firing) and the for clause
+            - keep_firing_for and flapping
+            - labels vs annotations and templating
+            - Alertmanager routing tree, matchers, group_by, group_wait, group_interval, repeat_interval
+            - inhibition rules and silences
+            - receivers (webhook, email via a local test SMTP server, chat webhooks)
+            - promtool test rules and rule linting in CI
+            - the Watchdog (dead man's switch) alert
+            - on-call tool landscape changes (Grafana OnCall OSS archived, Opsgenie end of sale)
+            - Refresher pointer - which symptoms deserve a page is taught in C22
+          lab:
+            id: C25-LAB06
+            title: Alerts that never page - fix a broken alerting pipeline
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Start from a provided stack where FAIL_DB_POOL_SIZE is causing errors but nobody is paged. Find and fix four
+              faults (rule file not loaded, a label matcher that cannot match, a route that swallows the alert, a broken
+              receiver URL), add promtool unit tests, and write a short incident note.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C25-D06, title: Alert lifecycle from rule evaluation to receiver, kind: sequence}
+          job_market: [prometheus, incident-response]
+          deprecations: [DEP-43, DEP-56, DEP-57]
+          owner_links: [C22]
+    - id: C25-M3
+      title: Dashboards with Grafana
+      summary: >-
+        Turning queries into dashboards people can use during an incident, then treating dashboards as code that is
+        provisioned, reviewed and versioned. Includes the Grafana 12 removal of AngularJS panels.
+      lessons:
+        - id: C25-L07
+          title: Dashboards that answer questions
+          level: intermediate
+          type: hands-on
+          minutes: 130
+          prerequisites: [C25-L04]
+          objectives:
+            - Build a Grafana dashboard with time series, stat, heatmap and table panels using correct units and thresholds
+            - Design a dashboard hierarchy that moves from service overview to component drill-down
+            - Use template variables and data links to navigate between dashboards and data sources
+            - Critique an existing dashboard for clutter, misleading scales and missing context
+          topics:
+            - Grafana data sources and the query editor
+            - panel types and when to use each (time series, stat, gauge, heatmap, table, logs, traces)
+            - units, decimals, thresholds and value mappings
+            - histograms as heatmaps
+            - template variables (query, custom, interval) and repeat panels
+            - data links and drill-downs
+            - annotations for deploys and incidents
+            - dashboard design principles (one question per row, RED first, consistent colours not as the only cue)
+            - accessibility of dashboards
+          lab:
+            id: C25-LAB07
+            title: Build the Brewbase service overview and drill-down dashboards
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Build an overview dashboard (RED per service, queue depth, oldest pending order) and a per-service drill-down
+              linked by variables, with deploy annotations. Success is reviewed against a checklist and screenshots.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D07, title: Dashboard hierarchy from overview to root cause, kind: concept}
+          job_market: [grafana]
+          deprecations: [DEP-72]
+          owner_links: []
+        - id: C25-L08
+          title: Dashboards as code and operating Grafana
+          level: advanced
+          type: hands-on
+          minutes: 140
+          prerequisites: [C25-L07, C09]
+          objectives:
+            - Provision data sources and dashboards from files so a fresh Grafana starts fully configured
+            - Compare JSON models, the Grafana Foundation SDK, Grafonnet and the Terraform provider for managing dashboards
+            - Configure Grafana-managed alerts and explain when to prefer Prometheus-evaluated rules
+            - Diagnose No data, datasource-not-found and panel-plugin-not-found failures in provisioned dashboards
+          topics:
+            - provisioning directories for data sources, dashboards and alerting
+            - dashboard JSON model, UIDs and datasource references
+            - dashboards as code options (JSON in Git, Foundation SDK, Grafonnet, Terraform provider)
+            - review and promotion of dashboards through environments
+            - folders, teams and permissions
+            - Grafana-managed alerting vs Prometheus rules
+            - Grafana 12 AngularJS removal and migrating legacy panels
+            - Grafana configuration, database backend and upgrades
+          lab:
+            id: C25-LAB08
+            title: The dashboard that shows No data - repair a provisioned Grafana
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A provided Grafana starts with three broken dashboards (wrong datasource UID, a renamed metric, an Angular-only
+              panel). Fix them at the source files, not in the UI, and prove a clean restart reproduces the working state.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [grafana]
+          deprecations: [DEP-72]
+          owner_links: [C09]
+    - id: C25-M4
+      title: Logs at scale - Loki, Alloy, OpenSearch and Elastic
+      summary: >-
+        Log pipelines from structured events to queryable storage. Loki with Grafana Alloy is the primary lab stack
+        (Promtail and Grafana Agent are retired); OpenSearch is the search-engine alternative, with Elastic Stack and
+        licensing explained.
+      lessons:
+        - id: C25-L09
+          title: Log pipelines - collect, parse, enrich, route and retain
+          level: intermediate
+          type: mixed
+          minutes: 100
+          prerequisites: [C25-L02]
+          objectives:
+            - Describe the stages of a log pipeline and where parsing, enrichment and redaction belong
+            - Compare log collection points (application, container runtime, journald, node agent, sidecar)
+            - Design a retention and redaction policy that meets cost and privacy requirements
+          topics:
+            - log sources (stdout/stderr, files, journald, syslog)
+            - Docker logging drivers and log rotation
+            - collectors and agents (Grafana Alloy, OpenTelemetry Collector, Fluent Bit, Vector)
+            - parsing (JSON, logfmt, regex) and multiline handling
+            - enrichment with host, container and trace context
+            - routing and fan-out to multiple backends
+            - PII redaction and data protection obligations
+            - retention tiers and log volume budgets
+            - logs vs metrics derived from logs
+          lab:
+            id: C25-LAB09
+            title: Make Brewbase's logs useful
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Inspect each Brewbase service's raw log output, find three problems (unstructured lines, missing trace ID,
+              a leaked email address), and fix them with a collector processing stage. Success is a jq query that groups
+              errors by service and trace ID.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D08, title: Log pipeline stages and where each concern belongs, kind: flow}
+          job_market: [observability]
+          deprecations: [DEP-21a, DEP-21b]
+          owner_links: [C02]
+        - id: C25-L10
+          title: Loki and Grafana Alloy
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C25-L09, C25-L07]
+          objectives:
+            - Explain Loki's architecture and why it indexes labels instead of log content
+            - Configure Grafana Alloy components to collect, process and ship container logs to Loki
+            - Write LogQL stream selectors, filters, parsers and metric queries
+            - Convert a legacy Promtail configuration to Alloy
+            - Create a log-based alert rule
+          topics:
+            - Loki components (distributor, ingester, querier, compactor) and deployment modes
+            - labels vs structured metadata vs log line content
+            - label cardinality limits
+            - object storage and local filesystem storage for labs
+            - Alloy configuration syntax and component graph (discovery, loki.source, loki.process, loki.write)
+            - Alloy UI for debugging pipelines
+            - alloy convert for Promtail and Grafana Agent configs
+            - LogQL filters, parsers (json, logfmt, pattern) and line formatting
+            - LogQL metric queries and log-based alerting via the Loki ruler
+            - linking logs to traces with derived fields
+          lab:
+            id: C25-LAB10
+            title: Ship Brewbase logs with Alloy and query them in Grafana
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Deploy Loki and Alloy on Compose, collect all container logs with service labels, parse JSON fields, and convert
+              a provided Promtail config. Success is a LogQL query for rejected orders per minute and a working log alert.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D09, title: Alloy component graph feeding Loki, kind: flow}
+          job_market: [grafana, observability]
+          deprecations: [DEP-21a, DEP-21b, DEP-55]
+          owner_links: []
+        - id: C25-L11
+          title: OpenSearch and the Elastic Stack
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C25-L09]
+          objectives:
+            - Explain indices, shards, replicas, mappings and ingest pipelines in search-engine-based log stores
+            - Deploy single-node OpenSearch with Fluent Bit and OpenSearch Dashboards for Brewbase logs
+            - Diagnose red or yellow cluster health, mapping conflicts and disk-watermark write blocks
+            - Compare Loki and OpenSearch/Elasticsearch on cost, query power and operations, and explain the licensing situation
+          topics:
+            - inverted index and full-text search vs label-indexed logs
+            - indices, shards, replicas and cluster health colours
+            - mappings, dynamic mapping and mapping explosions
+            - ingest pipelines vs collector-side parsing
+            - Fluent Bit, Data Prepper, Logstash and Elastic Agent roles
+            - OpenSearch Dashboards and Kibana, query languages (DQL/KQL, PPL, ES|QL)
+            - index lifecycle (ISM in OpenSearch, ILM in Elasticsearch)
+            - JVM heap and disk sizing basics
+            - licensing (Elasticsearch AGPL/SSPL/ELv2 options, OpenSearch Apache 2.0 under the Linux Foundation)
+          lab:
+            id: C25-LAB11
+            title: The log cluster went red - repair an OpenSearch pipeline
+            tier: local-containers
+            cost: Free
+            summary: >-
+              A provided OpenSearch and Fluent Bit stack has stopped accepting Brewbase logs. Diagnose and fix a flood-stage
+              disk watermark, a mapping conflict on a field that changed type and a missing index template, then add an ISM
+              retention policy. Needs about 2 GB RAM for OpenSearch.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C25-D10, title: Loki versus search-engine log storage, kind: concept}
+          job_market: [elk]
+          deprecations: [DEP-26]
+          owner_links: []
+    - id: C25-M5
+      title: Distributed tracing with OpenTelemetry
+      summary: >-
+        Tracing a Brewbase order across HTTP and RabbitMQ, using OpenTelemetry SDKs for Node.js, .NET and Python, the
+        OpenTelemetry Collector as the vendor-neutral pipeline, and Jaeger v2 and Grafana Tempo as backends.
+      lessons:
+        - id: C25-L12
+          title: How distributed tracing works
+          level: intermediate
+          type: mixed
+          minutes: 100
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-DIST
+            summary: "Follow trace context across services and read the resulting trace"
+          prerequisites: [C25-L02, C04]
+          objectives:
+            - Explain traces, spans, span kinds and status, and how a trace is assembled from many processes
+            - Propagate W3C trace context by hand across an HTTP call and a message queue
+            - Compare head-based and tail-based sampling and their effect on cost and on catching rare errors
+          topics:
+            - from Dapper to OpenTelemetry (OpenTracing and OpenCensus archived)
+            - trace, span, span kind, attributes, events, links and status
+            - W3C traceparent and tracestate headers, baggage
+            - context propagation in synchronous HTTP vs asynchronous messaging (message headers, span links)
+            - clock skew in traces
+            - head-based sampling (ratio, parent-based)
+            - tail-based sampling and its resource cost
+            - what traces cannot tell you
+          lab:
+            id: C25-LAB12
+            title: Propagate a trace by hand
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Send a request with a hand-written traceparent header through two tiny services and a RabbitMQ message, and
+              see the joined trace in Jaeger. Then break propagation on purpose and observe the split traces.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D11, title: Trace context flowing through HTTP and RabbitMQ in an order, kind: sequence}
+          job_market: [opentelemetry, tracing]
+          deprecations: [DEP-23a, DEP-23b]
+          owner_links: []
+        - id: C25-L13
+          title: Instrumenting services with OpenTelemetry SDKs
+          level: advanced
+          type: hands-on
+          minutes: 160
+          prerequisites: [C25-L12]
+          objectives:
+            - Enable zero-code instrumentation for Node.js, .NET and Python services and verify the spans produced
+            - Add manual spans, attributes and events for business operations that auto-instrumentation misses
+            - Configure SDK resources, exporters and samplers through OTEL_* environment variables
+            - Emit metrics and correlated logs through OpenTelemetry alongside traces
+          topics:
+            - OpenTelemetry API vs SDK, providers and exporters
+            - OTLP over gRPC (4317) and HTTP (4318)
+            - resource attributes (service.name, service.version, deployment.environment.name)
+            - zero-code instrumentation for Node.js, .NET and Python
+            - manual spans and span attributes for order placement and stock reservation
+            - semantic conventions for HTTP, database and messaging spans
+            - OTel metrics API and exporting to Prometheus (OTLP receiver or Collector)
+            - log bridges and trace-log correlation
+            - OTEL_* environment variables and configuration file support
+            - instrumentation overhead
+          lab:
+            id: C25-LAB13
+            title: Trace a Brewbase order end to end
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Turn on OpenTelemetry in orders-api, inventory-api and worker, add two manual spans, and export to Jaeger v2.
+              Success is a single trace from POST /orders through RabbitMQ to the stock reservation, with business attributes.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [opentelemetry]
+          deprecations: [DEP-22, DEP-23a]
+          owner_links: []
+        - id: C25-L14
+          title: The OpenTelemetry Collector as the telemetry pipeline
+          level: advanced
+          type: hands-on
+          minutes: 160
+          prerequisites: [C25-L13]
+          objectives:
+            - Configure Collector pipelines with receivers, processors, exporters and connectors for all three signals
+            - Choose between agent and gateway deployment patterns and between Collector distributions
+            - Configure tail-based sampling, attribute redaction and the spanmetrics connector
+            - Diagnose a Collector that drops, rejects or mis-routes telemetry using its own metrics and zpages
+          topics:
+            - receivers (otlp, prometheus, filelog, hostmetrics)
+            - processors (memory_limiter, batch, resource, attributes, filter, transform with OTTL, tail_sampling)
+            - exporters (otlp, otlphttp, prometheusremotewrite, debug)
+            - connectors (spanmetrics, servicegraph, routing)
+            - extensions (health_check, zpages, pprof)
+            - agent vs gateway topology and load-balancing exporter for tail sampling
+            - distributions (core, contrib, k8s, custom builds with ocb; Grafana Alloy as an OTel distribution)
+            - Collector self-telemetry and backpressure
+            - Jaeger v2 is itself built on the Collector
+          lab:
+            id: C25-LAB14
+            title: Where did the traces go - repair a Collector pipeline
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Brewbase traces stopped arriving after a Collector change. Using the Collector's own metrics, debug exporter and
+              zpages, find and fix a wrong port (gRPC vs HTTP), a processor defined but not in the pipeline and a memory
+              limiter that is too tight; then add tail sampling that keeps all error traces.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C25-D12, title: Collector agent and gateway topology, kind: topology}
+          job_market: [opentelemetry]
+          deprecations: [DEP-21a, DEP-22]
+          owner_links: []
+        - id: C25-L15
+          title: Trace backends - Jaeger v2 and Grafana Tempo
+          level: advanced
+          type: hands-on
+          minutes: 140
+          prerequisites: [C25-L14, C25-L10]
+          objectives:
+            - Deploy Jaeger v2 and Tempo and explain their storage models and trade-offs
+            - Write TraceQL queries to find slow or failing spans by attribute
+            - Link metrics to traces with exemplars and traces to logs in Grafana
+            - Diagnose a latency regression in Brewbase starting from an exemplar and ending at a specific span
+          topics:
+            - Jaeger v2 architecture and configuration (Collector-style YAML)
+            - Jaeger storage backends (memory, Badger, OpenSearch/Elasticsearch, Cassandra)
+            - Tempo architecture and object-storage-only design
+            - TraceQL basics
+            - exemplars from histograms to traces
+            - trace-to-logs and trace-to-metrics in Grafana
+            - service graphs and span metrics
+            - Jaeger v1 end of life and migration notes
+          lab:
+            id: C25-LAB15
+            title: From a p99 spike to the guilty span
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run Jaeger v2 and Tempo side by side, enable exemplars, switch on INVENTORY_LATENCY_MS, and follow the p99 panel
+              exemplar to a trace, its slow span and the matching log lines. Success is an annotated investigation path.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [tracing, grafana]
+          deprecations: [DEP-22]
+          owner_links: []
+    - id: C25-M6
+      title: Observability for Kubernetes
+      summary: >-
+        Moving the stack onto a kind cluster with the Prometheus Operator, Alloy and the OpenTelemetry Operator, then using
+        it to investigate the failure modes Kubernetes adds (OOM kills, throttling, readiness flapping, pending pods).
+      lessons:
+        - id: C25-L16
+          title: Monitoring Kubernetes with the Prometheus Operator
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C25-L06, C25-L07, C15]
+          objectives:
+            - Deploy kube-prometheus-stack on kind and explain each component it installs
+            - Configure ServiceMonitor, PodMonitor and PrometheusRule resources for Brewbase
+            - Distinguish kube-state-metrics, kubelet/cAdvisor metrics and metrics-server and choose the right one for a question
+            - Identify the control-plane and node signals that indicate cluster health
+          topics:
+            - kube-prometheus-stack chart and the Prometheus Operator CRDs
+            - ServiceMonitor and PodMonitor selectors and namespace selection
+            - PrometheusRule and Alertmanager config via CRDs
+            - kube-state-metrics (object state) vs kubelet/cAdvisor (resource use) vs metrics-server (autoscaling)
+            - node_exporter DaemonSet
+            - control-plane metrics (API server latency, etcd, scheduler)
+            - Kubernetes events as a signal
+            - monitoring mixins and their default alerts
+          lab:
+            id: C25-LAB16
+            title: Monitor Brewbase on kind with the Prometheus Operator
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install kube-prometheus-stack and the Brewbase Helm chart on a kind cluster, add ServiceMonitors and port the
+              Compose-era rules to PrometheusRule objects. Success is every Brewbase target UP and rules loaded.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D13, title: Prometheus Operator custom resources and what they generate, kind: architecture}
+          job_market: [kubernetes, prometheus]
+          deprecations: [DEP-30b, DEP-43]
+          owner_links: [C15]
+        - id: C25-L17
+          title: Logs and traces in Kubernetes with Alloy and the OpenTelemetry Operator
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C25-L16, C25-L10, C25-L14]
+          objectives:
+            - Deploy Alloy as a DaemonSet to collect pod logs and enrich them with Kubernetes metadata
+            - Use the OpenTelemetry Operator to run Collectors and inject auto-instrumentation into pods
+            - Choose between DaemonSet, sidecar and gateway collection patterns for a cluster
+            - Diagnose missing logs and missing Kubernetes attributes caused by mounts and RBAC
+          topics:
+            - pod log files on the node and container runtime log format
+            - grafana/alloy Helm chart (replacing grafana/promtail)
+            - Kubernetes discovery and relabelling in Alloy
+            - OpenTelemetry Operator (OpenTelemetryCollector and Instrumentation resources)
+            - auto-instrumentation injection by annotation
+            - k8sattributes processor and its RBAC needs
+            - Loki in monolithic mode on Kubernetes
+            - DaemonSet vs sidecar vs gateway trade-offs
+          lab:
+            id: C25-LAB17
+            title: Half the cluster is invisible - fix log and trace collection on kind
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Logs from one namespace never reach Loki and traces lack k8s.pod.name. Diagnose a missing host-path mount, a
+              namespace filter and a ClusterRole missing pods/list for the k8sattributes processor, then document the fixes.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [kubernetes, opentelemetry]
+          deprecations: [DEP-21b]
+          owner_links: []
+        - id: C25-L18
+          title: Investigating Kubernetes workload failures with telemetry
+          level: advanced
+          type: hands-on
+          minutes: 140
+          prerequisites: [C25-L17]
+          objectives:
+            - Diagnose OOM kills, CPU throttling, readiness flapping and pending pods from metrics and events alone
+            - Compare container working-set memory with limits and explain why OOM kills happen before averages look high
+            - Write alerts for the Kubernetes failure modes that indicate user impact
+          topics:
+            - container_memory_working_set_bytes vs RSS vs limits
+            - CPU throttling (cfs_throttled_periods) and requests vs limits
+            - restart counts and CrashLoopBackOff signals
+            - readiness flapping and endpoint churn
+            - pending pods and scheduling failures in kube-state-metrics
+            - node pressure conditions and evictions
+            - correlating events with metrics in Grafana
+          lab:
+            id: C25-LAB18
+            title: Three tickets, one cluster - telemetry-only diagnosis
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              With ORDERS_MEMORY_LEAK, DROP_READINESS and an undersized CPU limit active in different deployments, diagnose
+              each from dashboards, queries and events without kubectl describe, then confirm. Success is three short incident notes.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [kubernetes, troubleshooting]
+          deprecations: []
+          owner_links: [C15]
+    - id: C25-M7
+      title: Architecture, scale, cost and platforms
+      summary: >-
+        What changes when telemetry volume grows: long-term metric storage, cardinality and cost control, profiling and
+        multi-signal investigation, the commercial platform market, and designing an observability architecture that
+        survives change.
+      lessons:
+        - id: C25-L19
+          title: Scaling metrics beyond one Prometheus
+          level: advanced
+          type: hands-on
+          minutes: 140
+          prerequisites: [C25-L16]
+          objectives:
+            - Explain the scaling limits of a single Prometheus server
+            - Configure remote_write and agent mode to send metrics to a long-term store
+            - Compare Thanos, Grafana Mimir and VictoriaMetrics on architecture, operations and licensing
+            - Design high availability for metrics collection with deduplication
+          topics:
+            - single-node limits (memory per active series, retention, query fan-out)
+            - federation and why it is rarely the answer now
+            - remote_write, its queue and tuning
+            - Prometheus agent mode
+            - Thanos (sidecar, store, compactor, query)
+            - Grafana Mimir (monolithic for labs, microservices in production)
+            - VictoriaMetrics overview
+            - HA pairs, external labels and deduplication
+            - object storage for long-term data and lab alternatives
+          lab:
+            id: C25-LAB19
+            title: Long-term metrics with agent mode and Mimir
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Run two Prometheus agents (an HA pair) remote-writing to monolithic Mimir with filesystem storage, query through
+              Grafana and prove deduplication. Success is one series per target in queries despite two writers.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D14, title: Metrics at scale with agents and a central store, kind: architecture}
+          job_market: [prometheus]
+          deprecations: [DEP-55, DEP-43]
+          owner_links: []
+        - id: C25-L20
+          title: Cardinality, sampling and the cost of telemetry
+          level: advanced
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: drill
+            mode: practice
+            engine: DRILL-CAPACITY
+            summary: "Estimate series cardinality and the effect of sampling"
+          prerequisites: [C25-L19, C25-L14]
+          objectives:
+            - Calculate the active-series count a metric will create from its labels
+            - Find the highest-cardinality metrics and labels using the TSDB status page and promtool tsdb analyze
+            - Apply relabelling, aggregation, sampling and retention tiers to cut telemetry cost without losing key signals
+            - Estimate monthly telemetry cost under per-host, per-GB and per-series pricing models
+          topics:
+            - series cardinality arithmetic
+            - unbounded labels (user IDs, order IDs, raw URL paths) and how they appear
+            - TSDB status, promtool tsdb analyze and cardinality endpoints
+            - metric_relabel_configs drop and labeldrop
+            - pre-aggregation with recording rules
+            - log volume reduction (levels, sampling, dropping debug)
+            - trace sampling budgets
+            - retention tiers and downsampling
+            - pricing models of commercial platforms and self-hosted cost drivers
+          lab:
+            id: C25-LAB20
+            title: Prometheus is out of memory after a release
+            tier: local-containers
+            cost: Free
+            summary: >-
+              After a Brewbase release, Prometheus memory climbs until it is killed. Find the release that added a raw-path
+              label containing order IDs, quantify the series explosion, fix it at scrape time and in the code, and write a
+              cardinality budget rule.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C25-D15, title: How one label multiplies the series count, kind: concept}
+          job_market: [prometheus, finops]
+          deprecations: []
+          owner_links: [C27]
+        - id: C25-L21
+          title: Continuous profiling and multi-signal investigation
+          level: advanced
+          type: hands-on
+          minutes: 140
+          prerequisites: [C25-L15, C25-L18]
+          objectives:
+            - Read CPU and memory flame graphs to locate hot code paths and allocations
+            - Deploy Grafana Pyroscope and collect profiles from Brewbase services
+            - Follow an investigation path from alert to dashboard, exemplar, trace, logs and profile
+            - Explain the current maturity of the OpenTelemetry profiles signal and eBPF-based profilers
+          topics:
+            - profile types (CPU, allocation, heap, goroutine/thread)
+            - flame graphs and how to read them
+            - Grafana Pyroscope (SDK and eBPF collection)
+            - OpenTelemetry profiles signal status (check maturity before relying on it)
+            - trace-to-profile links
+            - an investigation workflow across all signals
+            - writing the investigation up as a timeline
+          lab:
+            id: C25-LAB21
+            title: The slow leak - find ORDERS_MEMORY_LEAK from the alert down to the line
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              An alert reports rising orders-api restarts. Using metrics, traces, logs and heap profiles only, identify the
+              leaking code path and the request pattern that triggers it. Success is a timeline and the function named.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C25-D16, title: Investigation path across metrics, traces, logs and profiles, kind: flow}
+          job_market: [troubleshooting, observability]
+          deprecations: []
+          owner_links: []
+        - id: C25-L22
+          title: Commercial observability platforms compared
+          level: advanced
+          type: concept
+          minutes: 100
+          prerequisites: [C25-L20]
+          objectives:
+            - Compare Datadog, New Relic, Splunk Observability, Dynatrace, Grafana Cloud and Elastic Cloud on signals, agents, OpenTelemetry support and pricing model
+            - Explain how cloud-native monitoring services relate to these platforms and to OpenTelemetry
+            - Evaluate build-versus-buy for an organisation using a weighted decision matrix and a cost estimate
+          topics:
+            - what commercial platforms add (APM, RUM, synthetics, AIOps, managed scale)
+            - proprietary agents vs OpenTelemetry-native ingestion
+            - pricing models (per host, per GB ingested, per user, per custom metric) and surprise bills
+            - Datadog and New Relic concepts mapped to the open-source stack learned in this course
+            - Grafana Cloud and Elastic Cloud as managed open-source options
+            - cloud provider monitoring (CloudWatch, Azure Monitor, Cloud Monitoring) refresher pointers
+            - vendor lock-in and an OpenTelemetry-first exit strategy
+            - free trials and learning centres (optional, not required)
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D17, title: Open-source stack components mapped to commercial platform features, kind: concept}
+          job_market: [datadog, newrelic, splunk]
+          deprecations: [DEP-65]
+          owner_links: [C17, C18, C19]
+        - id: C25-L23
+          title: Designing an observability architecture
+          level: advanced
+          type: mixed
+          minutes: 160
+          prerequisites: [C25-L21, C25-L22]
+          objectives:
+            - Design an observability architecture from requirements for signals, retention, tenancy, security and budget
+            - Implement meta-monitoring so that the failure of the telemetry pipeline itself is detected
+            - Plan a migration from retired components (Promtail, Grafana Agent, Jaeger v1) with no loss of coverage
+            - Justify the architecture in a written design review
+          topics:
+            - requirements gathering (users, questions, SLAs for telemetry, compliance)
+            - reference architectures (single cluster, multi-cluster with gateways, hybrid commercial)
+            - OpenTelemetry as the vendor-neutral seam
+            - multi-tenancy in Loki, Mimir and Tempo
+            - security (TLS, authentication, PII controls, access to logs)
+            - meta-monitoring and the Watchdog alert
+            - telemetry SLOs (freshness, completeness)
+            - observability as an internal product (onboarding, docs, golden dashboards)
+            - migration patterns and the What changed notes for retired tools
+          lab:
+            id: C25-LAB23
+            title: Watch the watchers - meta-monitoring and a design review
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Add meta-monitoring to the kind stack (Collector, Alloy, Loki and Prometheus health, a Watchdog route to a
+              webhook), kill components one by one to prove detection, and write a two-page architecture decision record for P20.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C25-D18, title: Reference observability architecture for Brewbase on Kubernetes, kind: architecture}
+          job_market: [observability]
+          deprecations: [DEP-21a, DEP-21b, DEP-22, DEP-44]
+          owner_links: [C23]
+  assessments:
+    knowledge: >-
+      Each lesson ends with a knowledge check of 8-12 questions, at least a third of them query-reading or scenario questions
+      (for example, what a given PromQL expression returns, or which signal to look at next). Knowledge checks never count
+      towards skill validation.
+    skill_validations:
+      - id: C25-SV1
+        title: Stand up metrics, dashboards and alerts for a service
+        level: junior
+        format: "90-minute hands-on task on a provided Compose environment, checked by script"
+        task: >-
+          Given a running Brewbase stack without telemetry, add Prometheus scraping for all services, a RED dashboard for
+          orders-api provisioned from files, and an alert on error ratio routed to a webhook receiver, with promtool tests.
+        pass_criteria:
+          - "All Brewbase targets report up == 1"
+          - "Dashboard loads from provisioning after a container restart with no manual steps"
+          - "promtool test rules passes and the checker sees the alert fire when errors are injected"
+      - id: C25-SV2
+        title: Repair a broken telemetry pipeline
+        level: intermediate
+        format: "75-minute troubleshooting task on a provided Compose environment with three injected faults"
+        task: >-
+          Metrics, logs and traces each stop arriving for a different reason (for example a relabel rule dropping a job, an
+          Alloy stage with a bad selector, a Collector exporter pointed at the wrong protocol). Restore all three and write an
+          incident note.
+        pass_criteria:
+          - "All three signals arrive for every Brewbase service (verified by checker queries)"
+          - "Fixes are made in configuration files, not by manual UI changes"
+          - "Incident note names each symptom, cause and fix"
+      - id: C25-SV3
+        title: Find the failure from telemetry alone
+        level: senior
+        format: "60-minute investigation on a kind cluster with one undisclosed Brewbase failure switch enabled"
+        task: >-
+          Starting from a firing alert, use dashboards, PromQL, LogQL, traces and profiles (no reading of deployment
+          environment variables) to identify the failing component, the mechanism and the user impact, and propose a mitigation.
+        pass_criteria:
+          - "Correct component and mechanism identified"
+          - "Evidence chain includes at least three signals"
+          - "User impact quantified (affected requests or orders over time)"
+      - id: C25-SV4
+        title: Observability architecture and cost review
+        level: senior
+        format: "Written design (4 pages maximum) and 20-minute review against a rubric"
+        task: >-
+          Design the observability architecture for Brewbase at 50 stores and at 5,000 stores, with cardinality and volume
+          estimates, a self-hosted cost estimate and a commercial comparison, and a migration plan from a legacy Promtail and
+          Jaeger v1 setup.
+        pass_criteria:
+          - "Volume and series estimates are shown with arithmetic"
+          - "Architecture covers all signals, retention, tenancy and meta-monitoring"
+          - "Build-versus-buy decision is justified with a weighted matrix"
+    final: >-
+      The course capstone is project P11 (monitoring and alerting stack) for the intermediate level and P20 (distributed
+      application observability) for the advanced level; both are assessed with their project acceptance tests.
+  projects: [P11, P20]
+  further_reading: [prometheus_docs, otel_docs, grafana_docs, loki_docs, jaeger_docs, kube_prometheus, otel_demo, observability_eng_book, red_method, awesome_prom_alerts, opensearch_docs, elastic_docs, dapper_paper, sre_workbook, datadog_learning, newrelic_docs, splunk_training]
+  deprecations: [DEP-21a, DEP-21b, DEP-22, DEP-23a, DEP-23b, DEP-26, DEP-30b, DEP-43, DEP-44, DEP-55, DEP-56, DEP-57, DEP-65, DEP-72]
+  open_questions:
+    - "Reference_Application.md: C25-LAB20 needs a cardinality fault. Proposed new Brewbase switch HIGH_CARDINALITY_PATHS (adds the raw request path, including order IDs, as a metric label)."
+    - "Reference_Application.md: tracing must propagate W3C trace context through RabbitMQ message headers (worker continues the order trace) and expose exemplars on latency histograms; please confirm in the Brewbase spec."
+    - "Reference_Application.md: C25-LAB21 needs heap profiles for orders-api (Node.js) via Pyroscope SDK or eBPF; confirm the Node.js service can be profiled."
+    - "C15 must provide a Brewbase Helm chart and a kind cluster baseline (including a ServiceMonitor-ready Service per component) before module 6; lesson IDs to be linked once C15's syllabus is final."
+    - "C22 owns alerting philosophy and burn-rate alerts; C25-L06 teaches rule mechanics only. Please confirm C22 lesson IDs for owner_links (C22-L06 in this author's C22 draft)."
+    - "resources.json lacks entries for Grafana Alloy, OpenTelemetry Collector, Grafana Tempo, Grafana Mimir, Thanos, Grafana Pyroscope, Fluent Bit and the OpenTelemetry Operator. Candidates for verify_urls.py before lessons are written."
+    - "Local S3-compatible storage: MinIO community edition is archived (DEP-55). Labs use filesystem storage for Loki, Tempo and Mimir; a curriculum-wide choice of S3-compatible store (for C22 Velero labs too) is needed."
+    - "Job-market tags used here (observability, prometheus, grafana, opentelemetry, tracing, elk, datadog, newrelic, splunk, finops) need to be mapped to a shared tag list if one is introduced."

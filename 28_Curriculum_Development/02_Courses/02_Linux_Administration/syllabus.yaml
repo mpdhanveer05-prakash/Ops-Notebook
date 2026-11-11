@@ -1,0 +1,1155 @@
+course:
+  id: C02
+  title: Linux Administration from Scratch
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: foundation
+  exit_level: intermediate
+  estimated_hours: 75
+  summary: >-
+    Linux runs the cloud, containers and Kubernetes, and employers test it through troubleshooting. This course takes a
+    learner from a first shell prompt to administering Ubuntu Server 24.04 LTS (primary) and Rocky Linux 9 (RHEL family)
+    with confidence: files, users and permissions, packages, processes, systemd services, logs, storage and LVM, memory,
+    networking, SSH, hardening, performance tools, the boot process and introductory Bash. Every module from the second
+    on includes a lab that starts from a deliberately broken server, so diagnosis becomes a habit rather than a topic.
+  audience:
+    - Learners who completed C01 and are starting any DevOps, SRE, cloud, platform, security or infrastructure path
+    - Windows administrators and IT support engineers moving to Linux servers
+    - Developers who deploy to Linux but have never administered it
+    - Candidates preparing for Linux troubleshooting interview rounds (and, optionally, RHCSA/LFCS-style exams)
+  outcomes:
+    - {id: C02-O1, text: "Install, update and rebuild Ubuntu Server 24.04 LTS and Rocky Linux 9 servers reproducibly in local VMs", level: junior}
+    - {id: C02-O2, text: "Navigate and manipulate the Linux filesystem from the shell, including links, find, redirection and archives", level: junior}
+    - {id: C02-O3, text: "Manage users, groups, sudo rights, file permissions, special bits and ACLs to a least-privilege specification", level: junior}
+    - {id: C02-O4, text: "Install and audit software with apt and dnf, including third-party signed repositories", level: junior}
+    - {id: C02-O5, text: "Write, harden and operate systemd services and investigate their behaviour with journalctl and log files", level: intermediate}
+    - {id: C02-O6, text: "Add disks, create filesystems, persist mounts and grow storage online with LVM", level: intermediate}
+    - {id: C02-O7, text: "Configure static networking and key-only SSH access, and diagnose remote-access failures", level: intermediate}
+    - {id: C02-O8, text: "Apply and verify a baseline of Linux security hardening (updates, firewall, SSH, MAC, auditing logins)", level: intermediate}
+    - {id: C02-O9, text: "Measure CPU, memory, disk and network usage with standard performance tools and explain what the numbers show", level: intermediate}
+    - {id: C02-O10, text: "Diagnose and fix failed services, full disks, memory exhaustion, permission errors and unbootable systems from symptoms alone, and record each in an incident note", level: intermediate}
+    - {id: C02-O11, text: "Automate a repetitive administrative task with a short, safe Bash script", level: junior}
+  prerequisites:
+    required: [C01]
+    recommended: []
+    entry_checks:
+      - "Can you create, snapshot and restore a virtual machine? (C01-L05, C01-L06)"
+      - "Can you explain the difference between a program, a process and a service? (C01-L08, C01-L09)"
+      - "Can you explain what an IP address and a port are, in outline? (C01-L10)"
+      - "Does your computer have 8 GB RAM (16 GB recommended) and 40 GB free disk for two server VMs?"
+  environment:
+    tiers: [local-vm]
+    baseline: >-
+      Two local server VMs - Ubuntu Server 24.04 LTS (primary, used in every lab) and Rocky Linux 9 (RHEL family, used
+      wherever the families differ) - each 2 vCPU, 2 GB RAM, 25 GB disk, on a NAT network plus a host-only network between
+      them. Hypervisor: VirtualBox 7.x, Hyper-V, UTM or Multipass (Ubuntu only). Extra virtual disks are added in module 5.
+      Optional browser practice on SadServers and OverTheWire Bandit. Every lab records the exact versions it was written
+      against.
+    total_cost: "Free. All labs run on local VMs; optional browser platforms have free tiers. No cloud account is needed."
+  modules:
+    - id: C02-M1
+      title: Meet Linux and its shell
+      summary: >-
+        What Linux is, why distributions differ, and how to build a lab you can rebuild at will. Learners install both
+        distribution families and get comfortable at the shell prompt.
+      lessons:
+        - id: C02-L01
+          title: Linux, distributions and support lifecycles
+          level: foundation
+          type: concept
+          minutes: 75
+          prerequisites: [C01-L03]
+          objectives:
+            - Distinguish the Linux kernel from a distribution and name what a distribution adds
+            - Compare the Debian/Ubuntu and RHEL/Rocky/Alma families by package format, release model and typical employer
+            - Determine the support end date of a distribution release and justify choosing an LTS release for servers
+            - Identify outdated tutorials by the distribution versions they use and name the current replacements
+          topics:
+            - kernel vs distribution; GNU userland; open-source licences in outline
+            - distribution families - Debian/Ubuntu, RHEL/Rocky/AlmaLinux/CentOS Stream, SUSE, Alpine, Amazon Linux 2023
+            - release models - LTS, point releases, rolling
+            - Ubuntu 24.04 LTS standard support to 2029; Rocky Linux 9 support to 2032
+            - CentOS 7 / Stream 8 end of life and the move to Rocky and Alma
+            - Ubuntu 20.04 and Amazon Linux 2 end of support
+            - where Linux runs - cloud instances, containers, Kubernetes nodes, appliances, Android
+            - reading /etc/os-release and uname -r
+            - desktop vs server installs; why servers are headless
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D01, title: "Linux distribution families and lineage", kind: concept}
+          job_market: [linux]
+          deprecations: [DEP-20, DEP-40a, DEP-58]
+          owner_links: [C01-L03]
+        - id: C02-L02
+          title: Build a reproducible Linux lab - Ubuntu Server and Rocky Linux
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C02-L01, C01-L05]
+          objectives:
+            - Install Ubuntu Server 24.04 LTS with the default LVM layout and OpenSSH, and Rocky Linux 9 with a minimal install
+            - Configure a NAT network plus a host-only network so the VMs reach the internet and each other
+            - Rebuild an Ubuntu server unattended from a cloud-init user-data file (Multipass or autoinstall)
+            - Record the lab's versions, addresses and credentials-handling in a lab inventory
+          topics:
+            - Ubuntu Server installer (Subiquity) - storage layout, LVM by default, OpenSSH server option
+            - Rocky Linux 9 Anaconda installer - minimal install, root account locked, admin user in wheel
+            - hypervisor networking - NAT plus host-only; two NICs per VM
+            - cloud-init user-data - users, SSH keys, packages, runcmd; Multipass launch --cloud-init
+            - Ubuntu autoinstall in outline
+            - first login, apt update && apt upgrade, dnf upgrade
+            - snapshots as lab checkpoints
+            - WSL2 as a convenient shell that is not a server (limits for this course)
+            - a lab inventory file (hostnames, IPs, versions, snapshot names)
+          lab:
+            id: C02-LAB02
+            title: Build ubu1 and rocky1, then rebuild ubu1 from code
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Install ubu1 (Ubuntu Server 24.04 LTS) and rocky1 (Rocky Linux 9) by hand, give each a host-only address,
+              confirm they can ping each other, snapshot both, then destroy ubu1 and recreate it from a cloud-init file
+              with the same user and packages. Success: a provided check script run on each VM reports OS version,
+              network reachability and the expected user and packages.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D02, title: "The C02 lab - two servers on NAT and host-only networks", kind: topology}
+          job_market: [linux]
+          deprecations: [DEP-20, DEP-40a]
+          owner_links: [C01-L05]
+        - id: C02-L03
+          title: The terminal and the shell
+          level: beginner
+          type: hands-on
+          minutes: 105
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Shell basics: prompts, history, help, globbing and redirection"
+          prerequisites: [C02-L02]
+          objectives:
+            - Distinguish terminal, console, shell and command, and identify the shell in use
+            - Break a command into command, options and arguments and predict what it will do
+            - Find help for any command with man, --help, apropos and tldr
+            - Use completion, history search and keyboard shortcuts to work quickly and recover from a stuck prompt
+          topics:
+            - terminal emulator vs virtual console vs SSH session
+            - Bash as the default login shell; /etc/shells; echo $SHELL
+            - prompt anatomy - user, host, working directory, $ vs #
+            - command syntax - options (short and long), arguments
+            - builtins vs external commands - type, which, command -v
+            - man page sections and navigation; --help; apropos; tldr
+            - tab completion; history, !!, Ctrl-R
+            - Ctrl-C, Ctrl-D, Ctrl-Z, Ctrl-L; reset for a garbled terminal
+            - environment variables at a glance - PATH, HOME, USER (scripting depth in C06-L02)
+            - copy-paste safety - never paste commands you have not read
+          lab:
+            id: C02-LAB03
+            title: Shell orientation challenge
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Answer 15 questions on ubu1 using only the shell and its help system (for example "which man section
+              documents /etc/passwd?", "is cd a builtin?", "what option makes ls sort by size?"), recovering from a
+              deliberately garbled terminal along the way. Success: a provided answer checker accepts at least 13 answers.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [linux, bash]
+          deprecations: []
+          owner_links: []
+    - id: C02-M2
+      title: Files and the filesystem
+      summary: >-
+        Where everything lives on a Linux system and how to work with files safely and quickly, finishing with the repair of
+        a broken application release directory.
+      lessons:
+        - id: C02-L04
+          title: The filesystem hierarchy and navigation
+          level: beginner
+          type: hands-on
+          minutes: 90
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Navigate the filesystem hierarchy and find files by name, size and time"
+          prerequisites: [C02-L03, C01-L07]
+          objectives:
+            - Explain the purpose of the main FHS directories and predict where a given file will be found
+            - Navigate with absolute and relative paths and read long listings including hidden files
+            - Explain inodes and the "everything is a file" model, including /proc, /sys and /dev
+            - List mounted filesystems and identify which device holds a given directory
+          topics:
+            - / /etc /var /home /root /usr /opt /srv /tmp /boot /run
+            - /usr merge (bin, sbin, lib as symlinks)
+            - virtual filesystems - /proc, /sys, /dev
+            - pwd, cd (cd -, cd ~), ls -la, ls -lh, tree
+            - absolute vs relative paths; . and ..; ~
+            - inodes, ls -i, stat
+            - file types in ls -l (regular, directory, link, device, socket, pipe)
+            - findmnt and df for mount points
+            - differences between Ubuntu and Rocky (e.g. /var/log/syslog vs /var/log/messages)
+          lab:
+            id: C02-LAB04
+            title: Map the filesystem of two distributions
+            tier: local-vm
+            cost: Free
+            summary: >-
+              On ubu1 and rocky1, locate 12 items (SSH server config, the system log, the kernel, the current process's
+              status in /proc, the device for the root filesystem, installed documentation...) and record path, type and
+              owner for each, noting where the two families differ. Success: a completed map that the provided checker
+              validates.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D03, title: "The Linux filesystem hierarchy with purposes", kind: concept}
+          job_market: [linux]
+          deprecations: []
+          owner_links: [C01-L07]
+        - id: C02-L05
+          title: Working with files, text and archives
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Work with files, text and archives; the checker verifies outputs"
+          prerequisites: [C02-L04]
+          objectives:
+            - Create, copy, move and delete files and directory trees safely, including names with spaces and leading dashes
+            - Explain hard and symbolic links and use symlinks for release switching
+            - Find files by name, type, size, age and owner with find, and act on the results safely
+            - Combine commands with pipes and redirection, and edit files with nano and basic vim
+            - Create, list and extract tar archives with gzip or zstd compression
+          topics:
+            - touch, mkdir -p, cp -a, mv, rm -r, rmdir; rm -i and safe habits
+            - globbing - *, ?, [..], brace expansion (expansion rules in C06-L01)
+            - quoting awkward names; -- to end options
+            - hard links vs symbolic links; ln -s; readlink -f; dangling links
+            - find - -name, -type, -size, -mtime, -user, -newer, -exec ... {} +, -delete with care
+            - cat, less, head, tail -f, wc
+            - stdin, stdout, stderr; > >> 2> 2>&1 | tee
+            - grep for simple searches (regex and text processing in C06-M4)
+            - nano; vim survival - modes, :w, :q!, /search, u
+            - tar -czf/-xzf/-tf, zstd, zip interoperability
+          lab:
+            id: C02-LAB05
+            title: Repair a broken release directory
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A setup script installs a fake brewbase-web release tree under /srv with a "current" symlink. Then it breaks
+              it - "current" points to a deleted release, a config file was overwritten (an older copy is somewhere under
+              /srv with a recent timestamp), a file named "-rf" blocks a cleanup, and 2 GB of stray archives hide in a
+              dot-directory. Starting from "the site serves an old menu", the learner finds and fixes each issue and
+              archives the old releases. Success: the check script verifies the symlink target, config checksum, free
+              space and archive contents.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C02-D04, title: "Release directories and the current symlink", kind: concept}
+          job_market: [linux, troubleshooting]
+          deprecations: []
+          owner_links: [C06-L10]
+    - id: C02-M3
+      title: Users, groups and permissions
+      summary: >-
+        Who may do what on a server. Learners create accounts for a team, apply least privilege with modes, special bits and
+        ACLs, and learn to diagnose every common cause of "Permission denied", including AppArmor and SELinux.
+      lessons:
+        - id: C02-L06
+          title: Users, groups and sudo
+          level: beginner
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Create users and groups and configure sudo rules"
+          prerequisites: [C02-L05]
+          objectives:
+            - Explain the role of /etc/passwd, /etc/shadow and /etc/group and the UID/GID ranges for system and human accounts
+            - Create, modify, lock and remove users and groups on Ubuntu and Rocky
+            - Grant limited administrative rights with sudo rules in /etc/sudoers.d validated by visudo
+            - Create a non-login service account for an application
+          topics:
+            - /etc/passwd, /etc/shadow, /etc/group fields
+            - UID 0, system UIDs, human UIDs from 1000
+            - useradd vs adduser (Ubuntu); usermod -aG; userdel -r; passwd; chage
+            - groupadd, gpasswd, id, groups, getent
+            - who, w, last, lastlog
+            - sudo vs su; sudo -i; sudo -l
+            - sudo group (Ubuntu) vs wheel group (Rocky); root locked by default
+            - /etc/sudoers.d drop-ins; visudo -c; command-limited rules
+            - service accounts with /usr/sbin/nologin and no home or a system home
+          lab:
+            id: C02-LAB06
+            title: Onboard the Brewbase ops team
+            tier: local-vm
+            cost: Free
+            summary: >-
+              From a written request, create four user accounts in two groups, force password change on first login,
+              allow the "ops" group to restart only the brewbase services via sudo, create a "brewbase" service account,
+              then offboard one user. Success: the check script tests logins, group membership and sudo -l output.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [linux, security]
+          deprecations: []
+          owner_links: []
+        - id: C02-L07
+          title: Permissions, ownership, special bits and ACLs
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Set ownership, modes, special bits and ACLs to meet a stated access policy"
+          prerequisites: [C02-L06]
+          objectives:
+            - Read and set permissions in symbolic and octal notation and explain their different meaning on files and directories
+            - Set ownership and a umask to meet a least-privilege specification
+            - Use setgid directories and the sticky bit to build a safe shared team directory
+            - Grant an extra user access with POSIX ACLs and explain when ACLs are preferable to groups
+          topics:
+            - ls -l permission string decoded
+            - r, w, x on files vs directories (x to traverse, w to create/delete)
+            - chmod symbolic (u+x, g-w, o=) and octal (640, 750)
+            - chown user:group, chgrp, -R with care
+            - umask and default permissions
+            - setuid (passwd example), setgid on directories, sticky bit on /tmp
+            - getfacl, setfacl, default ACLs, the mask entry
+            - why 777 is never the fix
+            - file capabilities in outline (getcap)
+          lab:
+            id: C02-LAB07
+            title: A shared directory that stays safe
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Build /srv/brewbase-shared so that the ops group can create and edit files that stay group-owned, nobody can
+              delete another user's files, one auditor has read-only access through an ACL, and others have no access.
+              Success: the check script attempts 12 operations as different users and all succeed or fail as specified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D05, title: "How Linux decides whether an access is allowed", kind: flow}
+          job_market: [linux, security]
+          deprecations: []
+          owner_links: []
+        - id: C02-L08
+          title: Diagnosing "Permission denied"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Fix five 'Permission denied' faults injected into the browser VM"
+          prerequisites: [C02-L07]
+          objectives:
+            - Apply a systematic check (identity, path traversal, mode, ownership, ACL, MAC policy, mount options) to an access failure
+            - Use namei, id, stat and getfacl to locate the exact component that denies access
+            - Explain SELinux and AppArmor modes and contexts, and restore a wrong SELinux label with restorecon
+            - Fix access failures without widening permissions beyond the requirement
+          topics:
+            - which identity is the process running as (ps -o user, id)
+            - namei -l to check every directory on the path
+            - group changes need a new login (newgrp, re-login)
+            - SSH refusing keys because of loose permissions on ~/.ssh
+            - read-only and noexec mounts
+            - SELinux on Rocky - getenforce, ls -Z, restorecon, audit log, setenforce as a diagnostic only
+            - AppArmor on Ubuntu - aa-status, profiles, denials in the journal
+            - immutable attribute (lsattr, chattr +i)
+          lab:
+            id: C02-LAB08
+            title: Five ways to be denied
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A setup script breaks access in five ways across ubu1 and rocky1 - a parent directory without execute
+              permission, a user whose new group membership is not active, a log directory owned by root for a service
+              running as brewbase, a web root moved on rocky1 with the wrong SELinux label, and an immutable config file.
+              The learner receives only five user complaints, fixes each with least privilege and writes incident notes.
+              Success: the check script confirms each access works and that no path has world-write permission.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [troubleshooting, security, linux]
+          deprecations: []
+          owner_links: []
+    - id: C02-M4
+      title: Software, processes and services
+      summary: >-
+        Installing software, controlling running processes and operating long-running services with systemd and its
+        journal - the daily core of server administration - ending with the brief's "troubleshoot failed services" lab.
+      lessons:
+        - id: C02-L09
+          title: Package management with apt and dnf
+          level: beginner
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Install and query packages from a preloaded offline repository (Alpine apk); apt/dnf stay in the local lab"
+          prerequisites: [C02-L06]
+          objectives:
+            - Install, upgrade, remove and query packages with apt and dpkg on Ubuntu and dnf and rpm on Rocky
+            - Add a third-party repository with a signed key in the current format and explain why apt-key is no longer used
+            - Identify which package owns a file and which package provides a missing command
+            - Hold or roll back a package and configure automatic security updates
+          topics:
+            - packages, repositories, dependencies, metadata
+            - apt update / upgrade / full-upgrade / install / remove / purge / autoremove
+            - apt show, apt policy, apt-cache depends; dpkg -l, -L, -S
+            - deb822 .sources files and /etc/apt/keyrings with signed-by
+            - dnf install / upgrade / remove / info / provides / history undo; rpm -qa, -qf, -ql
+            - Rocky repositories, EPEL, dnf config-manager
+            - vendor repositories that move (example - pkgs.k8s.io replacing apt.kubernetes.io)
+            - apt-mark hold; dnf versionlock
+            - unattended-upgrades and dnf-automatic
+            - snap and flatpak in outline; installing from tarballs into /opt
+          lab:
+            id: C02-LAB09
+            title: Install, audit and roll back software
+            tier: local-vm
+            cost: Free
+            summary: >-
+              On both VMs install NGINX from the distribution repository, add one vendor repository with a signed key,
+              find which package owns /usr/sbin/sshd, pin one package, enable automatic security updates, then upgrade a
+              package on rocky1 and undo it with dnf history. Success: the check script verifies the repository
+              definition, the hold, the automatic-update configuration and the rolled-back version.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D06, title: "How apt and dnf resolve and fetch packages", kind: flow}
+          job_market: [linux]
+          deprecations: [DEP-45]
+          owner_links: []
+        - id: C02-L10
+          title: Processes, signals and job control
+          level: beginner
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Manage processes, signals and job control"
+          prerequisites: [C02-L05, C01-L08]
+          objectives:
+            - List and filter processes with ps, pgrep, pstree and top, and interpret their state, CPU and memory columns
+            - Send the right signal to stop, reload or kill a process and explain why SIGKILL is a last resort
+            - Run, suspend and resume jobs in the foreground and background, and keep a job alive after logout
+            - Change a process's scheduling priority with nice and renice
+          topics:
+            - ps aux, ps -ef, ps -o custom columns, pgrep, pstree
+            - process states R, S, D, T, Z; PID 1
+            - top and htop - load, %CPU, RES vs VIRT
+            - signals - SIGTERM, SIGKILL, SIGHUP, SIGINT, SIGSTOP/SIGCONT; kill, pkill, killall
+            - zombie and orphan processes
+            - jobs, bg, fg, &, nohup, disown
+            - nice and renice
+            - /proc/PID - cmdline, environ, fd, status
+            - lsof and fuser to see open files and ports
+          lab:
+            id: C02-LAB10
+            title: Tame the runaway processes
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A provided script starts a CPU hog, a process that ignores SIGTERM, a zombie-producing parent and a
+              long-running job in the foreground. The learner identifies each with ps/top, lowers the hog's priority,
+              stops the others with appropriate signals in the right order, and moves a job to the background so it
+              survives logout. Success: the check script confirms the expected process states and priorities.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D07, title: "Process lifecycle and signals", kind: state}
+          job_market: [linux]
+          deprecations: []
+          owner_links: [C01-L08]
+        - id: C02-L11
+          title: systemd - writing and managing services
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: checker
+            mode: practice
+            engine: CHK-UNIT
+            summary: "Write systemd unit files and get them checked for common mistakes (running them needs the local VM)"
+          prerequisites: [C02-L10, C02-L09]
+          objectives:
+            - Control services with systemctl and explain unit states (loaded, active, enabled, failed)
+            - Write a service unit for an application that runs as a dedicated user with environment configuration and automatic restart
+            - Override a packaged unit with a drop-in instead of editing it in place
+            - Limit a service's memory and CPU with systemd resource controls on cgroup v2, and apply basic sandboxing options
+          topics:
+            - systemd as PID 1; units, unit types (service, socket, timer, target, mount)
+            - systemctl start/stop/restart/reload/enable/disable/status/is-active/is-enabled/list-units --failed
+            - unit file locations - /usr/lib/systemd/system vs /etc/systemd/system; daemon-reload
+            - "[Unit], [Service], [Install] sections; Type=simple/notify/oneshot"
+            - ExecStart, User, Group, WorkingDirectory, Environment, EnvironmentFile
+            - Restart=on-failure, RestartSec, StartLimitBurst
+            - ordering vs dependency - After, Wants, Requires
+            - targets - multi-user.target, graphical.target
+            - systemctl edit drop-ins; systemctl cat
+            - MemoryMax, CPUQuota, TasksMax on cgroup v2; systemd-cgtop
+            - sandboxing in outline - NoNewPrivileges, ProtectSystem, PrivateTmp
+            - socket activation in outline (Ubuntu 24.04 ssh.socket)
+          lab:
+            id: C02-LAB11
+            title: Run a Brewbase stub as a systemd service
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Install a provided orders-api stub (a single Python file that answers /healthz on port 3000) as
+              brewbase-orders.service running as the brewbase user, with an EnvironmentFile, restart on failure, a 256 MB
+              memory limit and two sandboxing options; then add a drop-in that changes the port. Success: the service
+              survives a reboot, restarts after kill -9, and curl localhost:3000/healthz returns 200.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D08, title: "systemd unit states and transitions", kind: state}
+          job_market: [linux]
+          deprecations: [DEP-06]
+          owner_links: [C06-L18]
+        - id: C02-L12
+          title: Logs with journald, rsyslog and logrotate
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Search, filter and rotate logs with standard tools on sample log files"
+          prerequisites: [C02-L11]
+          objectives:
+            - Query the journal by unit, boot, priority, time range and field, and follow it live
+            - Configure persistent journal storage and size limits
+            - Locate traditional log files on Ubuntu and Rocky and explain the role of rsyslog
+            - Write a logrotate policy for an application log and test it
+          topics:
+            - journald - binary journal, volatile vs persistent storage, /etc/systemd/journald.conf
+            - journalctl -u, -b, -b -1, -p err, --since/--until, -f, -o json-pretty, _PID=, --disk-usage, --vacuum-size
+            - log priorities (emerg to debug)
+            - rsyslog and /var/log - syslog and auth.log (Ubuntu) vs messages and secure (Rocky)
+            - kernel ring buffer - dmesg, journalctl -k
+            - logger to write test entries
+            - logrotate - daily/weekly, rotate, compress, copytruncate vs postrotate reload; logrotate -d
+            - centralised logging in outline (C25)
+          lab:
+            id: C02-LAB12
+            title: Answer questions from the logs
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Make the journal persistent, generate a day of provided synthetic events (failed SSH logins, a crashing
+              service, a kernel message), and answer eight questions using journalctl filters only - such as "which unit
+              failed most often in the previous boot?". Then add a logrotate policy for /var/log/brewbase/*.log and prove
+              it with a forced rotation. Success: correct answers and a rotated, compressed log set.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [linux, troubleshooting]
+          deprecations: []
+          owner_links: [C25]
+        - id: C02-L13
+          title: Troubleshooting failed services
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C02-L12]
+          objectives:
+            - Apply a repeatable service-diagnosis routine - status, journal, configuration, manual reproduction, dependencies, fix, verify
+            - Interpret systemd failure results (exit-code, signal, timeout, start-limit-hit) and their journal evidence
+            - Diagnose port conflicts, missing files, wrong users and bad environment configuration behind a failing unit
+            - Write an incident note that separates symptom, cause, fix and prevention
+          topics:
+            - the diagnosis routine and why reproducing manually as the service user helps (sudo -u)
+            - systemctl status details - Main PID, Result, exit status
+            - journalctl -u -xe and -b for the failing unit
+            - systemd-analyze verify for unit syntax
+            - ss -ltnp to find who holds a port
+            - "start-limit-hit and systemctl reset-failed"
+            - dependency failures and ordering cycles
+            - avoiding fixes that hide problems (Restart=always loops, running as root)
+          lab:
+            id: C02-LAB13
+            title: brewbase-orders will not start
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A break script applies one of six faults to brewbase-orders.service at a time (wrong ExecStart path, missing
+              EnvironmentFile, port held by another process, log directory not writable by the service user, syntax error
+              in a drop-in, crash loop ending in start-limit-hit). The learner fixes each from "the health check fails",
+              using no snapshot restores. Success: for each round the check script reports the service active and healthy
+              and the learner's incident note names the cause and evidence.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C02-D09, title: "Service troubleshooting routine", kind: flow}
+          job_market: [troubleshooting, linux, incident-response]
+          deprecations: []
+          owner_links: []
+    - id: C02-M5
+      title: Storage and memory
+      summary: >-
+        Disks, filesystems, LVM, memory and swap - and what to do when a server runs out of either.
+      lessons:
+        - id: C02-L14
+          title: Disks, partitions and filesystems
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Partition and format a second virtual disk attached to the browser VM"
+          prerequisites: [C02-L04]
+          objectives:
+            - Identify block devices, partitions and filesystems with lsblk, blkid and findmnt
+            - Partition a new disk with GPT, create ext4 and XFS filesystems and mount them
+            - Persist mounts in /etc/fstab by UUID with safe options, and test the file before rebooting
+            - Measure space and inode usage with df, du and ncdu
+          topics:
+            - block devices - /dev/sda, /dev/vda, /dev/nvme0n1; partitions
+            - MBR vs GPT; fdisk, gdisk, parted
+            - mkfs.ext4, mkfs.xfs; ext4 vs XFS (default on Rocky); XFS cannot shrink
+            - mount, umount, mount points
+            - /etc/fstab fields; UUID= vs device names; nofail; mount -a and findmnt --verify
+            - df -h, df -i, du -sh, ncdu
+            - adding a virtual disk in the hypervisor
+            - "swap partitions in outline (C02-L16)"
+          lab:
+            id: C02-LAB14
+            title: Add a data disk to ubu1
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Attach a new 5 GB virtual disk, partition it with GPT, create an XFS filesystem, mount it at
+              /srv/brewbase-data by UUID with nofail, move the shared directory there and reboot. Success: after reboot
+              findmnt shows the mount and the check script finds the files with their permissions intact.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D10, title: "Disk, partition, filesystem and mount point", kind: concept}
+          job_market: [linux]
+          deprecations: []
+          owner_links: []
+        - id: C02-L15
+          title: LVM - growing storage without downtime
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C02-L14]
+          objectives:
+            - Explain physical volumes, volume groups and logical volumes and why they decouple filesystems from disks
+            - Create a volume group and logical volume and grow it online with lvextend -r
+            - Claim the unused space left in the default Ubuntu Server LVM layout
+            - Explain what LVM snapshots and RAID are for and where they are taught in depth
+          topics:
+            - PV, VG, LV, PE; pvs, vgs, lvs, pvdisplay
+            - pvcreate, vgcreate, lvcreate -L / -l 100%FREE
+            - vgextend with a new disk
+            - lvextend -r; resize2fs vs xfs_growfs
+            - Ubuntu's default ubuntu-vg leaving free extents
+            - growing a virtual disk then the partition (growpart) then the PV (pvresize)
+            - LVM snapshots in outline; RAID in outline (C24)
+          lab:
+            id: C02-LAB15
+            title: The log volume is nearly full
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Create vg_data from a new disk with an lv_logs volume mounted at /var/log/brewbase, fill it to 95% with a
+              provided generator, then grow it online twice - first from free extents, then by adding a second disk with
+              vgextend - while a writer process keeps running. Also claim the free space in ubuntu-vg. Success: df shows
+              the new sizes and the writer never failed.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D11, title: "LVM layers from disks to filesystems", kind: architecture}
+          job_market: [linux]
+          deprecations: []
+          owner_links: [C24]
+        - id: C02-L16
+          title: Memory, swap and the OOM killer
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Read memory usage and watch a process being limited"
+          prerequisites: [C02-L10]
+          objectives:
+            - Interpret free, /proc/meminfo and vmstat output, distinguishing used, cached and available memory
+            - Create and enable a swap file and tune swappiness, explaining the trade-offs
+            - Identify the processes using the most memory by RSS and explain RSS vs VSZ
+            - Recognise an OOM-killer event in the logs and explain how systemd memory limits change which process dies
+          topics:
+            - physical memory, virtual memory, page cache (refresh of C01-L03)
+            - free -h columns; available vs free; buff/cache
+            - /proc/meminfo key fields
+            - vmstat 1 - si/so, free, cache
+            - RSS vs VSZ; ps --sort=-rss; smem in outline
+            - swap files - fallocate, mkswap, swapon, fstab entry; vm.swappiness via sysctl.d
+            - OOM killer, oom_score, oom_score_adj; journalctl -k
+            - MemoryMax in systemd units vs whole-system OOM
+          lab:
+            id: C02-LAB16
+            title: Watch memory pressure build
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Add a 1 GB swap file, run a provided memory-eater with and without a systemd MemoryMax limit, watch vmstat
+              and free during each run, and find the resulting OOM event in the journal. Success: a short report showing
+              when swap was used, which process was killed in each case and why.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [linux, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C02-L17
+          title: Troubleshooting full disks and memory exhaustion
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Find what filled the disk and free space safely in an injected scenario"
+          prerequisites: [C02-L15, C02-L16]
+          objectives:
+            - Locate what is consuming disk space or inodes on a full filesystem using df, du and find
+            - Recover space held by deleted-but-open files without rebooting
+            - Diagnose a service repeatedly killed for memory and choose between a limit, a fix and more resources
+            - Write an incident note with prevention actions (rotation, monitoring thresholds, limits)
+          topics:
+            - "symptoms of a full disk: write failures, services failing, 'No space left on device'"
+            - df vs du discrepancies; lsof +L1 for deleted open files
+            - inode exhaustion from many small files (df -i)
+            - reserved blocks on ext4
+            - journal size and log rotation as causes and cures
+            - repeated OOM kills; journalctl -k; systemctl status Result=oom-kill
+            - safe clean-up vs dangerous clean-up (never delete files in use blindly)
+          lab:
+            id: C02-LAB17
+            title: The server that ran out of everything
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A setup script fills / with an unrotated application log held open by a running process, exhausts inodes in
+              a cache directory, and makes brewbase-orders leak memory until it is OOM-killed. Starting from "orders fail
+              intermittently and the server is slow", the learner restores space and inodes without rebooting, stabilises
+              the service and adds rotation and limits. Success: the check script confirms free space above 20%, free
+              inodes, a healthy service for 10 minutes and the new logrotate and MemoryMax settings.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [troubleshooting, linux, incident-response]
+          deprecations: []
+          owner_links: []
+    - id: C02-M6
+      title: Networking and remote administration
+      summary: >-
+        Configuring and inspecting Linux networking, administering servers over SSH, and working out why a server cannot be
+        reached. Protocol theory belongs to C04; this module is the Linux side.
+      lessons:
+        - id: C02-L18
+          title: Network configuration and inspection commands
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: linux-net
+            mode: practice
+            summary: "Inspect interfaces, addresses, routes and sockets on two connected browser VMs"
+          prerequisites: [C02-L11, C01-L10]
+          objectives:
+            - Inspect interfaces, addresses, routes and listening sockets with ip and ss
+            - Configure a persistent static address with netplan on Ubuntu and nmcli on Rocky, safely
+            - Configure and verify name resolution with /etc/hosts, systemd-resolved and resolvectl
+            - Test reachability and services with ping, tracepath, dig and curl, and interpret the results
+          topics:
+            - ip link, ip addr, ip route, ip neigh (ifconfig/netstat are legacy)
+            - ss -tulpn, ss -s
+            - hostnamectl and /etc/hosts
+            - netplan YAML, netplan try and apply (Ubuntu)
+            - NetworkManager - nmcli connection add/modify/up (Rocky)
+            - systemd-resolved, resolvectl status, /etc/resolv.conf stub
+            - ping, tracepath/traceroute, dig, getent hosts, curl -v
+            - MTU and default route in outline
+            - protocol behaviour and packet analysis are C04 topics
+          lab:
+            id: C02-LAB18
+            title: Give the lab a stable network
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Replace DHCP on the host-only interfaces of ubu1 and rocky1 with static addresses (netplan try on Ubuntu,
+              nmcli on Rocky), add hostnames to /etc/hosts, expose brewbase-orders on the host-only address, and prove
+              reachability by name from each VM. Success: after reboot, curl http://ubu1:3000/healthz from rocky1 returns
+              200 and ss shows the expected listener.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D12, title: "Where Linux network configuration lives (netplan, NetworkManager, resolved)", kind: architecture}
+          job_market: [networking, linux]
+          deprecations: []
+          owner_links: [C04]
+        - id: C02-L19
+          title: SSH - keys, configuration and secure remote access
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux-net
+            mode: full
+            summary: "Set up key-based SSH between two browser VMs and harden the server configuration"
+          prerequisites: [C02-L18, C02-L07]
+          objectives:
+            - Generate an Ed25519 key pair, install the public key on a server and log in without a password
+            - Verify host keys and explain what the known_hosts warning protects against
+            - Harden sshd with drop-in configuration (no root login, no passwords, allowed groups) and validate it before reloading
+            - Copy files and tunnel a port over SSH and organise connections in ~/.ssh/config
+          topics:
+            - SSH client/server model and port 22 (protocol in C04)
+            - ssh-keygen -t ed25519, passphrases, ssh-agent, ssh-add
+            - ssh-copy-id; authorized_keys format and permissions
+            - known_hosts and host key fingerprints
+            - /etc/ssh/sshd_config.d drop-ins - PermitRootLogin no, PasswordAuthentication no, AllowGroups
+            - sshd -t before reload; keeping a second session open
+            - ssh.socket activation on Ubuntu 24.04 and its effect on port changes
+            - ~/.ssh/config - Host, HostName, User, IdentityFile, ProxyJump
+            - scp, sftp, rsync -avz over SSH
+            - local port forwarding (-L) in outline
+          lab:
+            id: C02-LAB19
+            title: Key-only SSH between host and servers
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Create keys on the host, install them on ubu1 and rocky1, add an ~/.ssh/config with aliases and ProxyJump
+              through ubu1, then harden both sshd configurations with drop-ins so that only the ops group can log in and
+              only with keys. Success: the check script confirms password and root logins are refused, key logins for ops
+              users succeed and sshd -t passes.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D13, title: "SSH key authentication sequence", kind: sequence}
+          job_market: [linux, security]
+          deprecations: []
+          owner_links: [C04]
+        - id: C02-L20
+          title: Troubleshooting remote access and connectivity
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux-net
+            mode: practice
+            summary: "Diagnose an SSH connection failure between two browser VMs"
+          prerequisites: [C02-L19]
+          objectives:
+            - Diagnose SSH failures using ssh -vvv on the client and the sshd journal on the server
+            - Isolate connectivity failures to address, route, name resolution, firewall or listening service
+            - Recover access to a server through the hypervisor console when SSH is unavailable
+            - Record findings in an incident note and add a prevention step to the lab runbook
+          topics:
+            - ssh -vvv output stages - connect, key exchange, authentication
+            - "Connection refused vs timed out vs No route to host vs Permission denied (publickey)"
+            - sshd config errors and the second-session rule
+            - wrong permissions or ownership on ~/.ssh and authorized_keys
+            - host firewall blocking (ufw, firewalld) - first look (rules in C02-L21, theory in C04)
+            - wrong address, missing route, broken DNS entry
+            - console access as the last resort
+          lab:
+            id: C02-LAB20
+            title: Locked out of rocky1
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A break script applies three faults to rocky1 in sequence - an sshd drop-in with a typo followed by a
+              restart, a firewalld rule that drops port 22 on the host-only zone, and a home directory made group-writable
+              so keys are ignored - plus a wrong /etc/hosts entry on ubu1. The learner restores key-based SSH from ubu1 by
+              name, using the hypervisor console only when needed. Success: ssh rocky1 from ubu1 works with keys only and
+              the check script finds no weakened settings.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C02-D14, title: "Is it the network, the firewall or the service?", kind: flow}
+          job_market: [troubleshooting, networking, linux]
+          deprecations: []
+          owner_links: [C04]
+    - id: C02-M7
+      title: Security, performance and boot
+      summary: >-
+        Hardening a server to a sensible baseline, reading its performance, and bringing back a system that will not boot.
+      lessons:
+        - id: C02-L21
+          title: Linux security and hardening basics
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C02-L19, C02-L09]
+          objectives:
+            - Apply a baseline hardening checklist - updates, minimal services, SSH, host firewall, brute-force protection, MAC enforcing
+            - Configure a host firewall with ufw on Ubuntu and firewalld on Rocky that allows only required services
+            - Audit logins, sudo use and listening services, and explain what each finding means
+            - Justify each hardening step by the threat it reduces, and identify where fleet-scale benchmarks take over
+          topics:
+            - threat model in outline - exposed services, weak credentials, unpatched software, privilege misuse
+            - patching cadence; unattended-upgrades; needrestart
+            - removing or disabling unused services; ss -tulpn review
+            - ufw allow/deny/status numbered; firewalld zones, --add-service, --permanent, --reload
+            - fail2ban for SSH
+            - AppArmor and SELinux kept enforcing
+            - auditing - last, lastb, journalctl _COMM=sudo, /var/log/auth.log vs /var/log/secure
+            - password policy in outline (pam_pwquality)
+            - CIS benchmarks and fleet hardening are C24; Lynis as a free self-check
+          lab:
+            id: C02-LAB21
+            title: Harden ubu1 and rocky1 to a baseline
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Apply a provided 15-item baseline to both servers (firewall allowing only SSH and the Brewbase port from the
+              host-only network, fail2ban, automatic security updates, unused services removed, MAC enforcing, sudo
+              logging) and run Lynis before and after. Success: the check script verifies every baseline item, and the
+              learner explains the three highest-impact Lynis findings that changed.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C02-D15, title: "Layers of a hardened Linux server", kind: concept}
+          job_market: [security, linux]
+          deprecations: []
+          owner_links: [C04, C24, C21]
+        - id: C02-L22
+          title: Monitoring resources and Linux performance tools
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: practice
+            summary: "Use top, vmstat, iostat-style tools and /proc to find a busy process"
+          prerequisites: [C02-L16, C02-L14]
+          objectives:
+            - Interpret load average, CPU states (user, system, iowait, steal) and run-queue length
+            - Measure disk and network activity with iostat, sar and ss and relate them to symptoms
+            - Collect historical resource data with sysstat and produce a resource report
+            - Identify which of CPU, memory, disk or network limits a workload under synthetic load
+          topics:
+            - uptime and load average; nproc
+            - top/htop per-CPU view; mpstat; pidstat
+            - CPU states - us, sy, wa, st, id
+            - vmstat for run queue and memory
+            - iostat -xz - util, await
+            - sar history with sysstat; enabling collection
+            - ss and ip -s for network counters
+            - stress-ng to generate controlled load
+            - method in outline - utilisation, saturation, errors (methodology owned by C22)
+            - when to graph instead (Prometheus node exporter in C25)
+          lab:
+            id: C02-LAB22
+            title: Which resource is the bottleneck?
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Enable sysstat collection, then run four provided stress-ng workloads (CPU, memory, disk, mixed) while
+              observing with the tools above; identify the limiting resource for each and produce a one-page resource
+              report from sar data. Success: correct identification for all four workloads with supporting numbers.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [linux, troubleshooting]
+          deprecations: []
+          owner_links: [C22, C25]
+        - id: C02-L23
+          title: The boot process and recovering an unbootable system
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C02-L14, C02-L11]
+          objectives:
+            - Describe each boot stage - firmware (UEFI/BIOS), GRUB 2, kernel and initramfs, systemd and targets
+            - Analyse boot time and failed units with systemd-analyze and journalctl -b
+            - Boot into rescue or emergency mode by editing the kernel command line and repair a broken /etc/fstab
+            - Regain access when the admin password is lost, on Ubuntu and on Rocky
+          topics:
+            - UEFI vs legacy BIOS; Secure Boot in outline
+            - GRUB 2 menu, kernel command line, /etc/default/grub, update-grub vs grub2-mkconfig
+            - kernel, initramfs, root filesystem mount
+            - systemd targets - default, multi-user, rescue, emergency; systemctl get-default/set-default
+            - systemd-analyze, blame, critical-chain
+            - journalctl -b -1 for the previous boot
+            - emergency mode after an fstab error; mount -o remount,rw /
+            - password recovery - rd.break (Rocky, with SELinux relabel) and init=/bin/bash or recovery mode (Ubuntu)
+            - keeping an older kernel; booting it from GRUB
+          lab:
+            id: C02-LAB23
+            title: rocky1 will not boot
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A break script adds an fstab entry for a disk that no longer exists (without nofail), changes the default
+              target to a non-existent unit name and removes the learner's sudo rights after changing the root password.
+              The learner uses the hypervisor console, GRUB and emergency mode to restore a normal boot and admin access.
+              Success: rocky1 boots to multi-user.target, the learner's sudo works, SELinux is enforcing with correct
+              labels and the check script passes.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C02-D16, title: "Linux boot sequence from power-on to login", kind: sequence}
+          job_market: [troubleshooting, linux]
+          deprecations: []
+          owner_links: []
+    - id: C02-M8
+      title: Automating and operating a server
+      summary: >-
+        Introductory Bash for administrators and the day-to-day running of a server, ending with the handover of a server
+        that has problems nobody documented.
+      lessons:
+        - id: C02-L24
+          title: Introductory Bash for administrators
+          level: beginner
+          type: hands-on
+          minutes: 135
+          browser:
+            runtime: linux
+            mode: full
+            summary: "Write and run introductory administration scripts"
+          prerequisites: [C02-L06, C02-L05]
+          objectives:
+            - Write a script with a shebang, comments, variables and arguments, and make it executable
+            - Use if, test and exit codes to make a script check its own work
+            - Loop over the lines of an input file to perform a repeated administrative action
+            - Run ShellCheck on a script and fix the warnings it reports
+          topics:
+            - why script - repeatability and fewer mistakes
+            - "#!/usr/bin/env bash; chmod +x; running with ./ vs bash"
+            - variables and "$quoting" basics (full rules in C06-L02)
+            - positional arguments $1, $#
+            - if, [[ ]], test -f / -d / -z; exit codes and $?
+            - for and while read loops over a CSV (safe reading in C06-L04)
+            - "&& and || for simple guards"
+            - ShellCheck as a safety net (C06-L20)
+            - when the next step is C06 (scheduling, error handling, testing)
+          lab:
+            id: C02-LAB24
+            title: Automate account onboarding
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write onboard.sh that reads a CSV of username,group,full name, creates missing groups and users, skips
+              existing users with a message, sets password expiry, and prints a summary; it must be safe to run twice.
+              Success: the check script runs it twice against a test CSV and verifies accounts, idempotence, a non-zero
+              exit for a malformed line and zero ShellCheck warnings.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [bash, linux]
+          deprecations: []
+          owner_links: [C06]
+        - id: C02-L25
+          title: Day-to-day server operations and handover
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C02-L21, C02-L23, C02-L24]
+          objectives:
+            - Configure time synchronisation, time zone and hostname correctly and explain why clock drift breaks systems
+            - Plan and apply updates with reboots, detecting when a reboot or service restart is required
+            - Take over an undocumented server - inventory it, find its problems and produce a runbook
+            - Diagnose faults caused by clock skew, pending reboots and failed units during a handover
+          topics:
+            - timedatectl, chrony, chronyc tracking; time zones and UTC on servers
+            - hostnamectl; /etc/hosts consistency
+            - update planning - maintenance windows, /var/run/reboot-required, needrestart, dnf needs-restarting
+            - config change habits - copy before edit, diff, keep notes (configuration management in C14)
+            - server inventory commands - hostnamectl, lscpu, lsblk, ip -br a, systemctl list-units --failed, ss -tulpn
+            - writing a runbook - purpose, access, services, checks, known issues (template from C22)
+            - scheduled jobs are C06-L17/L18; backups are C24
+          lab:
+            id: C02-LAB25
+            title: Inherit a neglected server
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A setup script turns a fresh Rocky VM into "legacy1" - clock five hours wrong with chrony disabled (apt/dnf
+              and TLS errors follow), a pending kernel update needing a reboot, a failed unit nobody noticed, an unknown
+              listening service and no documentation. The learner inventories the server, fixes the faults, schedules the
+              reboot correctly and writes a one-page runbook. Success: the check script confirms time sync, no failed
+              units, the running kernel equals the newest installed one, and the runbook covers the required sections.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [linux, troubleshooting]
+          deprecations: []
+          owner_links: [C14, C22]
+  assessments:
+    knowledge: >-
+      Each lesson has a knowledge check with multiple-choice, command-output interpretation ("what does this ls -l line
+      allow?") and scenario questions, all with explained answers. Checks are formative; the skill validations below are
+      what show competence.
+    skill_validations:
+      - id: C02-SV1
+        title: Build a server to specification
+        level: junior
+        format: "90-minute hands-on task on a fresh Ubuntu Server 24.04 VM, checked by a script and a short rubric"
+        task: >-
+          From a one-page specification, configure a server: two users in an ops group with limited sudo, key-only SSH,
+          a host firewall, a systemd service for the provided stub app running as a service account with a memory limit,
+          a persistent journal and a logrotate policy, and a data disk mounted by UUID.
+        pass_criteria:
+          - The check script passes at least 18 of 20 configuration checks, including all security checks
+          - The service survives a reboot and restarts after being killed
+          - No file or directory created for the task is world-writable
+      - id: C02-SV2
+        title: Break-fix under time pressure
+        level: intermediate
+        format: "60-minute troubleshooting task; three unseen faults on a provided VM; script-checked plus incident notes"
+        task: >-
+          A provided VM has three unseen faults drawn from the course's scenario bank (failed service, full disk or
+          inodes, permission or SELinux denial, SSH lockout, boot failure, clock skew). Restore the stated service level
+          and write an incident note for each fault.
+        pass_criteria:
+          - All three faults fixed without restoring snapshots or reinstalling
+          - Fixes keep least privilege (no chmod 777, no disabling SELinux/AppArmor, no root services added)
+          - Each incident note states symptom, evidence, cause, fix and prevention
+      - id: C02-SV3
+        title: Grow storage live
+        level: junior
+        format: "40-minute hands-on task, checked by a script"
+        task: >-
+          A volume used by a running writer process is 95% full. Add a new disk, extend the volume group and the logical
+          volume and grow the filesystem online; then make the mount survive a reboot.
+        pass_criteria:
+          - The writer process logs no errors during the change
+          - The filesystem has the new size and the mount persists after reboot
+      - id: C02-SV4
+        title: Automate an administrative task
+        level: junior
+        format: "60-minute scripting task, checked by a test harness"
+        task: >-
+          Write a Bash script that audits all human accounts (UID 1000 and above) and reports those with no login in 90
+          days, no password expiry or membership in the sudo/wheel group, with an exit code that signals findings.
+        pass_criteria:
+          - The harness's test cases produce the expected report and exit codes
+          - ShellCheck reports no warnings
+          - The script is read-only (makes no changes to the system)
+    final: >-
+      Project P01 (Linux administration environment) is the course capstone: two servers built and hardened from a
+      written specification, with services, logging, storage, a weekly resource report and a troubleshooting log.
+  projects: [P01]
+  further_reading:
+    - linux_upskill
+    - tlcl
+    - lfs101
+    - linux_journey
+    - overthewire_bandit
+    - sadservers
+    - ubuntu_server_docs
+    - rhel_docs
+    - systemd_docs
+    - arch_wiki
+    - do_ssh_essentials
+    - gregg_linuxperf
+    - debian_handbook
+    - explainshell
+    - art_of_cmdline
+    - kodekloud_engineer
+    - cis_benchmarks
+  deprecations: [DEP-20, DEP-40a, DEP-58, DEP-06, DEP-45]
+  open_questions:
+    - "All troubleshooting labs (C02-LAB05, 08, 13, 17, 20, 23, 25) need original break and check scripts, written once for Ubuntu 24.04 and Rocky Linux 9; these should live in a shared scenario bank (03_Practical_Labs) so C02-SV2 can draw from it. Coordinator to confirm location and ownership."
+    - "C02-LAB11 onward use a provided 'orders-api stub' (single Python file with /healthz) because the Brewbase services are not written yet. When Brewbase orders-api exists, decide whether C02 switches to it (it needs Node.js) or keeps the stub."
+    - "Host firewall commands (ufw, firewalld) are taught here as hardening basics; C04 owns firewall theory and nftables. C04 should confirm it covers nftables rules and packet flow so C02-L21 can link to a specific lesson."
+    - "Scheduling (cron, systemd timers) is owned by C06 per courses.yaml, so the brief's 'automate administrative tasks' lab in C02 (C02-LAB24) runs scripts manually; scheduling is practised in C06-L17/L18. Confirm this split."
+    - "C02-L22 teaches Linux performance tools (owned here) and only names the USE method, which C22 owns. C22 should include a USE-method lesson that C02-L22 can link to."
+    - "Apple Silicon: Rocky Linux 9 aarch64 runs in UTM; break scripts must be tested on both architectures before status 'validated'."

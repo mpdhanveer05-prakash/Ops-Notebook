@@ -1,0 +1,872 @@
+course:
+  id: C03
+  title: Windows Server and PowerShell Fundamentals
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: beginner
+  exit_level: intermediate
+  estimated_hours: 66
+  summary: >-
+    A practical administrator's course on Windows Server 2025, built entirely on free evaluation virtual machines.
+    Learners install Server Core and Desktop Experience servers, manage them with Windows Admin Center, RSAT and PowerShell,
+    then build and run the core roles of a Windows network: Active Directory Domain Services with Group Policy, DNS, DHCP,
+    IIS hosting the Brewbase .NET inventory API over HTTPS, Windows Defender Firewall, remote administration, updates and
+    baseline hardening. Every module from the second on includes a broken-server lab, and the course ends with a
+    multi-fault operations scenario.
+  audience:
+    - "Learners on the Infrastructure Engineer path (core course) and Cloud learners targeting Azure or Microsoft-centric employers"
+    - "Linux-first DevOps engineers who must support Windows servers, IIS-hosted .NET applications or Active Directory"
+    - "IT support staff moving from desktop support to server administration"
+    - "Learners in Indian IT services, where Microsoft stacks, Active Directory and Azure are common on client projects"
+  outcomes:
+    - {id: C03-O1, text: "Install and configure Windows Server 2025 evaluation VMs in Server Core and Desktop Experience modes and explain the edition, servicing and lifecycle choices", level: beginner}
+    - {id: C03-O2, text: "Administer servers locally and remotely with Server Manager, Windows Admin Center, RSAT and PowerShell, choosing the right tool for each task", level: junior}
+    - {id: C03-O3, text: "Manage services, processes, scheduled tasks, storage and SMB shares, and diagnose failures from Event Viewer and Get-WinEvent evidence", level: junior}
+    - {id: C03-O4, text: "Deploy a redundant Active Directory domain and manage users, groups, OUs and delegation with the AD PowerShell module", level: junior}
+    - {id: C03-O5, text: "Design, apply and troubleshoot Group Policy using link order, filtering and gpresult evidence", level: intermediate}
+    - {id: C03-O6, text: "Configure AD-integrated DNS zones, forwarders and DHCP scopes with failover, and diagnose name-resolution and addressing faults on Windows clients", level: intermediate}
+    - {id: C03-O7, text: "Host a static site and an ASP.NET Core API on IIS with HTTPS bindings, application pools and logs, and fix common 5xx failures", level: intermediate}
+    - {id: C03-O8, text: "Restrict network exposure with Windows Defender Firewall and secure remote administration over RDP, WinRM and OpenSSH", level: intermediate}
+    - {id: C03-O9, text: "Apply updates, Windows LAPS and a Microsoft security baseline to a server and verify compliance with a script", level: intermediate}
+    - {id: C03-O10, text: "Automate a server build from bare install to configured role with an idempotent PowerShell script and diagnose a multi-fault Windows environment", level: intermediate}
+  prerequisites:
+    required: [C01]
+    recommended: [C04, C07]
+    entry_checks:
+      - "Can you create a virtual machine from an ISO and take a snapshot or checkpoint?"
+      - "Can you explain what an IP address, subnet mask, default gateway and DNS server are?"
+      - "Can you open a terminal, run a command and read its output and error messages?"
+      - "Does your computer have at least 16 GB RAM and 120 GB free disk for three VMs?"
+  environment:
+    tiers: [local-vm]
+    baseline: >-
+      Windows Server 2025 evaluation ISO (180-day evaluation; Windows Server 2022 evaluation is an acceptable fallback) and a
+      Windows 11 Enterprise evaluation VM (90 days) as the RSAT client, on Hyper-V (Windows 11 Pro/Enterprise/Education hosts)
+      or VirtualBox 7 (Windows Home, Linux and Intel macOS hosts). Lab estate: two domain controllers (Server Core, 2 GB each),
+      one member server with Desktop Experience (4 GB) and the client (4 GB) on an internal virtual switch with a NAT uplink.
+      PowerShell 7 installed alongside Windows PowerShell 5.1; Windows Admin Center on the member server.
+    total_cost: "Free. Evaluation media only; no licence keys, no cloud subscription. Rebuild scripts let learners restart the 180-day clock."
+  modules:
+    - id: C03-M1
+      title: Windows Server foundations and the lab estate
+      summary: >-
+        What Windows Server is and how it is licensed and serviced, a reproducible evaluation-VM lab, and the administration
+        tools used for the rest of the course.
+      lessons:
+        - id: C03-L01
+          title: Windows Server in the enterprise
+          level: beginner
+          type: concept
+          minutes: 90
+          prerequisites: [C01]
+          objectives:
+            - Describe the Windows Server architecture - kernel and user mode, services, the registry, NTFS and ReFS
+            - Compare Standard, Datacenter and Datacenter Azure Edition and the Server Core and Desktop Experience installation options
+            - Explain the Long-Term Servicing Channel, support lifecycle dates and why Windows Server 2012 R2 must not be used
+            - Identify the roles and features a typical organisation runs on Windows Server and the problems each solves
+          topics:
+            - where Windows Server sits in a typical estate (identity, file, print, web, line-of-business apps)
+            - kernel mode and user mode, HAL, drivers, the Service Control Manager, sessions
+            - the registry hives (HKLM, HKCU) and why administrators avoid editing them by hand
+            - roles, role services and features
+            - "editions: Standard, Datacenter, Datacenter Azure Edition; core-based licensing and CALs (concept only)"
+            - "installation options: Server Core (default, smaller attack surface) versus Desktop Experience"
+            - "servicing: LTSC releases, monthly cumulative updates, lifecycle (mainstream and extended support)"
+            - "what changed: Windows Server 2012/R2 retired (ESU ended October 2026); Windows Server 2022 left mainstream support in October 2026; Windows 10 retired"
+            - "selected Windows Server 2025 changes: OpenSSH in-box, hotpatching via Azure Arc (paid), new AD functional level, SMB hardening defaults"
+            - "evaluation media and its 180-day limit; why labs never use pirated keys"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D01, title: Windows Server architecture layers, kind: architecture}
+          job_market: [windows]
+          deprecations: [DEP-40b, DEP-40c]
+          owner_links: [C01]
+        - id: C03-L02
+          title: Build the evaluation lab
+          level: beginner
+          type: hands-on
+          minutes: 180
+          prerequisites: [C03-L01]
+          objectives:
+            - Create Generation 2 VMs on Hyper-V (or VirtualBox) on an internal switch with NAT for the lab estate
+            - Install Windows Server 2025 in Server Core and Desktop Experience modes from evaluation media
+            - Perform post-install configuration with sconfig and PowerShell - name, static IP, DNS, time zone, remote management
+            - Verify evaluation status and expiry with slmgr and use checkpoints to protect lab work
+          topics:
+            - downloading evaluation ISOs from the Microsoft Evaluation Center and checking the hash
+            - host requirements; Hyper-V versus VirtualBox; enabling virtualisation in firmware
+            - "Hyper-V: internal switch plus NAT (New-VMSwitch, New-NetNat) and Generation 2 VMs with Secure Boot and vTPM"
+            - Server Core first boot, sconfig menu, Rename-Computer, New-NetIPAddress, Set-DnsClientServerAddress
+            - "slmgr /dlv to read evaluation expiry; never rearm on production"
+            - Windows 11 Enterprise evaluation as the admin client
+            - checkpoints are not backups; standard versus production checkpoints
+            - the lab IP plan (reusing the Brewbase plan from C04-L05) and naming conventions
+            - rebuild scripts so the lab can be recreated in under an hour
+          lab:
+            id: C03-LAB02
+            title: Stand up the Brewbase Windows lab
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Create DC01 and DC02 (Server Core), APP01 (Desktop Experience) and CLIENT01 (Windows 11 evaluation) on an
+              internal switch with NAT, configure names and static addresses, and checkpoint each VM. A validation script
+              run on the host checks names, IPs, reachability and evaluation days remaining.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D02, title: Brewbase Windows lab topology, kind: topology}
+          job_market: [windows, virtualization]
+          deprecations: []
+          owner_links: [C04-L05]
+        - id: C03-L03
+          title: Server Manager, Windows Admin Center and RSAT
+          level: beginner
+          type: hands-on
+          minutes: 120
+          prerequisites: [C03-L02]
+          objectives:
+            - Install roles and features with Server Manager and with Install-WindowsFeature, locally and remotely
+            - Install Windows Admin Center and manage Server Core machines from a browser
+            - Install RSAT tools on Windows 11 as optional features and connect MMC snap-ins to remote servers
+            - Choose between GUI, WAC, RSAT and PowerShell for a given administrative task
+          topics:
+            - Server Manager dashboard, server groups, adding remote servers
+            - Get-WindowsFeature, Install-WindowsFeature -IncludeManagementTools, Uninstall-WindowsFeature
+            - Windows Admin Center gateway installation, certificates, adding connections, extensions
+            - RSAT as Features on Demand (Get-WindowsCapability -Online -Name RSAT*)
+            - MMC snap-ins (Computer Management, Services, Event Viewer) against remote computers
+            - why Server Core plus remote tools is the default design
+            - the administrator's toolbox matrix (task versus tool)
+          lab:
+            id: C03-LAB03
+            title: Manage Server Core without logging on to it
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Install Windows Admin Center on APP01 and RSAT on CLIENT01, then from the client install a feature on DC02,
+              view its services and events, and restart it, without opening a console on DC02. Validation checks the feature
+              state and WAC connection list.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D03, title: Remote administration paths to Server Core, kind: architecture}
+          job_market: [windows]
+          deprecations: []
+          owner_links: []
+
+    - id: C03-M2
+      title: PowerShell for administrators and core system administration
+      summary: >-
+        Enough PowerShell to administer servers confidently (the language in depth is C07), then the everyday jobs:
+        services, processes, scheduled tasks, disks and shares, and reading the event logs.
+      lessons:
+        - id: C03-L04
+          title: PowerShell for administrators
+          level: beginner
+          type: hands-on
+          minutes: 150
+          prerequisites: [C03-L03]
+          objectives:
+            - Find and learn cmdlets with Get-Command, Get-Help and Get-Member instead of searching the web
+            - Filter, sort, select and export objects in the pipeline to answer administrative questions
+            - Query system information with CIM cmdlets instead of deprecated WMIC
+            - Explain when to use Windows PowerShell 5.1 versus PowerShell 7 on a server
+          topics:
+            - "refresher: Verb-Noun cmdlets, parameters, objects in the pipeline (taught in depth in C07)"
+            - Get-Command -Module, Get-Help -Examples, Update-Help, Get-Member
+            - Where-Object, Select-Object, Sort-Object, Group-Object, Measure-Object
+            - Export-Csv, ConvertTo-Html, Out-GridView (Desktop Experience only)
+            - Get-ComputerInfo, Get-CimInstance Win32_OperatingSystem, Get-Volume, Get-NetIPConfiguration
+            - "what changed: WMIC and VBScript are deprecated; use CIM cmdlets and PowerShell"
+            - Windows PowerShell 5.1 ships in-box; PowerShell 7 installs side by side; module compatibility
+            - running elevated, execution policy basics (security model in C07)
+          lab:
+            id: C03-LAB04
+            title: Inventory the lab estate with one script
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write a short script that collects OS version, uptime, disk free space, IP configuration and installed roles from
+              every lab server and exports an HTML and CSV report. The validation compares the report with known lab values.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [windows, powershell]
+          deprecations: []
+          owner_links: [C07-L02, C07-L03]
+        - id: C03-L05
+          title: Services, processes and scheduled tasks
+          level: beginner
+          type: hands-on
+          minutes: 150
+          prerequisites: [C03-L04]
+          objectives:
+            - Explain how the Service Control Manager starts services, their startup types, accounts, dependencies and recovery actions
+            - Manage services with Get-Service, Set-Service and sc.exe and processes with Get-Process and Stop-Process
+            - Create and inspect scheduled tasks with Register-ScheduledTask and Task Scheduler
+            - Diagnose a service that fails to start using its configuration, dependencies and event log evidence
+          topics:
+            - service anatomy - binary path, startup type (Automatic, Automatic Delayed, Manual, Disabled), dependencies
+            - service accounts - LocalSystem, LocalService, NetworkService, virtual accounts, gMSA (introduced here, used in C03-L10)
+            - recovery actions and failure counts
+            - Get-Service, Set-Service, Restart-Service, sc.exe qc and sc.exe failure
+            - Get-Process, Stop-Process, Task Manager, Resource Monitor, Performance Monitor counters
+            - scheduled tasks - triggers, actions, principals, history (Get-ScheduledTask, Get-ScheduledTaskInfo)
+            - "common failure causes: wrong account password, disabled dependency, missing file, port already in use"
+          lab:
+            id: C03-LAB05
+            title: "The Brewbase sync service will not start"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A fault script installs a small Windows service with three stacked faults (a disabled dependency, a moved
+              executable and an expired service-account password). Diagnose from the error message, sc.exe qc and the System
+              log, fix each fault, set recovery actions and schedule a daily health task. Validation confirms the service runs
+              and survives a reboot.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C03-D04, title: Service start sequence and failure points, kind: flow}
+          job_market: [windows, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C03-L06
+          title: Disks, volumes and SMB file shares
+          level: beginner
+          type: hands-on
+          minutes: 150
+          prerequisites: [C03-L05]
+          objectives:
+            - Initialise, partition and format disks with the Storage module cmdlets and choose between NTFS and ReFS
+            - Create SMB shares and combine share and NTFS permissions to give the intended effective access
+            - Configure SMB signing and encryption and verify that SMB1 is absent
+            - Enable Volume Shadow Copies for user-level file recovery
+          topics:
+            - Get-Disk, Initialize-Disk, New-Partition, Format-Volume, Get-Volume
+            - NTFS versus ReFS; allocation units; quotas (concept)
+            - NTFS permissions, inheritance, icacls, Get-Acl and Set-Acl
+            - share permissions versus NTFS permissions; effective access
+            - New-SmbShare, Grant-SmbShareAccess, Get-SmbSession, access-based enumeration
+            - SMB signing and encryption; SMB1 removed by default; SMB over QUIC (concept)
+            - Volume Shadow Copy Service and Previous Versions
+            - "Storage Spaces and enterprise storage are taught in C24"
+          lab:
+            id: C03-LAB06
+            title: A shared drive for shop managers
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Add a data disk to APP01, format it, create a Managers share with encryption, apply group-based NTFS
+              permissions and enable shadow copies. From CLIENT01, prove that a manager can write, a barista can only read and
+              a deleted file can be restored. A validation script checks ACLs and share settings.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D05, title: How share and NTFS permissions combine, kind: concept}
+          job_market: [windows]
+          deprecations: []
+          owner_links: [C24]
+        - id: C03-L07
+          title: Event Viewer and Windows logs
+          level: beginner
+          type: hands-on
+          minutes: 150
+          prerequisites: [C03-L05]
+          objectives:
+            - Navigate the Windows, Applications and Services log channels and explain levels, sources and event IDs
+            - Query events efficiently with Get-WinEvent using FilterHashtable and XPath
+            - Configure audit policy and log size and retention for security-relevant events
+            - Reconstruct a timeline of an incident from System and Security log evidence
+          topics:
+            - event log architecture - channels, providers, levels, event IDs, XML view
+            - System, Application, Security, Setup and Applications and Services logs
+            - "useful IDs: 4624/4625 (logon), 4740 (lockout), 7034/7036 (service), 1074/6006/6008/41 (shutdown and crash)"
+            - Get-WinEvent -FilterHashtable, -FilterXPath, -MaxEvents; why Get-EventLog is legacy
+            - custom views and filtering in Event Viewer
+            - audit policy with auditpol and Advanced Audit Policy Configuration
+            - log size, retention and archiving; Windows Event Forwarding (concept)
+            - "central log collection and SIEMs are covered in C25 and C21"
+          lab:
+            id: C03-LAB07
+            title: "Why did APP01 restart at 03:12?"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A scenario script generates an unexpected restart, a burst of failed logons and a crashing service on APP01.
+              Using only event logs, build a timeline, identify the account under attack, the restart cause and the failing
+              service, and export the evidence with Get-WinEvent. Answers are checked against the scenario key.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [windows, troubleshooting]
+          deprecations: []
+          owner_links: [C25]
+
+    - id: C03-M3
+      title: Active Directory Domain Services
+      summary: >-
+        Identity for a Windows network: how AD is structured, deploying redundant domain controllers, managing objects at
+        scale with PowerShell, and Group Policy.
+      lessons:
+        - id: C03-L08
+          title: How Active Directory works
+          level: beginner
+          type: concept
+          minutes: 120
+          prerequisites: [C03-L04]
+          objectives:
+            - Explain forests, domains, OUs, objects, the schema and the global catalog
+            - Describe how Kerberos authentication works in a domain and why NTLM is being phased out
+            - Explain the five FSMO roles, multi-master replication and why AD depends on DNS and accurate time
+            - Plan a domain name and OU structure for a small organisation
+          topics:
+            - directory services and LDAP; why centralised identity
+            - logical structure - forest, tree, domain, OU; physical structure - domain controllers, sites
+            - objects, attributes, distinguished names, the schema
+            - global catalog, FSMO roles and their placement
+            - "Kerberos tickets (TGT, service tickets), the KDC, and time skew tolerance"
+            - "what changed: NTLM (all versions) is deprecated; prefer Kerberos"
+            - DNS SRV records as the way clients find domain controllers
+            - "domain naming: a subdomain of a domain you own; .internal and .test for labs; avoid .local"
+            - functional levels including the Windows Server 2025 level
+            - "relation to Microsoft Entra ID: different products; hybrid identity is covered in C18 and C24"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D06, title: AD logical and physical structure, kind: concept}
+            - {id: C03-D07, title: Kerberos authentication in a domain, kind: sequence}
+          job_market: [windows, active-directory]
+          deprecations: [DEP-18]
+          owner_links: []
+        - id: C03-L09
+          title: Deploy a resilient domain
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C03-L08]
+          objectives:
+            - Promote the first domain controller with Install-ADDSForest and verify it with dcdiag and the AD module
+            - Add a second domain controller and verify replication with repadmin
+            - Configure the PDC emulator as the authoritative time source and verify w32time on members
+            - Join Windows Server and Windows 11 machines to the domain with Add-Computer
+          topics:
+            - Install-WindowsFeature AD-Domain-Services; Install-ADDSForest; DSRM password
+            - AD-integrated DNS created during promotion
+            - Install-ADDSDomainController for a second DC; global catalog on both
+            - dcdiag /v, repadmin /replsummary, repadmin /showrepl, Get-ADDomainController
+            - w32tm /query /status and /config; PDC emulator time hierarchy
+            - Add-Computer -DomainName, default computer container, pre-staging computer accounts
+            - DNS settings on DCs and members (DCs point to each other, members to DCs only)
+            - system state backup of a DC with Windows Server Backup (introduced; strategy in C24)
+          lab:
+            id: C03-LAB09
+            title: Build corp.brewbase.test with two domain controllers
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Promote DC01 to create the forest, add DC02, join APP01 and CLIENT01, and configure time. Validation runs
+              dcdiag, repadmin and a domain logon from CLIENT01, and checks both DCs answer DNS SRV queries.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D08, title: Domain controller promotion and replication, kind: sequence}
+          job_market: [windows, active-directory]
+          deprecations: []
+          owner_links: []
+        - id: C03-L10
+          title: Users, groups, OUs and delegation at scale
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C03-L09]
+          objectives:
+            - Create and manage users, groups and OUs with the ActiveDirectory PowerShell module, including bulk creation from CSV
+            - Apply group scopes and the AGDLP pattern to grant access to resources
+            - Delegate password-reset rights on an OU to a help-desk group without making it a domain admin
+            - Diagnose why a user cannot log on (disabled, locked, expired, wrong OU, time skew)
+          topics:
+            - Active Directory Users and Computers and Active Directory Administrative Center
+            - New-ADUser, Get-ADUser -Filter and -Properties, Set-ADUser, Unlock-ADAccount, Set-ADAccountPassword
+            - bulk provisioning from CSV with validation and logging
+            - group types and scopes (domain local, global, universal) and AGDLP
+            - OU design for delegation and Group Policy; Delegation of Control wizard and dsacls
+            - AD Recycle Bin and restoring a deleted user
+            - fine-grained password policies; the Protected Users group
+            - "group managed service accounts (New-ADServiceAccount) for services"
+            - Search-ADAccount -LockedOut, -AccountDisabled, -PasswordExpired; event 4740
+          lab:
+            id: C03-LAB10
+            title: Onboard 40 shop staff and fix three logon failures
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Import Brewbase staff from a provided CSV into an OU structure by region and role, create groups using AGDLP for
+              the Managers share, and delegate password resets to a HelpDesk group. Then the fault script breaks three
+              accounts in different ways; diagnose and fix each using PowerShell evidence. Validation checks object counts,
+              group membership and that all three users can log on.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C03-D09, title: AGDLP access pattern, kind: concept}
+          job_market: [windows, active-directory, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C03-L11
+          title: Group Policy
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C03-L10]
+          objectives:
+            - Explain how GPOs are stored, linked and processed (local, site, domain, OU) and how precedence is resolved
+            - Create GPOs for security settings, mapped drives and firewall rules and link them to the right OUs
+            - Use security filtering, enforcement and block inheritance deliberately and explain loopback processing
+            - Diagnose a GPO that does not apply using gpresult, Resource Policy Set results and event logs
+          topics:
+            - GPO components - Group Policy container and template (SYSVOL); ADMX central store
+            - LSDOU processing order, link order, enforced and block inheritance
+            - computer versus user configuration; policies versus preferences
+            - security filtering and WMI filtering; loopback processing for shared devices
+            - Group Policy Management Console and the GroupPolicy module (New-GPO, New-GPLink, Get-GPOReport)
+            - gpupdate /force, gpresult /r and /h, Group Policy Results wizard
+            - "typical GPOs: password and lockout policy, drive maps, desktop lockdown for tills, firewall"
+            - "why things fail: wrong OU, security filter, slow link, SYSVOL replication, DNS"
+          lab:
+            id: C03-LAB11
+            title: "The till lockdown policy is not applying"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Create GPOs for shop tills (locked-down desktop, drive map, firewall) and a password policy, link them, and
+              verify with gpresult. Then the fault script moves objects, adds a security filter and disables a link. Use
+              gpresult and the Group Policy operational log to find each cause and fix it. Validation reads RSoP data.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C03-D10, title: Group Policy processing order and precedence, kind: flow}
+          job_market: [windows, active-directory, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C03-M4
+      title: Network infrastructure roles - DNS and DHCP
+      summary: >-
+        Running the Windows DNS and DHCP roles that domains and clients depend on. Protocol theory is refreshed from C04.
+      lessons:
+        - id: C03-L12
+          title: DNS Server on Windows
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C03-L09]
+          objectives:
+            - Create and manage AD-integrated forward and reverse zones and resource records with the DnsServer module
+            - Configure forwarders and conditional forwarders and explain how they differ from root hints
+            - Configure aging and scavenging to remove stale dynamic records safely
+            - Diagnose client name-resolution failures with Resolve-DnsName, the client cache and DNS server logs
+          topics:
+            - "refresher: recursive and authoritative DNS (taught in C04-L12)"
+            - AD-integrated, primary, secondary and stub zones; replication scope
+            - dynamic updates and secure dynamic updates
+            - Add-DnsServerPrimaryZone, Add-DnsServerResourceRecordA, Get-DnsServerResourceRecord
+            - forwarders, conditional forwarders, root hints
+            - aging and scavenging intervals
+            - Resolve-DnsName, Get-DnsClientCache, Clear-DnsClientCache, ipconfig /displaydns
+            - DNS debug and analytical logs
+            - "common faults: client uses a public resolver, missing SRV records, stale records, broken forwarder"
+          lab:
+            id: C03-LAB12
+            title: "CLIENT01 cannot find the domain"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Build a zone for app.brewbase.test, a reverse zone and a conditional forwarder, enable scavenging, and test
+              from the client. Then the fault script points the client to a public resolver, deletes a DC's SRV records and
+              breaks a forwarder. Diagnose and fix each; validation resolves all required names and SRV records from the client.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C03-D11, title: Windows client name resolution with AD-integrated DNS, kind: flow}
+          job_market: [windows, dns, troubleshooting]
+          deprecations: []
+          owner_links: [C04-L12]
+        - id: C03-L13
+          title: DHCP Server with failover
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C03-L12]
+          objectives:
+            - Authorise a DHCP server in AD and create scopes with exclusions, reservations and options 003, 006 and 015
+            - Configure DHCP failover in load-balance or hot-standby mode and test a server outage
+            - Inspect leases and audit logs with the DhcpServer module
+            - Explain how DHCP relays serve remote subnets and what happens when a scope is exhausted
+          topics:
+            - "refresher: DORA and relays (taught in C04-L13)"
+            - Install-WindowsFeature DHCP; Add-DhcpServerInDC; why unauthorised servers do not serve
+            - Add-DhcpServerv4Scope, exclusion ranges, reservations, Set-DhcpServerv4OptionValue
+            - lease duration choices for offices, shops and guest networks
+            - Add-DhcpServerv4Failover - load balance versus hot standby, MCLT
+            - Get-DhcpServerv4Lease, Get-DhcpServerv4ScopeStatistics, audit logs
+            - DHCP and dynamic DNS registration
+            - IPv6 on Windows clients (SLAAC and DHCPv6) in one paragraph
+          lab:
+            id: C03-LAB13
+            title: Redundant DHCP for the head office
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Install DHCP on DC01 and DC02, create a scope with options and reservations, configure load-balance failover,
+              then shut down one server and prove CLIENT01 still renews. Validation checks scope options, failover state and
+              the client lease.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [windows]
+          deprecations: []
+          owner_links: [C04-L13]
+
+    - id: C03-M5
+      title: Web and application hosting with IIS
+      summary: >-
+        IIS architecture and administration, then hosting the Brewbase .NET inventory API over HTTPS and fixing it when it breaks.
+      lessons:
+        - id: C03-L14
+          title: IIS fundamentals
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C03-L06]
+          objectives:
+            - Explain how HTTP.sys, the Windows Process Activation Service and w3wp worker processes serve requests
+            - Create sites, bindings, applications, virtual directories and application pools with IIS Manager and PowerShell
+            - Configure application pool identities and folder permissions following least privilege
+            - Read W3C logs to find status codes, response times and client addresses
+          topics:
+            - Install-WindowsFeature Web-Server -IncludeManagementTools; Server Core IIS with remote IIS Manager or WAC
+            - "HTTP.sys kernel listener, WAS, w3wp.exe; applicationHost.config"
+            - sites, bindings (IP, port, host header), applications and virtual directories
+            - application pools, ApplicationPoolIdentity, recycling and idle timeout
+            - IISAdministration and WebAdministration modules (New-IISSite, Get-IISAppPool)
+            - static content, default documents, MIME types, compression
+            - W3C log fields (sc-status, sc-substatus, time-taken) and Log Parser alternatives in PowerShell
+            - "refresher on HTTP status codes from C04-L14"
+          lab:
+            id: C03-LAB14
+            title: Host the Brewbase web front end on IIS
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Install IIS on APP01, publish the Brewbase React build as a static site with a host-header binding, add a URL
+              rewrite fallback for client-side routing, and analyse the W3C log after a short load run. Validation fetches
+              pages by host name from CLIENT01.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D12, title: IIS request pipeline, kind: architecture}
+          job_market: [windows, iis]
+          deprecations: []
+          owner_links: [C04-L14]
+        - id: C03-L15
+          title: Hosting ASP.NET Core APIs over HTTPS
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C03-L14]
+          objectives:
+            - Deploy an ASP.NET Core application behind IIS with the ASP.NET Core Module and the .NET Hosting Bundle
+            - Bind HTTPS with SNI using a certificate imported from PFX and redirect HTTP to HTTPS
+            - Disable legacy TLS versions and weak protocols on the server and verify the result
+            - Diagnose 500.30, 502.5 and 503 errors using stdout logs, Event Viewer and Failed Request Tracing
+          topics:
+            - .NET Hosting Bundle; in-process versus out-of-process hosting; web.config generated on publish
+            - application pool settings for .NET (No Managed Code)
+            - environment variables and configuration for the app pool
+            - "certificates: lab CA or self-signed (New-SelfSignedCertificate), PFX import, private key permissions"
+            - HTTPS bindings, SNI, centralised certificate store (concept)
+            - URL Rewrite for HTTP to HTTPS redirects; HSTS header
+            - TLS protocol and cipher configuration; TLS 1.0 and 1.1 disabled
+            - Failed Request Tracing, ANCM stdout logs, Application log events
+            - "500.30 (start failure), 502.5 (process failure), 503 (pool stopped or rapid-fail protection)"
+          lab:
+            id: C03-LAB15
+            title: "The inventory API returns 503 after deployment"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Deploy the Brewbase inventory-api (.NET) to IIS over HTTPS with a lab certificate. Then the fault script removes
+              a required environment variable, sets the pool identity without folder rights and triggers rapid-fail protection.
+              Diagnose from status codes, logs and events, fix, and confirm /healthz returns 200 over HTTPS from CLIENT01.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C03-D13, title: ASP.NET Core in-process hosting on IIS, kind: architecture}
+          job_market: [windows, iis, troubleshooting]
+          deprecations: []
+          owner_links: [C04-L15]
+
+    - id: C03-M6
+      title: Security and remote administration
+      summary: >-
+        Controlling what can reach a server, how administrators reach it, how it is kept patched, and a hardened baseline.
+      lessons:
+        - id: C03-L16
+          title: Windows Defender Firewall
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C03-L11]
+          objectives:
+            - Explain firewall profiles and how Network Location Awareness assigns them
+            - Create inbound rules scoped by port, program and remote address with the NetSecurity module
+            - Manage firewall rules centrally with Group Policy and resolve conflicts with local rules
+            - Diagnose blocked traffic using firewall logs, Test-NetConnection and rule inspection
+          topics:
+            - "refresher: stateful filtering concepts from C04-L10"
+            - Domain, Private and Public profiles; Network Location Awareness and why a DC-less network shows Public
+            - default inbound block and outbound allow
+            - Get-NetFirewallRule, New-NetFirewallRule -RemoteAddress -LocalPort -Program, Get-NetFirewallPortFilter
+            - predefined rule groups (Remote Desktop, WinRM, File and Printer Sharing)
+            - firewall logging to pfirewall.log; dropped-packet logging
+            - GPO-delivered rules and rule merging
+            - Test-NetConnection -Port; Get-NetTCPConnection
+          lab:
+            id: C03-LAB16
+            title: "The inventory API is unreachable from the shops"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Restrict APP01 to HTTPS from the shop subnet and RDP and WinRM from the admin subnet only, delivered by GPO.
+              Then the fault script flips the network profile to Public and adds a conflicting block rule. Use logs and
+              Test-NetConnection to find and fix both. Validation probes allowed and denied ports from two subnets.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [windows, security, troubleshooting]
+          deprecations: []
+          owner_links: [C04-L10]
+        - id: C03-L17
+          title: Remote administration with RDP, WinRM and OpenSSH
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C03-L16]
+          objectives:
+            - Configure RDP with Network Level Authentication and explain why RDP must never be exposed to the internet
+            - Use PowerShell remoting over WinRM with Enter-PSSession and Invoke-Command against several servers
+            - Enable the in-box OpenSSH server on Windows Server 2025 and connect with key authentication
+            - Choose an administration path for a scenario and explain the credential-exposure risk of each
+          topics:
+            - RDP, NLA, Restricted Admin mode, RD Gateway and Azure Bastion as concepts
+            - "WinRM basics: Enable-PSRemoting, listeners, ports 5985/5986, Kerberos in a domain (depth in C07-L14)"
+            - Enter-PSSession, Invoke-Command -ComputerName, sessions
+            - the double-hop problem (concept)
+            - OpenSSH Server on Windows (in-box on 2025, optional capability on 2022), sshd_config, administrators_authorized_keys
+            - default shell for SSH (PowerShell 7)
+            - "admin workstation pattern and privileged access (deepened in C24)"
+          lab:
+            id: C03-LAB17
+            title: Administer DC02 four ways
+            tier: local-vm
+            cost: Free
+            summary: >-
+              From CLIENT01, perform the same task (create an OU and restart a service on DC02) via RDP, WAC, WinRM remoting
+              and SSH with key authentication, and record which credentials touched which machine. Validation checks the end
+              state and the SSH key configuration.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D14, title: Remote administration channels and their ports, kind: architecture}
+          job_market: [windows, powershell]
+          deprecations: []
+          owner_links: [C07-L14, C07-L15]
+        - id: C03-L18
+          title: Windows updates and servicing
+          level: intermediate
+          type: mixed
+          minutes: 120
+          prerequisites: [C03-L11]
+          objectives:
+            - Explain the monthly cumulative update model, servicing stack updates and out-of-band releases
+            - Configure update behaviour for servers with Group Policy and maintenance windows
+            - Check update status and history with PowerShell and update logs
+            - Compare WSUS, Windows Update for Business, Azure Update Manager and hotpatching and explain why WSUS is deprecated
+          topics:
+            - Patch Tuesday, cumulative updates, SSUs, out-of-band and zero-day updates
+            - sconfig update options and the Windows Update settings
+            - Group Policy for automatic updates, active hours and restart behaviour on servers
+            - Get-HotFix, Get-WindowsUpdateLog, update history
+            - "what changed: WSUS deprecated (still ships and is supported); Azure Update Manager replaces Automation Update Management"
+            - hotpatching for Windows Server 2025 through Azure Arc (paid subscription, concept)
+            - reboots, pending-reboot detection and change windows
+            - "fleet patching strategy, rings and reporting are taught in C24"
+          lab:
+            id: C03-LAB18
+            title: Patch the lab and prove it
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Configure an update GPO for lab servers with a maintenance window, install the latest cumulative update on one
+              server, detect pending reboots and produce an update-status report for all servers with PowerShell.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [windows]
+          deprecations: [DEP-19, DEP-65]
+          owner_links: [C24]
+        - id: C03-L19
+          title: Server hardening basics
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C03-L18]
+          objectives:
+            - Reduce attack surface by choosing Server Core, removing unneeded roles and disabling legacy protocols
+            - Deploy Windows LAPS to rotate local administrator passwords and retrieve one with PowerShell
+            - Apply a Microsoft security baseline with the Security Compliance Toolkit and compare settings with Policy Analyzer
+            - Verify protections such as Microsoft Defender Antivirus, LSA protection and audit settings with a compliance script
+          topics:
+            - threat model for a Windows server; least privilege and tiered admin accounts (concept)
+            - attack surface reduction - Server Core, minimal roles, SMB1 absent, TLS 1.0/1.1 off
+            - Windows LAPS (built in since 2023) - schema update, GPO, Get-LapsADPassword
+            - Microsoft Security Compliance Toolkit, security baselines, LGPO and Policy Analyzer
+            - Credential Guard, LSA protection, Protected Users, NTLM auditing and restriction
+            - Microsoft Defender Antivirus status (Get-MpComputerStatus) and exclusions hygiene
+            - PowerShell logging (script block logging, transcription) as a detection aid
+            - "CIS benchmarks and fleet-scale hardening are taught in C24"
+          lab:
+            id: C03-LAB19
+            title: Harden APP01 to a baseline
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Deploy Windows LAPS for member servers, import the Microsoft security baseline GPOs for member servers, compare
+              before and after with Policy Analyzer, and run a compliance script that checks ten controls. Confirm the inventory
+              API still works after hardening.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [windows, security]
+          deprecations: []
+          owner_links: [C24, C21]
+
+    - id: C03-M7
+      title: Automation and operations
+      summary: >-
+        Putting it together: scripted, repeatable server builds and a realistic operations scenario across all roles.
+      lessons:
+        - id: C03-L20
+          title: Automating server builds and routine administration
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C03-L15, C03-L19]
+          objectives:
+            - Write an idempotent PowerShell script that takes a fresh server to a configured, domain-joined IIS server
+            - Drive bulk administration from data files (CSV or JSON) with validation, logging and -WhatIf support
+            - Schedule a daily health report (disk, services, failed logons, certificate expiry) as a scheduled task
+            - Compare scripted builds with desired-state tools (DSC, Ansible) and choose one for a scenario
+          topics:
+            - idempotence - test before change (if feature missing then install)
+            - script structure, parameters, transcripts and logging
+            - Rename-Computer, network configuration, Add-Computer, Install-WindowsFeature, IIS site creation in one flow
+            - credentials in scripts - Get-Credential, gMSA for tasks; never plain text (SecretManagement in C07-L11)
+            - scheduled health reports with HTML output to a share
+            - certificate expiry checks (Get-ChildItem Cert:\LocalMachine\My)
+            - "DSC and Ansible for Windows as next steps (C07-L17 and C14)"
+          lab:
+            id: C03-LAB20
+            title: Rebuild APP02 from nothing with one script
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Create a fresh APP02 VM, then run your build script to configure networking, join the domain, install IIS and
+              deploy the inventory API with HTTPS. Run it a second time to prove it changes nothing. A validation script checks
+              the final state and the second run's 'no changes' log.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C03-D15, title: Idempotent server build flow, kind: flow}
+          job_market: [windows, powershell, automation]
+          deprecations: []
+          owner_links: [C07-L17, C14]
+        - id: C03-L21
+          title: Operating and troubleshooting a Windows estate
+          level: intermediate
+          type: hands-on
+          minutes: 240
+          prerequisites: [C03-L20]
+          objectives:
+            - Apply a structured troubleshooting method across identity, name resolution, network, and application layers on Windows
+            - Use Performance Monitor data collector sets and Reliability Monitor to establish baselines and spot regressions
+            - Recover a server that fails to boot using Windows Recovery Environment and safe mode options
+            - Diagnose and fix a multi-fault scenario and document it in an incident note
+          topics:
+            - troubleshooting order for Windows estates - time, DNS, AD, network, service, application
+            - Performance Monitor counters for CPU, memory, disk queue and network; data collector sets
+            - Reliability Monitor and the Windows Error Reporting history
+            - boot problems - WinRE, safe mode, last known configuration, startup repair, bcdedit basics
+            - system state and file restore with Windows Server Backup (wbadmin) as a recovery option
+            - dcdiag and repadmin health checks as routine
+            - writing an incident note and a runbook entry
+          lab:
+            id: C03-LAB21
+            title: "Monday morning at Brewbase head office"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A fault script injects four linked faults across the estate (time drift on a DC, a deleted DNS record, a stopped
+              app pool with a bad identity, and a firewall rule blocking WinRM). Staff report that they cannot log on and the
+              inventory site is down. Restore service within the time box and submit an incident note; the checker verifies
+              every fix.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C03-D16, title: Windows estate troubleshooting order, kind: flow}
+          job_market: [windows, troubleshooting, incident-response]
+          deprecations: []
+          owner_links: [C22]
+  assessments:
+    knowledge: >-
+      Each lesson has 8-12 questions combining concept checks, 'which cmdlet' questions and short scenarios with explained
+      answers. Knowledge checks never replace the broken-environment labs, which are the main evidence of skill.
+    skill_validations:
+      - id: C03-SV1
+        title: Stand up a domain from evaluation media
+        level: junior
+        format: "2-hour hands-on task on fresh evaluation VMs"
+        task: >-
+          Build a two-DC domain with DNS and DHCP failover, join a member server and a client, create an OU structure and
+          users from a CSV, and apply a password policy and a drive-map GPO.
+        pass_criteria:
+          - "dcdiag and repadmin /replsummary report no errors"
+          - "Client receives an address from DHCP and logs on as a CSV user"
+          - "gpresult on the client shows both GPOs applied"
+      - id: C03-SV2
+        title: Host and secure a .NET API on IIS
+        level: intermediate
+        format: "90-minute hands-on task"
+        task: >-
+          Deploy the Brewbase inventory API to IIS over HTTPS, restrict the server with Windows Defender Firewall via GPO,
+          deploy Windows LAPS and produce a compliance report.
+        pass_criteria:
+          - "/healthz returns 200 over HTTPS from the client with a trusted certificate"
+          - "Only the specified ports are reachable from each subnet"
+          - "LAPS password retrievable by the admin group only"
+      - id: C03-SV3
+        title: Troubleshoot a broken Windows estate
+        level: intermediate
+        format: "60-minute broken-environment task with three randomised faults"
+        task: >-
+          Users cannot log on or reach the inventory site. Find and fix all faults and submit an incident note with evidence.
+        pass_criteria:
+          - "All faults fixed; checker passes"
+          - "Incident note cites the command output that proved each cause"
+          - "No unnecessary changes (configuration diff)"
+    final: >-
+      Optional capstone: rebuild the whole Brewbase Windows estate from scripts in under two hours, then hand it to a peer
+      who injects two faults that you must resolve.
+  projects: [P09]
+  further_reading:
+    - windows_server_docs
+    - powershell_docs
+    - ad_ds_docs
+    - iis_docs
+    - hyperv_docs
+    - powershell101
+    - underthewire
+    - cis_benchmarks
+    - prof_messer_aplus
+    - google_it_support
+  deprecations: [DEP-18, DEP-19, DEP-40b, DEP-40c, DEP-65]
+  open_questions:
+    - "courses.yaml lists no projects for C03 and the schema requires at least one. This syllabus lists P09 (Ansible automation) because a realistic stage manages Windows hosts over WinRM, which needs C03 knowledge. The coordinator should consider a Windows-focused project or stage (for example 'Windows domain and IIS estate') and confirm the mapping."
+    - "Active Directory Certificate Services (enterprise PKI) is in no course scope. C03-L15 uses a lab CA or self-signed certificate and mentions AD CS as a concept; decide whether C24 adds an AD CS lesson."
+    - "Group Policy is not named in the C03 scope in courses.yaml but is in the gap analysis and essential to administration; this syllabus makes C03 the owner of GPO administration and C24 the owner of GPO design at enterprise scale. Please confirm."
+    - "deprecations.json lacks Windows platform changes this course teaches: NTLM deprecation, WMIC and VBScript deprecation, PowerShell 2.0 engine removal, SMB1 removal, TLS 1.0/1.1 disabled by default, Windows Server 2022 end of mainstream support (2026-10-13). Request research to verify and add DEP ids."
+    - "resources.json has no keys for Windows Admin Center, Windows LAPS or the Microsoft Security Compliance Toolkit; request catalogue additions after URL verification."
+    - "Learners on Windows 11 Home cannot use Hyper-V; C01's VM lesson should cover VirtualBox so C03-L02 can rely on it."
+    - "C03-L06 and C03-L18/L19 hand off to C24 (Storage Spaces, fleet patching, CIS) and C03-L17 to C07-L14/L15 (remoting depth); lesson IDs are consistent with the C07 and C24 syllabuses by the same author."

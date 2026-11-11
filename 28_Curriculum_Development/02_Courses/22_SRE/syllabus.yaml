@@ -1,0 +1,912 @@
+course:
+  id: C22
+  title: Site Reliability Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: intermediate
+  exit_level: advanced
+  estimated_hours: 88
+  summary: >-
+    Reliability as an engineering discipline: define it with SLIs and SLOs, spend error budgets deliberately, alert on
+    symptoms with burn-rate rules, run incidents with clear roles and communication, learn through blameless postmortems,
+    and prove resilience with load tests, capacity models, DR restores, chaos experiments and game days. Most practice
+    happens on the Brewbase reference application running on kind, with realistic incidents injected through its failure
+    switches.
+  audience:
+    - Engineers on the SRE path (core course) who have finished C15 Kubernetes and C25 Observability
+    - DevOps and platform engineers who join on-call rotations or own production services
+    - Developers moving into production ownership ("you build it, you run it")
+    - Operations and support engineers preparing for SRE interviews at product companies and global capability centres
+  outcomes:
+    - {id: C22-O1, text: "Explain SRE principles and compare SRE team models with DevOps and platform teams", level: junior}
+    - {id: C22-O2, text: "Define user-centred SLIs and SLOs for synchronous and asynchronous services and implement them in PromQL", level: intermediate}
+    - {id: C22-O3, text: "Calculate error budgets, compound availability and burn rates, and write an error-budget policy", level: intermediate}
+    - {id: C22-O4, text: "Implement and tune multi-window, multi-burn-rate alerts and justify page versus ticket decisions", level: senior}
+    - {id: C22-O5, text: "Design an on-call rotation, escalation policy and runbooks that keep load sustainable", level: intermediate}
+    - {id: C22-O6, text: "Lead a simulated incident as incident commander, including mitigation and stakeholder communication", level: senior}
+    - {id: C22-O7, text: "Diagnose production failures systematically under time pressure using telemetry and Kubernetes tooling", level: senior}
+    - {id: C22-O8, text: "Write blameless postmortems with contributing factors and prioritised action items", level: intermediate}
+    - {id: C22-O9, text: "Run load tests with k6 and build a capacity plan with headroom for forecast peaks", level: senior}
+    - {id: C22-O10, text: "Plan and run DR restore tests, chaos experiments and game days with measured RTO and RPO", level: senior}
+    - {id: C22-O11, text: "Conduct production readiness reviews and make release safety decisions using SLO data", level: senior}
+  prerequisites:
+    required: [C15, C25]
+    recommended: [C05, C26, C11]
+    entry_checks:
+      - "Can you deploy an application to a kind cluster with Helm and see why a pod is not Ready?"
+      - "Can you write a PromQL query for the error ratio of an HTTP service over five minutes?"
+      - "Can you configure an Alertmanager route and test a rule with promtool?"
+      - "Can you find a slow span in a trace and the matching log lines?"
+      - "Can you write a short Python or Bash script that calls an HTTP API and parses JSON?"
+  environment:
+    tiers: [local, local-k8s]
+    baseline: >-
+      kind (3-node cluster) with a currently supported Kubernetes minor, kubectl, Helm; the C25 observability stack
+      (kube-prometheus-stack, Loki with Alloy, Tempo or Jaeger v2) installed on kind; Brewbase Helm chart; Grafana k6;
+      Chaos Mesh; Velero with a local S3-compatible object store; Argo Rollouts; Sloth or Pyrra for SLO rule generation;
+      Python 3 for SLO math and capacity notebooks. 16 GB RAM recommended for the full kind stack.
+    total_cost: "Free. All labs run locally; no paging or incident tool subscriptions are needed (a local webhook receiver and a chat mock stand in)."
+  modules:
+    - id: C22-M1
+      title: SRE foundations and toil
+      summary: >-
+        What SRE is, how it relates to DevOps and platform engineering, and the first SRE habit - measuring and removing toil.
+      lessons:
+        - id: C22-L01
+          title: What SRE is and how it implements DevOps
+          level: intermediate
+          type: concept
+          minutes: 80
+          prerequisites: [C10]
+          objectives:
+            - Explain the core SRE principles (embracing risk, SLOs, toil limits, automation, simplicity) and the problems they solve
+            - Compare SRE, DevOps, operations and platform teams by responsibility and incentives
+            - Evaluate SRE team models (embedded, centralised, platform-aligned, consulting) for a given organisation
+          topics:
+            - origins of SRE and the 50 percent engineering-time rule
+            - Google's published SRE practices (the SRE book and workbook) and how other organisations adapt them
+            - reliability as a feature with a cost (why 100 percent is the wrong target)
+            - SRE as an implementation of DevOps principles (refresher of CALMS and DORA from C10)
+            - SRE team topologies and engagement models
+            - SRE vs platform engineering vs operations
+            - shared responsibility with development teams
+            - how SRE roles and titles appear in product companies, startups and global capability centres in India
+            - what this course covers and how Brewbase is used
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C22-D01, title: SRE practices as a feedback loop from SLOs to engineering work, kind: concept}
+          job_market: [sre]
+          deprecations: []
+          owner_links: [C10]
+        - id: C22-L02
+          title: Measuring and eliminating toil
+          level: intermediate
+          type: mixed
+          minutes: 130
+          prerequisites: [C22-L01, C05]
+          objectives:
+            - Classify operational work as toil or engineering using the standard criteria
+            - Measure toil from ticket and time data and calculate its share of team capacity
+            - Prioritise automation candidates by frequency, duration, risk and return on investment
+            - Implement a guarded automation for a repetitive Brewbase task and document its failure modes
+          topics:
+            - toil criteria (manual, repetitive, automatable, tactical, no enduring value, scales with load)
+            - overhead vs toil vs engineering work
+            - measuring toil (ticket tags, time sampling, on-call logs)
+            - the automation ladder (documented procedure, script, self-service, autonomous)
+            - automation ROI arithmetic
+            - safety in automation (dry runs, rate limits, idempotency, kill switches)
+            - automation as a cause of incidents
+            - toil budgets and reporting
+          lab:
+            id: C22-LAB02
+            title: A week of Brewbase tickets - audit the toil and automate the worst of it
+            tier: local
+            cost: Free
+            summary: >-
+              Analyse a provided CSV of one month of operations tickets with Python, compute the toil percentage and rank
+              candidates, then write a guarded script that performs the top task (re-queueing stuck orders) with a dry-run mode.
+              Success is a toil report and a script that passes provided tests.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [automation, python]
+          deprecations: []
+          owner_links: [C05, C06]
+    - id: C22-M2
+      title: SLIs, SLOs and error budgets
+      summary: >-
+        Turning "reliable enough" into numbers: user-centred SLIs, SLO targets and windows, error-budget arithmetic and the
+        policies that make budgets change decisions.
+      lessons:
+        - id: C22-L03
+          title: SLIs that reflect what users experience
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C22-L01, C25-L04]
+          objectives:
+            - Identify critical user journeys for a service and the SLI types that measure each
+            - Write SLI specifications and PromQL implementations as good-events over valid-events ratios
+            - Compare measurement points (load balancer, server, synthetic probe, client) and their blind spots
+            - Diagnose an SLI that reports healthy while users are failing
+          topics:
+            - critical user journeys (place an order, view the menu, barista board)
+            - SLI types (availability, latency, quality, freshness, correctness, throughput, durability)
+            - SLI specification vs SLI implementation
+            - good events, valid events and what to exclude
+            - measurement points and their trade-offs
+            - SLIs for asynchronous pipelines (time from order placed to CONFIRMED)
+            - latency SLIs from histograms and bucket boundaries
+            - synthetic probes as SLI sources
+          lab:
+            id: C22-LAB03
+            title: Our SLO dashboard says 99.99 percent - why are customers complaining?
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Brewbase on kind has an SLO dashboard that looks perfect during a FAIL_DB_POOL_SIZE incident. Find the flaws
+              (health checks counted as valid events, timeouts never reaching the server, async failures invisible), write
+              correct SLI specifications and PromQL, and show the real impact.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C22-D02, title: Where an SLI can be measured along the order path, kind: flow}
+          job_market: [slo]
+          deprecations: []
+          owner_links: [C25-L04]
+        - id: C22-L04
+          title: SLO targets, windows and error-budget mathematics
+          level: intermediate
+          type: hands-on
+          minutes: 140
+          browser:
+            runtime: drill
+            mode: full
+            engine: DRILL-SLO
+            summary: "SLO targets, windows and error-budget calculations"
+          prerequisites: [C22-L03]
+          objectives:
+            - Calculate error budgets in minutes and in events for different targets and windows
+            - Compare rolling and calendar windows and their effect on behaviour
+            - Calculate the composite availability of serial and parallel dependencies
+            - Explain the margin between an internal SLO and an external SLA and its contractual consequences
+          topics:
+            - the nines table and what each nine costs
+            - rolling vs calendar windows
+            - time-based vs request-based error budgets
+            - budget consumption and remaining budget
+            - composite availability (series, parallel, retries)
+            - dependency SLOs and setting targets below your dependencies
+            - SLOs for low-traffic services
+            - SLA penalties, SLO margin and SLA wording
+          lab:
+            id: C22-LAB04
+            title: The SLO maths workbook
+            tier: local
+            cost: Free
+            summary: >-
+              Work through a Python notebook of graded SLO exercises (budgets, composites, burn arithmetic) and compute the
+              remaining 28-day budget for Brewbase from exported Prometheus data. A checker validates the answers.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C22-D03, title: Composite availability of the Brewbase order path, kind: concept}
+          job_market: [slo]
+          deprecations: []
+          owner_links: [C16]
+        - id: C22-L05
+          title: Error-budget policies and SLOs as a product decision
+          level: advanced
+          type: mixed
+          minutes: 120
+          prerequisites: [C22-L04]
+          objectives:
+            - Write an SLO document and an error-budget policy with agreed consequences and escalation
+            - Generate SLO recording and alerting rules from a declarative specification
+            - Evaluate when an SLO should be tightened, loosened or retired based on user data
+          topics:
+            - SLO documents (owner, journey, SLI, target, window, rationale, review date)
+            - error-budget policy (release freezes, reliability work priority, exceptions, escalation)
+            - stakeholder agreement between product, development and SRE
+            - SLO reviews and reporting
+            - declarative SLO specifications (OpenSLO) and generators (Sloth, Pyrra)
+            - SLO tooling status (Keptn archived)
+            - common SLO anti-patterns (too many SLOs, SLOs nobody acts on, SLO equals SLA)
+          lab:
+            id: C22-LAB05
+            title: Write Brewbase's SLO document and generate its rules
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Write SLO documents for order placement and menu browsing, an error-budget policy, and generate recording and
+              alert rules with Sloth or Pyrra into PrometheusRule objects on kind. Success is rules loading and a budget panel.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [slo]
+          deprecations: [DEP-44]
+          owner_links: []
+    - id: C22-M3
+      title: Alerting and on-call
+      summary: >-
+        Deciding what deserves a human: symptom-based paging with burn-rate alerts, and on-call rotations that people can
+        sustain. C25 taught the rule and Alertmanager mechanics; this module decides policy.
+      lessons:
+        - id: C22-L06
+          title: Symptom-based alerting and burn-rate alerts
+          level: advanced
+          type: hands-on
+          minutes: 160
+          browser:
+            runtime: drill
+            mode: practice
+            engine: DRILL-SLO
+            summary: "Burn-rate alert thresholds and windows"
+          prerequisites: [C22-L05, C25-L06]
+          objectives:
+            - Explain why symptom-based alerts outperform cause-based alerts and when cause alerts still belong in tickets
+            - Calculate burn rates and the time to budget exhaustion for given error ratios
+            - Implement multi-window, multi-burn-rate alerts and measure their detection and reset times
+            - Diagnose burn-rate alerts that never fire or fire on noise
+          topics:
+            - "monitoring philosophy: what to monitor (the four golden signals), white-box vs black-box monitoring, dashboards vs alerts"
+            - alert quality measures (precision, recall, detection time, reset time)
+            - symptoms vs causes and the page/ticket/log split
+            - burn rate definition and exhaustion time
+            - multi-window, multi-burn-rate design (fast and slow burns)
+            - low-traffic services and minimum event counts
+            - severity labels and routing to page vs ticket receivers
+            - every page needs a runbook link
+            - testing alerts by fault injection
+          lab:
+            id: C22-LAB06
+            title: Burn-rate alerts that stay silent during an outage
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Provided burn-rate rules miss a FAIL_DB_POOL_SIZE outage. Fix the window pairs and the ratio expression, inject
+              fast and slow burns, and record detection time for each alert. Success is a table of measured detection times
+              matching the calculated ones.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C22-D04, title: Fast and slow burn windows against budget consumption, kind: concept}
+          job_market: [slo, incident-response]
+          deprecations: []
+          owner_links: [C25-L06]
+        - id: C22-L07
+          title: Designing a sustainable on-call rotation
+          level: intermediate
+          type: mixed
+          minutes: 120
+          prerequisites: [C22-L06]
+          objectives:
+            - Design a rotation, escalation policy and handover process for a small team
+            - Analyse paging data to identify noisy, unactionable and duplicate alerts
+            - Write a runbook that a new on-call engineer can follow under pressure
+            - Compare paging and incident tools available today and their status
+          topics:
+            - rotation models (primary/secondary, follow-the-sun, weekday/weekend split)
+            - escalation policies and acknowledgement timeouts
+            - sustainable load (pages per shift, sleep, compensation and time off in lieu)
+            - handover notes and on-call reviews
+            - runbooks vs playbooks and keeping them current
+            - alert audits and noise reduction
+            - shadowing and onboarding to on-call
+            - tool landscape (PagerDuty, incident.io, Grafana Cloud IRM, Jira Service Management; Opsgenie end of sale; Grafana OnCall OSS archived)
+          lab:
+            id: C22-LAB07
+            title: A month of pages - audit, redesign and write the runbook
+            tier: local
+            cost: Free
+            summary: >-
+              Analyse a provided export of one month of Brewbase pages, classify them, propose rule changes that cut pages by
+              at least half without losing real incidents, design the rotation and write a runbook for the top alert.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C22-D05, title: Escalation policy timeline, kind: sequence}
+          job_market: [incident-response, on-call, runbooks]
+          deprecations: [DEP-56, DEP-57]
+          owner_links: []
+    - id: C22-M4
+      title: Incident response and learning from incidents
+      summary: >-
+        Running incidents well and learning from them: systematic troubleshooting under pressure, incident roles and
+        communication, a full multi-fault simulation on Brewbase, and blameless postmortems.
+      lessons:
+        - id: C22-L08
+          title: Incident roles, severity and communication
+          level: intermediate
+          type: mixed
+          minutes: 130
+          prerequisites: [C22-L07]
+          objectives:
+            - Apply a severity matrix to classify incidents consistently
+            - Assign and perform incident roles (commander, operations lead, communications lead, scribe)
+            - Write status updates for engineers, executives and customers at a defined cadence
+            - Prioritise mitigation over root cause and choose a mitigation (rollback, failover, flag, shed load)
+          topics:
+            - incident lifecycle (detect, declare, triage, mitigate, resolve, follow up)
+            - declaring early and the cost of hesitation
+            - severity levels and their criteria
+            - incident command roles and handovers
+            - incident channel discipline and the running timeline
+            - stakeholder and customer communication, status page wording
+            - mitigation options and their risks
+            - ending an incident and handing to follow-up
+          lab:
+            id: C22-LAB08
+            title: Tabletop - orders stuck in PENDING
+            tier: local
+            cost: Free
+            summary: >-
+              A facilitated tabletop exercise with role cards and timed injects (customer complaints, an executive asking for
+              ETA, a misleading dashboard). Learners rotate roles and produce a timeline and three status updates assessed by rubric.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C22-D06, title: Incident lifecycle and roles, kind: state}
+          job_market: [incident-response, communication]
+          deprecations: []
+          owner_links: [C21]
+        - id: C22-L09
+          title: Systematic troubleshooting under pressure
+          level: advanced
+          type: hands-on
+          minutes: 170
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-INC
+            summary: "Troubleshoot under time pressure in an incident simulation"
+          prerequisites: [C22-L08, C25-L18]
+          objectives:
+            - Apply a hypothesis-driven method (observe, hypothesise, test, narrow) to an unknown failure
+            - Use "what changed" analysis across deploys, config and traffic to shortlist causes
+            - Diagnose database pool exhaustion, cascading latency and a bad configuration rollout on Brewbase within time limits
+            - Recognise cognitive traps (anchoring, fixation, confirmation bias) and techniques that counter them
+          topics:
+            - triage first (impact, scope, start time)
+            - RED and USE triage across services and resources
+            - what changed (deploy history, config diffs, traffic shape)
+            - half-splitting the request path
+            - telemetry (PromQL, LogQL, traces) plus kubectl events, logs and describe
+            - Linux tools inside a node or container when telemetry is missing (refresher from C02)
+            - cognitive traps and team practices against them
+            - keeping a timeline while debugging
+          lab:
+            id: C22-LAB09
+            title: Three outages, thirty minutes each
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A scenario runner breaks Brewbase three times with an undisclosed fault (FAIL_DB_POOL_SIZE, INVENTORY_LATENCY_MS
+              causing worker timeouts and queue growth, BAD_CONFIG_KEY in a new release). For each, restore service within 30
+              minutes and write an incident note with evidence. The runner checks recovery and timing.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C22-D07, title: Hypothesis-driven troubleshooting loop, kind: flow}
+          job_market: [troubleshooting, incident-response, kubernetes]
+          deprecations: []
+          owner_links: [C02, C15]
+        - id: C22-L10
+          title: Full incident simulation with roles and communications
+          level: advanced
+          type: hands-on
+          minutes: 180
+          browser:
+            runtime: simulation
+            mode: practice
+            engine: SIM-INC
+            summary: "Play incident roles and communications in a guided simulation"
+          prerequisites: [C22-L09]
+          objectives:
+            - Lead or support a multi-fault incident as part of a role-based team
+            - Mitigate a cascading failure while keeping stakeholders informed at the agreed cadence
+            - Produce a complete incident timeline from chat, alerts and telemetry
+          topics:
+            - simulation format (facilitator, injects, observers, time-boxed phases)
+            - multi-fault scenarios (worker crash loop plus queue backlog plus a misleading alert)
+            - delegating investigation streams
+            - deciding to roll back without proof
+            - commander handover mid-incident
+            - customer-facing status page updates
+            - solo variant for self-study learners with scripted injects
+          lab:
+            id: C22-LAB10
+            title: Friday-evening rush - a cascading Brewbase incident
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A facilitator script enables WORKER_CRASH_RATE, then a bad orders-api release, under k6 load, and posts scripted
+              messages to a local chat mock. Teams (or a solo learner with scripted roles) restore service and keep comms on
+              cadence. Assessed on time to mitigate, comms rubric and timeline completeness.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [incident-response, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C22-L11
+          title: Blameless postmortems and learning from incidents
+          level: intermediate
+          type: mixed
+          minutes: 130
+          prerequisites: [C22-L10]
+          objectives:
+            - Write a blameless postmortem with impact, timeline, contributing factors and prioritised action items
+            - Critique root-cause and five-whys framing using the idea that complex systems fail in combinations
+            - Classify the contributing factors of public postmortems and extract transferable lessons
+          topics:
+            - blameless culture and psychological safety
+            - how complex systems fail (multiple contributing factors, latent conditions)
+            - root cause vs contributing factors; limits of five whys
+            - postmortem template sections and impact quantification
+            - action items that are specific, owned and tracked
+            - postmortem review meetings and sharing learnings
+            - incident metrics and their pitfalls (MTTR, MTTD averages)
+            - reading public postmortems (Cloudflare, GitHub and others)
+          lab:
+            id: C22-LAB11
+            title: Write the postmortem for the Friday-evening rush
+            tier: local
+            cost: Free
+            summary: >-
+              Using the L10 timeline and telemetry exports, write a postmortem and peer-review another learner's against a
+              rubric; then classify five public postmortems by contributing-factor type. Rubric-assessed.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C22-D08, title: Contributing factors converging into an incident, kind: concept}
+          job_market: [postmortems, incident-response]
+          deprecations: []
+          owner_links: []
+    - id: C22-M5
+      title: Production readiness and change safety
+      summary: >-
+        Most incidents follow a change. This module covers production readiness reviews before launch and SLO-driven release
+        safety after it.
+      lessons:
+        - id: C22-L12
+          title: Production readiness reviews
+          level: advanced
+          type: mixed
+          minutes: 120
+          prerequisites: [C22-L11]
+          objectives:
+            - Conduct a production readiness review covering SLOs, alerts, runbooks, capacity, dependencies, rollback and DR
+            - Identify reliability risks in a design document and propose mitigations with owners
+            - Design graceful degradation for a dependency failure
+          topics:
+            - PRR and operational readiness review checklists
+            - dependency analysis and criticality
+            - failure mode review of a new feature
+            - graceful degradation and feature flags
+            - reliability patterns refresher (timeouts, retries, circuit breakers, owned by C26)
+            - launch coordination and launch checklists
+            - security and data-protection items in readiness
+            - turning postmortem lessons into checklist items
+          lab:
+            id: C22-LAB12
+            title: Review the Brewbase loyalty-points launch
+            tier: local
+            cost: Free
+            summary: >-
+              Run a PRR on a provided design document for a new loyalty-points service that calls a third-party API. Produce
+              findings ranked by risk with mitigations. Assessed against a hidden list of seeded risks.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [sre]
+          deprecations: []
+          owner_links: [C26]
+        - id: C22-L13
+          title: SLO-driven release safety and automated rollback
+          level: advanced
+          type: hands-on
+          minutes: 160
+          prerequisites: [C22-L12, C22-L06]
+          objectives:
+            - Explain why changes cause most incidents and how progressive delivery limits blast radius
+            - Configure canary analysis that gates promotion on SLI queries
+            - Diagnose a canary that was promoted despite a regression and fix the analysis
+          topics:
+            - change as the leading cause of incidents
+            - progressive delivery refresher (canary, blue-green from C11; Argo Rollouts from C15)
+            - analysis templates querying Prometheus SLIs
+            - choosing analysis thresholds and minimum sample sizes
+            - automated rollback and its limits
+            - configuration changes and feature-flag changes as releases
+            - change freezes driven by error budget
+          lab:
+            id: C22-LAB13
+            title: The canary that passed with errors
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A bad orders-api canary was promoted by Argo Rollouts. Find why the analysis passed (query returns no data,
+              which counts as success; window too short), fix it, and prove the next bad canary is rolled back automatically.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C22-D09, title: Canary analysis gate using SLI queries, kind: sequence}
+          job_market: [kubernetes, ci-cd, slo]
+          deprecations: []
+          owner_links: [C11, C15]
+    - id: C22-M6
+      title: Performance and capacity engineering
+      summary: >-
+        Finding bottlenecks with USE and RED, load testing with k6, and turning test results and growth forecasts into a
+        capacity plan.
+      lessons:
+        - id: C22-L14
+          title: Performance engineering with USE, RED and queueing
+          level: advanced
+          type: hands-on
+          minutes: 150
+          browser:
+            runtime: drill
+            mode: practice
+            engine: DRILL-CAPACITY
+            summary: "Queueing and Little's Law exercises"
+          prerequisites: [C22-L09]
+          objectives:
+            - Apply the USE method to resources and the RED method to services to locate a bottleneck
+            - Explain latency percentiles, coordinated omission and why averages mislead
+            - Apply Little's Law and basic queueing behaviour to predict latency as utilisation rises
+            - Diagnose a CPU-throttled, pool-limited service from metrics and fix the limiting resource
+          topics:
+            - USE checklist for CPU, memory, disk, network and software resources (pools, queues)
+            - RED per service and per dependency
+            - latency distributions and percentiles
+            - coordinated omission
+            - Little's Law
+            - utilisation and the latency knee
+            - CPU throttling, connection pools and thread pools as hidden resources
+            - Linux performance tools refresher (C02)
+          lab:
+            id: C22-LAB14
+            title: Why is inventory slow at 60 percent CPU?
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              inventory-api has tight CPU limits and a small DB pool. Using the USE checklist and telemetry, find both limits,
+              fix them and show the latency curve before and after under the same load.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C22-D10, title: Utilisation versus latency for a queue, kind: concept}
+          job_market: [performance, troubleshooting]
+          deprecations: []
+          owner_links: [C02]
+        - id: C22-L15
+          title: Load testing with k6
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C22-L14]
+          objectives:
+            - Design load, stress, spike, soak and breakpoint tests for a user journey
+            - Choose open-model (arrival rate) executors over closed-model ones and explain the difference
+            - Encode SLOs as k6 thresholds and fail a CI job when they are breached
+            - Find the breaking point of the Brewbase order journey and the resource that fails first
+          topics:
+            - test types and their questions
+            - k6 scripts, scenarios and executors (constant-arrival-rate, ramping-arrival-rate, VUs)
+            - checks vs thresholds
+            - test data and realistic think time
+            - sending k6 metrics to Prometheus (remote write) and Grafana
+            - running k6 in CI
+            - load testing safety (environments, approvals, never against third parties)
+            - interpreting results with server-side telemetry
+          lab:
+            id: C22-LAB15
+            title: Find Brewbase's breaking point
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Write a k6 suite for the order journey with SLO thresholds, run load and breakpoint tests against Brewbase on
+              kind, and identify the first saturated resource. Success is a test report with graphs and a threshold that fails CI.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [performance, load-testing]
+          deprecations: []
+          owner_links: []
+        - id: C22-L16
+          title: Capacity planning and forecasting
+          level: advanced
+          type: hands-on
+          minutes: 140
+          browser:
+            runtime: drill
+            mode: practice
+            engine: DRILL-CAPACITY
+            summary: "Forecast capacity from sample growth data"
+          prerequisites: [C22-L15]
+          objectives:
+            - Build a load-to-resource model from load-test results
+            - Forecast demand from historical traffic including organic growth and planned events
+            - Calculate required capacity with headroom and redundancy (N+1, N+2) and its cost
+            - Write a capacity plan that states assumptions, risks and review dates
+          topics:
+            - organic vs inorganic demand and launch events
+            - forecasting from time series (trend, seasonality, simple models)
+            - load-to-resource ratios and saturation thresholds
+            - headroom and redundancy
+            - provisioning lead time and autoscaling as a capacity tool (HPA refresher from C15)
+            - queue and database capacity
+            - capacity cost and its link to FinOps (C27)
+            - capacity reviews
+          lab:
+            id: C22-LAB16
+            title: Plan capacity for a festival-sale peak
+            tier: local
+            cost: Free
+            summary: >-
+              With six months of synthetic Brewbase traffic and the L15 results, forecast a festival-season peak at 8x normal
+              traffic, size each component with headroom, estimate cost and write the plan. Checked against a reference model.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [capacity-planning]
+          deprecations: []
+          owner_links: [C15, C27]
+    - id: C22-M7
+      title: Resilience - disaster recovery, chaos and game days
+      summary: >-
+        Proving that recovery works: DR restore tests with measured RTO and RPO, chaos experiments on Kubernetes, and a full
+        game day combining both with the incident process.
+      lessons:
+        - id: C22-L17
+          title: Disaster recovery testing
+          level: advanced
+          type: hands-on
+          minutes: 160
+          prerequisites: [C22-L08, C16]
+          objectives:
+            - Design a DR test plan with success criteria for RTO and RPO
+            - Back up and restore a Kubernetes namespace and its PostgreSQL data, measuring actual RTO and RPO
+            - Diagnose a failed restore and update the runbook
+            - Verify data integrity after recovery
+          topics:
+            - RTO and RPO refresher (C16) and why untested backups are not backups
+            - backup scope (cluster objects, persistent volumes, databases, secrets, configuration in Git)
+            - Velero backups and restores
+            - PostgreSQL logical dumps vs base backups with WAL archiving
+            - restore ordering and dependencies
+            - measuring RTO and RPO during a test
+            - data integrity checks after restore
+            - DR runbooks and test cadence
+          lab:
+            id: C22-LAB17
+            title: The restore that did not restore
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Delete the Brewbase namespace and database volume on kind, then restore from Velero and a PostgreSQL dump. The
+              first restore fails (missing storage class mapping, secret excluded from backup). Fix it, measure RTO and RPO,
+              verify order counts and update the runbook.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C22-D11, title: Backup and restore flow with RTO and RPO marked, kind: sequence}
+          job_market: [disaster-recovery, kubernetes]
+          deprecations: [DEP-55]
+          owner_links: [C16, C24]
+        - id: C22-L18
+          title: Chaos engineering on Kubernetes
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C22-L17, C22-L06]
+          objectives:
+            - Design a chaos experiment with a steady-state hypothesis, blast radius and abort conditions
+            - Run pod, network and stress faults with Chaos Mesh against Brewbase
+            - Evaluate whether SLO alerts, retries and degradation behaved as designed and record findings
+          topics:
+            - principles of chaos engineering
+            - steady-state hypothesis expressed as SLIs
+            - blast radius, abort conditions and safety
+            - Chaos Mesh experiments (PodChaos, NetworkChaos, StressChaos) and schedules
+            - LitmusChaos and Toxiproxy as alternatives
+            - chaos in CI vs scheduled experiments vs game days
+            - turning findings into backlog items
+          lab:
+            id: C22-LAB18
+            title: Does Brewbase survive a slow inventory service?
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install Chaos Mesh on kind, write experiment designs, then inject worker pod kills and 300 ms network delay to
+              inventory-api under k6 load. Success is an experiment report comparing the hypothesis with observed SLIs and alerts.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C22-D12, title: Chaos experiment loop from hypothesis to finding, kind: flow}
+          job_market: [chaos-engineering]
+          deprecations: []
+          owner_links: [C26]
+        - id: C22-L19
+          title: Running a game day
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C22-L18, C22-L11]
+          objectives:
+            - Plan a game day with objectives, scenarios, roles, safety rules and success measures
+            - Run a combined failure scenario that exercises DR, chaos and the incident process together
+            - Produce findings and a follow-up plan that improve runbooks, alerts and architecture
+          topics:
+            - game day goals (test people, process and technology)
+            - scenario selection and secrecy
+            - roles (facilitator, players, observers, safety officer)
+            - safety rules and stop words
+            - combining node loss, data loss and dependency failure
+            - scoring and debrief
+            - follow-up tracking
+          lab:
+            id: C22-LAB19
+            title: Game day - losing a zone during the lunch rush
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Using a facilitator pack, simulate the loss of a "zone" (two kind nodes cordoned and their pods killed) plus a
+              corrupted database table under load. Players run the incident, restore data and write a debrief with actions.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [chaos-engineering, disaster-recovery, incident-response]
+          deprecations: []
+          owner_links: []
+    - id: C22-M8
+      title: SRE at scale
+      summary: >-
+        Reliability-focused design reviews with numbers (NALSD practice), automating incident response safely, and building
+        an SRE practice in an organisation.
+      lessons:
+        - id: C22-L20
+          title: Reliability design reviews with non-abstract large system design
+          level: advanced
+          type: mixed
+          minutes: 150
+          browser:
+            runtime: drill
+            mode: practice
+            engine: DRILL-ESTIMATE
+            summary: "Back-of-the-envelope estimates for a large system"
+          prerequisites: [C22-L16, C26]
+          objectives:
+            - Apply the NALSD method to make a design concrete with numbers for traffic, storage and machines
+            - Identify failure domains, single points of failure and dependency risks in a design
+            - Justify a design's reliability against an SLO with estimates and degradation plans
+          topics:
+            - NALSD method (basic design, scale it, make it concrete, then make it reliable)
+            - back-of-the-envelope estimates refresher (owned by C26)
+            - failure domains and blast radius
+            - dependency SLOs and critical path analysis
+            - reliability patterns review (owned by C26)
+            - degradation modes and load shedding plans
+            - writing a reliability review
+          lab:
+            id: C22-LAB20
+            title: NALSD practice - Brewbase order pipeline at 20x
+            tier: local
+            cost: Free
+            summary: >-
+              Produce a concrete design for the order pipeline at 20x today's peak, with estimates computed in a provided
+              Python worksheet, failure-domain analysis and an SLO justification. Rubric-assessed in a 30-minute review.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [system-design]
+          deprecations: []
+          owner_links: [C26]
+        - id: C22-L21
+          title: Automating incident response safely
+          level: advanced
+          type: hands-on
+          minutes: 160
+          prerequisites: [C22-L19, C05]
+          objectives:
+            - Build an alert-webhook service that enriches alerts with context and links before they reach a human
+            - Implement guarded auto-remediation with rate limits, idempotency and an audit log
+            - Diagnose a remediation loop that makes an incident worse and add safeguards
+            - Evaluate AI-assisted incident tools and their risks
+          topics:
+            - Alertmanager webhook payloads
+            - alert enrichment (recent deploys, dashboards, runbook, owners)
+            - ChatOps and incident channel automation
+            - auto-remediation candidates and anti-candidates
+            - safeguards (rate limits, circuit breakers, human approval, audit trail)
+            - Kubernetes API access with least-privilege RBAC
+            - AI-assisted triage and summarisation (benefits, hallucination and prompt-injection risks; depth in C28)
+          lab:
+            id: C22-LAB21
+            title: The bot that restarted everything
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A provided remediation bot restarts the worker on every queue-backlog alert, making a WORKER_CRASH_RATE incident
+              worse. Rebuild it in Python with enrichment, a restart budget, a cooldown and an audit log, and prove it behaves
+              under a replayed alert storm. This lab seeds project P21.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C22-D13, title: Guarded auto-remediation flow, kind: flow}
+          job_market: [automation, incident-response, python]
+          deprecations: []
+          owner_links: [C25-L06, C28]
+        - id: C22-L22
+          title: Building and running an SRE practice
+          level: advanced
+          type: concept
+          minutes: 100
+          prerequisites: [C22-L21]
+          objectives:
+            - Design an SRE engagement model and service onboarding criteria for an organisation
+            - Define measures of SRE effectiveness (SLO coverage, toil share, incident trends) and report them
+            - Plan a twelve-month reliability roadmap from the current state of a sample organisation
+          topics:
+            - SRE charter and engagement criteria
+            - onboarding and handing back services
+            - SLO adoption across many teams
+            - reliability reporting to leadership
+            - measuring SRE work (toil percentage, SLO coverage, repeat incidents)
+            - hiring and growing SREs; SRE interview formats (troubleshooting, incident, NALSD rounds)
+            - reliability culture and avoiding the "SRE as ops team" trap
+          lab: null
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [sre, leadership]
+          deprecations: []
+          owner_links: [C23]
+  assessments:
+    knowledge: >-
+      Each lesson has a knowledge check of 8-12 questions; SLO lessons include calculation questions with worked answers and
+      incident lessons include scenario questions ("what do you do next?"). Knowledge checks do not count towards skill validation.
+    skill_validations:
+      - id: C22-SV1
+        title: Define SLOs and burn-rate alerts for a service
+        level: intermediate
+        format: "90-minute hands-on task on a provided kind cluster with Brewbase and the C25 stack"
+        task: >-
+          Write SLI specifications and SLOs for two Brewbase journeys, implement them as recording rules, add multi-window
+          burn-rate alerts, and demonstrate with injected faults that fast burns page and slow burns create tickets.
+        pass_criteria:
+          - "SLI expressions match the specification (good over valid, correct exclusions)"
+          - "Rules load and promtool tests pass"
+          - "Injected fast burn pages within the calculated detection time; slow burn routes to the ticket receiver"
+      - id: C22-SV2
+        title: Restore service under time pressure
+        level: intermediate
+        format: "60-minute troubleshooting task: three undisclosed Brewbase faults on kind, scenario runner verifies recovery"
+        task: >-
+          Restore Brewbase from three sequential faults within the time limit and write an incident note for each with
+          symptom, evidence, cause, mitigation and follow-up.
+        pass_criteria:
+          - "Service restored for at least two of three faults within time"
+          - "Each note cites telemetry evidence"
+          - "No destructive action without stating the reason in the note"
+      - id: C22-SV3
+        title: Command an incident
+        level: senior
+        format: "45-minute live simulation with an assessor playing stakeholders and a scripted multi-fault scenario"
+        task: >-
+          Act as incident commander for a cascading Brewbase incident: declare severity, assign roles (assessor-provided
+          helpers), drive mitigation, and send status updates on cadence; hand over a timeline at the end.
+        pass_criteria:
+          - "Severity declared and roles assigned within 5 minutes"
+          - "Mitigation chosen before root cause is proven, with rationale"
+          - "Status updates on cadence and appropriate to each audience (rubric)"
+      - id: C22-SV4
+        title: Postmortem and capacity plan review
+        level: senior
+        format: "Written submission and 20-minute review against rubrics"
+        task: >-
+          Submit a blameless postmortem for the SV3 incident and a capacity plan for a festival peak based on your own k6 results.
+        pass_criteria:
+          - "Postmortem has quantified impact, contributing factors and owned, prioritised actions"
+          - "Capacity plan shows arithmetic from measured load-to-resource ratios with headroom and assumptions"
+    final: >-
+      Project P24 (production reliability engineering environment) is the course capstone: Brewbase on kind with SLOs,
+      burn-rate alerts, runbooks, a k6 suite, chaos experiments, a DR runbook with measured RTO/RPO and a game-day report.
+      Project P21 (automated incident response) extends C22-L21.
+  projects: [P21, P24]
+  further_reading: [sre_book, sre_workbook, art_of_slos, pagerduty_incident_response, how_complex_systems_fail, danluu_postmortems, k6_docs, chaos_mesh, principles_of_chaos, school_of_sre, aws_orr, runbook_template, velero_docs, gregg_linuxperf, aws_dr_whitepaper, cloudflare_blog, howtheysre, srecon, bsrs, aws_builders_library]
+  deprecations: [DEP-43, DEP-44, DEP-55, DEP-56, DEP-57]
+  open_questions:
+    - "P24 is a new project with no seed brief; this syllabus assumes its scope is the capstone described in assessments.final. Please confirm in 04_Projects."
+    - "Reference_Application.md: C22 labs need a scenario runner that enables failure switches without revealing them, a 'bad release' image tag of orders-api (with BAD_CONFIG_KEY) for canary labs, and a loyalty-points design document for the PRR lab (C22-L12)."
+    - "Reference_Application.md: an async SLI (time from order placed to CONFIRMED) needs orders-api or worker to expose an order-confirmation latency histogram."
+    - "Local S3-compatible object storage for Velero (C22-L17): MinIO community edition is archived (DEP-55). A curriculum-wide choice (e.g. a maintained S3-compatible store or AIStor Free) is needed; shared with C25."
+    - "C26 owns system design and back-of-the-envelope estimation; C22-L20 refreshes it. Please confirm the C26 lesson IDs (this author's C26 draft uses C26-L19 to C26-L21)."
+    - "C15 must cover Argo Rollouts analysis basics, HPA and PodDisruptionBudgets so that C22-L13, L16 and L19 can refresh rather than teach them."
+    - "C16 owns RTO/RPO and DR strategy concepts and C24 owns backup engineering; C22-L17 assumes both and only teaches DR testing."
+    - "Incident tool landscape changes quickly (DEP-56, DEP-57). Labs avoid any paid paging tool; a local webhook receiver and chat mock are needed as shared lab assets."
+    - "Some Indian learners will want ITIL/ITSM incident vocabulary (major incident, problem management). Not in scope here; consider a short mapping note in C24 or the career roadmaps."

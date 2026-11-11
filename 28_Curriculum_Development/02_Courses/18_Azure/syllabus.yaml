@@ -1,0 +1,1128 @@
+course:
+  id: C18
+  title: Microsoft Azure Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: beginner
+  exit_level: advanced
+  estimated_hours: 80
+  summary: >-
+    A scenario-driven Azure course for engineers who will work in Microsoft-centric organisations. Brewbase is taken on
+    by a retail client of an IT-services company: learners build it on Azure from a governed subscription and one VM to
+    a zone-redundant, monitored, policy-controlled and cost-managed deployment. Governance and identity (Entra ID,
+    RBAC, Azure Policy) come first because they cause most real Azure failures; then networking with Private Link, VMs,
+    Storage, Key Vault, Azure SQL and PostgreSQL, App Service, Functions, containers and AKS provisioning, Azure Monitor,
+    Defender for Cloud, an Azure DevOps overview and Cost Management. Free Microsoft Learn sandboxes are gone, so every
+    cloud lab uses the learner's own subscription with a cost box, a budget created in the first lesson and verified
+    cleanup by deleting resource groups.
+  audience:
+    - Learners who completed C16 and chose Azure as their first cloud (Microsoft-centric employers and Indian IT services)
+    - Windows Server and Active Directory administrators moving to cloud and DevOps roles
+    - .NET developers who deploy to Azure and need to secure, operate and troubleshoot what they deploy
+    - AWS or Google Cloud engineers adding Azure as a second cloud (see skip guidance)
+  outcomes:
+    - {id: C18-O1, text: "Structure tenants, management groups, subscriptions and resource groups and govern them with Azure Policy, tags, locks and budgets", level: junior}
+    - {id: C18-O2, text: "Manage identities in Microsoft Entra ID and grant least-privilege access with Azure RBAC and managed identities", level: intermediate}
+    - {id: C18-O3, text: "Design and troubleshoot virtual networks with NSGs, routing, NAT, peering, Private Link and private DNS", level: intermediate}
+    - {id: C18-O4, text: "Deploy and operate virtual machines, storage accounts, Key Vault, Azure SQL Database and Azure Database for PostgreSQL securely", level: intermediate}
+    - {id: C18-O5, text: "Choose between App Service, Functions, Container Apps and AKS and deploy Brewbase components to each appropriate platform", level: intermediate}
+    - {id: C18-O6, text: "Provision an AKS cluster with Entra ID integration, workload identity and ACR access", level: intermediate}
+    - {id: C18-O7, text: "Instrument workloads with Azure Monitor, Log Analytics (KQL) and Application Insights, and assess posture with Defender for Cloud", level: intermediate}
+    - {id: C18-O8, text: "Diagnose authorization failures, policy denials, network faults, boot and data-access errors and platform start-up failures from evidence", level: senior}
+    - {id: C18-O9, text: "Design a zone-redundant Brewbase architecture with a regional DR plan and defend it against the Azure Well-Architected Framework", level: senior}
+    - {id: C18-O10, text: "Control Azure spend with budgets, cost analysis, tags, Advisor and cleanup automation and explain Microsoft licensing levers", level: intermediate}
+  prerequisites:
+    required: [C16, C04]
+    recommended: [C07, C13, C02, C03]
+    entry_checks:
+      - "Can you design public and private subnets with an egress path and firewall rules (C16-M3)?"
+      - "Can you predict the result of a role or policy evaluation that includes a deny (C16-L16)?"
+      - "Can you run basic commands in a terminal (Bash or PowerShell) and read JSON output?"
+      - "Can you explain what a managed database takes over from you (C16-L14)?"
+  environment:
+    tiers: [browser, cloud-free, cloud-paid]
+    baseline: >-
+      Azure CLI (current release) and/or the Az PowerShell module (AzureRM is retired, DEP-64), or Azure Cloud Shell;
+      Bicep CLI (bundled with Azure CLI); Docker or Podman; kubectl and kubelogin for the optional AKS lab; jq; a code
+      editor with the Bicep extension. Terraform or OpenTofu optional after C13. One Azure subscription the learner
+      controls: an Azure free account (credit card required), Azure for Students (academic email, no card) or
+      pay-as-you-go.
+    total_cost: >-
+      Core cloud-free labs: about USD 0-5 in total within free-account credit, 12-month free services and always-free
+      offers, if every resource group is deleted the same day. Optional cloud-paid labs (Private Link, load balancers,
+      AKS, capstone): about USD 15-35 in total if deleted the same day. Worst cases if forgotten: Application Gateway v2
+      about USD 180-250 per month, Azure Bastion Basic about USD 140 per month, NAT gateway about USD 32 per month plus
+      data, an AKS cluster's node VMs and load balancer USD 60-150 per month. Ranges only; verify current pricing.
+  modules:
+    - id: C18-M1
+      title: A governed Azure foundation
+      summary: >-
+        Before Brewbase gets a VM: how Azure is structured (tenants, management groups, subscriptions, resource groups,
+        ARM), a safe subscription with a budget, Microsoft Entra ID, Azure RBAC and Azure Policy. Ends with a lab of
+        authorization and policy failures.
+      lessons:
+        - id: C18-L01
+          title: How Azure is organised and a safe subscription
+          level: beginner
+          type: hands-on
+          minutes: 120
+          prerequisites: [C16-L04]
+          objectives:
+            - Explain how tenants, management groups, subscriptions and resource groups relate and what each is a boundary for
+            - Compare the Azure free account, Azure for Students and pay-as-you-go and explain what happens when each offer ends
+            - Create a subscription budget with alerts and a resource-group naming and tagging convention before deploying anything
+            - Use Azure CLI and Az PowerShell to sign in, select a subscription and deploy into a resource group
+          topics:
+            - "Azure Resource Manager as the control plane; resource providers"
+            - "tenant, management groups, subscriptions, resource groups, resources"
+            - "regions, region pairs and availability zones (including Central India and South India)"
+            - "free account: USD 200 credit for 30 days, 12-month free services, always-free services; card required; Azure for Students USD 100, no card (verify current terms)"
+            - "Microsoft Learn sandboxes retired: practice needs your own subscription (DEP-69)"
+            - "Cost Management budgets and alerts; budgets do not stop spending; spending limit on credit-based offers"
+            - "Azure CLI vs Az PowerShell (AzureRM retired, DEP-64); Cloud Shell"
+            - "deleting a resource group as the cleanup unit; az group list verification"
+            - "naming and tagging convention for every lab: rg-brewbase-<lab>, tags Project, Env, Owner, Expiry"
+          lab:
+            id: C18-LAB01
+            title: A subscription with a budget, a convention and a CLI
+            tier: cloud-free
+            cost: "No charge: budgets, resource groups and tags are free."
+            summary: >-
+              The learner activates a free or student subscription, enables MFA, creates a USD 5 monthly budget with alerts
+              at 50, 80 and 100 percent, creates an empty tagged resource group with both Azure CLI and Az PowerShell, and
+              deletes it. Success: az consumption budget list shows the budget and az group list shows no lab groups.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D01, title: Azure scope hierarchy from tenant to resource, kind: concept}
+          job_market: [azure]
+          deprecations: [DEP-69, DEP-64]
+          owner_links: [C16-L04, C07]
+        - id: C18-L02
+          title: Microsoft Entra ID for engineers
+          level: beginner
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L01]
+          objectives:
+            - Create users and groups and explain the difference between Entra ID roles and Azure RBAC roles
+            - Distinguish app registrations, service principals and system- and user-assigned managed identities
+            - Explain how security defaults, MFA and Conditional Access protect sign-ins and which licences they need
+            - Configure a workload identity federation credential so a pipeline can authenticate without a secret
+          topics:
+            - "Azure AD is now Microsoft Entra ID (DEP-18); Microsoft Graph PowerShell replaces AzureAD/MSOnline modules"
+            - users, groups, dynamic groups (licence note), guest (B2B) users
+            - "Entra roles (directory) vs Azure roles (resources)"
+            - app registrations, service principals, client secrets and certificates
+            - "managed identities: system-assigned vs user-assigned"
+            - "workload identity federation (federated credentials) for CI (pipelines owned by C11)"
+            - "security defaults, MFA, Conditional Access (P1), Privileged Identity Management (P2) at concept level"
+            - "hybrid identity with Entra Connect / Cloud Sync (concept; AD DS owned by C03 and C24)"
+          lab:
+            id: C18-LAB02
+            title: Brewbase identities in Entra ID
+            tier: cloud-free
+            cost: "No charge: Entra ID Free features only."
+            summary: >-
+              The learner creates the Brewbase developers and operators groups and two test users, enables security defaults,
+              registers an application with a federated credential for a GitHub repository (or inspects it if C11 is not
+              done) and creates a user-assigned managed identity for later labs. Success: az ad and az identity commands
+              list the objects; no client secrets exist.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D02, title: App registration service principal and managed identity, kind: concept}
+          job_market: [azure, iam]
+          deprecations: [DEP-18]
+          owner_links: [C11, C03]
+        - id: C18-L03
+          title: Azure RBAC and least privilege
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L02, C16-L16]
+          objectives:
+            - Assign built-in roles at the narrowest scope that works and explain inheritance down the hierarchy
+            - Distinguish control-plane roles from data-plane roles (for example Contributor vs Storage Blob Data Reader)
+            - Write a custom role definition with Actions, NotActions and DataActions for a Brewbase operator
+            - Audit who has access to a scope and remove excess assignments
+          topics:
+            - "role definitions, role assignments, scope (management group, subscription, resource group, resource)"
+            - "Owner, Contributor, Reader, User Access Administrator, Role Based Access Control Administrator"
+            - data-plane roles for Storage, Key Vault, Service Bus, AKS
+            - custom roles; AssignableScopes
+            - deny assignments and conditions on role assignments (ABAC for storage)
+            - "az role assignment list --all; access reviews (concept)"
+            - "Privileged Identity Management just-in-time roles (concept)"
+          lab:
+            id: C18-LAB03
+            title: Least-privilege access for the Brewbase team
+            tier: cloud-free
+            cost: "No charge: RBAC is free."
+            summary: >-
+              The learner assigns Reader at subscription scope and Contributor only on the Brewbase dev resource group to
+              developers, creates a custom "Brewbase VM Operator" role (start, stop, restart, read), assigns it, and verifies
+              with a test user that a VM cannot be deleted. Success: the provided test script's allowed and denied operations
+              match the expected matrix.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D03, title: Role assignment inheritance across scopes, kind: flow}
+          job_market: [azure, iam]
+          deprecations: []
+          owner_links: [C16-L16]
+        - id: C18-L04
+          title: "Governance: Azure Policy, tags, locks and landing zones"
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L03]
+          objectives:
+            - Assign built-in and custom policies with deny, audit, modify and deployIfNotExists effects and predict their outcome
+            - Enforce tagging and allowed locations and remediate non-compliant resources
+            - Protect critical resources with locks and explain how locks differ from RBAC
+            - Describe a Cloud Adoption Framework landing zone and why Deployment Stacks replace Blueprints
+          topics:
+            - policy definitions, initiatives, assignments, exemptions
+            - "effects: deny, audit, append, modify, deployIfNotExists, auditIfNotExists"
+            - compliance evaluation and remediation tasks (managed identity required)
+            - tag inheritance and required tags
+            - "resource locks: CanNotDelete and ReadOnly side effects"
+            - "management-group hierarchy and landing zones (Cloud Adoption Framework)"
+            - "Azure Blueprints deprecated (DEP-67): Deployment Stacks and template specs"
+            - "Bicep as the native language for policy and landing-zone code (comparative depth in C13; org-wide policy as code in C21)"
+          lab:
+            id: C18-LAB04
+            title: Guardrails for Brewbase subscriptions
+            tier: cloud-free
+            cost: "No charge: Azure Policy (for Azure resources), tags and locks are free."
+            summary: >-
+              The learner assigns an initiative at subscription scope that allows only two regions, denies public IP addresses
+              on NICs in the prod resource group, requires a Project tag and inherits Env from the resource group, then tries
+              to violate each rule and remediates an existing untagged resource. Success: denied deployments show
+              RequestDisallowedByPolicy, compliance shows 100 percent after remediation; assignments removed at the end.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, governance]
+          deprecations: [DEP-67]
+          owner_links: [C13, C21]
+        - id: C18-L05
+          title: "Troubleshooting: authorization and policy failures"
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C18-L04]
+          objectives:
+            - Diagnose AuthorizationFailed, RequestDisallowedByPolicy and ScopeLocked errors from their messages and the Activity Log
+            - Distinguish a missing control-plane role, a missing data-plane role and a missing managed-identity assignment
+            - Fix each failure with the narrowest change and record it in an incident note
+          topics:
+            - "reading error codes: AuthorizationFailed, RequestDisallowedByPolicy, ScopeLocked, 403 from data planes"
+            - Activity Log filtering by operation and status
+            - role assignment propagation delay
+            - "data-plane 403 with Contributor (Storage, Key Vault)"
+            - policy exemptions vs fixing the deployment
+            - managed identity enabled but not assigned a role
+          lab:
+            id: C18-LAB05
+            title: Five Brewbase deployments that fail
+            tier: cloud-free
+            cost: "Under USD 0.10: a storage account and a Key Vault for one to two hours (verify current pricing)."
+            summary: >-
+              A setup script creates a resource group with a ReadOnly lock, a policy requiring a tag, a storage account where
+              the operator has Contributor but no data role, a Key Vault using RBAC with no secret reader role for the app's
+              identity, and a role assigned at the wrong resource group. From five failing commands, the learner finds and
+              fixes each cause. Success: validation script passes; incident note; az group delete of the lab group verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [azure, iam, troubleshooting]
+          deprecations: []
+          owner_links: [C16-L18]
+    - id: C18-M2
+      title: Brewbase's network on Azure
+      summary: >-
+        Virtual networks, NSGs, routing and outbound access, peering and hub-and-spoke, Private Link with private DNS,
+        and the load-balancing family (Standard Load Balancer, Application Gateway, Front Door). Ends with a broken
+        network to repair using Network Watcher.
+      lessons:
+        - id: C18-L06
+          title: Virtual networks and network security groups
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L01, C16-L09]
+          objectives:
+            - Build a VNet with tier subnets from the C16 CIDR plan and explain Azure's reserved addresses per subnet
+            - Write NSG rules with priorities, service tags and application security groups and predict the effective rules
+            - Explain default outbound access, why it is being retired for new subnets and the explicit egress options
+          topics:
+            - "VNets, address spaces, subnets; five reserved addresses per subnet"
+            - "subnets span zones in a region (unlike AWS subnets)"
+            - "NSGs: priority, default rules, service tags, application security groups, subnet vs NIC association"
+            - "effective security rules and IP flow verify (Network Watcher)"
+            - "default outbound access retirement and private subnets (verify current status); explicit outbound via NAT gateway, load balancer or public IP"
+            - Standard SKU public IPs and their hourly charge
+            - IPv6 dual-stack (overview)
+          lab:
+            id: C18-LAB06
+            title: Build the Brewbase VNet
+            tier: cloud-free
+            cost: "No charge: VNets, subnets, NSGs and ASGs are free; no VMs or public IPs created."
+            summary: >-
+              With Azure CLI or Bicep the learner creates vnet-brewbase with web, app, data and endpoints subnets, NSGs per
+              tier using ASGs, and verifies with az network nsg rule list and a provided rule-matrix check script. Success:
+              the script's 12 allowed/denied flows match the expected table. Stretch: rewrite as Bicep with what-if.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D04, title: Brewbase VNet with tier subnets and NSGs, kind: topology}
+          job_market: [azure, networking]
+          deprecations: []
+          owner_links: [C16-L08, C13]
+        - id: C18-L07
+          title: Routing, outbound access, peering and hub-and-spoke
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L06]
+          objectives:
+            - Explain system routes and override them with user-defined routes
+            - Configure VNet peering between a hub and a spoke and explain gateway transit and non-transitivity
+            - Compare NAT gateway, Azure Firewall and network virtual appliances for egress by control and cost
+            - Choose an administration path (Bastion, JIT, Entra login, Run Command) for VMs without public IPs
+          topics:
+            - system routes, user-defined routes, next-hop types, effective routes
+            - VNet peering (regional and global), gateway transit, non-transitivity
+            - hub-and-spoke and Azure Virtual WAN (overview)
+            - "NAT gateway; Azure Firewall SKUs (concept and cost); NVAs"
+            - "VPN Gateway and ExpressRoute (concepts; hybrid depth in C20)"
+            - "Azure Bastion SKUs including Developer (verify availability and price); Entra ID login for VMs; Run Command"
+            - VNet flow logs and traffic analytics (overview)
+          lab:
+            id: C18-LAB07
+            title: Hub-and-spoke for Brewbase
+            tier: cloud-free
+            cost: "Under USD 0.20: two B-series VMs (12-month free hours where eligible) for an hour; peering data transfer of a few MB. Optional NAT gateway step about USD 0.05 per hour plus data, deleted immediately. Verify current pricing."
+            summary: >-
+              The learner creates a hub VNet and peers it with the Brewbase spoke, adds a UDR on the app subnet, deploys a
+              VM in each without public IPs, connects with az vm run-command or Entra ID login, and proves which flows work.
+              Success: the connectivity matrix matches expectations and Network Watcher next hop confirms each route;
+              resource groups deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D05, title: Hub-and-spoke with peering and UDRs, kind: topology}
+          job_market: [azure, networking]
+          deprecations: []
+          owner_links: [C16-L10, C20]
+        - id: C18-L08
+          title: Private Link, private endpoints and private DNS
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L07]
+          objectives:
+            - Compare service endpoints and private endpoints for reaching PaaS services from a VNet
+            - Deploy a private endpoint for a storage account and link the privatelink DNS zone to the VNet
+            - Diagnose resolution of a PaaS hostname to a public versus private address
+            - Disable public network access on a PaaS resource and prove that only the VNet can reach it
+          topics:
+            - service endpoints vs private endpoints vs Private Link service
+            - "private DNS zones (privatelink.*), VNet links, auto-registration"
+            - "DNS resolution chain: CNAME to privatelink name, A record in the private zone"
+            - "Azure DNS Private Resolver for hybrid (overview)"
+            - public network access disabled; trusted services exceptions
+            - private endpoint and data-processing charges
+          lab:
+            id: C18-LAB08
+            title: Brewbase storage reachable only from the VNet
+            tier: cloud-paid
+            cost: "About USD 0.05-0.20 for a two-hour lab (private endpoint hourly charge, private DNS zone, one B-series VM). About USD 8-10 per month if left running. Verify current pricing."
+            summary: >-
+              The learner creates a storage account, a private endpoint in the endpoints subnet and a linked private DNS
+              zone, disables public access, then shows that nslookup from the VM returns a private address and the upload
+              works, while the same request from Cloud Shell fails. Success: both results captured; resource group deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D06, title: Private endpoint DNS resolution path, kind: sequence}
+          job_market: [azure, networking, security]
+          deprecations: []
+          owner_links: [C16-L10]
+        - id: C18-L09
+          title: Load Balancer, Application Gateway and Front Door
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L07]
+          objectives:
+            - Choose between Standard Load Balancer, Application Gateway (with WAF), Front Door and Traffic Manager for a stated requirement
+            - Configure a zone-redundant Standard Load Balancer with health probes and outbound rules
+            - Explain how Application Gateway v2 routes by host and path, terminates TLS and uses health probes
+          topics:
+            - "Basic Load Balancer retired (DEP-66): Standard Load Balancer and Standard public IPs"
+            - load-balancing rules, health probes, outbound rules, HA ports
+            - zone-redundant vs zonal frontends
+            - "Application Gateway v2: listeners, rules, backend pools, probes, WAF policy, autoscaling; cost"
+            - "Front Door (global layer 7 with WAF) vs Traffic Manager (DNS-based)"
+            - "Application Gateway for Containers (overview; AKS lesson)"
+            - decision tree for Brewbase web and APIs
+          lab:
+            id: C18-LAB09
+            title: Brewbase web behind a zone-redundant Standard Load Balancer
+            tier: cloud-paid
+            cost: "About USD 0.10-0.40 for a two-hour lab (Standard LB rules, Standard public IP, two B-series VMs). Optional 30-minute Application Gateway v2 demo adds about USD 0.20-0.40. Verify current pricing."
+            summary: >-
+              The learner deploys two VMs in different zones with the C16 cloud-init file, a Standard Load Balancer with an
+              HTTP probe on /readyz, then stops one VM and watches traffic move. Optional: put Application Gateway v2 in
+              front with a path rule and delete it within 30 minutes. Success: curl loop shows no failures after the probe
+              marks the VM down; resource group deleted and verified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D07, title: Choosing among Azure load-balancing services, kind: flow}
+          job_market: [azure, load-balancing]
+          deprecations: [DEP-66]
+          owner_links: [C04, C16-L21]
+        - id: C18-L10
+          title: "Troubleshooting: Brewbase cannot reach its database"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L08, C18-L09]
+          objectives:
+            - Diagnose Azure network faults with effective routes, effective security rules, IP flow verify, next hop and connection troubleshoot
+            - Distinguish NSG priority, UDR, private DNS and load-balancer probe faults by their symptoms
+            - Repair the faults and document them in an incident note
+          topics:
+            - Network Watcher tools and when to use each
+            - NSG rule priority (a deny above an allow)
+            - UDR sending traffic to a missing NVA
+            - private DNS zone not linked to the VNet
+            - health probe on the wrong port
+            - "guest OS firewall vs NSG"
+          lab:
+            id: C18-LAB10
+            title: Repair the Brewbase network
+            tier: cloud-paid
+            cost: "About USD 0.20-0.50 for a two-hour lab (two VMs, Standard LB, private endpoint). Verify current pricing."
+            summary: >-
+              A setup script deploys the network with four faults: an NSG deny at priority 100 on the data subnet, a UDR to
+              10.0.9.4 (no appliance), a privatelink zone not linked to the spoke VNet, and an LB probe on port 8080. From
+              "orders-api times out and the site is intermittently down", the learner fixes each. Success: validation
+              script passes; incident note; resource group deleted and verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [azure, networking, troubleshooting]
+          deprecations: []
+          owner_links: [C16-L11]
+    - id: C18-M3
+      title: VMs, storage, secrets and databases
+      summary: >-
+        Brewbase's first Azure workloads: virtual machines and scale sets, storage accounts, Key Vault with managed
+        identities, Azure SQL Database and Azure Database for PostgreSQL. Ends with boot, storage-access and database
+        login failures.
+      lessons:
+        - id: C18-L11
+          title: Virtual machines and scale sets
+          level: beginner
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L06, C16-L05]
+          objectives:
+            - Choose a VM size, image and disk type for each Brewbase tier and explain availability zones vs availability sets
+            - Deploy a Linux VM with cloud-init, a managed identity, no public IP and auto-shutdown
+            - Create a Virtual Machine Scale Set (Flexible orchestration) with autoscale rules
+            - Install the Azure Monitor Agent and enrol the VM in Azure Update Manager
+          topics:
+            - "VM series and sizes; B-series burstable; 12-month free B1s, B2pts v2, B2ats v2 hours (verify current terms)"
+            - "images: Ubuntu Server 24.04 LTS; Windows Server 2025 (licence cost)"
+            - "managed disks: Standard HDD, Standard SSD, Premium SSD v1/v2, Ultra; zonal disks"
+            - cloud-init via custom data; VM extensions
+            - "availability zones vs availability sets; VMSS Flexible orchestration and autoscale"
+            - Spot VMs and eviction; auto-shutdown schedules
+            - "Azure Monitor Agent replaces the Log Analytics agent (DEP-65); Azure Update Manager replaces Automation Update Management"
+            - "Azure Hybrid Benefit for Windows Server licences (concept)"
+          lab:
+            id: C18-LAB11
+            title: Brewbase web on a VM and then a scale set
+            tier: cloud-free
+            cost: "Within free-account credit or 12-month free B-series hours for one VM for a few hours (verify eligibility); the scale-set step with two instances for one hour is a few cents of credit. Verify current pricing."
+            summary: >-
+              The learner deploys a B-series Ubuntu VM with the C16 cloud-init file, a user-assigned identity, no public IP and
+              auto-shutdown, installs AMA through a data collection rule, then replaces it with a two-instance Flexible VMSS
+              across zones with a CPU autoscale rule. Success: az vm run-command returns the Brewbase page from inside the
+              VNet and the VMSS shows instances in two zones; resource group deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, linux]
+          deprecations: [DEP-65]
+          owner_links: [C16-L05]
+        - id: C18-L12
+          title: Azure Storage for Brewbase
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L11, C16-L13]
+          objectives:
+            - Choose a storage account redundancy option (LRS, ZRS, GRS, GZRS) for each Brewbase data type and justify it
+            - Secure a storage account with Entra ID authorisation, disabled shared-key access and no public blob access
+            - Configure versioning, soft delete and lifecycle management and estimate their cost effect
+            - Grant time-limited access with a user-delegation SAS and explain why account-key SAS is risky
+          topics:
+            - storage account kinds and performance tiers
+            - "redundancy: LRS, ZRS, GRS, RA-GRS, GZRS; failover"
+            - "Blob containers; access tiers hot, cool, cold, archive; lifecycle rules"
+            - "Azure Files (SMB/NFS) for shared files; Queues and Tables (overview)"
+            - "authorisation: Entra ID and RBAC data roles vs shared key vs SAS; user-delegation SAS"
+            - versioning, soft delete, point-in-time restore, immutability policies
+            - encryption with Microsoft-managed vs customer-managed keys
+            - "Azure Backup and Recovery Services vaults (overview; backup engineering in C24)"
+          lab:
+            id: C18-LAB12
+            title: A secure, versioned menu-images container
+            tier: cloud-free
+            cost: "Cents at most: a few MB in a standard storage account for a day (12-month free storage allowances may apply; verify)."
+            summary: >-
+              The learner creates a storage account with shared-key access disabled, a private container, versioning, soft
+              delete and a lifecycle rule; grants the VM's managed identity Storage Blob Data Contributor; uploads from the
+              VM with az storage --auth-mode login; restores an overwritten blob version; issues a user-delegation SAS.
+              Success: anonymous access fails, the SAS works until expiry and the old version is restored; resource group
+              deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, storage, security]
+          deprecations: []
+          owner_links: [C16-L13, C24]
+        - id: C18-L13
+          title: Key Vault and managed identities
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C18-L12]
+          objectives:
+            - Create a Key Vault using the Azure RBAC permission model with soft delete and purge protection
+            - Let a workload read a secret through its managed identity without any credential in configuration
+            - Explain secret, key and certificate objects, rotation and versioning
+          topics:
+            - "RBAC permission model vs legacy access policies"
+            - "soft delete, purge protection and their cleanup implications"
+            - "secrets, keys (software and HSM-backed), certificates"
+            - managed identity access from VMs, App Service and AKS
+            - Key Vault references in App Service and Functions
+            - rotation policies and event notifications
+            - private endpoint and firewall for Key Vault
+            - "per-operation pricing (verify current pricing)"
+          lab:
+            id: C18-LAB13
+            title: The Brewbase database password lives in Key Vault
+            tier: cloud-free
+            cost: "Cents: a standard vault with a few hundred operations. Purge-protected vaults remain soft-deleted for the retention period; the lab uses a 7-day retention. Verify current pricing."
+            summary: >-
+              The learner creates a vault with RBAC, stores the Brewbase database password, grants the VM's user-assigned
+              identity Key Vault Secrets User, and reads the secret from the VM with az login --identity. Success: the
+              secret is read with no credentials on disk; vault deleted (and listed under deleted vaults).
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, security, secrets]
+          deprecations: []
+          owner_links: [C21]
+        - id: C18-L14
+          title: Azure SQL Database and Azure Database for PostgreSQL
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C18-L13, C16-L14]
+          objectives:
+            - Compare Azure SQL Database, SQL Managed Instance and SQL Server on VMs for a .NET workload
+            - Choose between DTU and vCore, serverless and provisioned, and use the Azure SQL Database free offer
+            - Deploy Azure Database for PostgreSQL Flexible Server with private access and Entra ID authentication for Brewbase orders
+            - Restore a database to a point in time and explain zone-redundant HA, geo-replication and failover groups
+          topics:
+            - "Azure SQL Database: purchasing models, serverless auto-pause, elastic pools; free offer (verify current limits)"
+            - SQL Managed Instance and SQL Server on Azure VMs (when each fits)
+            - "high availability: zone redundancy; active geo-replication; failover groups"
+            - automated backups, PITR, long-term retention
+            - Entra ID authentication; firewall rules vs private endpoints
+            - "Azure Database for PostgreSQL Flexible Server: burstable tier, 12-month free B1MS hours (verify), HA, read replicas, private access"
+            - "Brewbase inventory-api (.NET) on Azure SQL vs PostgreSQL decision"
+          lab:
+            id: C18-LAB14
+            title: Brewbase databases with point-in-time restore
+            tier: cloud-free
+            cost: "Within the Azure SQL Database free offer and 12-month free PostgreSQL Flexible Server hours if eligible; otherwise about USD 0.02-0.05 per hour for the smallest burstable server (verify). Stop or delete the same day."
+            summary: >-
+              The learner creates a free-offer Azure SQL database with Entra admin and connects the inventory schema, and a
+              burstable PostgreSQL Flexible Server with private access for orders; deletes rows by mistake and restores the
+              PostgreSQL server to a point in time. Success: restored server contains the deleted rows; both resources
+              deleted and verified with az resource list.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D08, title: Azure SQL and PostgreSQL HA and DR options, kind: architecture}
+          job_market: [azure, databases]
+          deprecations: []
+          owner_links: [C16-L14]
+        - id: C18-L15
+          title: "Troubleshooting: boot, storage and database access failures"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L14, C18-L11]
+          objectives:
+            - Diagnose a VM that does not boot using boot diagnostics and the serial console
+            - Diagnose storage 403s caused by missing data roles, firewall rules or expired SAS tokens
+            - Diagnose database connection and login failures caused by firewall, DNS and authentication settings
+          topics:
+            - boot diagnostics, serial console, run command
+            - "broken fstab or cloud-init on first boot"
+            - "storage 403 reasons: AuthorizationPermissionMismatch, network rule, expired SAS"
+            - "SQL login failures: firewall, Entra admin not set, wrong authentication mode"
+            - private DNS for database private access
+            - writing the incident note
+          lab:
+            id: C18-LAB15
+            title: Three Brewbase components, three failures
+            tier: cloud-free
+            cost: "About USD 0.10-0.30 of credit for a two-hour lab (one VM, storage account, smallest PostgreSQL server). Verify current pricing."
+            summary: >-
+              A setup script deploys a VM whose fstab references a missing disk, a storage account whose network rules block
+              the VM's subnet, and a PostgreSQL server whose private DNS zone is not linked to the app VNet. From "Brewbase
+              is down, images 403 and orders fail to save", the learner fixes all three. Success: validation script passes;
+              incident note; resource group deleted.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [azure, troubleshooting]
+          deprecations: []
+          owner_links: [C16-L15, C16-L07]
+    - id: C18-M4
+      title: App platforms, containers and AKS
+      summary: >-
+        Where Brewbase's code runs on Azure: App Service for the .NET inventory API, Functions for notifications,
+        Container Registry and Container Apps for the other services, and AKS provisioning for teams that need
+        Kubernetes. Ends with platform start-up failures.
+      lessons:
+        - id: C18-L16
+          title: App Service for the Brewbase inventory API
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L13]
+          objectives:
+            - Choose an App Service plan tier for a stated need and explain what scales (plan) vs what deploys (app)
+            - Deploy the .NET inventory API with app settings, a Key Vault reference and a managed identity
+            - Configure health check, autoscale and VNet integration and explain deployment slots and swap
+            - Read application and platform logs with log stream and Kudu
+          topics:
+            - "App Service plans: Free/Shared, Basic, Standard, Premium v3/v4, Isolated; what each enables (verify current tiers)"
+            - "runtime stacks: .NET, Node.js; containers on App Service"
+            - app settings, connection strings, Key Vault references
+            - managed identity and outbound VNet integration; private endpoints for inbound
+            - "deployment: zip deploy, GitHub Actions, Azure Pipelines (pipeline design owned by C11)"
+            - "deployment slots and swap (Standard and above)"
+            - health check, autoscale, Always On
+            - "diagnostics: log stream, Kudu/SCM, Diagnose and solve problems"
+          lab:
+            id: C18-LAB16
+            title: Inventory API on App Service with secrets from Key Vault
+            tier: cloud-free
+            cost: "No charge on the Free (F1) plan; optional slot step needs Standard S1 for one hour, about USD 0.10-0.15 (verify current pricing)."
+            summary: >-
+              The learner deploys the inventory-api to an F1 plan with a managed identity and a Key Vault reference for the
+              database connection, configures the health check path, and reads logs with az webapp log tail. Optional: scale
+              to S1, deploy a second version to a staging slot and swap. Success: /readyz returns 200 and the app settings
+              show the Key Vault reference resolved; resource group deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D09, title: App Service plan app slot and identity, kind: architecture}
+          job_market: [azure, dotnet, paas]
+          deprecations: []
+          owner_links: [C11]
+        - id: C18-L17
+          title: Azure Functions for event-driven notifications
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L16]
+          objectives:
+            - Compare Functions hosting plans (Flex Consumption, Premium, Dedicated, Container Apps) by scaling and cost
+            - Build a queue-triggered function with identity-based connections and output bindings
+            - Explain retries, poison messages and idempotency for queue triggers
+            - Observe executions and failures in Application Insights
+          topics:
+            - "hosting plans: Flex Consumption, legacy Consumption (Linux Consumption retirement announced; verify date), Premium, Dedicated"
+            - triggers and bindings (HTTP, Queue Storage, Service Bus, Blob, Timer, Event Grid)
+            - identity-based connections instead of connection strings
+            - retries, poison queues, idempotency
+            - Durable Functions (concept)
+            - cold start and always-ready instances
+            - "Service Bus vs Storage Queues vs RabbitMQ on a VM for Brewbase messaging"
+          lab:
+            id: C18-LAB17
+            title: Order notifications with a queue-triggered function
+            tier: cloud-free
+            cost: "Within the Functions free grant and storage-queue costs of cents at lab volume (verify current terms)."
+            summary: >-
+              The learner creates a Python function triggered by a Storage queue using a managed identity, writes a
+              notification record to Table storage, sends 500 messages including malformed ones and inspects the poison
+              queue and Application Insights. Success: valid messages processed exactly once, malformed ones in the poison
+              queue; resource group deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, serverless, python]
+          deprecations: []
+          owner_links: [C26, C05]
+        - id: C18-L18
+          title: Container Registry and Container Apps
+          level: intermediate
+          type: hands-on
+          minutes: 135
+          prerequisites: [C18-L16, C12]
+          objectives:
+            - Build and store Brewbase images in Azure Container Registry using ACR Tasks and pull them with a managed identity
+            - Deploy orders-api to Azure Container Apps with secrets, ingress, revisions and scale rules
+            - Choose between App Service, Container Apps, Container Instances and AKS for each Brewbase component
+          topics:
+            - "ACR SKUs, admin user disabled, AcrPull/AcrPush roles, ACR Tasks, geo-replication, retention"
+            - image scanning with Defender for Containers (overview)
+            - "Container Apps environments, revisions, ingress, Dapr (overview), KEDA scale rules, scale to zero"
+            - Container Apps jobs for the Brewbase worker
+            - Azure Container Instances for one-off tasks
+            - platform choice matrix
+          lab:
+            id: C18-LAB18
+            title: orders-api on Container Apps from a private registry
+            tier: cloud-free
+            cost: "About USD 0.10-0.30: ACR Basic for a day (prorated daily) or Standard within 12-month free allowances if eligible; Container Apps within the monthly free grant at lab volume. Verify current pricing."
+            summary: >-
+              The learner builds the orders-api image with az acr build, deploys it to Container Apps with a user-assigned
+              identity holding AcrPull, a secret from Key Vault and an HTTP scale rule, rolls out a second revision with a
+              20 percent traffic split, then scales to zero. Success: both revisions serve traffic in the split ratio;
+              resource group deleted.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D10, title: Choosing an Azure compute platform for each Brewbase component, kind: flow}
+          job_market: [azure, containers, docker]
+          deprecations: []
+          owner_links: [C12]
+        - id: C18-L19
+          title: Provisioning AKS for Brewbase
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C18-L18, C15-L18]
+          objectives:
+            - Compare AKS Automatic and AKS Standard and the Free, Standard and Premium tiers by control, SLA and cost
+            - Provision an AKS cluster with Entra ID integration, Azure RBAC for Kubernetes, Azure CNI Overlay and an attached ACR
+            - Give pods Azure permissions with Microsoft Entra Workload ID
+            - Plan node pools, upgrades (channels, maintenance windows) and ingress or Gateway API options
+          topics:
+            - "AKS tiers: Free (no SLA, no control-plane charge), Standard, Premium/LTS (verify current pricing)"
+            - AKS Automatic vs Standard
+            - "system and user node pools; cluster autoscaler; node auto-provisioning"
+            - "networking: Azure CNI Overlay, Azure CNI powered by Cilium; kubenet retirement (verify date)"
+            - "Entra ID integration, local accounts disabled, Azure RBAC for Kubernetes authorization"
+            - "Microsoft Entra Workload ID (pod-managed identity deprecated)"
+            - ACR integration and kubelet identity
+            - "ingress options: Application Gateway for Containers, application routing add-on, Gateway API (in-cluster depth in C15; ingress-nginx retired, DEP-04)"
+            - upgrade channels, node OS upgrades, maintenance windows
+          lab:
+            id: C18-LAB19
+            title: An AKS cluster with Entra integration and workload identity
+            tier: cloud-paid
+            cost: >-
+              About USD 1-3 if created and deleted the same day (Free tier control plane, two small nodes, Standard LB and
+              public IP). About USD 60-150 per month if forgotten. Optional. Local alternative: review a provided Bicep
+              file with what-if against the checklist. Verify current pricing.
+            summary: >-
+              With Azure CLI or Bicep the learner creates a Free-tier AKS cluster with Entra integration and Azure RBAC,
+              attaches the ACR, grants a test group the Azure Kubernetes Service RBAC Reader role on one namespace, deploys
+              the Brewbase chart from C15, and lets the worker read a blob through workload identity. Success: kubectl auth
+              can-i results match the matrix and the worker reads the blob without secrets; resource group (and node
+              resource group) deleted and verified.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D11, title: AKS with Entra ID RBAC and workload identity, kind: architecture}
+          job_market: [azure, kubernetes]
+          deprecations: [DEP-04, DEP-47]
+          owner_links: [C15-L36, C15-L11]
+        - id: C18-L20
+          title: "Troubleshooting: Brewbase will not start on the platform"
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L18, C18-L17]
+          objectives:
+            - Diagnose App Service container start failures, unresolved Key Vault references and wrong ports
+            - Diagnose Functions that never trigger because of connection settings or missing identity roles
+            - Diagnose image pull failures from ACR on Container Apps and AKS
+          topics:
+            - "App Service: WEBSITES_PORT, startup command, container logs, Key Vault reference status"
+            - "Functions: AzureWebJobsStorage and identity-based connection settings, host status"
+            - "Container Apps: revision provisioning state, system logs"
+            - "AKS: ImagePullBackOff from missing AcrPull on the kubelet identity"
+            - reading platform diagnostics before application logs
+          lab:
+            id: C18-LAB20
+            title: Three Brewbase services that will not start
+            tier: cloud-free
+            cost: "About USD 0.10-0.30 of credit for a two-hour lab (F1 App Service, Function app, Container Apps, ACR Basic for a day). Optional AKS variant adds the C18-LAB19 cost. Verify current pricing."
+            summary: >-
+              A setup script deploys the inventory-api to App Service with the wrong port and a Key Vault reference whose
+              identity lacks access, a function app whose queue connection setting name is wrong, and a Container Apps
+              revision whose identity lacks AcrPull. From "inventory 503, notifications never sent, orders-api has no
+              running replica", the learner fixes all three. Success: validation script passes; incident note; resource
+              group deleted.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [azure, troubleshooting, containers]
+          deprecations: []
+          owner_links: []
+    - id: C18-M5
+      title: Monitoring, security and delivery
+      summary: >-
+        Operating Brewbase on Azure: Azure Monitor, Log Analytics and Application Insights; Defender for Cloud and secure
+        score; how Azure DevOps fits (pipelines owned by C11). Ends with an incident investigated from logs.
+      lessons:
+        - id: C18-L21
+          title: Azure Monitor, Log Analytics and Application Insights
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C18-L16, C18-L11]
+          objectives:
+            - Route platform logs and metrics with diagnostic settings and collect guest data with the Azure Monitor Agent and data collection rules
+            - Query Brewbase logs and traces with KQL
+            - Create metric and log alerts with action groups and explain alert processing rules
+            - Estimate and reduce Log Analytics ingestion and retention cost
+          topics:
+            - metrics vs logs; Activity Log; resource logs
+            - diagnostic settings; Log Analytics workspaces and table plans
+            - "Azure Monitor Agent and data collection rules (Log Analytics agent retired, DEP-65)"
+            - "Application Insights (workspace-based, OpenTelemetry distro); depth in C25"
+            - KQL basics (where, summarize, bin, join, render)
+            - alerts, action groups, alert processing rules
+            - "workbooks and dashboards; managed Prometheus and managed Grafana (overview)"
+            - "ingestion and retention pricing; free monthly allowance (verify current terms)"
+          lab:
+            id: C18-LAB21
+            title: See, query and alert on Brewbase
+            tier: cloud-free
+            cost: "Within the monthly free Log Analytics ingestion at lab volume and 7-31 day retention (verify current terms); compute as in earlier labs."
+            summary: >-
+              The learner sends App Service and VM data to one workspace, enables Application Insights on the inventory-api,
+              writes KQL queries for error rate and slowest requests, creates a log alert on 5xx rate with an email action
+              group, and triggers it with the Brewbase failure switch. Success: the alert email arrives and the KQL query
+              shows the injected errors; resource group deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, observability]
+          deprecations: [DEP-65]
+          owner_links: [C25, C16-L19]
+        - id: C18-L22
+          title: Defender for Cloud and security posture
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L21, C18-L04]
+          objectives:
+            - Interpret secure score and recommendations from the free foundational CSPM
+            - Compare paid Defender plans (servers, storage, containers, Key Vault, CSPM) and decide which Brewbase needs
+            - Remediate three high-impact recommendations and confirm the score change
+            - Explain where Microsoft Sentinel and Entra ID Protection fit (concept)
+          topics:
+            - "foundational CSPM (free) vs Defender CSPM and workload protection plans (paid, trials)"
+            - secure score, recommendations, attack paths (concept)
+            - regulatory compliance dashboard (Microsoft cloud security benchmark)
+            - Defender for Containers and image scanning
+            - "Microsoft Sentinel as SIEM (concept; security operations in C21)"
+            - "open-source posture scanning (Prowler) as a cross-check"
+          lab:
+            id: C18-LAB22
+            title: Raise Brewbase's secure score
+            tier: cloud-free
+            cost: "No charge for foundational CSPM; do not enable paid plans, or enable a trial and disable it within the lab. Verify current terms."
+            summary: >-
+              With a deliberately weak resource group deployed by a setup script (public blob access allowed, NSG open to the
+              internet on 22, Key Vault without purge protection), the learner reads Defender recommendations, fixes them,
+              runs Prowler as a second opinion and records the score change (recommendations can take hours to refresh).
+              Success: the three recommendations show healthy on re-evaluation or in Prowler; resource group deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, security]
+          deprecations: []
+          owner_links: [C21]
+        - id: C18-L23
+          title: Azure DevOps and delivering to Azure
+          level: intermediate
+          type: hands-on
+          minutes: 105
+          prerequisites: [C18-L16, C18-L02]
+          objectives:
+            - Describe the Azure DevOps services (Boards, Repos, Pipelines, Artifacts, Test Plans) and how organisations and projects are structured
+            - Create an Azure Resource Manager service connection that uses workload identity federation
+            - Run a provided pipeline that deploys the inventory-api to App Service and explain environments and approvals
+            - Compare Azure Pipelines with GitHub Actions for deploying to Azure
+          topics:
+            - Azure DevOps organisations, projects, permissions and Entra ID connection
+            - "free tier limits: users, Microsoft-hosted parallel jobs (may require a request), self-hosted agents (verify current terms)"
+            - service connections with workload identity federation (no secrets)
+            - environments, approvals and checks
+            - "YAML pipelines (design and depth owned by C11)"
+            - GitHub Actions with azure/login and OIDC as the alternative
+            - "Bicep deployments from a pipeline (what-if then deploy)"
+          lab:
+            id: C18-LAB23
+            title: Deploy the inventory API from Azure Pipelines without secrets
+            tier: cloud-free
+            cost: "No charge: Azure DevOps free tier (use a self-hosted agent on your machine if hosted parallelism is not granted) and an F1 App Service plan."
+            summary: >-
+              The learner creates an Azure DevOps project, a workload-identity service connection scoped to the Brewbase dev
+              resource group, and runs the provided YAML pipeline (from C11) that builds and deploys the inventory-api, with
+              an approval on the environment. Success: the pipeline run deploys a new version and the service connection
+              shows no secret; App Service resource group deleted afterwards.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, ci-cd, azure-devops]
+          deprecations: []
+          owner_links: [C11-L15, C11-L19]
+        - id: C18-L24
+          title: "Troubleshooting: what changed, and why did nobody get alerted?"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L21]
+          objectives:
+            - Reconstruct a configuration change and its author from the Activity Log and change analysis
+            - Correlate the change with application failures in Application Insights using KQL
+            - Fix an alert that did not fire (wrong scope, threshold, or action group) and write an evidence-based incident note
+          topics:
+            - Activity Log queries; Azure Resource Graph change history
+            - "KQL: correlating requests, exceptions and dependencies by time"
+            - "alert rule scope, aggregation, evaluation frequency"
+            - action group misconfiguration
+            - timeline building in UTC
+            - "blameless incident note (process owned by C22)"
+          lab:
+            id: C18-LAB24
+            title: Inventory API errors after an unannounced change
+            tier: cloud-free
+            cost: "About USD 0.10-0.20 of credit for a two-hour lab (F1 App Service, Azure SQL free offer, Log Analytics within free allowance). Verify current pricing."
+            summary: >-
+              A setup script deploys the inventory-api with an alert scoped to the wrong resource and an action group with
+              no receivers, then a second identity changes an app setting that breaks the database connection. The learner
+              finds the change and who made it, restores service and fixes the alert so a repeat fires. Success: incident
+              note with timeline; repeat fault fires the alert; resource group deleted.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [azure, observability, troubleshooting, incident-response]
+          deprecations: []
+          owner_links: [C22]
+    - id: C18-M6
+      title: Cost management and the Brewbase capstone
+      summary: >-
+        Azure Cost Management, Advisor and Microsoft licensing levers; the Brewbase reference architecture with DR; then
+        the capstone build and a game day.
+      lessons:
+        - id: C18-L25
+          title: Azure cost management
+          level: intermediate
+          type: hands-on
+          minutes: 120
+          prerequisites: [C18-L21, C16-L24]
+          objectives:
+            - Analyse spend by resource group, tag and service in Cost analysis and set budgets with action groups
+            - Configure anomaly alerts and scheduled cost exports
+            - Find idle and orphaned resources with Azure Resource Graph and Advisor
+            - Explain reservations, savings plans, Azure Hybrid Benefit and dev/test pricing at decision level
+          topics:
+            - Cost analysis views, scopes and tags
+            - budgets with action groups (for example to stop VMs via automation)
+            - anomaly alerts, exports to storage (FOCUS format available; depth in C27)
+            - "Azure Advisor cost recommendations"
+            - "Resource Graph KQL for orphans (unattached disks, unused public IPs, empty plans)"
+            - "reservations, savings plan for compute, Spot, Azure Hybrid Benefit, dev/test subscriptions"
+            - "Azure cost traps: Application Gateway, Bastion, NAT gateway, Azure Firewall, Log Analytics ingestion, premium disks, Standard public IPs, idle App Service plans"
+            - "free-account offer end: move to pay-as-you-go within 30 days to keep 12-month services"
+          lab:
+            id: C18-LAB25
+            title: Brewbase cost guardrails and an orphan hunter
+            tier: cloud-free
+            cost: "No charge: Cost Management, budgets, anomaly alerts, Advisor and Resource Graph are free."
+            summary: >-
+              The learner groups spend by Project tag, creates an anomaly alert and a budget wired to an action group,
+              and writes a Resource Graph query (CLI or PowerShell) that lists untagged resources, unattached managed disks,
+              unassociated public IPs and App Service plans with no apps, run against resources planted by a setup script.
+              Success: all planted orphans found; planted resources deleted.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [azure, cost, finops]
+          deprecations: []
+          owner_links: [C27, C16-L24]
+        - id: C18-L26
+          title: Designing Brewbase on Azure for availability and recovery
+          level: advanced
+          type: mixed
+          minutes: 150
+          prerequisites: [C18-L19, C18-L14, C18-L09]
+          objectives:
+            - Design a zone-redundant Brewbase architecture on Azure and calculate its availability
+            - Select a regional DR pattern using region pairs or another region and cost it for stated RTO and RPO
+            - Review the design against the Azure Well-Architected Framework pillars and record decisions as ADRs
+          topics:
+            - "zone-redundant services: App Service, Container Apps, AKS, PostgreSQL Flexible Server HA, ZRS storage"
+            - "front door options: Application Gateway WAF vs Front Door"
+            - "cache: Azure Managed Redis (Azure Cache for Redis retirement announced; verify dates) or Valkey on containers"
+            - "messaging: Service Bus vs RabbitMQ on VMs or AKS"
+            - hub-and-spoke with private endpoints
+            - "DR: geo-redundant storage, PostgreSQL geo-restore and read replicas, Azure SQL failover groups, Azure Site Recovery for VMs"
+            - Azure Well-Architected Framework and its assessment tool
+            - "Cloud Adoption Framework landing zone fit"
+          lab:
+            id: C18-LAB26
+            title: Design and price the Brewbase Azure reference architecture
+            tier: browser
+            cost: Free
+            summary: >-
+              The learner maps the C16 capstone design to Azure services, calculates composite availability, prices the
+              primary region and a warm-standby secondary in the Azure pricing calculator, and completes a Well-Architected
+              assessment or the provided template. Success: design passes the reliability checklist and the estimate
+              lists assumptions and the top five cost drivers.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D12, title: Brewbase zone-redundant reference architecture on Azure, kind: architecture}
+          job_market: [azure, architecture, disaster-recovery]
+          deprecations: [DEP-25]
+          owner_links: [C16-L22, C16-L27, C26]
+        - id: C18-L27
+          title: "Capstone: Brewbase from one VM to zone-redundant, monitored and cost-controlled"
+          level: advanced
+          type: hands-on
+          minutes: 300
+          prerequisites: [C18-L26, C18-L21, C18-L25]
+          objectives:
+            - Build the Brewbase Azure architecture in stages from a single VM to zone-redundant platforms with private data access
+            - Govern the deployment with policy, tags, RBAC and a budget and prove the guardrails work
+            - Instrument it with Application Insights, log alerts and a workbook and prove each alert fires
+            - Report the measured cost of the build and present a Well-Architected review with remaining risks
+          topics:
+            - "stage 1: single VM with cloud-init (from C18-LAB11)"
+            - "stage 2: hub-and-spoke VNet, private endpoints, zone-redundant load balancing"
+            - "stage 3: PostgreSQL Flexible Server, Key Vault, inventory-api on App Service, orders-api on Container Apps"
+            - "stage 4: Azure Monitor, Application Insights, alerts, Defender recommendations"
+            - "stage 5: policy assignment, tags, budget, cost report, teardown with verification"
+            - "optional: Bicep (or Terraform/OpenTofu after C13) for the whole build, deployed as a Deployment Stack"
+          lab:
+            id: C18-LAB27
+            title: Build, observe and cost the Brewbase Azure deployment
+            tier: cloud-paid
+            cost: >-
+              About USD 3-8 if built and deleted within one day (load balancer or Application Gateway for a short window,
+              PostgreSQL burstable server, App Service B1 or S1, Container Apps, private endpoints, Log Analytics). About
+              USD 150-300 per month if left running. Optional; verify current pricing.
+            summary: >-
+              Following staged acceptance criteria, the learner builds the architecture, proves zone resilience by stopping
+              instances in one zone while a load script runs, triggers each alert, shows a policy denial, records cost the
+              next day and deletes every resource group. Success: fewer than 1 percent failed orders during the zone test,
+              all alerts demonstrated, a written review, and az group list showing no Brewbase groups.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C18-D13, title: Brewbase capstone deployment on Azure, kind: architecture}
+          job_market: [azure, architecture, bicep]
+          deprecations: [DEP-67]
+          owner_links: [C13]
+        - id: C18-L28
+          title: "Capstone game day: three faults in production"
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C18-L27]
+          objectives:
+            - Restore service during injected faults across identity, network and platform configuration under time pressure
+            - Use alerts, KQL, the Activity Log and Network Watcher to locate each fault from symptoms
+            - Write an incident report with timeline, impact, root cause and follow-up actions
+          topics:
+            - game-day rules and safety (practice owned by C22)
+            - "fault injection: removed role assignment, NSG rule change, private DNS link removed"
+            - triage order and communication
+            - follow-up actions and owners
+          lab:
+            id: C18-LAB28
+            title: Brewbase game day on Azure
+            tier: cloud-paid
+            cost: "About USD 1-3 for a two-to-three-hour session on the capstone environment, which must be deleted afterwards. Optional; verify current pricing."
+            summary: >-
+              A facilitator script (or study partner) injects three hidden faults into the capstone: the Container Apps
+              identity loses its Key Vault role, an NSG rule blocks the data subnet, and the PostgreSQL private DNS link is
+              removed. The learner restores order placement and writes the incident report. Success: all faults fixed
+              within 90 minutes, report reviewed with the rubric, resource groups deleted and verified.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [azure, troubleshooting, incident-response]
+          deprecations: []
+          owner_links: [C22]
+  assessments:
+    knowledge: >-
+      Each lesson has 10-15 questions (scenario, role and policy reading, KQL reading, platform choice and cost questions)
+      with explained answers. They are practice and do not complete the course.
+    skill_validations:
+      - id: C18-SV1
+        title: Governed, private-by-default foundation
+        level: intermediate
+        format: "90-minute hands-on task in the learner's subscription, checked by a provided read-only verification script"
+        task: >-
+          From a brief, create a resource group structure with tags and a budget, a policy that denies public IPs and
+          requires tags, a VNet with tier NSGs, a storage account reachable only through a private endpoint, a VM without a
+          public IP whose managed identity reads a Key Vault secret, and least-privilege RBAC for a developer group.
+        pass_criteria:
+          - "Verification script finds no public IPs, no NSG rule allowing 22/3389 from the internet and shared-key access disabled on storage"
+          - "Developer group cannot delete resources outside the dev resource group (test evidence)"
+          - "Secret read by managed identity with no credential on disk"
+          - "All resource groups deleted at the end"
+      - id: C18-SV2
+        title: Troubleshoot a broken Brewbase deployment on Azure
+        level: senior
+        format: "90-minute timed task on an environment created by a setup script, checked by script and rubric"
+        task: >-
+          A setup script deploys Brewbase (App Service, Container Apps, PostgreSQL with private access, Key Vault, alerts)
+          with four hidden faults across RBAC, networking/DNS, platform configuration and alerting. The learner restores
+          order placement and documents each fault.
+        pass_criteria:
+          - "Validation script places 200 orders with at least 99 percent confirmed"
+          - "All faults fixed with least-privilege changes (no Owner assignments, no public network access re-enabled)"
+          - "Incident notes give symptom, evidence, cause, fix and prevention"
+          - "Resource groups deleted and verified"
+      - id: C18-SV3
+        title: Zone-redundant architecture with DR and cost
+        level: senior
+        format: "Take-home design (4 hours) with a 20-minute oral defence"
+        task: >-
+          Design an Azure architecture for a stated Microsoft-centric workload (.NET API, SQL database, Entra ID users)
+          with RTO 1 hour and RPO 5 minutes in-region and a regional DR plan, including governance, identity, network,
+          monitoring and cost with licensing options.
+        pass_criteria:
+          - "Survives loss of one availability zone without manual action"
+          - "DR plan meets stated RTO/RPO with justification"
+          - "Cost estimate with assumptions, including Azure Hybrid Benefit or reservation options where relevant"
+          - "Correct answers to follow-up questions on failure modes and governance"
+    final: >-
+      The capstone (C18-LAB27) and game day (C18-LAB28) form the final assessment. They prepare learners for project P06
+      on Azure and for the Azure variants of P13 (multi-environment deployments) and P19 (highly available architecture).
+  projects: [P06, P19]
+  further_reading:
+    - azure_docs
+    - azure_free_students
+    - azure_architecture_center
+    - azure_waf
+    - azure_caf
+    - ms_learn_az104
+    - aks_baseline
+    - azure_devops_docs
+    - azure_pipelines_docs
+    - bicep_learn
+    - azure_verified_modules
+    - ms_learn_az900
+    - prowler
+    - cloud_resume_challenge
+  deprecations: [DEP-18, DEP-64, DEP-65, DEP-66, DEP-67, DEP-69, DEP-04, DEP-47, DEP-25]
+  open_questions:
+    - "courses.yaml lists no projects for C18; this syllabus lists P06 (the C16-owned cloud VM project, which can be done on Azure) and P19 (HA architecture). Please confirm or adjust courses.yaml, which we did not edit."
+    - "Azure free account terms checked 2026-11-11: USD 200 credit for 30 days, card required, 12-month services only if the learner moves to pay-as-you-go within 30 days; the 12-month offer is not available to customers who sign up directly for pay-as-you-go in India or China. This makes Azure practice harder for Indian learners than AWS or Google Cloud; Azure for Students (USD 100, no card) is the best route for students. Suggest the research team add these terms to the deprecations/platform data."
+    - "Several Azure retirements are not in the deprecations data and need DEP records before lessons are written: default outbound access for new subnets (private subnets by default), Azure Cache for Redis retirement in favour of Azure Managed Redis, AKS kubenet retirement, Linux Consumption plan for Functions retirement, and the deprecated AKS pod-managed identity. Dates were not verified in this phase."
+    - "C18-L23 refreshes C11-L15 (Azure Pipelines) and C11-L19 (OIDC). It needs a C11 YAML pipeline for the .NET inventory-api that deploys to App Service through a workload-identity service connection; please confirm C11 provides it."
+    - "C18-L19 deploys the Brewbase Helm chart from C15-L18; need confirmation of a Gateway API implementation that works on AKS with that chart (Application Gateway for Containers or another)."
+    - "C07 PowerShell is recommended; C18 labs give Azure CLI commands first with Az PowerShell equivalents. Confirm C07 covers Az module authentication so C18 can refresh rather than teach it."
+    - "Prices quoted as ranges (Application Gateway, Bastion, NAT gateway, private endpoints, AKS, Log Analytics free allowance) must be re-verified when labs are written."

@@ -1,0 +1,973 @@
+course:
+  id: C23
+  title: Platform Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: advanced
+  exit_level: specialist
+  estimated_hours: 90
+  summary: >-
+    How to build an internal developer platform that teams choose to use. Learners treat the platform as a product,
+    run Backstage locally as the portal, design golden paths with software templates that take a new Brewbase service
+    from nothing to production, offer self-service infrastructure through Crossplane APIs, run a multi-tenant
+    Kubernetes platform, scale GitOps with Argo CD ApplicationSets, and measure developer productivity and platform
+    adoption honestly. Everything runs on kind, and it builds directly towards project P18.
+  audience:
+    - "DevOps and SRE engineers whose work has become supporting many teams with shared tooling"
+    - "Learners on the Platform Engineer path (this course is core for that path)"
+    - "Senior engineers asked to start or rescue an internal developer platform"
+    - "Engineering managers and tech leads who need to decide what a platform team should build and how to measure it"
+  outcomes:
+    - {id: C23-O1, text: "Define a platform's users, problems, capabilities and success measures in a product brief and roadmap", level: senior}
+    - {id: C23-O2, text: "Design team boundaries and interaction modes for a platform team using Team Topologies concepts", level: specialist}
+    - {id: C23-O3, text: "Deploy and configure Backstage with a complete software catalog, TechDocs and Kubernetes visibility for a multi-service system", level: senior}
+    - {id: C23-O4, text: "Build golden-path software templates that create a repository, pipeline, deployment, GitOps registration and observability defaults", level: senior}
+    - {id: C23-O5, text: "Design and implement self-service infrastructure APIs with Crossplane compositions and expose them through the portal", level: senior}
+    - {id: C23-O6, text: "Implement multi-tenant Kubernetes with namespaces, quotas, policies and virtual clusters, and choose a tenancy model for given isolation needs", level: senior}
+    - {id: C23-O7, text: "Manage many applications and clusters with Argo CD ApplicationSets and a promotion workflow between environments", level: senior}
+    - {id: C23-O8, text: "Measure platform outcomes with DORA, SPACE and DevEx-style metrics and adoption data without creating perverse incentives", level: specialist}
+    - {id: C23-O9, text: "Diagnose failures across portal, templates, GitOps, tenancy and self-service layers of a platform", level: senior}
+    - {id: C23-O10, text: "Justify build, buy or assemble decisions for platform components and plan upgrades and deprecations", level: specialist}
+  prerequisites:
+    required: [C15, C11, C13]
+    recommended: [C21, C25, C08, C10]
+    entry_checks:
+      - "Can you deploy an application to Kubernetes with Helm and Argo CD and explain the sync status?"
+      - "Can you write a CI pipeline that builds, tests and publishes an image?"
+      - "Can you write a reusable Terraform module with inputs and outputs?"
+      - "Can you explain Kubernetes RBAC, ResourceQuota and NetworkPolicy?"
+      - "Can you explain what a CRD and a controller are?"
+  environment:
+    tiers: [local, local-containers, local-k8s]
+    baseline: "16 GB RAM laptop; Docker Engine or Podman with Compose v2; kind (current release) with a supported Kubernetes minor; kubectl, Helm 4, Argo CD CLI; Node.js LTS and Yarn for Backstage; a local Forgejo (or Gitea) Git server with an Actions runner; Crossplane (current 2.x) with provider-kubernetes and provider-helm; versions pinned per lab."
+    total_cost: "Free. All core labs are local. One optional extension (C23-LAB14) backs the same Crossplane API with a managed cloud database: about USD 1-3 if deleted within two hours; budget alert and cleanup steps included."
+  modules:
+    - id: C23-M1
+      title: Platform engineering as a product discipline
+      summary: >-
+        What a platform is, what it is not, how platform teams are organised and why platforms fail when they are
+        run as projects. Learners leave with a Brewbase platform product brief that drives the rest of the course.
+      lessons:
+        - id: C23-L01
+          title: What platform engineering is and when you need it
+          level: advanced
+          type: concept
+          minutes: 90
+          prerequisites: [C10, C15]
+          objectives:
+            - Explain the cognitive-load and ticket-queue problems that internal developer platforms address
+            - Distinguish an internal developer platform, a developer portal and a collection of shared tools
+            - Map the CNCF platform capability areas to tools a Brewbase platform would use
+            - Evaluate whether an organisation of a given size and maturity should build a platform now
+          topics:
+            - from "you build it, you run it" to cognitive overload
+            - ticket ops and the hidden queue
+            - "IDP versus portal versus platform: definitions"
+            - CNCF platform capabilities (provisioning, APIs, golden paths, observability, security, artefacts)
+            - thinnest viable platform
+            - platform anti-patterns (rebranded ops team, mandatory portal, abstraction for its own sake)
+            - "industry evidence: DORA findings on platforms, and job-market reality (35.5% international, 22.9% India; rare titles in India)"
+            - "CNCF TAG changes: platform work now under TAG Developer Experience"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D01, title: Internal developer platform capability map for Brewbase, kind: architecture}
+          job_market: [internal-developer-platforms]
+          deprecations: [DEP-44]
+          owner_links: [C10]
+        - id: C23-L02
+          title: Team Topologies and platform team design
+          level: specialist
+          type: concept
+          minutes: 90
+          prerequisites: [C23-L01]
+          objectives:
+            - Describe the four team types and three interaction modes and identify them in a sample organisation
+            - Design a platform team charter with scope, interfaces, support model and non-goals
+            - Apply Conway's law to predict how a proposed platform architecture will shape team communication
+            - Use the CNCF platform engineering maturity model to locate an organisation and choose next steps
+          topics:
+            - stream-aligned, platform, enabling and complicated-subsystem teams
+            - collaboration, X-as-a-service and facilitating interaction modes
+            - cognitive load as a design constraint
+            - Conway's law and the inverse Conway manoeuvre
+            - platform team charter and non-goals
+            - support models (office hours, embedded engineers, self-service docs)
+            - CNCF platform engineering maturity model levels and aspects
+            - platform team staffing in Indian IT services versus product companies
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D02, title: Brewbase teams and interaction modes, kind: concept}
+          job_market: [internal-developer-platforms]
+          deprecations: []
+          owner_links: []
+        - id: C23-L03
+          title: Running the platform as a product
+          level: specialist
+          type: mixed
+          minutes: 150
+          prerequisites: [C23-L02]
+          objectives:
+            - Plan and run developer interviews and journey mapping to find the highest-friction platform problems
+            - Write a platform product brief with personas, problems, capabilities, success metrics and non-goals
+            - Build a prioritised roadmap that balances adoption, reliability and deprecation work
+            - Justify voluntary adoption over mandates and design an adoption strategy
+          topics:
+            - platform product management role
+            - user research with developers (interviews, surveys, shadowing)
+            - developer journey mapping (first commit to first production deploy)
+            - personas and jobs to be done
+            - product brief and roadmap formats
+            - adoption versus mandate, internal marketing and documentation
+            - platform service levels and support promises
+            - deprecation policy and migration campaigns
+          lab:
+            id: C23-LAB03
+            title: A product brief for the Brewbase platform
+            tier: local
+            cost: Free
+            summary: >-
+              Using provided interview transcripts and pipeline data from three Brewbase teams, map the journey from
+              idea to production, identify the top five friction points and write a one-page product brief and a
+              two-quarter roadmap. The brief is reused in later modules and assessed in C23-SV4.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [internal-developer-platforms]
+          deprecations: []
+          owner_links: []
+
+    - id: C23-M2
+      title: The developer portal with Backstage
+      summary: >-
+        Builds a working Backstage portal for Brewbase on a laptop: architecture, catalog and ownership, TechDocs and
+        Kubernetes visibility, then a portal that shows nothing and must be repaired.
+      lessons:
+        - id: C23-L04
+          title: Backstage architecture and a local portal
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C23-L01, C12]
+          objectives:
+            - Explain the Backstage frontend, backend, plugin and database architecture, including the new backend system
+            - Create, configure and run a Backstage app locally with PostgreSQL and a Git integration
+            - Configure authentication and app-config layering for local, staging and production environments
+            - Package Backstage as a container image and deploy it to kind
+          topics:
+            - Backstage frontend and backend packages
+            - "new backend system (backend modules and services) and the newer frontend system status"
+            - plugins and extension points
+            - create-app scaffolding and version bumps
+            - app-config.yaml layering and environment substitution
+            - SQLite versus PostgreSQL
+            - auth providers and sign-in resolvers (guest locally, a Git provider for teams)
+            - integrations with Git hosts
+            - building a container image and running on Kubernetes
+            - Backstage-based commercial distributions (overview)
+          lab:
+            id: C23-LAB04
+            title: A Brewbase portal on your laptop
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Scaffold a Backstage app, connect it to PostgreSQL in Compose and to the local Forgejo server, configure
+              sign-in, then build an image and deploy it to kind behind a Gateway API route. Success is a portal
+              reachable in the browser with a working sign-in and integration.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D03, title: Backstage architecture and integrations, kind: architecture}
+          job_market: [backstage]
+          deprecations: [DEP-04]
+          owner_links: []
+        - id: C23-L05
+          title: The software catalog and ownership model
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C23-L04]
+          objectives:
+            - Model Brewbase with Component, API, Resource, System, Domain, Group and User entities and their relations
+            - Configure catalog discovery from the Git server and organisation data ingestion
+            - Register API definitions (OpenAPI for orders-api and inventory-api) and show provider and consumer relations
+            - Define and enforce ownership and lifecycle metadata conventions across all services
+          topics:
+            - catalog-info.yaml descriptor format
+            - entity kinds and relations
+            - ownership as the core platform contract
+            - locations, entity providers and discovery
+            - org data (groups and users) from a file or identity provider
+            - API entities and OpenAPI rendering
+            - annotations and labels conventions
+            - entity validation errors and orphaned entities
+          lab:
+            id: C23-LAB05
+            title: Every Brewbase part has an owner
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Write descriptors for all Brewbase components, APIs and resources, model three teams, enable discovery
+              from the Forgejo organisation and render both OpenAPI specifications. Success is a system diagram in the
+              portal with no orphaned entities and every component owned.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [backstage]
+          deprecations: []
+          owner_links: []
+        - id: C23-L06
+          title: TechDocs, Kubernetes visibility and portal plugins
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C23-L05, C15]
+          objectives:
+            - Publish docs-as-code for Brewbase with TechDocs, including runbooks and architecture decision records
+            - Configure the Kubernetes plugin to show Brewbase workloads from kind with least-privilege access
+            - Install and configure a CI and an Argo CD plugin and evaluate plugin maintenance risk
+            - Decide which information belongs in the portal and which should stay in its source tool
+          topics:
+            - TechDocs with MkDocs, local and external build strategies
+            - storing generated docs
+            - ADRs and runbooks next to code
+            - Kubernetes plugin, cluster locators and ServiceAccount tokens
+            - Argo CD and CI plugins (community maintained)
+            - search configuration
+            - plugin selection criteria (maintenance, permissions, compatibility)
+            - portal as a single pane versus link hub
+          lab:
+            id: C23-LAB06
+            title: Docs and live workload status in the portal
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Add TechDocs to two Brewbase services, connect the Kubernetes plugin to kind using a read-only
+              ServiceAccount with a time-limited token, and add Argo CD status. Success is a service page showing docs,
+              pod status and sync state for orders-api.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [backstage, kubernetes]
+          deprecations: [DEP-48, DEP-07]
+          owner_links: []
+        - id: C23-L07
+          title: "Troubleshooting: the portal that shows nothing"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C23-L06]
+          objectives:
+            - Diagnose catalog ingestion, plugin authorisation and docs build failures from Backstage logs and entity status
+            - Restore the portal without losing catalog data
+            - Add checks that catch descriptor and configuration errors before they reach the portal
+          topics:
+            - catalog processing errors and refresh loops
+            - wrong entity references and kinds
+            - location URLs returning 404
+            - Kubernetes plugin RBAC and token expiry
+            - TechDocs build missing MkDocs plugins
+            - environment variable substitution in app-config
+            - descriptor validation in CI
+          lab:
+            id: C23-LAB07
+            title: Empty catalog, blank docs, no pods
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A setup script breaks the portal: discovery points at a renamed organisation, two descriptors use invalid
+              references, the Kubernetes plugin token lacks permissions and TechDocs builds fail. Restore every page,
+              add descriptor validation to CI and write an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [backstage, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C23-M3
+      title: Golden paths and software templates
+      summary: >-
+        Designs and builds the paved road for a new Brewbase service: what the path includes, how templates create it,
+        how it connects to CI, GitOps and observability, and what happens when templates rot.
+      lessons:
+        - id: C23-L08
+          title: Designing golden paths
+          level: specialist
+          type: mixed
+          minutes: 120
+          prerequisites: [C23-L03]
+          objectives:
+            - Define the contents and boundaries of a golden path for a new service from the platform product brief
+            - Design escape hatches and explain how teams leave the path without losing support for the rest
+            - Plan template versioning and how existing services receive improvements after creation
+            - Evaluate a golden path against cognitive load, security and operability criteria
+          topics:
+            - golden path, paved road and guardrail definitions
+            - opinionated defaults and choice
+            - path contents (repo layout, CI, Dockerfile, chart, GitOps app, dashboards, alerts, SLO stub, security scans)
+            - escape hatches and support tiers
+            - day-2 problem (template drift)
+            - "keeping created services current (template update tools, Renovate presets, shared CI workflows)"
+            - workload specifications (Score) as an alternative abstraction
+            - golden path review checklist
+          lab:
+            id: C23-LAB08
+            title: A golden-path specification for Brewbase services
+            tier: local
+            cost: Free
+            summary: >-
+              Write the golden-path specification for a new Node.js Brewbase service: the files and resources it
+              creates, defaults, escape hatches and update strategy, reviewed against a provided checklist. Success is
+              a specification that the next two labs implement without guessing.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D04, title: Golden path from template to production, kind: flow}
+          job_market: [internal-developer-platforms]
+          deprecations: [DEP-27]
+          owner_links: []
+        - id: C23-L09
+          title: Software templates with the Backstage scaffolder
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C23-L08, C23-L05]
+          objectives:
+            - Write a template with parameter forms, steps and outputs that creates a repository from a skeleton
+            - Use built-in actions to fetch, template, publish to the Git server and register the new component
+            - Write and test a custom scaffolder action
+            - Test templates with dry runs and automated checks before publishing them
+          topics:
+            - Template entity, parameters and JSON Schema forms
+            - steps, actions and outputs
+            - fetch:template with Nunjucks templating
+            - publish actions for Git hosts and catalog:register
+            - custom actions in a backend module
+            - secrets and tokens used by the scaffolder
+            - dry-run and template testing
+            - template ownership and versioning
+          lab:
+            id: C23-LAB09
+            title: A "new Brewbase service" template
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Implement the golden-path specification as a Backstage template that creates a repository in Forgejo with
+              source, Dockerfile, CI workflow, Helm chart and catalog descriptor, plus one custom action that opens a
+              registration pull request. Success is a new service appearing in the catalog with a passing first build.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [backstage]
+          deprecations: []
+          owner_links: []
+        - id: C23-L10
+          title: Golden path to production with GitOps and observability defaults
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C23-L09, C15]
+          objectives:
+            - Connect template output to Argo CD so new services deploy without manual registration
+            - Include metrics, dashboards, alerts and security scanning defaults in the generated service
+            - Ensure generated workloads pass the cluster's admission policies by default
+            - Measure time from template run to first production deploy and identify the slowest step
+          topics:
+            - GitOps registration patterns (directory convention picked up by an ApplicationSet)
+            - Helm chart defaults (probes, resources, security context, Gateway API route)
+            - ServiceMonitor or scrape annotations and a dashboard as code
+            - default alert rules and SLO stub (refresher)
+            - security scanning defaults (refresher)
+            - policy-compliant defaults (refresher)
+            - measuring time to first deploy
+          lab:
+            id: C23-LAB10
+            title: From template to running service in minutes
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Extend the template so the new service is deployed to the dev namespace on kind by Argo CD with metrics,
+              a Grafana dashboard and baseline alerts, and passes Kyverno policies. Success is a timed run from
+              template to healthy pods, recorded with the time per step.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [internal-developer-platforms, gitops]
+          deprecations: [DEP-04, DEP-30b]
+          owner_links: [C15, C21, C25]
+        - id: C23-L11
+          title: "Troubleshooting: the template that worked last month"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C23-L10]
+          objectives:
+            - Diagnose template failures caused by platform upgrades, token scopes, policy changes and GitOps path drift
+            - Fix the template and the services it already created
+            - Add automated template tests to the platform's CI
+          topics:
+            - action renamed or removed after a Backstage upgrade
+            - Git host token scopes and expiry
+            - generated chart violating a new policy
+            - ApplicationSet path conventions
+            - fixing already-generated repositories at scale
+            - template regression tests
+          lab:
+            id: C23-LAB11
+            title: New services fail to appear
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              After a simulated platform upgrade, the template fails at publish, generated charts are rejected by a
+              new policy and Argo CD never picks up the new service. Restore the path, patch the three services created
+              with the broken template, add a template test pipeline and write an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [backstage, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C23-M4
+      title: Self-service infrastructure
+      summary: >-
+        Gives developers infrastructure on request without tickets: comparing self-service models, building Crossplane
+        APIs for Brewbase databases and caches, and repairing a request that never becomes ready.
+      lessons:
+        - id: C23-L12
+          title: Self-service infrastructure models
+          level: specialist
+          type: concept
+          minutes: 90
+          prerequisites: [C23-L08, C13]
+          objectives:
+            - Compare ticket-based, module-based, pipeline-based and control-plane-based self-service infrastructure
+            - Explain the Kubernetes API as a platform API and its strengths and costs
+            - Choose a self-service model for a given organisation and justify the choice, including state ownership and approvals
+          topics:
+            - ticket-driven provisioning and its queue costs
+            - Terraform or OpenTofu modules as a product
+            - pull-request automation for IaC (Atlantis-style workflows, OpenTofu in CI)
+            - Kubernetes-native controllers for Terraform (tofu-controller concept)
+            - Crossplane control plane model
+            - operators and CRDs (refresher)
+            - approvals, quotas and cost guardrails
+            - drift and continuous reconciliation
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D05, title: Self-service infrastructure models compared, kind: concept}
+          job_market: [internal-developer-platforms, terraform]
+          deprecations: [DEP-09, DEP-10]
+          owner_links: [C13, C15]
+        - id: C23-L13
+          title: Crossplane providers, managed resources and compositions
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C23-L12, C15]
+          objectives:
+            - Install Crossplane on kind and configure provider-kubernetes and provider-helm
+            - Define a composite resource definition and a composition built from a function pipeline
+            - Provision a PostgreSQL database for a Brewbase team from a single namespaced resource
+            - Trace a composite resource through its composed resources to diagnose its readiness
+          topics:
+            - Crossplane architecture (core, providers, functions, packages)
+            - "Crossplane 2.x model (namespaced composite resources, claims as legacy)"
+            - managed resources and ProviderConfig
+            - composite resource definitions and schema design
+            - compositions with function pipelines (patch-and-transform, templating functions)
+            - connection details and secrets
+            - readiness and status conditions
+            - Crossplane CLI trace and render commands
+            - "CNCF graduation of Crossplane (2025)"
+          lab:
+            id: C23-LAB13
+            title: PostgreSQL on request for Brewbase teams
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Install Crossplane and an in-cluster PostgreSQL operator on kind, then build a BrewbaseDatabase API whose
+              composition creates the database cluster, credentials and a NetworkPolicy. Success is that a team creates
+              one small YAML object and orders-api connects to the new database.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D06, title: Crossplane composition for a Brewbase database, kind: architecture}
+          job_market: [crossplane, kubernetes]
+          deprecations: [DEP-44]
+          owner_links: [C15]
+        - id: C23-L14
+          title: Designing platform APIs and exposing them through the portal
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C23-L13, C23-L09]
+          objectives:
+            - Design an infrastructure API that hides provider detail behind sizes, tiers and policies
+            - Version and evolve a composite resource definition without breaking existing consumers
+            - Back the same API with two implementations (in-cluster and managed cloud) selected by environment
+            - Expose the API as a Backstage template with validation and approval steps
+          topics:
+            - API design for infrastructure (nouns, sizes, sensible defaults)
+            - XRD versioning and composition revisions
+            - environment-specific implementations (environment configs or selectors)
+            - policy on composite resources
+            - templates that create infrastructure requests via Git
+            - approvals and cost visibility in requests (refresher)
+            - when not to abstract
+          lab:
+            id: C23-LAB14
+            title: One database API, two backends
+            tier: local-k8s
+            cost: "Free locally. Optional managed-database extension (cloud-paid): about USD 1-3 if deleted within two hours; set a budget alert and follow the cleanup and verification steps."
+            summary: >-
+              Add a v1 schema with sizes to the database API, keep v1alpha1 consumers working, and expose the API as a
+              portal template that opens a pull request. Optional: add a composition backed by a managed cloud database
+              selected for a staging environment. Success is two teams requesting databases through the portal.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [crossplane, backstage]
+          deprecations: []
+          owner_links: [C27]
+        - id: C23-L15
+          title: "Troubleshooting: the database that never becomes ready"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C23-L14]
+          objectives:
+            - Diagnose stuck composite resources from conditions, events and provider logs
+            - Fix package, function, RBAC and schema faults in a Crossplane installation
+            - Write a platform runbook for self-service request failures
+          topics:
+            - Synced and Ready conditions
+            - provider package pull failures
+            - missing composition functions
+            - provider RBAC for in-cluster resources
+            - schema validation and defaulting errors
+            - deletion and finalizers stuck
+          lab:
+            id: C23-LAB15
+            title: "Synced: False"
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A setup script leaves three database requests stuck: an unhealthy provider package, a composition that
+              references a function that is not installed, and a provider without permission to create the database
+              cluster. Restore all three, clean up a request stuck in deletion and write the runbook.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [crossplane, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C23-M5
+      title: Multi-tenant Kubernetes platforms
+      summary: >-
+        Shares clusters between Brewbase teams safely: tenancy models and their isolation limits, automated tenant
+        onboarding with guardrails and virtual clusters, and a noisy-neighbour incident.
+      lessons:
+        - id: C23-L16
+          title: Tenancy models and isolation boundaries
+          level: specialist
+          type: mixed
+          minutes: 150
+          prerequisites: [C15, C23-L01]
+          objectives:
+            - Compare namespace, virtual-cluster and cluster-per-tenant models on isolation, cost and operability
+            - Build a namespace-per-team tenant with quotas, limits, RBAC, Pod Security Admission and default-deny networking
+            - Threat-model shared-cluster risks (noisy neighbours, escape, data leakage, control-plane abuse)
+            - Recommend a tenancy model for given compliance and team-autonomy requirements
+          topics:
+            - soft and hard multi-tenancy
+            - namespace as a tenancy unit and its limits (cluster-scoped resources, CRDs)
+            - ResourceQuota and LimitRange
+            - RBAC per tenant (refresher)
+            - Pod Security Admission levels per namespace (refresher)
+            - default-deny NetworkPolicy and DNS egress
+            - virtual clusters (vCluster) concept
+            - cluster-per-tenant and fleet cost
+            - node isolation (taints, dedicated pools)
+          lab:
+            id: C23-LAB16
+            title: Two Brewbase teams on one cluster
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Onboard the orders and inventory teams into kind with namespaces, quotas, limit ranges, RBAC, PSA labels
+              and default-deny policies, then run a provided isolation test suite. Success is every cross-tenant test
+              failing as intended while both teams deploy normally.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D07, title: Tenancy models from namespace to cluster, kind: concept}
+          job_market: [kubernetes, internal-developer-platforms]
+          deprecations: [DEP-03]
+          owner_links: [C15]
+        - id: C23-L17
+          title: Tenant onboarding as code and virtual clusters
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C23-L16]
+          objectives:
+            - Automate tenant onboarding from one declarative tenant definition using policy generation or a tenancy operator
+            - Provide a virtual cluster to a team that needs its own CRDs and cluster-scoped resources
+            - Attach cost-allocation labels, quotas and GitOps projects to each tenant automatically
+            - Offboard a tenant cleanly and prove nothing is left behind
+          topics:
+            - tenant definition as a single source of truth
+            - Kyverno generate policies for namespaces (refresher)
+            - tenancy operators (Capsule concept)
+            - vCluster install, sync and isolation characteristics
+            - Argo CD AppProject per tenant
+            - cost labels for showback (refresher)
+            - offboarding and orphaned resources
+          lab:
+            id: C23-LAB17
+            title: Onboard a team with one pull request
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Create a tenant definition that generates namespaces, quotas, policies, an Argo CD AppProject and cost
+              labels; give a third team a vCluster for its operator; then offboard one tenant. Success is a scripted
+              audit showing correct resources after onboarding and none after offboarding.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [kubernetes, internal-developer-platforms]
+          deprecations: []
+          owner_links: [C21, C27]
+        - id: C23-L18
+          title: "Troubleshooting: the noisy neighbour"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C23-L17]
+          objectives:
+            - Diagnose tenant workloads starving or blocking each other through resources, quotas and network policy
+            - Restore fair sharing without removing tenant guardrails
+            - Propose platform changes that make the failure visible to tenants before it hurts
+          topics:
+            - missing requests and limits and node pressure eviction
+            - quota exhaustion blocking deploys
+            - default-deny breaking DNS
+            - priority classes misuse
+            - per-tenant dashboards and quota alerts
+          lab:
+            id: C23-LAB18
+            title: Orders are slow and inventory cannot deploy
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A setup script lets one tenant run unbounded batch pods with a high priority class, exhausts another
+              tenant's quota with failed jobs and breaks DNS for a third with a policy change. Diagnose and fix each,
+              then add tenant-facing quota dashboards and write an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [kubernetes, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C23-M6
+      title: GitOps at platform scale
+      summary: >-
+        Moves from one Argo CD application to many teams, environments and clusters: ApplicationSets, promotion and
+        repository strategy, and what goes wrong when generators misbehave.
+      lessons:
+        - id: C23-L19
+          title: ApplicationSets and multi-cluster GitOps
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C15, C23-L17]
+          objectives:
+            - Generate applications for many services and clusters with list, cluster, Git and matrix generators
+            - Use AppProjects and RBAC to give each tenant only its own destinations and sources
+            - Roll out changes progressively across clusters with ApplicationSet rolling sync
+            - Compare ApplicationSets with app-of-apps and with Flux's multi-tenancy model
+          topics:
+            - ApplicationSet controller and generators (list, cluster, Git directory and files, matrix, merge, pull request)
+            - templating and goTemplate options
+            - AppProject boundaries and tenant RBAC
+            - registering multiple clusters
+            - progressive sync strategies
+            - app-of-apps versus ApplicationSet
+            - Flux multi-tenancy lockdown (comparison)
+            - controller sharding and scale limits
+          lab:
+            id: C23-LAB19
+            title: Brewbase across dev and prod clusters
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Create two kind clusters managed by one Argo CD, generate Brewbase applications per service and cluster
+              with a matrix generator, restrict each team with AppProjects and roll a change to dev before prod.
+              Success is a single commit producing the correct applications in both clusters.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D08, title: ApplicationSet fan-out across tenants and clusters, kind: architecture}
+          job_market: [gitops, argocd]
+          deprecations: [DEP-08]
+          owner_links: [C15]
+        - id: C23-L20
+          title: Environment promotion and repository strategy
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C23-L19]
+          objectives:
+            - Compare repository layouts (monorepo, repo per team, separate config repo) for a platform with many teams
+            - Implement pull-request-based promotion of a Brewbase release from dev to prod with automated checks
+            - Explain why branch-per-environment causes drift and choose an alternative
+            - Evaluate promotion tooling (image updaters, promotion controllers such as Kargo) against a manual PR flow
+          topics:
+            - config repository layouts
+            - directory-per-environment versus branch-per-environment
+            - promotion as a pull request with checks
+            - image update automation
+            - promotion controllers (Kargo concept)
+            - secrets in GitOps (refresher)
+            - drift detection and self-heal policies
+          lab:
+            id: C23-LAB20
+            title: Promote orders-api from dev to prod
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Restructure the config repository to directory-per-environment, add an automated promotion pull request
+              with policy and smoke checks, and promote a new orders-api version. Success is a prod change that only
+              happens through a merged, checked pull request.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [gitops, argocd]
+          deprecations: []
+          owner_links: [C21]
+        - id: C23-L21
+          title: "Troubleshooting: GitOps at scale gone wrong"
+          level: advanced
+          type: hands-on
+          minutes: 120
+          prerequisites: [C23-L20]
+          objectives:
+            - Diagnose application deletion, sync deadlocks and cluster connection failures in an ApplicationSet-driven platform
+            - Recover safely with resource preservation and controlled sync
+            - Add safeguards that limit the blast radius of a bad generator change
+          topics:
+            - generator change deleting applications
+            - preserve-on-deletion and sync policies
+            - sync waves and hooks deadlock
+            - expired cluster credentials
+            - AppProject denying destinations
+            - blast-radius controls (dry-run diffs, progressive sync, policy)
+          lab:
+            id: C23-LAB21
+            title: Half the applications disappeared
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              A setup script merges a generator change that removes applications, leaves a sync wave waiting on a hook
+              that never completes and invalidates the prod cluster credential. Recover without data loss, fix each
+              fault, add safeguards and write an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [gitops, troubleshooting]
+          deprecations: []
+          owner_links: []
+
+    - id: C23-M7
+      title: Measuring, governing and evolving the platform
+      summary: >-
+        Shows whether the platform works and keeps it working: productivity and adoption metrics, governance with
+        scorecards and guardrails, platform operations and upgrades, and the assembled IDP for P18.
+      lessons:
+        - id: C23-L22
+          title: Developer productivity and platform metrics
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C23-L03, C23-L10]
+          objectives:
+            - Compute DORA metrics and platform adoption metrics from Git, CI and Argo CD event data
+            - Design a developer experience survey and combine it with system data using SPACE and DevEx dimensions
+            - Identify metrics that would be gamed or harmful and replace them
+            - Present a before-and-after platform impact report to engineering leadership
+          topics:
+            - DORA software delivery metrics (refresher)
+            - SPACE framework dimensions
+            - "DevEx dimensions: feedback loops, cognitive load, flow"
+            - "platform metrics: adoption, golden-path coverage, time to first deploy, onboarding time, ticket volume"
+            - survey design and sampling
+            - Goodhart's law and individual-level metric misuse
+            - collecting events from Git, CI and Argo CD
+            - dashboards for platform outcomes
+          lab:
+            id: C23-LAB22
+            title: Did the Brewbase platform help?
+            tier: local-containers
+            cost: Free
+            summary: >-
+              Load provided Git, CI and deployment event data for six months before and after the golden path, compute
+              DORA and adoption metrics with SQL or Python, combine them with provided survey results and build a
+              Grafana dashboard. Success is a one-page impact report with every number traceable to a query.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [internal-developer-platforms, dora]
+          deprecations: []
+          owner_links: [C10]
+        - id: C23-L23
+          title: Platform governance, scorecards and guardrails
+          level: specialist
+          type: hands-on
+          minutes: 150
+          prerequisites: [C23-L22, C23-L17]
+          objectives:
+            - Distinguish guardrails from gates and design governance that keeps teams fast
+            - Build service maturity scorecards for ownership, documentation, alerts, policy compliance and dependency freshness
+            - Plan and run a deprecation campaign across many services using scorecards and automated pull requests
+            - Define the platform's own SLOs and support model
+          topics:
+            - governance versus gatekeeping
+            - policy guardrails at admission and in CI (refresher)
+            - service maturity scorecards and checks
+            - production readiness criteria (refresher)
+            - cost visibility for teams (refresher)
+            - deprecation campaigns and automated migrations
+            - platform SLOs and on-call for the platform
+            - support channels and documentation as product
+          lab:
+            id: C23-LAB23
+            title: A maturity scorecard for every Brewbase service
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Implement scorecard checks (owner set, TechDocs present, alerts defined, policy reports clean, base image
+              current) as a scheduled job that writes results back to the catalog, and run a mini deprecation campaign
+              that moves all services to a new chart version by automated pull requests. Success is a scorecard view and
+              merged migration pull requests.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [internal-developer-platforms]
+          deprecations: []
+          owner_links: [C21, C22, C27]
+        - id: C23-L24
+          title: "Operating and upgrading the platform"
+          level: advanced
+          type: hands-on
+          minutes: 150
+          prerequisites: [C23-L21, C23-L23]
+          objectives:
+            - Plan upgrades of Backstage, Argo CD and Crossplane with compatibility checks and rollback
+            - Diagnose a platform incident in which a routine upgrade breaks templates and GitOps for every team
+            - Communicate platform incidents and changes to tenant teams
+          topics:
+            - the platform as everyone's dependency (blast radius)
+            - Backstage version bumps and plugin compatibility
+            - Argo CD and Crossplane upgrade paths
+            - "Helm 4 and other toolchain changes"
+            - staging the platform itself
+            - platform incident communication
+            - change calendars and maintenance windows
+          lab:
+            id: C23-LAB24
+            title: Upgrade day
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Starts broken: after an upgrade script runs, the scaffolder fails, the Argo CD repo server is repeatedly
+              killed for memory and a provider upgrade changed a field name. Restore service, roll forward or back per
+              component, write the tenant communication and an incident note.
+          troubleshooting_scenario: true
+          diagrams: []
+          job_market: [internal-developer-platforms, troubleshooting]
+          deprecations: [DEP-30b]
+          owner_links: [C22]
+        - id: C23-L25
+          title: Assembling the Brewbase internal developer platform
+          level: specialist
+          type: hands-on
+          minutes: 180
+          prerequisites: [C23-L24, C23-L14]
+          objectives:
+            - Integrate portal, templates, GitOps, self-service infrastructure, tenancy and metrics into one platform with clear contracts
+            - Make and document build, buy or assemble decisions for each platform capability
+            - Demonstrate the platform end to end and measure time to first production deploy for a new team
+          topics:
+            - reference architecture and integration contracts
+            - build versus buy versus assemble (Backstage-based products, hosted portals, workload specification tools)
+            - platform roadmap after version one
+            - demo script and acceptance tests
+            - what P18 requires
+          lab:
+            id: C23-LAB25
+            title: A new team ships to production on day one
+            tier: local-k8s
+            cost: Free
+            summary: >-
+              Combine all course components on kind. A provided acceptance script onboards a new team, creates a
+              service from the template, requests a database, promotes to prod and checks the scorecard. Success is a
+              passing script and a recorded time to first deploy.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C23-D09, title: Brewbase internal developer platform reference architecture, kind: architecture}
+          job_market: [internal-developer-platforms]
+          deprecations: []
+          owner_links: []
+  assessments:
+    knowledge: >-
+      Each lesson has scenario-based knowledge checks (choose a tenancy model, critique a golden path, read a
+      composite resource's conditions) with explained answers, used for self-study only.
+    skill_validations:
+      - id: C23-SV1
+        title: Build a golden path
+        level: senior
+        format: "180-minute hands-on task on a provided kind cluster with Backstage, Forgejo and Argo CD"
+        task: >-
+          Implement a software template for a new Python worker service that creates a repository, CI, chart, catalog
+          entry and GitOps registration, and passes cluster policies on first deploy.
+        pass_criteria:
+          - "Running the template produces a catalog entity owned by the chosen team"
+          - "The first CI run passes and publishes an image"
+          - "Argo CD deploys the service to dev without manual registration"
+          - "The deployed workload passes all admission policies"
+      - id: C23-SV2
+        title: Offer infrastructure as a self-service API
+        level: senior
+        format: "150-minute hands-on task on a provided kind cluster with Crossplane"
+        task: >-
+          Design and implement a cache (Valkey) API with two sizes, expose it as a portal template, and show a team
+          consuming it from orders-api.
+        pass_criteria:
+          - "The composite resource becomes Ready and exposes connection details"
+          - "Invalid sizes are rejected by the schema"
+          - "Deleting the request removes all composed resources"
+          - "The design note justifies the abstraction level"
+      - id: C23-SV3
+        title: Restore a broken platform
+        level: senior
+        format: "90-minute troubleshooting task; the environment starts broken; graded by script and incident-note rubric"
+        task: >-
+          A platform with portal, templates, ApplicationSets and tenancy has three injected faults affecting different
+          teams. Restore service for every team without weakening guardrails.
+        pass_criteria:
+          - "Every tenant can deploy through the golden path again"
+          - "No guardrail was removed to restore service"
+          - "Incident note identifies each root cause and a prevention action"
+      - id: C23-SV4
+        title: Platform strategy review
+        level: specialist
+        format: "Written product brief, roadmap and metrics plan plus a 20-minute review, assessed by rubric"
+        task: >-
+          For a provided organisation case (team sizes, pain points, constraints), recommend a platform scope, team
+          design, first three capabilities, adoption plan and success metrics.
+        pass_criteria:
+          - "Recommendations are traceable to user research evidence in the case"
+          - "Team design names interaction modes and support model"
+          - "Metrics combine system data and developer feedback and avoid individual-level measurement"
+          - "Build, buy or assemble choices are justified with cost and risk"
+    final: >-
+      Project P18 (Internal Developer Platform) is the course capstone; C23-LAB25 is its starting point.
+  projects: [P18]
+  further_reading: [cncf_platforms_whitepaper, cncf_maturity_model, backstage_docs, team_topologies, fowler_platforms, crossplane_docs, platforms_on_k8s, argocd_docs, k8s_multitenancy, opengitops, dora_capabilities, dora_report, kyverno_docs, flux_docs, platformengineering_org, kubebuilder_book]
+  deprecations: [DEP-44, DEP-08, DEP-04, DEP-03, DEP-27, DEP-30b, DEP-07, DEP-48, DEP-09, DEP-10]
+  open_questions:
+    - "C15: confirm lesson IDs for Argo CD basics, Helm, RBAC, ResourceQuota, NetworkPolicy, Pod Security Admission and CRDs/operators; C23 refreshes them (C23-L10, C23-L13, C23-L16, C23-L19). Does C15 introduce ApplicationSets at all? C23 assumes it does not."
+    - "C10: confirm the DORA metrics lesson ID for C23-L22's refresher. C23 owns SPACE, DevEx and platform metrics only."
+    - "C21: C23-L10, C23-L17 and C23-L23 rely on Kyverno policies (validate, generate) and signed-image enforcement taught in C21. C21 is only recommended for C23; platform learners without C21 need a short policy primer. Suggest making C21-L20 an explicit prerequisite of C23-M3 or adding a two-page primer to C23."
+    - "C27: C23-L14 and C23-L17 surface cost labels and request cost estimates; confirm C27 lesson IDs for allocation labels and showback."
+    - "Shared lab decision: local Git server (Forgejo vs Gitea) and Actions runner. C23 assumes Forgejo for template publishing."
+    - "Hardware: the full module 7 stack (Backstage, Argo CD, Crossplane, PostgreSQL operator, Prometheus, Grafana, two kind clusters) needs about 12-14 GB RAM. Should the curriculum offer a reduced 8 GB profile (one cluster, no vCluster) for this course?"
+    - "Resource catalogue gaps: Argo CD ApplicationSet docs (covered by argocd_docs), vCluster docs, Capsule docs, SPACE framework paper, DevEx framework paper, Kargo docs, Score specification, Spotify golden paths article (exists in research as M24-003 but has no resource key). Please add verified entries."
+    - "Job market: Backstage is named in 0 Indian postings and platform titles are rare in India (6 of 105). C23 keeps Backstage as the hands-on portal because it is the open reference implementation, but frames portal skills as transferable. Confirm this weighting."

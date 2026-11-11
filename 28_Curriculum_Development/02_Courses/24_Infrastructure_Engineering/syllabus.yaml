@@ -1,0 +1,932 @@
+course:
+  id: C24
+  title: Infrastructure and Systems Engineering
+  status: draft
+  version: 0.1
+  last_updated: 2026-11-11
+  entry_level: intermediate
+  exit_level: advanced
+  estimated_hours: 82
+  summary: >-
+    The enterprise layer on top of Linux (C02), Windows Server (C03) and networking (C04). Learners design and run a
+    scaled-down enterprise estate for Brewbase Coffee Co. on their own hardware: Hyper-V and KVM/Proxmox VE hypervisors
+    (with VMware vSphere concepts and its current licensing), RAID, LVM, Storage Spaces, iSCSI and NFS storage, multi-site
+    Active Directory with Linux integration, backup and restore engineering with measured RTO and RPO, keepalived and
+    Pacemaker high availability, a disaster-recovery exercise, CIS hardening and rolling patching across a fleet, and
+    ITIL-style operations. Every module from the second on has a broken-environment lab.
+  audience:
+    - "Infrastructure-path learners who have finished C02, C03 and C04 (this is the path's specialisation course)"
+    - "System administrators moving from single-server administration to designing and operating an estate"
+    - "DevOps and SRE engineers in organisations with on-premises or hybrid infrastructure (common at Indian fintech scale and in IT services)"
+    - "Engineers planning migrations away from VMware or towards hybrid cloud who need to understand what they are migrating"
+  outcomes:
+    - {id: C24-O1, text: "Design an enterprise infrastructure estate for a multi-site organisation, documenting compute, storage, network, identity and operations decisions with their trade-offs", level: senior}
+    - {id: C24-O2, text: "Build and operate virtual machines on Hyper-V and KVM/libvirt or Proxmox VE, and compare them with VMware vSphere on features, operations and licensing", level: intermediate}
+    - {id: C24-O3, text: "Configure RAID, LVM, Storage Spaces, iSCSI and NFS storage and recover from disk failures and full volumes without data loss", level: intermediate}
+    - {id: C24-O4, text: "Design and troubleshoot multi-site Active Directory, DNS and DHCP, and integrate Linux servers into the domain", level: senior}
+    - {id: C24-O5, text: "Engineer a 3-2-1 backup strategy with immutability, automate backups and restore tests, and report measured RTO and RPO", level: senior}
+    - {id: C24-O6, text: "Build highly available services with keepalived and Pacemaker, including quorum and fencing, and explain their failure modes", level: senior}
+    - {id: C24-O7, text: "Plan and run a disaster-recovery exercise that restores a service at a secondary site within a stated RTO", level: senior}
+    - {id: C24-O8, text: "Assess and remediate a mixed Linux and Windows fleet against CIS benchmarks and manage exceptions and drift", level: intermediate}
+    - {id: C24-O9, text: "Design and execute ring-based patching with health checks and rollback across Linux and Windows servers", level: senior}
+    - {id: C24-O10, text: "Operate an estate with change, incident and problem practices, runbooks and capacity planning, and resolve multi-fault incidents", level: senior}
+  prerequisites:
+    required: [C02, C03, C04]
+    recommended: [C07, C14, C16]
+    entry_checks:
+      - "Can you administer an Ubuntu or Rocky Linux server (users, systemd, packages, LVM basics, SSH, logs)?"
+      - "Can you build an Active Directory domain with DNS and DHCP on Windows Server evaluation VMs?"
+      - "Can you subnet, route and firewall a small network and diagnose connectivity with ip, ss, dig and tcpdump?"
+      - "Can you write a short Bash or PowerShell script and run an Ansible playbook (or are you willing to follow one)?"
+      - "Does your hardware have at least 16 GB RAM (32 GB recommended), 250 GB free SSD and CPU virtualisation with nested virtualisation support?"
+  environment:
+    tiers: [local-vm, browser]
+    baseline: >-
+      A lab host with 16 GB RAM minimum (32 GB recommended), 250 GB free SSD and nested virtualisation: either Windows 11
+      Pro with Hyper-V or Ubuntu Server/Desktop 24.04 with KVM/libvirt. Guests: Rocky Linux 9 and Ubuntu Server 24.04
+      (cloud images with cloud-init), Windows Server 2025 evaluation (reuse the C03 estate), Proxmox VE (current release)
+      as a nested VM, restic with rest-server, keepalived, Pacemaker/Corosync (pcs), targetcli, OpenSCAP with SCAP Security
+      Guide, Ansible (current ansible-core), NetBox (optional, in containers). VMware practice uses the free VMware
+      Hands-on Labs in a browser.
+    total_cost: "Free. All labs are local or browser-based. The optional off-site copy for P14 uses a cloud free tier or student credits and is costed in the project."
+  modules:
+    - id: C24-M1
+      title: The enterprise estate and the lab that models it
+      summary: >-
+        What infrastructure engineers own, how an estate is designed and documented, and a reproducible home lab that
+        mirrors enterprise networks and is rebuilt from code.
+      lessons:
+        - id: C24-L01
+          title: The enterprise infrastructure landscape
+          level: intermediate
+          type: concept
+          minutes: 120
+          prerequisites: [C02, C03, C04]
+          objectives:
+            - Describe the layers of an enterprise estate (facilities, network, compute, storage, identity, platforms, operations) and who owns each
+            - Compare on-premises, colocation, hybrid and cloud hosting models on cost, control, risk and lead time
+            - Explain the lifecycle of infrastructure from requirement and procurement to decommissioning
+            - Produce a current-state inventory and dependency map for a sample organisation
+          topics:
+            - "what infrastructure and systems engineers do day to day; how the role differs from DevOps and SRE"
+            - "data-centre building blocks: racks, power (UPS, PDUs, A/B feeds), cooling, out-of-band management (BMC, IPMI, Redfish)"
+            - server hardware - sockets, cores, memory channels, NICs, HBAs, firmware and vendor support lifecycles
+            - hosting models - on-premises, colocation, hybrid, public cloud; capex versus opex in one paragraph
+            - estate inventory, CMDB and source of truth (NetBox as an open example)
+            - dependency mapping - what breaks when identity, DNS or storage fails
+            - "lifecycle: request, design, procure, build, operate, refresh, decommission (including data sanitisation)"
+            - standards, naming conventions and documentation as engineering artefacts
+            - "the Brewbase Coffee Co. scenario: head office, a data centre, a secondary site and 40 shops"
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D01, title: Layers of an enterprise estate and their owners, kind: concept}
+            - {id: C24-D02, title: Brewbase Coffee Co. sites and services, kind: topology}
+          job_market: [infrastructure]
+          deprecations: []
+          owner_links: [C01]
+        - id: C24-L02
+          title: Designing and building the lab estate
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L01]
+          objectives:
+            - Size a lab host and plan VM placement, networks and storage within a fixed RAM and disk budget
+            - Create segregated lab networks (management, servers, storage, DMZ) with routing and NAT on the host
+            - Rebuild lab VMs from cloud images with cloud-init and record the estate in a source-of-truth file
+            - Justify each lab design choice against its enterprise equivalent
+          topics:
+            - host sizing, overcommit budgets and which labs can run together
+            - nested virtualisation on Hyper-V (Set-VMProcessor -ExposeVirtualizationExtensions) and KVM (kvm_intel nested=1)
+            - "lab networks: management, server, storage and DMZ segments reusing the C04 address plan"
+            - cloud images and cloud-init (user-data, meta-data, network-config) for fast rebuilds
+            - naming conventions and an inventory file (YAML) that later feeds Ansible
+            - lab documentation - diagrams as code, a README per service, a change log
+            - "low-spec strategy: which labs to run on a second machine or skip"
+          lab:
+            id: C24-LAB02
+            title: Stand up the Brewbase lab estate skeleton
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Enable nested virtualisation, create four lab networks with routing and NAT, and build two Rocky Linux 9 and one
+              Ubuntu 24.04 VM from cloud images with cloud-init. Record everything in an inventory file. A validation
+              playbook pings every host by name and checks network placement.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D03, title: Lab host networks and VM placement, kind: topology}
+          job_market: [infrastructure, virtualization]
+          deprecations: [DEP-20, DEP-40a]
+          owner_links: [C04-L05, C03-L02]
+
+    - id: C24-M2
+      title: Virtualisation platforms
+      summary: >-
+        How hypervisors work and how the three platform families seen in enterprises (Hyper-V, KVM/Proxmox and VMware
+        vSphere) are operated, including the licensing changes that are driving migrations.
+      lessons:
+        - id: C24-L03
+          title: How hypervisors work
+          level: intermediate
+          type: concept
+          minutes: 120
+          prerequisites: [C24-L02]
+          objectives:
+            - Explain hardware-assisted CPU and memory virtualisation (VT-x/AMD-V, EPT/NPT) and paravirtualised devices
+            - Compare type 1 and type 2 hypervisors and the architectures of Hyper-V, KVM and ESXi
+            - Explain memory overcommit, ballooning, CPU ready time and NUMA and their performance effects
+            - Explain why snapshots and checkpoints are not backups and when live migration is possible
+          topics:
+            - "refresher: virtualisation concepts from C01"
+            - privilege rings, trap-and-emulate, hardware assistance, second-level address translation
+            - type 1 versus type 2; Hyper-V parent partition, KVM as a kernel module plus QEMU, ESXi VMkernel
+            - virtio and synthetic devices versus emulated devices
+            - virtual disk formats (VHDX, qcow2, VMDK), thin versus thick provisioning
+            - virtual switching - bridges, VLAN trunking to VMs, SR-IOV in one paragraph
+            - memory overcommit, ballooning, transparent page sharing trade-offs; CPU overcommit and ready time; NUMA
+            - snapshots and checkpoints - delta disks, chains, performance cost, not a backup
+            - live migration prerequisites (shared or replicated storage, compatible CPUs, network)
+            - containers versus VMs (containers owned by C12)
+          lab: null
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D04, title: Type 1 hypervisor architectures compared, kind: architecture}
+          job_market: [virtualization]
+          deprecations: []
+          owner_links: [C01, C12]
+        - id: C24-L04
+          title: Hyper-V in operation
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L03]
+          objectives:
+            - Build Generation 2 VMs, external, internal and private virtual switches and VLAN-tagged adapters with PowerShell
+            - Configure dynamic memory, production checkpoints, integration services and VM templates
+            - Export, import and move VMs and storage, and explain live migration requirements
+            - Automate VM provisioning from a sysprepped template with a PowerShell script
+          topics:
+            - Hyper-V role on Windows Server versus client Hyper-V on Windows 11
+            - New-VM, Set-VM, New-VMSwitch, Set-VMNetworkAdapterVlan, Add-VMHardDiskDrive
+            - Generation 2, Secure Boot, vTPM, dynamic memory, processor compatibility mode
+            - production versus standard checkpoints; checkpoint chains and merge
+            - sysprep templates and differencing disks
+            - Export-VM, Import-VM, Move-VMStorage; live migration and Hyper-V Replica (introduced, used in C24-L18)
+            - managing Hyper-V with Windows Admin Center and remotely with PowerShell
+            - Hyper-V host hardening (management network isolation, minimal roles)
+          lab:
+            id: C24-LAB04
+            title: Provision Brewbase Windows servers from a template
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Create a sysprepped Windows Server 2025 evaluation template, then provision two VMs from it with a PowerShell
+              script that sets memory, VLANs, checkpoints and names. Export one VM and import it as a copy. Validation checks VM
+              configuration with Get-VM and guest reachability.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [virtualization, windows]
+          deprecations: []
+          owner_links: [C07-L07]
+        - id: C24-L05
+          title: KVM, libvirt and Proxmox VE
+          level: intermediate
+          type: hands-on
+          minutes: 210
+          prerequisites: [C24-L03]
+          objectives:
+            - Create and manage KVM virtual machines with virt-install, virsh, storage pools and bridged networks
+            - Install Proxmox VE as a nested VM and run VMs and LXC containers from its web interface and the qm and pct CLIs
+            - Explain Proxmox clustering (corosync quorum) and built-in backup and replication options
+            - Diagnose VMs that fail to start or have no network (nested virtualisation, bridge, storage pool, firewall)
+          topics:
+            - KVM and QEMU, libvirt daemons, virsh list, start, destroy, dumpxml, edit
+            - virt-install with cloud images and --cloud-init; virt-manager for viewing
+            - storage pools and volumes (dir, LVM, qcow2), virsh pool-list, vol-create-as
+            - networks - NAT network versus Linux bridge versus macvtap; VLAN tagging
+            - "Proxmox VE: installation, web UI, qm and pct, templates and clones, LXC containers, storage types"
+            - Proxmox clusters, corosync quorum and why two-node clusters need a QDevice
+            - vzdump backups and Proxmox Backup Server (concept; backup strategy in M5)
+            - choosing between Hyper-V, KVM/libvirt and Proxmox VE for a scenario
+          lab:
+            id: C24-LAB05
+            title: "The new KVM host will not run the shop VMs"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Build two VMs with virt-install and cloud-init on a bridged network, then install Proxmox VE nested and deploy a
+              VM and an LXC container from a template. Then the fault script disables nested virtualisation, deletes the bridge
+              and fills a storage pool; diagnose why VMs will not start or get no address and fix each. Validation checks
+              virsh state and guest connectivity.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C24-D05, title: KVM and libvirt stack with bridged networking, kind: architecture}
+          job_market: [virtualization, linux, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C24-L06
+          title: VMware vSphere concepts and the licensing change
+          level: intermediate
+          type: mixed
+          minutes: 150
+          prerequisites: [C24-L03]
+          objectives:
+            - Explain the vSphere architecture - ESXi, vCenter, clusters, datastores, distributed switches, HA, DRS and vMotion
+            - Map vSphere features to their Hyper-V and Proxmox equivalents
+            - Summarise the Broadcom licensing and product changes and their effect on home labs and enterprises
+            - Outline a migration plan from vSphere to another platform with its risks and conversion steps
+          topics:
+            - ESXi, vCenter Server, datacenters, clusters, resource pools
+            - VMFS, NFS and vSAN datastores; storage policies
+            - standard and distributed switches, port groups, VLANs
+            - vSphere HA, DRS, vMotion and Storage vMotion
+            - "what changed: subscription-only bundles, free ESXi removed then returned with 8.0U3e (feature limits), Workstation and Fusion Pro free downloads via the Broadcom portal"
+            - home-lab options - free ESXi 8.0U3e, VMware Hands-on Labs, Proxmox VE or KVM as alternatives
+            - migration considerations - VM conversion (OVF export, qemu-img convert, VirtIO drivers), networking, backups, licences
+            - equivalence table vSphere / Hyper-V / Proxmox
+          lab:
+            id: C24-LAB06
+            title: Explore vSphere in a hosted lab and plan a migration
+            tier: browser
+            cost: "Free (VMware Hands-on Labs registration required)"
+            summary: >-
+              In a free VMware Hands-on Lab, inspect a cluster's HA, DRS and datastore configuration and perform a vMotion.
+              Then convert an exported OVF appliance disk to qcow2 with qemu-img and boot it on KVM, and write a one-page
+              migration plan for Brewbase's 30 VMs.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D06, title: vSphere cluster architecture, kind: architecture}
+          job_market: [virtualization, vmware]
+          deprecations: [DEP-28a, DEP-28b]
+          owner_links: []
+
+    - id: C24-M3
+      title: Storage engineering
+      summary: >-
+        Storage from disks to networked and object storage, with the failure handling that separates an engineer from
+        someone who only provisions volumes.
+      lessons:
+        - id: C24-L07
+          title: Storage fundamentals and RAID
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L02]
+          objectives:
+            - Compare block, file and object storage and the metrics that describe them (IOPS, throughput, latency, queue depth)
+            - Compare RAID 0, 1, 5, 6 and 10 on capacity, performance, fault tolerance and rebuild risk
+            - Build, monitor, degrade and rebuild software RAID arrays with mdadm
+            - Measure storage performance with fio and interpret the results
+          topics:
+            - HDD, SATA and NVMe SSD characteristics; endurance; write amplification
+            - block versus file versus object; latency, IOPS, throughput, queue depth
+            - RAID levels, parity, write penalty, rebuild time and unrecoverable read errors; why RAID is not backup
+            - hardware RAID controllers versus software RAID versus ZFS (concept)
+            - mdadm --create, --detail, /proc/mdstat, --fail, --remove, --add; mdadm.conf and monitoring emails
+            - SMART monitoring with smartctl
+            - fio job files for random and sequential tests
+            - thin provisioning, deduplication and compression trade-offs
+          lab:
+            id: C24-LAB07
+            title: "The file server array is degraded"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Build RAID 1 and RAID 5 arrays from virtual disks, measure them with fio, and set up monitoring. Then the fault
+              script fails a member, corrupts the mdadm configuration and fills the remaining space. Diagnose from mdstat and
+              logs, replace the disk, rebuild, and confirm data integrity with checksums.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C24-D07, title: RAID levels compared, kind: concept}
+          job_market: [storage, linux, troubleshooting]
+          deprecations: []
+          owner_links: [C02]
+        - id: C24-L08
+          title: Volume management on Linux and Windows
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C24-L07]
+          objectives:
+            - Extend, migrate and snapshot volumes online with LVM, including thin pools and pvmove
+            - Build Storage Spaces pools with mirror and parity resiliency and extend virtual disks on Windows Server
+            - Choose a file system (XFS, ext4, NTFS, ReFS) for a workload and justify the choice
+            - Recover a service from a full volume without downtime
+          topics:
+            - "LVM refresher (basics taught in C02): PVs, VGs, LVs"
+            - lvextend -r, thin pools and over-provisioning alerts, LVM snapshots, pvmove to replace a disk online
+            - XFS versus ext4 (growing, shrinking, xfs_growfs)
+            - Storage Spaces - pools, virtual disks, resiliency types, tiers; New-StoragePool, New-VirtualDisk, Resize-VirtualDisk
+            - ReFS versus NTFS on Windows Server
+            - capacity monitoring and growth trends
+          lab:
+            id: C24-LAB08
+            title: Grow the database volume without stopping Brewbase
+            tier: local-vm
+            cost: Free
+            summary: >-
+              While a load script writes to PostgreSQL on an LVM volume, add a disk, extend the volume online and migrate data
+              off an old disk with pvmove. On Windows Server, build a mirrored Storage Spaces pool and extend its volume. Validation
+              confirms no write errors during the operation and the new sizes.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [storage, linux, windows]
+          deprecations: []
+          owner_links: [C02, C03-L06]
+        - id: C24-L09
+          title: Networked storage - iSCSI, NFS, SMB and object stores
+          level: intermediate
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L08]
+          objectives:
+            - Compare SAN and NAS architectures and the iSCSI, Fibre Channel, NFS and SMB 3 protocols
+            - Configure a Linux iSCSI target with targetcli and connect Linux and Windows initiators with multipath
+            - Export NFS shares with appropriate security and mount them persistently
+            - Explain object storage (S3 API, erasure coding, immutability) and choose a maintained self-hosted option
+          topics:
+            - SAN versus NAS; storage networks, VLANs and jumbo frames
+            - iSCSI targets, LUNs, initiators, IQNs, CHAP; targetcli; iscsiadm; Windows iSCSI Initiator and Connect-IscsiTarget
+            - multipath I/O (dm-multipath, MPIO)
+            - Fibre Channel concepts (WWNs, zoning) for reading enterprise designs
+            - NFS v3 versus v4.1, exports options (root_squash, sec=krb5 concept), autofs
+            - SMB 3 multichannel and continuous availability (concept)
+            - "object storage: buckets, keys, S3 API, erasure coding, versioning and object lock"
+            - "what changed: MinIO community edition archived; evaluate maintenance status of self-hosted S3-compatible stores"
+          lab:
+            id: C24-LAB09
+            title: Shared storage for the Brewbase data centre
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Build a Rocky Linux storage server exporting an iSCSI LUN with CHAP and an NFS share on a dedicated storage
+              network. Connect a Windows Server initiator with MPIO and a Linux client with multipath, and mount the NFS share
+              persistently. Validation writes and reads test files from each client and checks path redundancy.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D08, title: SAN and NAS on a dedicated storage network, kind: topology}
+          job_market: [storage]
+          deprecations: [DEP-55]
+          owner_links: []
+
+    - id: C24-M4
+      title: Enterprise identity, network services and web farms
+      summary: >-
+        Scaling the C03 roles to multiple sites, integrating Linux into Active Directory, and running web applications
+        on more than one server.
+      lessons:
+        - id: C24-L10
+          title: Enterprise Active Directory design
+          level: advanced
+          type: hands-on
+          minutes: 210
+          prerequisites: [C03-L11, C24-L02]
+          objectives:
+            - Design a forest, domain, OU, site and domain-controller placement plan for a multi-site organisation
+            - Configure AD sites, subnets and site links and verify replication topology with repadmin
+            - Explain the tiered administration model and privileged access workstations and apply admin tiering to OUs and GPOs
+            - Diagnose and repair AD replication failures caused by DNS, time, connectivity and lingering objects
+          topics:
+            - single-forest single-domain as the default; when more domains or forests are justified
+            - "sites, subnets, site links, costs and schedules; KCC and inter-site topology generator"
+            - DC placement, read-only domain controllers for shops, global catalog and FSMO placement
+            - tiered administration (tier 0, 1, 2), privileged access workstations, admin account separation
+            - GPO design at scale - naming, ownership, baselines, testing and change control
+            - repadmin /replsummary, /showrepl, /syncall; dcdiag; replication event IDs
+            - USN rollback, lingering objects and tombstone lifetime (concept and detection)
+            - AD backup and forest recovery overview; functional level upgrades; DC lifecycle
+            - "hybrid identity with Microsoft Entra Connect (concept; Azure side in C18)"
+          lab:
+            id: C24-LAB10
+            title: "Shops in the North region see stale passwords"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Extend the C03 domain to two sites (head office and North region) with a site link and an RODC for shops, and
+              verify replication. Then the fault script breaks inter-site replication with a wrong DNS registration, a time
+              skew and a blocked RPC port. Diagnose with repadmin, dcdiag and event logs, fix, and document the replication
+              topology.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C24-D09, title: Multi-site AD replication topology, kind: topology}
+            - {id: C24-D10, title: Tiered administration model, kind: concept}
+          job_market: [active-directory, windows, troubleshooting]
+          deprecations: [DEP-18]
+          owner_links: [C03-L08, C03-L09, C03-L11, C18]
+        - id: C24-L11
+          title: Enterprise DNS and DHCP, and Linux in the domain
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L10]
+          objectives:
+            - Design internal and external DNS with split-horizon, conditional forwarding to cloud resolvers and delegation
+            - Design DHCP for many sites with failover, relays and IP address management
+            - Join Linux servers to Active Directory with realmd and SSSD and control logon with AD groups
+            - Evaluate an IP address management approach for the estate (spreadsheet versus NetBox)
+          topics:
+            - internal versus external zones, split-horizon, delegated subdomains for teams and cloud
+            - conditional forwarders between AD DNS and cloud private DNS resolvers (hybrid)
+            - DNS resilience - anycast resolvers (concept), monitoring resolution from each site
+            - DHCP at scale - central servers with relays versus local servers, failover pairs, scope design per site
+            - "IPAM: spreadsheets, NetBox as source of truth for prefixes and addresses"
+            - realm discover, realm join, SSSD configuration, simple_allow_groups, sudo via AD groups, Kerberos keytabs
+            - DNS dynamic updates from Linux clients
+          lab:
+            id: C24-LAB11
+            title: Bring the Linux fleet into the domain
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Join two Rocky Linux and one Ubuntu server to the AD domain with realmd and SSSD, restrict logon and sudo to AD
+              groups, configure conditional forwarding for a cloud zone, and record prefixes in NetBox (or a YAML source of
+              truth). Validation logs on with AD accounts and checks DNS records.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [active-directory, linux, dns]
+          deprecations: []
+          owner_links: [C03-L12, C03-L13, C04-L25]
+        - id: C24-L12
+          title: IIS web farms and application delivery
+          level: intermediate
+          type: hands-on
+          minutes: 150
+          prerequisites: [C24-L11]
+          objectives:
+            - Build a two-node IIS web farm with shared configuration and a centralised certificate store
+            - Front the farm with HAProxy using health checks and drain a node for maintenance
+            - Handle session state and configuration consistency across nodes
+            - Deploy an application update node by node without user-visible errors
+          topics:
+            - why web farms - capacity and maintenance without downtime
+            - IIS shared configuration and centralised certificates
+            - "external load balancer in front of IIS (HAProxy from C04-L20) versus Application Request Routing (check support status)"
+            - session state options (stateless design, distributed cache, sticky sessions)
+            - health endpoints and draining; deploying with app_offline.htm
+            - keeping nodes identical (DSC or Ansible) and detecting drift
+          lab:
+            id: C24-LAB12
+            title: A zero-downtime update for the inventory API
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Build two IIS nodes with shared configuration hosting the Brewbase inventory API, put HAProxy in front, and roll
+              out a new version node by node while a load script runs. Validation reports zero failed requests and identical
+              configuration on both nodes.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D11, title: IIS web farm behind a load balancer, kind: architecture}
+          job_market: [windows, iis]
+          deprecations: []
+          owner_links: [C03-L15, C04-L20]
+
+    - id: C24-M5
+      title: Backup and restore engineering
+      summary: >-
+        Backups exist to be restored. This module designs, automates and, above all, tests restores, and prepares learners
+        for P14 Cloud backup automation.
+      lessons:
+        - id: C24-L13
+          title: Backup strategy and ransomware-resilient design
+          level: advanced
+          type: mixed
+          minutes: 150
+          prerequisites: [C24-L09]
+          objectives:
+            - Derive backup frequency, retention and copy requirements from RPO and RTO targets for each service
+            - Apply the 3-2-1 rule with immutability and isolation (3-2-1-1-0) and explain each element
+            - Choose between full, incremental, differential and synthetic backups and between crash- and application-consistent copies
+            - Write a backup policy for Brewbase covering VMs, files, databases, AD and configuration
+          topics:
+            - "refresher: RPO and RTO concepts (owned by C16)"
+            - what to back up - VMs, files, databases, directory services, network and system configuration, secrets
+            - 3-2-1 and 3-2-1-1-0 (offline or immutable copy, zero restore errors)
+            - full, incremental, differential, synthetic full, forever-incremental; deduplication
+            - crash-consistent versus application-consistent (VSS, fsfreeze, database-native tools)
+            - retention schemes (GFS) and legal or regulatory retention
+            - immutability options - append-only repositories, object lock, offline media; credential separation
+            - ransomware threat model - attackers target backups first
+            - encryption at rest and in transit; key management and escrow
+          lab:
+            id: C24-LAB13
+            title: Write the Brewbase backup policy
+            tier: local-vm
+            cost: Free
+            summary: >-
+              From a service catalogue with RPO and RTO targets, produce a backup policy and schedule, then implement the
+              immutable tier by running restic rest-server in append-only mode and proving that a compromised client cannot
+              delete existing snapshots.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D12, title: 3-2-1-1-0 backup architecture, kind: architecture}
+          job_market: [backup, security]
+          deprecations: []
+          owner_links: [C16]
+        - id: C24-L14
+          title: Backup tools in practice
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L13]
+          objectives:
+            - Back up Linux files and application data with restic to local and remote repositories with retention policies
+            - Take consistent PostgreSQL backups with pg_dump and base backups with WAL archiving and explain point-in-time recovery
+            - Back up a domain controller's system state and a Windows file server with Windows Server Backup
+            - Back up VMs on Hyper-V or Proxmox with platform tools and explain the trade-offs against agent-based backup
+          topics:
+            - restic init, backup, snapshots, forget --prune policies, check --read-data-subset, restore
+            - rest-server repositories and credentials; encryption and repository passwords
+            - pg_dump and pg_restore; pg_basebackup and WAL archiving; point-in-time recovery concept
+            - Windows Server Backup (wbadmin start systemstatebackup, wbadmin start backup); VSS writers
+            - Hyper-V export and checkpoints versus backup; Proxmox vzdump and Proxmox Backup Server
+            - "Kubernetes namespace backup with Velero (concept and pointer; Kubernetes owned by C15)"
+            - backup job scheduling with systemd timers and scheduled tasks; reporting
+          lab:
+            id: C24-LAB14
+            title: Back up the whole Brewbase stack
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Schedule restic backups of configuration and files, nightly pg_dump plus WAL archiving for PostgreSQL, a DC
+              system-state backup and a VM-level backup on Hyper-V or Proxmox. Produce a backup report listing every job, its
+              last success and size. Validation checks snapshots, WAL archive continuity and the report.
+          troubleshooting_scenario: false
+          diagrams: []
+          job_market: [backup, linux, windows]
+          deprecations: []
+          owner_links: [C15, C02]
+        - id: C24-L15
+          title: Restore testing and backup automation
+          level: advanced
+          type: hands-on
+          minutes: 210
+          prerequisites: [C24-L14]
+          objectives:
+            - Design restore tests that verify integrity, completeness and application health, not just job success
+            - Automate a scheduled restore test that measures actual RTO and RPO and reports the result
+            - Diagnose backups that report success but cannot be restored
+            - Write a restore runbook a colleague can follow under pressure
+          topics:
+            - job success versus restorability; silent failure modes (exclusions, expired credentials, pruned data, wrong scope)
+            - integrity checks (restic check, checksums, row counts, application smoke tests)
+            - measuring RTO and RPO from timestamps; trending them
+            - restore test automation (disposable VM or container, restore, verify, destroy, report)
+            - alerting on missing or failed backups and on restore-test failure
+            - runbooks for file, database, VM and AD restores
+            - "off-site copies to cloud object storage with lifecycle rules and object lock (built in P14)"
+          lab:
+            id: C24-LAB15
+            title: "Three weeks of green backups, and the restore fails"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              The fault script creates a backup setup whose jobs all report success but whose restores fail (data directory
+              excluded, repository password rotated without updating the restore host, retention pruning the only full
+              database backup). Find each cause, fix the setup, then build an automated weekly restore test that restores the
+              database into a disposable VM, runs Brewbase health checks and reports measured RTO and RPO.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C24-D13, title: Automated restore test pipeline, kind: flow}
+          job_market: [backup, automation, troubleshooting]
+          deprecations: []
+          owner_links: [C22]
+
+    - id: C24-M6
+      title: High availability and disaster recovery
+      summary: >-
+        Removing single points of failure inside a site and recovering at another site when a whole site is lost.
+      lessons:
+        - id: C24-L16
+          title: High-availability design and floating addresses
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L12]
+          objectives:
+            - Identify single points of failure in an architecture and calculate the availability of serial and parallel components
+            - Compare active/active and active/passive designs and their failure modes
+            - Build a highly available HAProxy pair with keepalived and VRRP and test failover and failback
+            - Explain split brain, quorum and fencing and why two-node designs need a tie-breaker
+          topics:
+            - availability arithmetic (nines, serial and parallel components) and its limits
+            - SPOF analysis across power, network, storage, compute, identity and DNS
+            - active/active versus active/passive; N+1 and N+2
+            - VRRP, keepalived configuration, priorities, health-check scripts, gratuitous ARP
+            - split brain, quorum, witnesses and fencing (introduced; Pacemaker in the next lesson)
+            - stateful services and why HA for databases is harder (replication concepts, link to C26)
+            - testing failover deliberately and on a schedule
+          lab:
+            id: C24-LAB16
+            title: A load-balancer pair that survives a node loss
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Build two HAProxy nodes in front of the Brewbase orders-api with keepalived managing a floating VIP and a health
+              check script. Kill HAProxy, then power off a node, measuring request failures with a load script. Validation
+              reports failover time and failed requests below the stated threshold.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D14, title: Active/passive load balancers with a floating VIP, kind: architecture}
+          job_market: [high-availability, networking]
+          deprecations: []
+          owner_links: [C04-L18, C26]
+        - id: C24-L17
+          title: Clustering with Pacemaker and Windows Server Failover Clustering
+          level: advanced
+          type: hands-on
+          minutes: 210
+          prerequisites: [C24-L16, C24-L09]
+          objectives:
+            - Build a two-node Pacemaker and Corosync cluster with a quorum device, fencing, a floating IP and a service resource group
+            - Configure resource constraints and stickiness and move resources for maintenance
+            - Explain Windows Server Failover Clustering concepts (quorum witness, cluster shared volumes, cluster-aware updating)
+            - Diagnose a cluster that will not start resources or has split
+          topics:
+            - "Corosync membership and quorum; pcs host auth, pcs cluster setup, pcs status"
+            - QDevice (corosync-qnetd) as a tie-breaker
+            - fencing and STONITH (fence_virsh or SBD with a watchdog in the lab); why clusters without fencing are unsafe
+            - resources, resource agents (ocf:heartbeat:IPaddr2, systemd), groups, colocation and order constraints, stickiness
+            - maintenance mode, standby nodes, resource move and clear
+            - WSFC concepts - cluster validation, quorum models and witnesses, CSV, roles, cluster-aware updating (optional stretch on iSCSI storage from C24-L09)
+            - when to use clustering versus application-level replication
+          lab:
+            id: C24-LAB17
+            title: "The cluster thinks both nodes are primary"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Build a two-node Rocky Linux Pacemaker cluster with a QDevice, fence_virsh fencing, a floating IP and NGINX as a
+              resource group, and test failover. Then the fault script disables fencing, breaks the QDevice and adds a bad
+              constraint; diagnose why resources will not start and why both nodes claim the IP, and fix it. Optional stretch:
+              a two-node WSFC file server on the iSCSI LUN.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C24-D15, title: Pacemaker cluster with quorum device and fencing, kind: architecture}
+          job_market: [high-availability, linux, troubleshooting]
+          deprecations: []
+          owner_links: []
+        - id: C24-L18
+          title: Disaster recovery engineering
+          level: advanced
+          type: hands-on
+          minutes: 240
+          prerequisites: [C24-L15, C24-L17]
+          objectives:
+            - Select a DR strategy for each service (backup and restore, pilot light, warm standby, active/active) against RTO, RPO and cost
+            - Configure VM replication between hosts (Hyper-V Replica or Proxmox replication) and perform planned and unplanned failover
+            - Run a site-recovery exercise in dependency order (network, identity, DNS, data, applications) and measure RTO
+            - Write a DR plan and runbook and record the gaps found in the exercise
+          topics:
+            - "refresher: DR strategies (concepts owned by C16); DR testing culture and game days (owned by C22)"
+            - recovery order and dependencies - why identity and DNS come first
+            - Hyper-V Replica (planned and unplanned failover, reverse replication) and Proxmox storage replication
+            - DNS-based failover and low TTL trade-offs
+            - restoring Active Directory in DR (authoritative versus non-authoritative restore, concept)
+            - DR plan contents - scope, roles, contact tree, decision criteria, runbooks, communications
+            - tabletop exercise versus partial versus full failover tests
+            - cloud as a DR site (concept; implementations in C17-C19)
+          lab:
+            id: C24-LAB18
+            title: Lose the data centre, recover at the secondary site
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Replicate key VMs to a second host or nested hypervisor acting as the secondary site, then 'lose' the primary
+              site network. Recover Brewbase at the secondary site in dependency order, using replicas for some services and
+              backups from C24-L15 for others, switch DNS and measure RTO and data loss. Deliver a DR report with gaps and fixes.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D16, title: DR recovery sequence for Brewbase, kind: sequence}
+          job_market: [disaster-recovery, high-availability]
+          deprecations: []
+          owner_links: [C16, C22]
+
+    - id: C24-M7
+      title: Fleet security, patching and enterprise operations
+      summary: >-
+        Running many servers safely: hardening to a benchmark, patching in rings, automating builds and running the estate
+        with change, incident and problem practices.
+      lessons:
+        - id: C24-L19
+          title: Fleet hardening with CIS benchmarks
+          level: advanced
+          type: hands-on
+          minutes: 210
+          prerequisites: [C24-L11]
+          objectives:
+            - Compare CIS Benchmarks, Microsoft security baselines and DISA STIGs and choose a profile and level for each server role
+            - Scan Linux servers against a CIS profile with OpenSCAP and Windows servers against a baseline, and interpret the reports
+            - Remediate findings with Ansible and Group Policy, with an exceptions register for justified deviations
+            - Diagnose and roll back a hardening change that broke a service
+          topics:
+            - "refresher: single-server hardening (C02 for Linux, C03-L19 for Windows)"
+            - CIS Benchmarks levels 1 and 2, server versus workstation profiles; CIS-CAT Lite (free); DISA STIGs
+            - OpenSCAP and the SCAP Security Guide (oscap xccdf eval --profile cis_server_l1), HTML reports
+            - Ubuntu Security Guide (usg) with Ubuntu Pro (free for personal use, limited machines)
+            - Windows - Microsoft security baselines, Policy Analyzer, GPO deployment, CIS mapping
+            - remediation with Ansible roles and playbooks (Ansible owned by C14); test in a canary group first
+            - exceptions and risk acceptance; compliance drift detection and reporting
+            - hardening side effects - SSH, NFS, time sync, application ports
+          lab:
+            id: C24-LAB19
+            title: "Hardening broke the order worker"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Scan the Rocky Linux fleet with OpenSCAP's CIS level 1 profile, remediate a selected set of controls with Ansible
+              and rescan; compare the Windows servers against the Microsoft baseline. A hardening change then breaks the Brewbase
+              worker (blocked outbound port and a mount option); diagnose from logs, adjust the control with a documented
+              exception and verify compliance and service health together.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C24-D17, title: Scan, remediate, verify and report loop, kind: flow}
+          job_market: [security, linux, windows, ansible, troubleshooting]
+          deprecations: []
+          owner_links: [C02, C03-L19, C14, C21]
+        - id: C24-L20
+          title: Patch management at scale
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L19]
+          objectives:
+            - Design a patch policy with rings, maintenance windows, service-level targets for critical vulnerabilities and rollback plans
+            - Patch a Linux fleet in rolling batches with Ansible, health checks and automatic halt on failure
+            - Report Windows update compliance across servers and compare WSUS, Windows Update for Business, Azure Update Manager and hotpatching
+            - Handle an emergency out-of-band patch under change control
+          topics:
+            - vulnerability to patch flow; CVSS and exploitability in prioritisation (vulnerability management owned by C21)
+            - rings and waves (canary, early, broad), maintenance windows, freeze periods
+            - Linux - dnf and apt updates, needs-restarting and needrestart, kernel live patching (concept), unattended-upgrades and dnf-automatic
+            - Ansible rolling updates with serial, max_fail_percentage, pre and post health checks, draining from load balancers
+            - "Windows - WSUS (deprecated, still shipping), Windows Update for Business, Azure Update Manager through Azure Arc (billed per server), hotpatching for Windows Server 2025"
+            - cluster-aware patching and patching HA pairs one node at a time
+            - rollback - snapshots before patching, package downgrade, and their limits
+            - compliance reporting and exception tracking
+          lab:
+            id: C24-LAB20
+            title: Patch Tuesday for the Brewbase fleet
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Write an Ansible playbook that patches the Linux fleet in rings with serial batches, drains each node from HAProxy,
+              runs health checks and halts on failure; simulate a failing node. Produce a Windows update-compliance report with
+              PowerShell remoting. Validation checks package versions, uptime evidence of reboots and the halt behaviour.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D18, title: Ring-based patch rollout, kind: flow}
+          job_market: [ansible, linux, windows, automation]
+          deprecations: [DEP-19, DEP-65, DEP-40b]
+          owner_links: [C14, C03-L18, C21]
+        - id: C24-L21
+          title: Infrastructure automation for hybrid estates
+          level: advanced
+          type: hands-on
+          minutes: 180
+          prerequisites: [C24-L20]
+          objectives:
+            - Build golden images and templates and provision VMs from them with cloud-init or unattended setup
+            - Drive provisioning and configuration from a single source of truth (inventory or NetBox)
+            - Combine PowerShell, Ansible and image tooling into one repeatable build pipeline for mixed Linux and Windows servers
+            - Evaluate configuration-management options for an estate, including licence and maintenance changes
+          topics:
+            - golden images versus configure-at-boot; image pipelines (Packer owned by C13)
+            - cloud-init and Windows unattend.xml for first-boot configuration
+            - provisioning VMs from code on libvirt, Hyper-V or Proxmox (PowerShell, virt-install, Proxmox API)
+            - source of truth driving inventory - dynamic inventory from NetBox or YAML
+            - Ansible for Linux and Windows (WinRM or SSH) and PowerShell DSC (owned by C14 and C07)
+            - "landscape: Puppet changes and OpenVox, Salt repository move, AWX release changes"
+            - GitOps-style change for infrastructure (pull requests, review, pipeline runs)
+          lab:
+            id: C24-LAB21
+            title: From pull request to running server
+            tier: local-vm
+            cost: Free
+            summary: >-
+              Add a new shop application server to the source-of-truth file in Git, then run a provisioning script that creates
+              the VM from a golden image, applies cloud-init and runs the Ansible roles for its function. Repeat for a Windows
+              server. Validation confirms both servers match their role definitions and appear in the inventory.
+          troubleshooting_scenario: false
+          diagrams:
+            - {id: C24-D19, title: Source-of-truth-driven provisioning pipeline, kind: flow}
+          job_market: [automation, ansible, infrastructure]
+          deprecations: [DEP-31, DEP-77, DEP-76]
+          owner_links: [C13, C14, C07-L17]
+        - id: C24-L22
+          title: Enterprise operations
+          level: advanced
+          type: hands-on
+          minutes: 240
+          prerequisites: [C24-L21, C24-L18]
+          objectives:
+            - Run change enablement with standard, normal and emergency changes and decide which changes can be pre-approved
+            - Manage incidents, problems and service requests with clear records and handovers
+            - Plan capacity for hosts, storage and network from monitoring trends
+            - Resolve a multi-fault operational incident across virtualisation, storage, certificates and backups and lead its review
+          topics:
+            - ITIL 4-style practices - change enablement, incident, problem, service request, configuration management
+            - change advisory boards versus automated and peer-reviewed change; standard changes
+            - infrastructure monitoring signals (host, hypervisor, storage, network, certificates, backups); tooling owned by C25
+            - capacity planning - trend, headroom, lead times, refresh cycles
+            - documentation - runbooks, network and dependency diagrams, service catalogue, on-call handover
+            - vendor and support contract management; end-of-life tracking (OS, firmware, hypervisors)
+            - incident review and problem records (postmortem practice owned by C22)
+          lab:
+            id: C24-LAB22
+            title: "Monday morning in the Brewbase data centre"
+            tier: local-vm
+            cost: Free
+            summary: >-
+              A fault script injects linked faults across the estate - a thin pool near full pausing VMs, an expired internal
+              certificate on the IIS farm, a failed backup job hidden by a stale report and a broken AD site link. Triage,
+              restore service, raise the right change records, and write an incident report and a problem record. The checker
+              verifies each fix; a rubric grades the records.
+          troubleshooting_scenario: true
+          diagrams:
+            - {id: C24-D20, title: Change, incident and problem flow, kind: flow}
+          job_market: [incident-response, infrastructure, troubleshooting]
+          deprecations: []
+          owner_links: [C22, C25]
+  assessments:
+    knowledge: >-
+      Each lesson has 8-12 scenario-heavy questions (design trade-offs, failure-mode reasoning, reading repadmin, mdstat,
+      pcs and backup reports) with explained answers. Design lessons also have a short written design review marked with
+      a rubric.
+    skill_validations:
+      - id: C24-SV1
+        title: Design an estate and defend it
+        level: senior
+        format: "Take-home design (4 hours) plus a 30-minute review conversation"
+        task: >-
+          For a provided organisation profile, produce a design covering virtualisation platform choice, storage, AD sites,
+          DNS and DHCP, backup policy, HA and DR strategy, patching and hardening, with costs and risks, and defend it.
+        pass_criteria:
+          - "Every service has RPO and RTO targets and a backup and recovery method that meets them"
+          - "Single points of failure are identified and either removed or explicitly accepted"
+          - "Platform choice is justified including licensing and support implications"
+      - id: C24-SV2
+        title: Prove a restore
+        level: senior
+        format: "2-hour hands-on task on the lab estate"
+        task: >-
+          Given an estate with backups configured, restore a deleted database, a deleted AD user and a lost VM, then automate
+          a restore test that reports measured RTO and RPO.
+        pass_criteria:
+          - "All three restores complete and pass integrity and health checks"
+          - "Automated restore test runs unattended and produces an accurate report"
+          - "Measured RTO and RPO are within the stated targets or the gap is explained"
+      - id: C24-SV3
+        title: Build and break a highly available service
+        level: senior
+        format: "2-hour hands-on task"
+        task: >-
+          Build a Pacemaker or keepalived-based HA service with fencing or health checks, then survive three examiner-injected
+          failures.
+        pass_criteria:
+          - "Service stays available (within the threshold) through node, process and network failures"
+          - "No split-brain state at any point"
+      - id: C24-SV4
+        title: Operate a broken estate
+        level: senior
+        format: "90-minute broken-environment task with four randomised faults across hypervisor, storage, identity and security"
+        task: >-
+          Restore service, keep change and incident records, and write a problem record with a prevention plan.
+        pass_criteria:
+          - "All faults fixed; checker passes"
+          - "Records are complete and evidence-based"
+          - "Prevention plan addresses root causes, not symptoms"
+    final: >-
+      The course feeds P14 (Cloud backup automation, owned here) and the enterprise extension of P01. A combined final
+      is the Brewbase DR exercise (C24-LAB18) re-run by a peer acting as incident commander.
+  projects: [P01, P14]
+  further_reading:
+    - windows_server_docs
+    - ad_ds_docs
+    - hyperv_docs
+    - proxmox_docs
+    - vmware_hol
+    - clusterlabs
+    - cis_benchmarks
+    - devsec_hardening
+    - ansible_docs
+    - rhel_docs
+    - redhat_topics
+    - aws_dr_whitepaper
+    - runbook_template
+    - postgresql_docs
+    - iis_docs
+    - velero_docs
+    - sre_workbook
+    - ubuntu_server_docs
+  deprecations: [DEP-18, DEP-19, DEP-20, DEP-28a, DEP-28b, DEP-31, DEP-40a, DEP-40b, DEP-55, DEP-65, DEP-76, DEP-77]
+  open_questions:
+    - "P01 co-ownership: P01 is owned by C02. Proposal: C24 adds an 'enterprise extension' stage to P01 (domain join with SSSD from C24-L11, OpenSCAP CIS scan from C24-L19, backup and timed restore from C24-L15). The project author should confirm."
+    - "P14 Cloud backup automation needs an off-site copy in cloud object storage with object lock or immutable blobs, which needs a cloud account (C17 or C18). The local equivalent (restic rest-server append-only) is in C24-L13/L15; the project should offer both and carry the cost box."
+    - "Velero and Kubernetes backup appear in research module 17 but Kubernetes is owned by C15. This syllabus treats Velero as a concept pointer in C24-L14; C15 should own the hands-on (or P14 should include it as an optional stage)."
+    - "Hardware: C24 needs 16 GB RAM minimum and 32 GB recommended, above the 8/16 GB baseline in the design principles §5.2. Please confirm the exception and whether a low-spec path (fewer concurrent VMs, browser labs) is acceptable."
+    - "Active Directory Certificate Services (enterprise PKI) is in no course scope; C24-L22 assumes internal certificates exist. Decide whether to add an AD CS lesson here or to C03."
+    - "deprecations.json lacks: Windows Server 2022 end of mainstream support, ISC DHCP end of life, Azure Update Manager pricing for Arc servers, Windows Server 2025 hotpatching subscription. Request research to verify and add DEP ids."
+    - "resources.json lacks keys for restic, OpenSCAP/SCAP Security Guide, NetBox, keepalived, libvirt, targetcli and an ITIL-style operations reference; request catalogue additions after URL verification."
+    - "Community Ansible CIS roles (used as an option in C24-L19) need a licence and maintenance check before labs reference them; our own minimal remediation playbook is the default."
+    - "Application Request Routing (IIS) support status needs verification before C24-L12 is written; the lab uses HAProxy as the primary load balancer."
