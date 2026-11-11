@@ -1,0 +1,1042 @@
+{
+ "paths": [
+  {
+   "slug": "devops",
+   "title": "DevOps Engineer",
+   "summary": "Builds and automates the path from code to production: CI/CD, containers, Kubernetes, infrastructure as code, cloud and monitoring. The broadest of the seven roles and the most common job title, especially in India.",
+   "core": "Linux, Bash, Python, Git, one CI tool (GitHub Actions/GitLab CI/Jenkins/Azure DevOps), Docker, Kubernetes, Terraform, Ansible, one cloud (AWS or Azure), Prometheus/Grafana.",
+   "optional": "Second cloud, Go, service mesh, Argo Rollouts, Nexus/Artifactory administration, Pulumi.",
+   "stages": [
+    {
+     "number": 1,
+     "title": "Absolute fundamentals",
+     "focus": "How computers, operating systems, networks and software delivery work; first steps on the Linux command line.",
+     "resources": [
+      "crashcourse_cs",
+      "cs50x",
+      "missing_semester",
+      "redhat_topics",
+      "cncf_glossary",
+      "atlassian_devops",
+      "linux_journey"
+     ],
+     "projects": [],
+     "exitCriteria": "Can explain processes vs threads, what an OS and a VM do, client-server and the SDLC; comfortable navigating files in a terminal."
+    },
+    {
+     "number": 2,
+     "title": "Core technical foundations",
+     "focus": "Linux administration and Bash, networking fundamentals, Python scripting and Git - the shared core of all seven careers.",
+     "resources": [
+      "lfs101",
+      "overthewire_bandit",
+      "tlcl",
+      "bashguide",
+      "shellcheck",
+      "netacad_networking_basics",
+      "messer_netplus",
+      "practical_networking_subnetting",
+      "cloudflare_learning",
+      "py4e",
+      "automate_boring",
+      "pro_git",
+      "learn_git_branching"
+     ],
+     "projects": [
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "exitCriteria": "Administers a Linux server over SSH, writes linted Bash/Python automation, subnets a /16, explains DNS/HTTP/TLS, uses Git branches and PRs."
+    },
+    {
+     "number": 3,
+     "title": "Intermediate technologies",
+     "focus": "CI/CD, containers and one cloud.",
+     "resources": [
+      "gha_docs",
+      "gitlab_ci_docs",
+      "jenkins_docs",
+      "fowler_ci",
+      "docker_get_started",
+      "dockerfile_best_practices",
+      "docker_compose_docs",
+      "nana_docker",
+      "aws_skill_builder",
+      "aws_docs",
+      "ms_learn_az900"
+     ],
+     "projects": [
+      "B4",
+      "B5",
+      "B6"
+     ],
+     "exitCriteria": "Builds a pipeline that tests and ships a container image; deploys an app on a cloud VM securely."
+    },
+    {
+     "number": 4,
+     "title": "Advanced technologies",
+     "focus": "Kubernetes, IaC, configuration management and observability.",
+     "resources": [
+      "lfs158",
+      "k8s_docs",
+      "nana_k8s",
+      "killercoda",
+      "helm_docs",
+      "kustomize_docs",
+      "terraform_docs",
+      "terraform_tutorials",
+      "ansible_docs",
+      "argocd_docs",
+      "prometheus_docs",
+      "grafana_docs"
+     ],
+     "projects": [
+      "I2",
+      "I3",
+      "I4"
+     ],
+     "exitCriteria": "Deploys an app to Kubernetes with Helm, provisions infra with Terraform modules and remote state, configures servers with Ansible roles."
+    },
+    {
+     "number": 5,
+     "title": "Real-world projects",
+     "focus": "End-to-end portfolio projects.",
+     "resources": [
+      "voting_app",
+      "online_boutique",
+      "jenkins_zero_to_hero",
+      "devops_directive_docker",
+      "tf_aws_modules",
+      "cloud_resume_challenge",
+      "roadmap_devops"
+     ],
+     "projects": [
+      "I1",
+      "I5",
+      "I6",
+      "I9",
+      "A3"
+     ],
+     "exitCriteria": "Two or three documented, working projects in public repos with diagrams and READMEs."
+    },
+    {
+     "number": 6,
+     "title": "Production engineering",
+     "focus": "Production readiness, incidents, security and delivery metrics.",
+     "resources": [
+      "gha_security_hardening",
+      "owasp_cicd_top10",
+      "trivy_docs",
+      "sre_book",
+      "pagerduty_incident_response",
+      "dora_capabilities",
+      "aws_dr_whitepaper",
+      "runbook_template"
+     ],
+     "projects": [
+      "I8",
+      "A8"
+     ],
+     "exitCriteria": "Can explain rollback strategy, secrets handling, an incident you simulated, and your project's DORA metrics."
+    },
+    {
+     "number": 7,
+     "title": "Job readiness",
+     "focus": "Interview preparation and certification (optional).",
+     "resources": [
+      "devops_exercises",
+      "sadservers",
+      "kodekloud_engineer",
+      "tech_interview_handbook",
+      "system_design_primer",
+      "cncf_curriculum"
+     ],
+     "projects": [],
+     "exitCriteria": "Passes mock troubleshooting and pipeline-design interviews; optional CKA / AWS SAA / AZ-104 / Terraform Associate."
+    }
+   ]
+  },
+  {
+   "slug": "sre",
+   "title": "Site Reliability Engineer",
+   "summary": "Keeps services reliable at scale using software engineering: SLOs and error budgets, observability, incident response, capacity, performance and resilient design. Product companies expect strong coding, Linux and networking depth and system design.",
+   "core": "Linux internals and troubleshooting, networking, Python or Go, Kubernetes, observability (Prometheus/Grafana/OpenTelemetry), SLOs, incident management, distributed systems and system design.",
+   "optional": "Chaos engineering tooling, eBPF/performance engineering, service mesh, specific databases/queues.",
+   "stages": [
+    {
+     "number": 1,
+     "title": "Absolute fundamentals",
+     "focus": "How computers, operating systems, networks and software delivery work; first steps on the Linux command line.",
+     "resources": [
+      "crashcourse_cs",
+      "cs50x",
+      "missing_semester",
+      "redhat_topics",
+      "cncf_glossary",
+      "atlassian_devops",
+      "linux_journey"
+     ],
+     "projects": [],
+     "exitCriteria": "Can explain processes vs threads, what an OS and a VM do, client-server and the SDLC; comfortable navigating files in a terminal."
+    },
+    {
+     "number": 2,
+     "title": "Core technical foundations",
+     "focus": "Linux administration and Bash, networking fundamentals, Python scripting and Git - the shared core of all seven careers.",
+     "resources": [
+      "lfs101",
+      "overthewire_bandit",
+      "tlcl",
+      "bashguide",
+      "shellcheck",
+      "netacad_networking_basics",
+      "messer_netplus",
+      "practical_networking_subnetting",
+      "cloudflare_learning",
+      "py4e",
+      "automate_boring",
+      "pro_git",
+      "learn_git_branching"
+     ],
+     "projects": [
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "exitCriteria": "Administers a Linux server over SSH, writes linted Bash/Python automation, subnets a /16, explains DNS/HTTP/TLS, uses Git branches and PRs."
+    },
+    {
+     "number": 3,
+     "title": "Intermediate technologies",
+     "focus": "Go/Python depth, containers, Kubernetes and monitoring basics.",
+     "resources": [
+      "go_tour",
+      "gobyexample",
+      "exercism",
+      "docker_get_started",
+      "lfs158",
+      "k8s_docs",
+      "prometheus_docs",
+      "grafana_docs",
+      "lfs162",
+      "mdn_http",
+      "tls13_xargs"
+     ],
+     "projects": [
+      "B4",
+      "B5"
+     ],
+     "exitCriteria": "Writes non-trivial Go/Python tools; runs apps on Kubernetes; builds dashboards and alerts."
+    },
+    {
+     "number": 4,
+     "title": "Advanced technologies",
+     "focus": "SRE principles, observability, distributed systems and performance.",
+     "resources": [
+      "sre_book",
+      "sre_workbook",
+      "art_of_slos",
+      "otel_docs",
+      "loki_docs",
+      "gregg_linuxperf",
+      "kleppmann_notes",
+      "aws_builders_library",
+      "raft",
+      "k8s_hard_way",
+      "learnk8s_troubleshooting"
+     ],
+     "projects": [
+      "I2",
+      "I5"
+     ],
+     "exitCriteria": "Defines SLIs/SLOs, writes burn-rate alerts, explains replication/consensus trade-offs, diagnoses performance with the USE method."
+    },
+    {
+     "number": 5,
+     "title": "Real-world projects",
+     "focus": "Reliability projects.",
+     "resources": [
+      "otel_demo",
+      "kube_prometheus",
+      "chaos_mesh",
+      "k6_docs",
+      "online_boutique",
+      "mit_6824"
+     ],
+     "projects": [
+      "A5",
+      "A7",
+      "I8"
+     ],
+     "exitCriteria": "Shows a service meeting its SLOs under load and fault injection, with dashboards and runbooks."
+    },
+    {
+     "number": 6,
+     "title": "Production engineering",
+     "focus": "Incident response, postmortems, capacity and DR.",
+     "resources": [
+      "pagerduty_incident_response",
+      "danluu_postmortems",
+      "how_complex_systems_fail",
+      "principles_of_chaos",
+      "k8s_failure_stories",
+      "aws_dr_whitepaper",
+      "aws_orr",
+      "bsrs"
+     ],
+     "projects": [
+      "A8"
+     ],
+     "exitCriteria": "Runs a game day and writes a blameless postmortem; explains RTO/RPO strategies and launch readiness."
+    },
+    {
+     "number": 7,
+     "title": "Job readiness",
+     "focus": "Interview preparation.",
+     "resources": [
+      "sadservers",
+      "system_design_primer",
+      "sre_workbook",
+      "devops_exercises",
+      "tech_interview_handbook",
+      "school_of_sre"
+     ],
+     "projects": [],
+     "exitCriteria": "Solves timed Linux troubleshooting, a coding round and a non-abstract large system design (NALSD) problem."
+    }
+   ]
+  },
+  {
+   "slug": "platform",
+   "title": "Platform Engineer",
+   "summary": "Builds the internal developer platform: self-service infrastructure, golden paths, CI/CD templates, Kubernetes platforms, GitOps and developer portals, run as a product for internal developers.",
+   "core": "Kubernetes (deep), Terraform/IaC, GitOps (Argo CD/Flux), CI/CD templating, Go or Python, observability, policy as code, developer-experience and product thinking.",
+   "optional": "Backstage plugin development (TypeScript), Crossplane, operators, service mesh, multi-cluster management.",
+   "stages": [
+    {
+     "number": 1,
+     "title": "Absolute fundamentals",
+     "focus": "How computers, operating systems, networks and software delivery work; first steps on the Linux command line.",
+     "resources": [
+      "crashcourse_cs",
+      "cs50x",
+      "missing_semester",
+      "redhat_topics",
+      "cncf_glossary",
+      "atlassian_devops",
+      "linux_journey"
+     ],
+     "projects": [],
+     "exitCriteria": "Can explain processes vs threads, what an OS and a VM do, client-server and the SDLC; comfortable navigating files in a terminal."
+    },
+    {
+     "number": 2,
+     "title": "Core technical foundations",
+     "focus": "Linux administration and Bash, networking fundamentals, Python scripting and Git - the shared core of all seven careers.",
+     "resources": [
+      "lfs101",
+      "overthewire_bandit",
+      "tlcl",
+      "bashguide",
+      "shellcheck",
+      "netacad_networking_basics",
+      "messer_netplus",
+      "practical_networking_subnetting",
+      "cloudflare_learning",
+      "py4e",
+      "automate_boring",
+      "pro_git",
+      "learn_git_branching"
+     ],
+     "projects": [
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "exitCriteria": "Administers a Linux server over SSH, writes linted Bash/Python automation, subnets a /16, explains DNS/HTTP/TLS, uses Git branches and PRs."
+    },
+    {
+     "number": 3,
+     "title": "Intermediate technologies",
+     "focus": "Containers, Kubernetes, CI/CD and IaC.",
+     "resources": [
+      "docker_get_started",
+      "lfs158",
+      "k8s_docs",
+      "helm_docs",
+      "kustomize_docs",
+      "gha_docs",
+      "terraform_docs",
+      "go_tour",
+      "twelve_factor"
+     ],
+     "projects": [
+      "B4",
+      "B5",
+      "I2"
+     ],
+     "exitCriteria": "Packages and deploys apps to Kubernetes via CI; writes reusable Terraform modules."
+    },
+    {
+     "number": 4,
+     "title": "Advanced technologies",
+     "focus": "GitOps, policy, operators and platform concepts.",
+     "resources": [
+      "argocd_docs",
+      "flux_docs",
+      "opengitops",
+      "kyverno_docs",
+      "opa_docs",
+      "kubebuilder_book",
+      "crossplane_docs",
+      "cncf_platforms_whitepaper",
+      "fowler_platforms",
+      "team_topologies"
+     ],
+     "projects": [
+      "I3",
+      "A3"
+     ],
+     "exitCriteria": "Runs GitOps across environments; enforces guardrails with policy; explains platform-as-a-product."
+    },
+    {
+     "number": 5,
+     "title": "Real-world projects",
+     "focus": "Platform projects.",
+     "resources": [
+      "backstage_docs",
+      "platforms_on_k8s",
+      "podinfo",
+      "online_boutique",
+      "spotify_golden_paths"
+     ],
+     "projects": [
+      "A2",
+      "A6"
+     ],
+     "exitCriteria": "Delivers a working golden path and self-service capability with documentation for 'internal users'."
+    },
+    {
+     "number": 6,
+     "title": "Production engineering",
+     "focus": "Operating the platform: reliability, security, cost and measurement.",
+     "resources": [
+      "cncf_maturity_model",
+      "dora_capabilities",
+      "k8s_security_checklist",
+      "eks_best_practices",
+      "opencost",
+      "sre_workbook"
+     ],
+     "projects": [
+      "A9"
+     ],
+     "exitCriteria": "Defines platform SLOs and adoption metrics; manages upgrades, multi-tenancy and cost allocation."
+    },
+    {
+     "number": 7,
+     "title": "Job readiness",
+     "focus": "Interview preparation.",
+     "resources": [
+      "system_design_primer",
+      "devops_exercises",
+      "platformengineering_org",
+      "cncf_youtube",
+      "cncf_curriculum"
+     ],
+     "projects": [],
+     "exitCriteria": "Can present a platform design, its trade-offs and how you would measure developer experience."
+    }
+   ]
+  },
+  {
+   "slug": "cloud",
+   "title": "Cloud Engineer",
+   "summary": "Designs, builds and operates cloud infrastructure: identity, networking, compute, storage, databases, security and cost, usually with infrastructure as code. Depth in one major cloud matters more than shallow knowledge of three.",
+   "core": "One cloud in depth (AWS or Azure; GCP where relevant), IAM, VPC/VNet networking, compute and storage services, Terraform or native IaC, Linux, monitoring, security and cost basics.",
+   "optional": "Second cloud, Kubernetes depth, migration tooling, FinOps certification, specialised networking.",
+   "stages": [
+    {
+     "number": 1,
+     "title": "Absolute fundamentals",
+     "focus": "How computers, operating systems, networks and software delivery work; first steps on the Linux command line.",
+     "resources": [
+      "crashcourse_cs",
+      "cs50x",
+      "missing_semester",
+      "redhat_topics",
+      "cncf_glossary",
+      "atlassian_devops",
+      "linux_journey"
+     ],
+     "projects": [],
+     "exitCriteria": "Can explain processes vs threads, what an OS and a VM do, client-server and the SDLC; comfortable navigating files in a terminal."
+    },
+    {
+     "number": 2,
+     "title": "Core technical foundations",
+     "focus": "Linux administration and Bash, networking fundamentals, Python scripting and Git - the shared core of all seven careers.",
+     "resources": [
+      "lfs101",
+      "overthewire_bandit",
+      "tlcl",
+      "bashguide",
+      "shellcheck",
+      "netacad_networking_basics",
+      "messer_netplus",
+      "practical_networking_subnetting",
+      "cloudflare_learning",
+      "py4e",
+      "automate_boring",
+      "pro_git",
+      "learn_git_branching"
+     ],
+     "projects": [
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "exitCriteria": "Administers a Linux server over SSH, writes linted Bash/Python automation, subnets a /16, explains DNS/HTTP/TLS, uses Git branches and PRs."
+    },
+    {
+     "number": 3,
+     "title": "Intermediate technologies",
+     "focus": "Cloud fundamentals and your first cloud.",
+     "resources": [
+      "ms_learn_az900",
+      "aws_skill_builder",
+      "fcc_aws_ccp",
+      "aws_free_tier",
+      "azure_free_students",
+      "gcp_free",
+      "cantrill_techfund",
+      "aws_docs",
+      "azure_docs"
+     ],
+     "projects": [
+      "B6"
+     ],
+     "exitCriteria": "Explains shared responsibility, regions/AZs, IAM and pricing; deploys and secures resources by hand."
+    },
+    {
+     "number": 4,
+     "title": "Advanced technologies",
+     "focus": "Architecture, IaC, networking and security in depth.",
+     "resources": [
+      "aws_well_architected",
+      "azure_waf",
+      "azure_architecture_center",
+      "terraform_docs",
+      "cloudformation_docs",
+      "bicep_learn",
+      "ms_learn_az104",
+      "do_ssh_essentials",
+      "nginx_docs",
+      "gcp_architecture_center"
+     ],
+     "projects": [
+      "I3",
+      "I7"
+     ],
+     "exitCriteria": "Designs multi-AZ architectures and networks with IaC; justifies choices against Well-Architected pillars."
+    },
+    {
+     "number": 5,
+     "title": "Real-world projects",
+     "focus": "Cloud projects.",
+     "resources": [
+      "cloud_resume_challenge",
+      "aws_workshops",
+      "tf_aws_modules",
+      "cloud_run_docs",
+      "eks_workshop"
+     ],
+     "projects": [
+      "I9",
+      "A1"
+     ],
+     "exitCriteria": "Ships the Cloud Resume Challenge and a multi-environment IaC project."
+    },
+    {
+     "number": 6,
+     "title": "Production engineering",
+     "focus": "Operations, governance, DR and cost.",
+     "resources": [
+      "azure_caf",
+      "aws_dr_whitepaper",
+      "finops_framework",
+      "infracost",
+      "prowler",
+      "cis_benchmarks",
+      "flaws_cloud"
+     ],
+     "projects": [
+      "A9",
+      "A10"
+     ],
+     "exitCriteria": "Implements budgets/tagging/guardrails, audits an account, tests DR."
+    },
+    {
+     "number": 7,
+     "title": "Job readiness",
+     "focus": "Interview and certification preparation.",
+     "resources": [
+      "devops_exercises",
+      "system_design_primer",
+      "aws_skill_builder",
+      "ms_learn_az104"
+     ],
+     "projects": [],
+     "exitCriteria": "Optional but useful: AWS Solutions Architect Associate or AZ-104; can whiteboard a 3-tier architecture with security and DR."
+    }
+   ]
+  },
+  {
+   "slug": "devsecops",
+   "title": "DevSecOps Engineer",
+   "summary": "Integrates security into the delivery lifecycle: secure SDLC, automated scanning, secrets management, supply-chain security, cloud and Kubernetes security, runtime detection and compliance evidence.",
+   "core": "DevOps foundations (CI/CD, containers, Kubernetes, IaC, a cloud) plus OWASP Top 10, SAST/DAST/SCA, secrets management, IAM, container/IaC scanning, policy as code, SBOM/signing, logging/SIEM basics.",
+   "optional": "Penetration testing depth, threat-intel/SOC skills, compliance auditing, specific commercial tools (Snyk, Prisma, Wiz).",
+   "stages": [
+    {
+     "number": 1,
+     "title": "Absolute fundamentals",
+     "focus": "How computers, operating systems, networks and software delivery work; first steps on the Linux command line.",
+     "resources": [
+      "crashcourse_cs",
+      "cs50x",
+      "missing_semester",
+      "redhat_topics",
+      "cncf_glossary",
+      "atlassian_devops",
+      "linux_journey"
+     ],
+     "projects": [],
+     "exitCriteria": "Can explain processes vs threads, what an OS and a VM do, client-server and the SDLC; comfortable navigating files in a terminal."
+    },
+    {
+     "number": 2,
+     "title": "Core technical foundations",
+     "focus": "Linux administration and Bash, networking fundamentals, Python scripting and Git - the shared core of all seven careers.",
+     "resources": [
+      "lfs101",
+      "overthewire_bandit",
+      "tlcl",
+      "bashguide",
+      "shellcheck",
+      "netacad_networking_basics",
+      "messer_netplus",
+      "practical_networking_subnetting",
+      "cloudflare_learning",
+      "py4e",
+      "automate_boring",
+      "pro_git",
+      "learn_git_branching"
+     ],
+     "projects": [
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "exitCriteria": "Administers a Linux server over SSH, writes linted Bash/Python automation, subnets a /16, explains DNS/HTTP/TLS, uses Git branches and PRs."
+    },
+    {
+     "number": 3,
+     "title": "Intermediate technologies",
+     "focus": "DevOps foundations plus web security basics.",
+     "resources": [
+      "gha_docs",
+      "docker_get_started",
+      "lfs158",
+      "terraform_docs",
+      "owasp_top10",
+      "owasp_api_top10",
+      "portswigger",
+      "snyk_learn",
+      "lfd121"
+     ],
+     "projects": [
+      "B4",
+      "B5"
+     ],
+     "exitCriteria": "Builds CI pipelines and containers; explains and exploits OWASP Top 10 issues in labs."
+    },
+    {
+     "number": 4,
+     "title": "Advanced technologies",
+     "focus": "Security tooling, secrets, policy and supply chain.",
+     "resources": [
+      "owasp_cheatsheets",
+      "nist_ssdf",
+      "gitleaks",
+      "semgrep_docs",
+      "sonarqube_docs",
+      "dependency_check",
+      "trivy_docs",
+      "checkov",
+      "zap_docs",
+      "vault_docs",
+      "kyverno_docs",
+      "opa_docs",
+      "sigstore",
+      "slsa",
+      "cyclonedx",
+      "owasp_cicd_top10",
+      "gha_security_hardening"
+     ],
+     "projects": [
+      "I6"
+     ],
+     "exitCriteria": "Runs and tunes SAST/SCA/IaC/image/DAST scans; manages secrets; signs and verifies artifacts."
+    },
+    {
+     "number": 5,
+     "title": "Real-world projects",
+     "focus": "Security projects.",
+     "resources": [
+      "juice_shop",
+      "k8s_goat",
+      "flaws_cloud",
+      "owasp_docker_cheatsheet",
+      "k8s_security_checklist"
+     ],
+     "projects": [
+      "A4"
+     ],
+     "exitCriteria": "Delivers a secured pipeline and cluster with admission policies and runtime detection."
+    },
+    {
+     "number": 6,
+     "title": "Production engineering",
+     "focus": "Operations: detection, compliance and response.",
+     "resources": [
+      "falco_docs",
+      "wazuh_docs",
+      "cis_benchmarks",
+      "nist_800_207",
+      "smallstep_pki",
+      "prowler",
+      "bsrs"
+     ],
+     "projects": [
+      "A8"
+     ],
+     "exitCriteria": "Maps controls to CIS/NIST; produces audit evidence; responds to a simulated security incident."
+    },
+    {
+     "number": 7,
+     "title": "Job readiness",
+     "focus": "Interview preparation.",
+     "resources": [
+      "devops_exercises",
+      "owasp_cheatsheets",
+      "system_design_primer",
+      "cncf_curriculum"
+     ],
+     "projects": [],
+     "exitCriteria": "Explains how you would secure a pipeline and a cluster end to end; optional Security+/CKS."
+    }
+   ]
+  },
+  {
+   "slug": "infrastructure",
+   "title": "Infrastructure Engineer",
+   "summary": "Runs and automates core infrastructure: Linux and Windows servers, Active Directory, DNS/DHCP, virtualization, storage, backup/DR, high availability, patching and hardening, increasingly in hybrid cloud.",
+   "core": "Linux and Windows Server administration, PowerShell and Bash, networking, Active Directory, virtualization (VMware/Hyper-V/Proxmox), backup and recovery, monitoring, Ansible, one cloud for hybrid scenarios.",
+   "optional": "Kubernetes, Terraform, clustering depth, storage-vendor specialisation, VMware certifications.",
+   "stages": [
+    {
+     "number": 1,
+     "title": "Absolute fundamentals",
+     "focus": "How computers, operating systems and networks work; first steps with Linux and Windows.",
+     "resources": [
+      "crashcourse_cs",
+      "prof_messer_aplus",
+      "missing_semester",
+      "redhat_topics",
+      "linux_journey"
+     ],
+     "projects": [],
+     "exitCriteria": "Explains hardware, OS and networking basics; navigates Linux and Windows confidently."
+    },
+    {
+     "number": 2,
+     "title": "Core technical foundations",
+     "focus": "Linux administration and Bash, networking fundamentals, Python scripting and Git - the shared core of all seven careers.",
+     "resources": [
+      "lfs101",
+      "overthewire_bandit",
+      "tlcl",
+      "bashguide",
+      "shellcheck",
+      "netacad_networking_basics",
+      "messer_netplus",
+      "practical_networking_subnetting",
+      "cloudflare_learning",
+      "py4e",
+      "automate_boring",
+      "pro_git",
+      "learn_git_branching"
+     ],
+     "projects": [
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "exitCriteria": "Administers a Linux server over SSH, writes linted Bash/Python automation, subnets a /16, explains DNS/HTTP/TLS, uses Git branches and PRs."
+    },
+    {
+     "number": 3,
+     "title": "Intermediate technologies",
+     "focus": "Windows Server, PowerShell, AD and virtualization.",
+     "resources": [
+      "windows_server_docs",
+      "powershell_docs",
+      "underthewire",
+      "ad_ds_docs",
+      "hyperv_docs",
+      "proxmox_docs",
+      "rhel_docs",
+      "systemd_docs",
+      "nftables_wiki",
+      "wireshark_docs"
+     ],
+     "projects": [
+      "B1",
+      "B6"
+     ],
+     "exitCriteria": "Builds a home lab with AD, DNS, DHCP and VMs; automates admin tasks with PowerShell."
+    },
+    {
+     "number": 4,
+     "title": "Advanced technologies",
+     "focus": "Automation, HA, backups and monitoring.",
+     "resources": [
+      "ansible_docs",
+      "redhat_interactive_labs",
+      "vmware_hol",
+      "clusterlabs",
+      "velero_docs",
+      "prometheus_docs",
+      "grafana_docs",
+      "cis_benchmarks",
+      "terraform_docs"
+     ],
+     "projects": [
+      "I4",
+      "I8"
+     ],
+     "exitCriteria": "Automates configuration and patching; builds an HA service; tests restores."
+    },
+    {
+     "number": 5,
+     "title": "Real-world projects",
+     "focus": "Infrastructure projects.",
+     "resources": [
+      "ansible_for_devops",
+      "k8s_docs",
+      "docker_get_started",
+      "azure_docs"
+     ],
+     "projects": [
+      "I5",
+      "I7"
+     ],
+     "exitCriteria": "Hybrid lab with monitoring, automated patching and documented DR."
+    },
+    {
+     "number": 6,
+     "title": "Production engineering",
+     "focus": "Operations, change management and audits.",
+     "resources": [
+      "sre_book",
+      "pagerduty_incident_response",
+      "runbook_template",
+      "aws_dr_whitepaper",
+      "prowler"
+     ],
+     "projects": [
+      "A8"
+     ],
+     "exitCriteria": "Writes runbooks, runs a change with rollback plan, completes a hardening audit."
+    },
+    {
+     "number": 7,
+     "title": "Job readiness",
+     "focus": "Interview preparation.",
+     "resources": [
+      "devops_exercises",
+      "sadservers",
+      "kodekloud_engineer"
+     ],
+     "projects": [],
+     "exitCriteria": "Passes Linux/Windows troubleshooting and networking interviews; optional RHCSA / AZ-104 / CCNA."
+    }
+   ]
+  },
+  {
+   "slug": "cloud-devops",
+   "title": "Cloud DevOps Engineer",
+   "summary": "A DevOps engineer specialised in one cloud: cloud-native CI/CD, managed Kubernetes and serverless, IaC, cloud networking and security, observability and cost - common in consulting, IT services and cloud-first companies.",
+   "core": "One cloud in depth, cloud-native CI/CD (GitHub Actions/Azure DevOps/GitLab), Terraform, Docker, managed Kubernetes (EKS/AKS/GKE), cloud networking/IAM, monitoring, cost awareness.",
+   "optional": "Second cloud, GitOps depth, service mesh, serverless frameworks, FinOps.",
+   "stages": [
+    {
+     "number": 1,
+     "title": "Absolute fundamentals",
+     "focus": "How computers, operating systems, networks and software delivery work; first steps on the Linux command line.",
+     "resources": [
+      "crashcourse_cs",
+      "cs50x",
+      "missing_semester",
+      "redhat_topics",
+      "cncf_glossary",
+      "atlassian_devops",
+      "linux_journey"
+     ],
+     "projects": [],
+     "exitCriteria": "Can explain processes vs threads, what an OS and a VM do, client-server and the SDLC; comfortable navigating files in a terminal."
+    },
+    {
+     "number": 2,
+     "title": "Core technical foundations",
+     "focus": "Linux administration and Bash, networking fundamentals, Python scripting and Git - the shared core of all seven careers.",
+     "resources": [
+      "lfs101",
+      "overthewire_bandit",
+      "tlcl",
+      "bashguide",
+      "shellcheck",
+      "netacad_networking_basics",
+      "messer_netplus",
+      "practical_networking_subnetting",
+      "cloudflare_learning",
+      "py4e",
+      "automate_boring",
+      "pro_git",
+      "learn_git_branching"
+     ],
+     "projects": [
+      "B1",
+      "B2",
+      "B3"
+     ],
+     "exitCriteria": "Administers a Linux server over SSH, writes linted Bash/Python automation, subnets a /16, explains DNS/HTTP/TLS, uses Git branches and PRs."
+    },
+    {
+     "number": 3,
+     "title": "Intermediate technologies",
+     "focus": "Cloud fundamentals, containers and CI/CD.",
+     "resources": [
+      "aws_skill_builder",
+      "ms_learn_az900",
+      "aws_docs",
+      "azure_docs",
+      "docker_get_started",
+      "gha_docs",
+      "azure_pipelines_docs",
+      "azure_devops_docs",
+      "aws_free_tier",
+      "azure_free_students"
+     ],
+     "projects": [
+      "B4",
+      "B5",
+      "B6"
+     ],
+     "exitCriteria": "Deploys containers to a cloud service through a pipeline using OIDC auth."
+    },
+    {
+     "number": 4,
+     "title": "Advanced technologies",
+     "focus": "IaC, managed Kubernetes, cloud networking and observability.",
+     "resources": [
+      "terraform_docs",
+      "terraform_tutorials",
+      "bicep_learn",
+      "eks_best_practices",
+      "aks_baseline",
+      "gke_docs",
+      "helm_docs",
+      "argocd_docs",
+      "prometheus_docs",
+      "aws_well_architected",
+      "azure_waf"
+     ],
+     "projects": [
+      "I1",
+      "I3",
+      "I7"
+     ],
+     "exitCriteria": "Provisions a managed cluster and network with IaC; deploys with Helm/GitOps."
+    },
+    {
+     "number": 5,
+     "title": "Real-world projects",
+     "focus": "Cloud DevOps projects.",
+     "resources": [
+      "eks_workshop",
+      "cloud_resume_challenge",
+      "tf_aws_modules",
+      "online_boutique",
+      "aws_workshops"
+     ],
+     "projects": [
+      "I9",
+      "A1",
+      "A2"
+     ],
+     "exitCriteria": "Multi-environment cloud platform with CI/CD, IaC and monitoring."
+    },
+    {
+     "number": 6,
+     "title": "Production engineering",
+     "focus": "Security, reliability and cost in production.",
+     "resources": [
+      "gha_security_hardening",
+      "trivy_docs",
+      "checkov",
+      "aws_dr_whitepaper",
+      "finops_framework",
+      "infracost",
+      "pagerduty_incident_response",
+      "dora_capabilities"
+     ],
+     "projects": [
+      "I6",
+      "A9"
+     ],
+     "exitCriteria": "Secured, monitored, cost-tagged environments with DR and incident runbooks."
+    },
+    {
+     "number": 7,
+     "title": "Job readiness",
+     "focus": "Interview and certification preparation.",
+     "resources": [
+      "devops_exercises",
+      "kodekloud_engineer",
+      "system_design_primer",
+      "cncf_curriculum"
+     ],
+     "projects": [],
+     "exitCriteria": "Optional: AWS DevOps Engineer Professional / AZ-400 / CKA after hands-on experience."
+    }
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "level": "Junior (0-2 years)",
+   "expectation": "Solid Linux, networking, Git and scripting; can build and debug CI pipelines and Dockerfiles; has deployed something real to a cloud; follows runbooks and escalates well. Portfolio projects matter more than certificates at product companies; in Indian IT services, an associate-level cloud certification often helps pass HR screening."
+  },
+  {
+   "level": "Mid-level (3-6 years)",
+   "expectation": "Owns services or pipelines end to end; designs IaC modules and Kubernetes deployments; participates in on-call and leads incident resolution; improves reliability, security and cost; mentors juniors."
+  },
+  {
+   "level": "Senior (7+ years)",
+   "expectation": "Designs platforms and architectures across teams; sets standards (golden paths, SLOs, security baselines); leads major incidents and postmortems; makes build-vs-buy and multi-cloud trade-offs; influences roadmap with data (DORA, cost, reliability). System-design and leadership interviews dominate."
+  }
+ ]
+}

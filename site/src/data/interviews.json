@@ -1,0 +1,113 @@
+{
+ "areas": [
+  {
+   "title": "Linux & troubleshooting",
+   "tested": "Live debugging of a broken server (disk full, service down, permissions, DNS, high load); explaining boot, processes, signals, memory, file descriptors.",
+   "resources": [
+    "sadservers",
+    "overthewire_bandit",
+    "gregg_linuxperf",
+    "devops_exercises"
+   ]
+  },
+  {
+   "title": "Networking",
+   "tested": "'What happens when you type a URL', DNS resolution, TCP handshake, TLS, HTTP status codes, load balancers, subnetting a VPC, debugging connectivity.",
+   "resources": [
+    "cloudflare_learning",
+    "mdn_http",
+    "tls13_xargs",
+    "practical_networking_subnetting",
+    "messwithdns"
+   ]
+  },
+  {
+   "title": "Coding & scripting",
+   "tested": "Bash/Python scripting tasks (parse logs, call an API, automate a fix); at FAANG/product companies also data-structures and algorithms rounds, often in Python or Go.",
+   "resources": [
+    "tech_interview_handbook",
+    "exercism",
+    "automate_boring",
+    "gobyexample"
+   ]
+  },
+  {
+   "title": "CI/CD & release engineering",
+   "tested": "Design a pipeline for a microservice; branching strategy; secrets; rollback; blue-green vs canary; how you would speed up a slow pipeline.",
+   "resources": [
+    "gha_docs",
+    "fowler_ci",
+    "argo_rollouts",
+    "owasp_cicd_top10",
+    "trunk_based"
+   ]
+  },
+  {
+   "title": "Containers & Kubernetes",
+   "tested": "Dockerfile optimisation; Pod lifecycle; Services and ingress/Gateway API; debugging CrashLoopBackOff/Pending; RBAC; resource limits; upgrades. Often hands-on.",
+   "resources": [
+    "learnk8s_troubleshooting",
+    "k8s_docs",
+    "killercoda",
+    "dockerfile_best_practices"
+   ]
+  },
+  {
+   "title": "Infrastructure as Code & cloud",
+   "tested": "Terraform state, modules and drift; designing a secure multi-AZ VPC; IAM least privilege; cost trade-offs; managed vs self-hosted.",
+   "resources": [
+    "terraform_best_practices",
+    "aws_well_architected",
+    "azure_architecture_center",
+    "tf_aws_modules"
+   ]
+  },
+  {
+   "title": "Observability & SRE",
+   "tested": "Defining SLIs/SLOs for a service; alerting philosophy; how you investigated an incident; postmortems; capacity planning.",
+   "resources": [
+    "sre_book",
+    "sre_workbook",
+    "art_of_slos",
+    "pagerduty_incident_response",
+    "danluu_postmortems"
+   ]
+  },
+  {
+   "title": "System design / NALSD",
+   "tested": "Design a URL shortener, log pipeline, CI system or monitoring system with concrete numbers (QPS, storage, bandwidth), failure modes and trade-offs.",
+   "resources": [
+    "system_design_primer",
+    "sre_workbook",
+    "aws_builders_library",
+    "kleppmann_notes"
+   ]
+  },
+  {
+   "title": "Security",
+   "tested": "Secrets management, supply-chain security, container hardening, OWASP Top 10, IAM design, incident response for a leaked credential.",
+   "resources": [
+    "owasp_top10",
+    "owasp_cheatsheets",
+    "vault_docs",
+    "sigstore",
+    "k8s_security_checklist"
+   ]
+  },
+  {
+   "title": "Behavioural",
+   "tested": "STAR stories about incidents, conflict, ownership, mistakes and learning; Amazon-style leadership principles; collaboration with developers.",
+   "resources": [
+    "tech_interview_handbook",
+    "how_complex_systems_fail"
+   ]
+  }
+ ],
+ "practicePlan": [
+  "Weeks 1-2: daily SadServers/KodeKloud Engineer task + one networking 'explain it' answer recorded aloud.",
+  "Weeks 3-4: rebuild one portfolio project from scratch without notes; write the README as if for a reviewer.",
+  "Weeks 5-6: two system-design problems per week (draw, estimate, discuss failure modes); one coding problem per day for product-company targets.",
+  "Ongoing: prepare 6-8 STAR stories (an incident, an automation that saved time, a disagreement, a failure, a security issue, a cost saving).",
+  "Before each interview: read the JD, map every listed tool to a story or project, and prepare questions about on-call, SLOs and deployment frequency."
+ ]
+}

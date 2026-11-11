@@ -1,0 +1,104 @@
+﻿[
+    {
+        "url":  "https://overthewire.org/wargames/bandit/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    },
+    {
+        "url":  "https://www.freedesktop.org/software/systemd/man/latest/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The operation has timed out."
+    },
+    {
+        "url":  "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/",
+        "status":  403,
+        "final":  "",
+        "title":  "ERR: The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "url":  "https://www.brendangregg.com/linuxperf.html",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    },
+    {
+        "url":  "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+        "status":  200,
+        "final":  "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm",
+        "title":  "Computer Networking: a Top Down Approach"
+    },
+    {
+        "url":  "https://learn.cantrill.io/p/tech-fundamentals",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    },
+    {
+        "url":  "https://iximiuz.com/en/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    },
+    {
+        "url":  "https://labs.iximiuz.com/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    },
+    {
+        "url":  "https://developers.redhat.com/e-books/kubernetes-patterns",
+        "status":  403,
+        "final":  "",
+        "title":  "ERR: The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "url":  "https://queue.acm.org/detail.cfm?id=2898444",
+        "status":  403,
+        "final":  "",
+        "title":  "ERR: The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "url":  "https://www.iso.org/standard/27001",
+        "status":  403,
+        "final":  "",
+        "title":  "ERR: The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "url":  "https://www.learningfromincidents.io/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The request was aborted: Could not create SSL/TLS secure channel."
+    },
+    {
+        "url":  "https://queue.acm.org/detail.cfm?id=3454124",
+        "status":  403,
+        "final":  "",
+        "title":  "ERR: The remote server returned an error: (403) Forbidden."
+    },
+    {
+        "url":  "https://netflixtechblog.com/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    },
+    {
+        "url":  "https://engineering.atspotify.com/2020/08/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    },
+    {
+        "url":  "https://engineering.atspotify.com/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    },
+    {
+        "url":  "https://sreweekly.com/",
+        "status":  null,
+        "final":  "",
+        "title":  "ERR: The underlying connection was closed: Could not establish trust relationship for the SSL/TLS secure chann"
+    }
+]

@@ -1,0 +1,43 @@
+# Weekly: re-check every resource URL, regenerate the catalogue and site data,
+# and open a pull request if anything changed. Nothing is merged automatically.
+name: Verify resource links
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - run: pip install openpyxl
+
+      - name: Re-check every URL
+        working-directory: 00_Master_Research/_build
+        run: python verify_urls.py
+
+      - name: Rebuild catalogue, guides and site data
+        working-directory: 00_Master_Research/_build
+        run: python build_all.py
+
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/link-verification
+          title: "Weekly link verification"
+          commit-message: "Re-verify resource links and regenerate data"
+          body: |
+            Automated weekly run of `verify_urls.py` and `build_all.py`.
+            Review status changes in `00_Master_Research/Source_Verification_Log.md` before merging.
+            A resource that fails should be swapped from the reserve list, never silently dropped.
+          labels: links

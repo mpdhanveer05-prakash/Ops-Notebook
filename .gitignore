@@ -1,0 +1,21 @@
+# Node / Next.js
+node_modules/
+site/.next/
+site/out/
+site/.velite/
+site/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+
+# Raw scraped job postings: third-party text, keep local only
+00_Master_Research/_build/jd_raw_india/
+00_Master_Research/_build/jd_raw_international/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

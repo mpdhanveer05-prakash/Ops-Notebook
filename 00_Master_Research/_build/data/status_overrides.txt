@@ -1,0 +1,7 @@
+# key|status|reason   (Removed / Inactive / Shut down = excluded from the core catalogue; Archived = kept, flagged)
+lfs169|Inactive|Linux Foundation course page redirects to 'Course Inactive' (checked 2026-11-11); use OpenGitOps, Argo CD and Flux docs instead
+gcp_deploy_strategies|Removed|Google Cloud article URL now redirects to a generic 'Application development resources' index (checked 2026-11-11); replaced by Martin Fowler's blue-green/canary articles
+play_with_docker|Shut down|Site notice: Play with Docker unavailable from 2026-03-01 (deprecations report); use Docker docs, Killercoda or iximiuz Labs
+play_with_k8s|Shut down|Site notice: Play with Kubernetes unavailable from 2026-03-01 (deprecations report); use Killercoda, iximiuz Labs or kind
+cncf_platforms_whitepaper|Archived|Hosting site (TAG App Delivery) archived after the May 2025 CNCF TAG restructure; document still available and still the reference definition
+cncf_maturity_model|Archived|Hosting site (TAG App Delivery) archived after the May 2025 CNCF TAG restructure; document still available

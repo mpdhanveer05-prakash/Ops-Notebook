@@ -1,0 +1,1365 @@
+{
+ "zones": [
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "modules": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+   ]
+  },
+  {
+   "id": "build-ship",
+   "title": "Build & ship",
+   "modules": [
+    "06",
+    "07",
+    "08",
+    "09"
+   ]
+  },
+  {
+   "id": "cloud-security",
+   "title": "Cloud & security",
+   "modules": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "19"
+   ]
+  },
+  {
+   "id": "reliability-scale",
+   "title": "Reliability & scale",
+   "modules": [
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "20"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "01",
+   "slug": "01-foundations",
+   "title": "Computer & IT Fundamentals",
+   "zone": "foundations",
+   "overview": "How computers, operating systems, virtualization and client-server applications work, plus the software development lifecycle. This is the base every later module assumes; learners with a CS degree can skim it, career-changers should not skip it.",
+   "concepts": [
+    "CPU, RAM, storage and I/O; processes vs threads",
+    "What an operating system does (scheduling, memory, filesystems)",
+    "Virtualization and hypervisors vs containers",
+    "Client-server architecture, APIs and the request/response model",
+    "Software development lifecycle (SDLC), agile and DevOps culture",
+    "Cloud-native application principles (Twelve-Factor)",
+    "Core vocabulary: IaaS/PaaS/SaaS, microservices, observability, IaC"
+   ],
+   "resources": [
+    "crashcourse_cs",
+    "redhat_topics",
+    "atlassian_devops",
+    "cncf_glossary",
+    "prof_messer_aplus",
+    "cs50x",
+    "missing_semester",
+    "ostep",
+    "twelve_factor"
+   ],
+   "alsoRelevant": [
+    "ms_learn_az900",
+    "cantrill_techfund",
+    "roadmap_devops",
+    "lfs162"
+   ],
+   "exercises": [
+    "Draw how a web request travels from a browser to a server and back, naming every component you know",
+    "Install VirtualBox/Hyper-V and create a Linux VM; note CPU, RAM and disk settings",
+    "Use Task Manager / top to watch processes, threads and memory while opening applications",
+    "Write a one-page summary of each Twelve-Factor principle with an example of violating it",
+    "Complete CS50x Week 0-2 problem sets"
+   ],
+   "projects": [
+    "B1"
+   ],
+   "career": "Common foundation for all seven careers; interviewers for freshers routinely test OS and process basics.",
+   "coreVsOptional": "Mandatory: OS/process basics, client-server model, SDLC. Optional: deep architecture (Nand2Tetris-level).",
+   "deprecations": []
+  },
+  {
+   "id": "02",
+   "slug": "02-linux-and-operating-systems",
+   "title": "Linux & Operating Systems",
+   "zone": "foundations",
+   "overview": "Linux is the operating system of the cloud, containers and Kubernetes. Fluency in the shell, permissions, processes, services, logs and troubleshooting is the single most consistently requested skill in DevOps/SRE job descriptions. Windows Server and PowerShell matter for infrastructure and Azure-heavy roles.",
+   "concepts": [
+    "Filesystem hierarchy, paths, links, permissions (chmod/chown, umask, sudo)",
+    "Users, groups and authentication",
+    "Processes, signals, systemd units, timers and journald",
+    "Package management (apt/dnf), repositories",
+    "Bash scripting: variables, quoting, conditionals, loops, functions, exit codes",
+    "Networking commands (ip, ss, dig, curl, tcpdump)",
+    "Disk, memory and CPU troubleshooting (df, du, free, vmstat, iostat, top)",
+    "Log analysis (journalctl, /var/log, grep/awk/sed)",
+    "Kernel basics: namespaces, cgroups, sysctl",
+    "Windows Server roles and PowerShell automation"
+   ],
+   "resources": [
+    "linux_journey",
+    "lfs101",
+    "tlcl",
+    "overthewire_bandit",
+    "linux_upskill",
+    "bash_manual",
+    "bashguide",
+    "ubuntu_server_docs",
+    "windows_server_docs",
+    "powershell_docs",
+    "shellcheck",
+    "underthewire",
+    "systemd_docs",
+    "arch_wiki",
+    "rhel_docs",
+    "sadservers",
+    "gregg_linuxperf"
+   ],
+   "alsoRelevant": [
+    "learnxinyminutes",
+    "missing_semester",
+    "do_ssh_essentials",
+    "ostep",
+    "ad_ds_docs",
+    "jq_manual",
+    "redhat_interactive_labs",
+    "podman_docs",
+    "kodekloud_engineer",
+    "liz_rice_containers"
+   ],
+   "exercises": [
+    "Finish OverTheWire Bandit levels 0-20",
+    "Write a Bash script that checks disk usage and emails/logs a warning above 80% (lint it with ShellCheck)",
+    "Create a systemd service and timer for your script; inspect logs with journalctl",
+    "Solve 10 SadServers scenarios and write down your debugging steps",
+    "Harden SSH on a VM (keys only, no root login, fail2ban/ufw)",
+    "Automate a Windows task (user creation or log export) in PowerShell"
+   ],
+   "projects": [
+    "B1",
+    "B2"
+   ],
+   "career": "Core for every path; deepest for SRE and Infrastructure Engineer (troubleshooting rounds), PowerShell/Windows for Infrastructure and Azure-focused Cloud roles.",
+   "coreVsOptional": "Mandatory: CLI, permissions, processes, systemd, Bash, troubleshooting. Optional/specialisation: kernel internals, performance engineering (SRE), Windows Server/PowerShell (Infrastructure, Azure).",
+   "deprecations": [
+    "DEP-19",
+    "DEP-20",
+    "DEP-28a",
+    "DEP-28b",
+    "DEP-40a",
+    "DEP-40b",
+    "DEP-40c",
+    "DEP-58"
+   ]
+  },
+  {
+   "id": "03",
+   "slug": "03-networking",
+   "title": "Networking",
+   "zone": "foundations",
+   "overview": "Most production incidents involve DNS, TLS, load balancers or routing. This module covers the OSI/TCP-IP models, addressing and subnetting, core protocols, proxies and load balancing, VPNs, firewalls and NAT - the knowledge needed for cloud VPC design and network troubleshooting.",
+   "concepts": [
+    "OSI and TCP/IP models; encapsulation",
+    "IPv4/IPv6 addressing, CIDR and subnetting",
+    "TCP vs UDP, ports, the three-way handshake",
+    "DNS resolution, record types, TTL and caching",
+    "HTTP/HTTPS, status codes, headers; TLS handshake and certificates",
+    "DHCP, ARP, routing and switching basics, NAT",
+    "Firewalls and security groups; VPNs",
+    "Load balancing (L4/L7), reverse proxies, CDNs",
+    "Network troubleshooting (ping, traceroute, dig, curl -v, tcpdump, Wireshark)",
+    "Cloud networking: VPCs, subnets, route tables, gateways, private endpoints"
+   ],
+   "resources": [
+    "messer_netplus",
+    "cloudflare_learning",
+    "netacad_networking_basics",
+    "practical_networking_subnetting",
+    "cantrill_techfund",
+    "messwithdns",
+    "do_ssh_essentials",
+    "cn_systems_approach",
+    "mdn_http",
+    "nginx_docs",
+    "tls13_xargs",
+    "wireshark_docs",
+    "nftables_wiki"
+   ],
+   "alsoRelevant": [
+    "smallstep_pki",
+    "gateway_api",
+    "cloudflare_blog"
+   ],
+   "exercises": [
+    "Subnet 10.0.0.0/16 into public/private subnets for three availability zones",
+    "Create DNS records on Mess With DNS and observe resolver queries",
+    "Capture and annotate a TLS 1.3 handshake in Wireshark",
+    "Configure NGINX as a reverse proxy and load balancer for two backend containers",
+    "Write nftables rules that only allow SSH and HTTPS",
+    "Debug a broken 'website is down' scenario using dig, curl -v and ss"
+   ],
+   "projects": [
+    "B6",
+    "I7"
+   ],
+   "career": "Core for all; especially weighted in SRE, Cloud and Infrastructure interviews (\"what happens when you type a URL\").",
+   "coreVsOptional": "Mandatory: TCP/IP, subnetting, DNS, HTTP/TLS, load balancing basics, troubleshooting tools. Optional: routing protocols, deep packet analysis, network programming.",
+   "deprecations": []
+  },
+  {
+   "id": "04",
+   "slug": "04-programming-and-scripting",
+   "title": "Programming & Scripting",
+   "zone": "foundations",
+   "overview": "DevOps engineers automate. Python is the most requested language, Bash is assumed, Go is valued in cloud-native and platform roles, and YAML/JSON/regex/REST APIs are daily tools. Product companies also test coding in interviews.",
+   "concepts": [
+    "Python fundamentals: data structures, functions, modules, virtual environments",
+    "Error handling, logging and exit codes",
+    "Working with files, JSON/YAML, environment variables",
+    "Calling REST APIs (requests), pagination, auth, webhooks",
+    "Regular expressions for log parsing",
+    "jq for JSON on the command line",
+    "Go basics: types, structs, interfaces, goroutines (for cloud-native tooling)",
+    "Basic JavaScript for reading Node apps and developer portals",
+    "Testing your automation"
+   ],
+   "resources": [
+    "learnxinyminutes",
+    "python_tutorial",
+    "py4e",
+    "automate_boring",
+    "exercism",
+    "mdn_js_guide",
+    "postman_learning",
+    "go_tour",
+    "gobyexample",
+    "jq_manual",
+    "regex101"
+   ],
+   "alsoRelevant": [
+    "cs50x",
+    "missing_semester",
+    "bash_manual",
+    "mdn_http",
+    "bashguide",
+    "powershell_docs",
+    "shellcheck"
+   ],
+   "exercises": [
+    "Write a Python CLI that calls a public REST API, handles errors and outputs JSON",
+    "Parse an NGINX access log with regex and report top IPs and status codes",
+    "Use jq to extract fields from `kubectl get pods -o json` or a cloud CLI",
+    "Automate a cloud task with an SDK (e.g., list unattached disks)",
+    "Complete 20 Exercism exercises in Python and 10 in Bash or Go"
+   ],
+   "projects": [
+    "B2",
+    "I8"
+   ],
+   "career": "Python/Bash are core for all paths; Go is a plus for Platform/SRE at product companies; coding rounds are common at FAANG/product companies.",
+   "coreVsOptional": "Mandatory: Python + Bash, JSON/YAML, REST basics. Optional: Go (strongly recommended for Platform/SRE), JavaScript.",
+   "deprecations": []
+  },
+  {
+   "id": "05",
+   "slug": "05-git-and-version-control",
+   "title": "Git & Version Control",
+   "zone": "foundations",
+   "overview": "Everything in modern operations lives in Git: application code, infrastructure, pipelines and cluster state (GitOps). Learn the commit graph, branching strategies and pull-request workflows on GitHub, GitLab and Bitbucket.",
+   "concepts": [
+    "Commits, branches, HEAD, the commit graph",
+    "Merge vs rebase; resolving conflicts",
+    "Remotes, fetch/pull/push; forks",
+    "Pull/merge requests and code review",
+    "Branching strategies: trunk-based, GitHub flow, Gitflow",
+    "Tags, releases and semantic versioning",
+    "Protected branches, CODEOWNERS and signed commits",
+    "Git-based workflows for IaC and GitOps"
+   ],
+   "resources": [
+    "learn_git_branching",
+    "github_skills",
+    "pro_git",
+    "atlassian_git",
+    "github_docs",
+    "gitlab_docs",
+    "bitbucket_docs",
+    "trunk_based"
+   ],
+   "alsoRelevant": [
+    "missing_semester",
+    "gha_docs"
+   ],
+   "exercises": [
+    "Complete Learn Git Branching main and remote levels",
+    "Create a repo with protected main, required reviews and a CODEOWNERS file",
+    "Deliberately create and resolve a merge conflict; then rebase a feature branch",
+    "Recover a 'lost' commit with git reflog",
+    "Tag a release and generate a changelog"
+   ],
+   "projects": [
+    "B3"
+   ],
+   "career": "Universal requirement; interviewers check branching strategy reasoning and PR hygiene.",
+   "coreVsOptional": "Mandatory: Git CLI, branching, PRs, conflict resolution. Optional: Git internals, Bitbucket specifics (only if your target employer uses it).",
+   "deprecations": []
+  },
+  {
+   "id": "06",
+   "slug": "06-ci-cd",
+   "title": "Build & CI/CD",
+   "zone": "build-ship",
+   "overview": "Continuous integration and delivery turn code into safe, repeatable releases. Learn one CI system deeply (GitHub Actions or GitLab CI for product companies; Jenkins and Azure DevOps remain common in enterprises and Indian IT services), artifact management, deployment strategies and pipeline security.",
+   "concepts": [
+    "CI vs continuous delivery vs continuous deployment",
+    "Pipeline stages: build, test, scan, package, deploy",
+    "Runners/agents, caching, artifacts and environments",
+    "Secrets handling and OIDC to cloud providers",
+    "Artifact repositories and container registries",
+    "Deployment strategies: rolling, blue-green, canary, feature flags",
+    "Progressive delivery and automated rollback",
+    "Pipeline security (OWASP CI/CD Top 10, pinned actions, least privilege)",
+    "Release management and versioning",
+    "Troubleshooting failed pipelines"
+   ],
+   "resources": [
+    "fowler_ci",
+    "fowler_bluegreen",
+    "gha_docs",
+    "gitlab_ci_docs",
+    "jenkins_docs",
+    "azure_pipelines_docs",
+    "jenkins_zero_to_hero",
+    "nexus_docs",
+    "artifactory_docs",
+    "owasp_cicd_top10",
+    "argo_rollouts",
+    "gha_security_hardening"
+   ],
+   "alsoRelevant": [
+    "atlassian_devops",
+    "github_skills",
+    "postman_learning",
+    "twelve_factor",
+    "nginx_docs",
+    "github_docs",
+    "gitlab_docs",
+    "bitbucket_docs",
+    "azure_devops_docs",
+    "shellcheck",
+    "gitleaks",
+    "trunk_based",
+    "sonarqube_docs",
+    "dora_capabilities",
+    "cyclonedx",
+    "zap_docs",
+    "dependency_check",
+    "slsa",
+    "github_blog_eng",
+    "sigstore"
+   ],
+   "exercises": [
+    "Build a GitHub Actions workflow: lint, test, build image, push to GHCR on tag",
+    "Recreate the same pipeline in GitLab CI or Jenkins (Jenkinsfile)",
+    "Add OIDC authentication to AWS/Azure/GCP instead of static keys",
+    "Implement a canary rollout with Argo Rollouts on kind",
+    "Harden a workflow: minimal GITHUB_TOKEN permissions, SHA-pinned actions"
+   ],
+   "projects": [
+    "B4",
+    "I1",
+    "I6"
+   ],
+   "career": "Core for DevOps, Cloud DevOps and DevSecOps; Platform engineers build reusable pipeline templates; SREs own release safety.",
+   "coreVsOptional": "Mandatory: one CI tool deeply, Docker image pipelines, deployment strategies. Optional: second CI tool, Nexus/Artifactory administration, progressive delivery (Argo Rollouts).",
+   "deprecations": [
+    "DEP-08",
+    "DEP-15",
+    "DEP-38",
+    "DEP-39",
+    "DEP-51",
+    "DEP-53",
+    "DEP-60",
+    "DEP-75"
+   ]
+  },
+  {
+   "id": "07",
+   "slug": "07-containers",
+   "title": "Containers",
+   "zone": "build-ship",
+   "overview": "Containers package applications with their dependencies and are the unit of deployment for Kubernetes and most cloud platforms. Learn Docker deeply, understand what a container really is (namespaces, cgroups), and build small, secure images.",
+   "concepts": [
+    "Containers vs virtual machines; namespaces and cgroups",
+    "Images, layers, registries and tags",
+    "Dockerfile instructions; multi-stage builds; .dockerignore",
+    "Container networking (bridge, host, port publishing) and volumes",
+    "Docker Compose for multi-service apps",
+    "Image optimisation and minimal base images",
+    "Container security: non-root, capabilities, read-only FS, scanning",
+    "Podman and rootless containers",
+    "Debugging containers (logs, exec, inspect)"
+   ],
+   "resources": [
+    "nana_docker",
+    "docker_get_started",
+    "docker_docs",
+    "docker_compose_docs",
+    "iximiuz_labs",
+    "voting_app",
+    "devops_directive_docker",
+    "podman_docs",
+    "owasp_docker_cheatsheet",
+    "liz_rice_containers",
+    "dockerfile_best_practices"
+   ],
+   "alsoRelevant": [
+    "redhat_topics",
+    "twelve_factor",
+    "cloud_run_docs",
+    "kodekloud_engineer",
+    "trivy_docs"
+   ],
+   "exercises": [
+    "Containerise a Python or Node web app; reduce the image size by 50%+ with a multi-stage build",
+    "Run the Example Voting App with Docker Compose and break/fix networking between services",
+    "Scan your image with Trivy and fix critical CVEs",
+    "Run the same container rootless with Podman",
+    "Explain what happens (namespaces, cgroups, overlayfs) when you run `docker run`"
+   ],
+   "projects": [
+    "B5",
+    "I1"
+   ],
+   "career": "Core for all except some pure infrastructure roles; image security is a DevSecOps focus.",
+   "coreVsOptional": "Mandatory: Docker, Dockerfile, Compose, registries, image security basics. Optional: Podman, container internals depth.",
+   "deprecations": [
+    "DEP-27",
+    "DEP-29",
+    "DEP-42",
+    "DEP-54",
+    "DEP-55"
+   ]
+  },
+  {
+   "id": "08",
+   "slug": "08-kubernetes",
+   "title": "Kubernetes & Container Orchestration",
+   "zone": "build-ship",
+   "overview": "Kubernetes is the standard platform for running containers at scale and appears in the majority of DevOps, SRE and platform job descriptions. Learn the core objects, networking, storage, security and troubleshooting, then how managed services (EKS, AKS, GKE) differ.",
+   "concepts": [
+    "Control plane and node components; the reconciliation loop",
+    "Pods, Deployments, ReplicaSets, Services, Namespaces",
+    "ConfigMaps and Secrets; probes; resource requests/limits",
+    "StatefulSets, DaemonSets, Jobs/CronJobs; persistent volumes and storage classes",
+    "Ingress and Gateway API; Services networking and DNS",
+    "RBAC, ServiceAccounts, Pod Security Standards, NetworkPolicies",
+    "Helm and Kustomize packaging",
+    "Autoscaling (HPA, cluster/node autoscaling) and scheduling (affinity, taints)",
+    "Operators and CRDs",
+    "Troubleshooting (CrashLoopBackOff, Pending, DNS, networking)",
+    "Managed Kubernetes (EKS/AKS/GKE) and upgrades"
+   ],
+   "resources": [
+    "lfs158",
+    "nana_k8s",
+    "k8s_basics_tutorial",
+    "k8s_docs",
+    "killercoda",
+    "kind",
+    "learnk8s_troubleshooting",
+    "helm_docs",
+    "kustomize_docs",
+    "k8s_security_checklist",
+    "eks_workshop",
+    "podinfo",
+    "k8s_patterns_ebook",
+    "eks_best_practices",
+    "aks_baseline",
+    "gateway_api",
+    "k8s_hard_way",
+    "k8s_failure_stories",
+    "k8s_goat",
+    "online_boutique",
+    "kubebuilder_book"
+   ],
+   "alsoRelevant": [
+    "redhat_topics",
+    "cncf_glossary",
+    "iximiuz_labs",
+    "voting_app",
+    "kodekloud_engineer",
+    "trivy_docs",
+    "cncf_curriculum",
+    "argocd_docs",
+    "flux_docs",
+    "kyverno_docs",
+    "cncf_youtube",
+    "argo_rollouts",
+    "linkerd_docs",
+    "opencost",
+    "falco_docs",
+    "kube_prometheus",
+    "chaos_mesh",
+    "velero_docs",
+    "istio_docs"
+   ],
+   "exercises": [
+    "Deploy Online Boutique on kind; expose it with Gateway API",
+    "Write a Helm chart for your own app with environment-specific values",
+    "Apply default-deny NetworkPolicies and open only required paths",
+    "Break a deployment five ways (bad image, failing probe, wrong selector, no resources, RBAC) and fix each",
+    "Bootstrap a cluster with Kubernetes the Hard Way",
+    "Write a minimal operator with Kubebuilder"
+   ],
+   "projects": [
+    "I2",
+    "A2",
+    "A3"
+   ],
+   "career": "Core for DevOps, SRE, Platform and Cloud DevOps; CKA is the most recognised hands-on certification.",
+   "coreVsOptional": "Mandatory: core objects, Services/Ingress/Gateway API, Helm, RBAC, troubleshooting. Optional/specialisation: operators, service mesh, cluster internals, multi-cluster.",
+   "deprecations": [
+    "DEP-02",
+    "DEP-03",
+    "DEP-04",
+    "DEP-05",
+    "DEP-06",
+    "DEP-07",
+    "DEP-24",
+    "DEP-30a",
+    "DEP-30b",
+    "DEP-45",
+    "DEP-46",
+    "DEP-47",
+    "DEP-48",
+    "DEP-49",
+    "DEP-50",
+    "DEP-63",
+    "DEP-71"
+   ]
+  },
+  {
+   "id": "09",
+   "slug": "09-infrastructure-as-code",
+   "title": "Infrastructure as Code, Configuration Management & GitOps",
+   "zone": "build-ship",
+   "overview": "Infrastructure as Code makes environments reproducible and reviewable. Terraform (or OpenTofu) is the most requested provisioning tool, Ansible the most requested configuration-management tool, and GitOps (Argo CD/Flux) is the standard for Kubernetes delivery. Policy as code and testing make IaC safe.",
+   "concepts": [
+    "Declarative vs imperative; idempotency",
+    "Terraform/OpenTofu: providers, resources, state, backends, modules, workspaces",
+    "State locking, drift detection and import",
+    "Reusable module design and versioning",
+    "Cloud-native IaC: CloudFormation/CDK, Bicep; Pulumi",
+    "Ansible: inventory, playbooks, roles, collections, Vault",
+    "Legacy configuration management: Chef, Puppet, Salt",
+    "Policy as code (OPA/Conftest, Sentinel, Kyverno)",
+    "IaC testing (terraform test, Terratest) and scanning (Checkov, Trivy)",
+    "GitOps principles; Argo CD and Flux"
+   ],
+   "resources": [
+    "redhat_interactive_labs",
+    "terraform_tutorials",
+    "opengitops",
+    "terraform_docs",
+    "opentofu_docs",
+    "ansible_docs",
+    "cloudformation_docs",
+    "bicep_learn",
+    "devops_directive_terraform",
+    "ansible_for_devops",
+    "pulumi_docs",
+    "chef_docs",
+    "puppet_docs",
+    "salt_docs",
+    "argocd_docs",
+    "flux_docs",
+    "terraform_best_practices",
+    "opa_docs",
+    "tf_aws_modules",
+    "terratest"
+   ],
+   "alsoRelevant": [
+    "kodekloud_engineer",
+    "helm_docs",
+    "kustomize_docs",
+    "podinfo",
+    "infracost",
+    "checkov",
+    "vault_docs",
+    "crossplane_docs"
+   ],
+   "exercises": [
+    "Provision a VPC with public/private subnets and a VM using Terraform with a remote state backend",
+    "Refactor it into a reusable module and deploy dev and prod from the same code",
+    "Configure the VM with an Ansible role (NGINX + TLS) and make it idempotent",
+    "Add Checkov and a Conftest policy to the IaC pipeline",
+    "Manage a Kubernetes app with Argo CD, promoting dev to prod by pull request"
+   ],
+   "projects": [
+    "I3",
+    "I4",
+    "A1",
+    "A3"
+   ],
+   "career": "Core for DevOps, Cloud, Cloud DevOps and Platform; Infrastructure engineers lean on Ansible; DevSecOps owns IaC scanning and policy.",
+   "coreVsOptional": "Mandatory: Terraform (or OpenTofu), Ansible basics, GitOps concepts. Optional: Pulumi, CloudFormation/Bicep (cloud-specific roles), Chef/Puppet/Salt (legacy estates only).",
+   "deprecations": [
+    "DEP-10",
+    "DEP-11b",
+    "DEP-14",
+    "DEP-31",
+    "DEP-67",
+    "DEP-74",
+    "DEP-76",
+    "DEP-77"
+   ]
+  },
+  {
+   "id": "10",
+   "slug": "10-aws",
+   "title": "Amazon Web Services (AWS)",
+   "zone": "cloud-security",
+   "overview": "AWS is the most frequently requested cloud in job descriptions in India and internationally. Focus on identity (IAM), networking (VPC), compute (EC2, Lambda, ECS/EKS), storage (S3, EBS), databases (RDS) and operations (CloudWatch, CloudTrail, Systems Manager), designed according to the Well-Architected Framework.",
+   "concepts": [
+    "Global infrastructure: regions, AZs; shared responsibility",
+    "IAM: users, roles, policies, least privilege, Organizations and SCPs",
+    "VPC: subnets, route tables, IGW/NAT, security groups, NACLs, endpoints",
+    "EC2, Auto Scaling, Elastic Load Balancing",
+    "S3, EBS, EFS; storage classes and lifecycle",
+    "RDS/Aurora and DynamoDB basics",
+    "Lambda and serverless; ECS and EKS",
+    "Route 53 DNS",
+    "CloudWatch, CloudTrail, Systems Manager",
+    "Security services (GuardDuty, Security Hub, KMS, Secrets Manager)",
+    "Well-Architected pillars; cost management and budgets"
+   ],
+   "resources": [
+    "aws_skill_builder",
+    "fcc_aws_ccp",
+    "aws_free_tier",
+    "aws_docs",
+    "aws_well_architected",
+    "aws_workshops",
+    "aws_builders_library"
+   ],
+   "alsoRelevant": [
+    "cantrill_techfund",
+    "cloudformation_docs",
+    "finops_framework",
+    "eks_workshop",
+    "flaws_cloud",
+    "eks_best_practices",
+    "tf_aws_modules",
+    "cloud_resume_challenge",
+    "prowler",
+    "aws_dr_whitepaper",
+    "aws_architecture_blog",
+    "aws_orr"
+   ],
+   "exercises": [
+    "Create an AWS account with MFA, a budget alarm and an admin IAM role (no root use)",
+    "Build a 3-tier VPC by hand, then rebuild it with Terraform",
+    "Deploy a containerised app to ECS Fargate or EKS behind an ALB",
+    "Build a serverless API (API Gateway + Lambda + DynamoDB)",
+    "Run a flAWS challenge and write up each misconfiguration"
+   ],
+   "projects": [
+    "B6",
+    "I3",
+    "A1"
+   ],
+   "career": "Core for Cloud, Cloud DevOps and most DevOps roles; SRE and DevSecOps need AWS operations and security depth.",
+   "coreVsOptional": "Learn ONE cloud deeply first - AWS is the safest default for most markets. Mandatory: IAM, VPC, EC2, S3, a container service, CloudWatch. Optional: data/ML services, advanced networking.",
+   "deprecations": [
+    "DEP-12",
+    "DEP-13",
+    "DEP-16",
+    "DEP-17",
+    "DEP-18",
+    "DEP-37",
+    "DEP-59",
+    "DEP-61",
+    "DEP-62",
+    "DEP-64",
+    "DEP-66",
+    "DEP-68"
+   ]
+  },
+  {
+   "id": "11",
+   "slug": "11-azure",
+   "title": "Microsoft Azure",
+   "zone": "cloud-security",
+   "overview": "Azure dominates many enterprises, banks and Indian IT-services accounts, often alongside Active Directory/Entra ID and Azure DevOps. Learn identity, governance, networking, compute, storage, AKS and monitoring, guided by the Well-Architected and Cloud Adoption Frameworks.",
+   "concepts": [
+    "Tenants, subscriptions, management groups, resource groups",
+    "Microsoft Entra ID, RBAC and managed identities",
+    "Azure Policy, tags, landing zones and governance",
+    "Virtual Networks, NSGs, Load Balancer, Application Gateway, Private Link",
+    "Virtual Machines, App Service, Functions",
+    "Azure Storage, Azure SQL, Key Vault",
+    "AKS and Azure Container Registry",
+    "Azure Monitor, Log Analytics, Defender for Cloud",
+    "Azure DevOps (Boards, Repos, Pipelines) and Bicep"
+   ],
+   "resources": [
+    "ms_learn_az900",
+    "azure_free_students",
+    "azure_docs",
+    "azure_devops_docs",
+    "ms_learn_az104",
+    "azure_architecture_center",
+    "azure_waf",
+    "azure_caf"
+   ],
+   "alsoRelevant": [
+    "azure_pipelines_docs",
+    "bicep_learn",
+    "finops_framework",
+    "aks_baseline",
+    "cloud_resume_challenge"
+   ],
+   "exercises": [
+    "Activate Azure for Students (or a free account) and set a budget alert",
+    "Deploy a hub-and-spoke VNet with Bicep or Terraform",
+    "Deploy a web app with a managed identity reading a Key Vault secret",
+    "Create an Azure Pipelines YAML pipeline that deploys to App Service or AKS",
+    "Assign an Azure Policy that denies public IPs and test it"
+   ],
+   "projects": [
+    "B6",
+    "I3",
+    "A6"
+   ],
+   "career": "Core for Cloud/Cloud DevOps roles in Microsoft-centric enterprises and IT services; Infrastructure engineers with Windows/AD backgrounds transition naturally.",
+   "coreVsOptional": "Learn Azure deeply if your target employers are Microsoft-centric (common in Indian IT services). Otherwise learn concepts only after mastering one cloud.",
+   "deprecations": [
+    "DEP-12",
+    "DEP-13",
+    "DEP-16",
+    "DEP-17",
+    "DEP-18",
+    "DEP-37",
+    "DEP-59",
+    "DEP-61",
+    "DEP-62",
+    "DEP-64",
+    "DEP-66",
+    "DEP-68"
+   ]
+  },
+  {
+   "id": "12",
+   "slug": "12-google-cloud",
+   "title": "Google Cloud",
+   "zone": "cloud-security",
+   "overview": "Google Cloud is strong in Kubernetes (GKE), serverless containers (Cloud Run) and data analytics, and is common at cloud-native startups. Its Always Free tier and lab platform make it practical for zero-cost projects.",
+   "concepts": [
+    "Resource hierarchy: organisation, folders, projects",
+    "IAM roles and service accounts",
+    "VPC (global), subnets, firewall rules, Cloud Load Balancing",
+    "Compute Engine, GKE (Autopilot/Standard), Cloud Run, Cloud Run functions",
+    "Cloud Storage, Cloud SQL, BigQuery basics",
+    "Cloud Build and Artifact Registry",
+    "Cloud Monitoring and Logging (Google Cloud Observability)",
+    "Security Command Center; organisation policies"
+   ],
+   "resources": [
+    "gcp_free",
+    "gcp_docs",
+    "google_skills",
+    "cloud_run_docs",
+    "gcp_architecture_center"
+   ],
+   "alsoRelevant": [
+    "finops_framework",
+    "cloud_resume_challenge",
+    "google_cloud_blog"
+   ],
+   "exercises": [
+    "Deploy a container to Cloud Run from a GitHub Actions pipeline using Workload Identity Federation",
+    "Create a GKE Autopilot cluster and deploy a Helm chart",
+    "Set up uptime checks and an alerting policy in Cloud Monitoring",
+    "Complete one Google Skills skill-badge challenge lab"
+   ],
+   "projects": [
+    "B6",
+    "I6"
+   ],
+   "career": "Valuable for startups and data-heavy companies; good second cloud for Platform and SRE engineers working with Kubernetes.",
+   "coreVsOptional": "Optional unless your target employers use GCP. Learn the concepts that differ from AWS (projects, global VPC, service accounts).",
+   "deprecations": [
+    "DEP-12",
+    "DEP-13",
+    "DEP-16",
+    "DEP-17",
+    "DEP-18",
+    "DEP-37",
+    "DEP-59",
+    "DEP-61",
+    "DEP-62",
+    "DEP-64",
+    "DEP-66",
+    "DEP-68"
+   ]
+  },
+  {
+   "id": "13",
+   "slug": "13-devsecops",
+   "title": "DevSecOps & Security",
+   "zone": "cloud-security",
+   "overview": "DevSecOps builds security into every stage of delivery: secure design, code and dependency scanning, secrets management, image and IaC scanning, supply-chain integrity, runtime detection and compliance evidence. Every DevOps engineer needs the basics; DevSecOps engineers go deep.",
+   "concepts": [
+    "Secure SDLC and threat modelling (NIST SSDF)",
+    "OWASP Top 10 and OWASP API Security Top 10",
+    "SAST, DAST, SCA, secret scanning, IaC and container scanning",
+    "SBOMs (CycloneDX/SPDX), signing (Sigstore) and provenance (SLSA)",
+    "Secrets management (Vault, cloud secret managers)",
+    "IAM, RBAC, least privilege and Zero Trust",
+    "Encryption, PKI, TLS and certificate lifecycle",
+    "Policy as code (OPA, Kyverno); runtime security (Falco)",
+    "Logging, SIEM and detection (Wazuh, Splunk, Elastic)",
+    "Compliance frameworks: CIS Benchmarks, NIST CSF, ISO 27001"
+   ],
+   "resources": [
+    "owasp_top10",
+    "snyk_learn",
+    "juice_shop",
+    "gitleaks",
+    "owasp_api_top10",
+    "portswigger",
+    "sonarqube_docs",
+    "trivy_docs",
+    "owasp_cheatsheets",
+    "lfd121",
+    "cis_benchmarks",
+    "cyclonedx",
+    "flaws_cloud",
+    "checkov",
+    "semgrep_docs",
+    "zap_docs",
+    "dependency_check",
+    "kyverno_docs",
+    "wazuh_docs",
+    "nist_ssdf",
+    "nist_800_207",
+    "smallstep_pki",
+    "vault_docs",
+    "slsa",
+    "sigstore",
+    "falco_docs"
+   ],
+   "alsoRelevant": [
+    "cloudflare_learning",
+    "github_docs",
+    "gitlab_docs",
+    "splunk_training",
+    "tls13_xargs",
+    "owasp_docker_cheatsheet",
+    "nftables_wiki",
+    "elastic_docs",
+    "opensearch_docs",
+    "dockerfile_best_practices",
+    "k8s_security_checklist",
+    "owasp_cicd_top10",
+    "opa_docs",
+    "gha_security_hardening",
+    "prowler",
+    "cloudflare_blog",
+    "k8s_goat",
+    "bsrs"
+   ],
+   "exercises": [
+    "Add Gitleaks, Semgrep, Trivy and Checkov to a CI pipeline and fail on high-severity findings",
+    "Run a ZAP baseline scan against OWASP Juice Shop in CI",
+    "Generate an SBOM, sign the image with cosign and verify it before deploy",
+    "Enforce 'signed images only' and 'no privileged pods' with Kyverno",
+    "Complete 10 PortSwigger Web Security Academy labs",
+    "Deploy Wazuh and ingest logs from a Linux VM"
+   ],
+   "projects": [
+    "I6",
+    "A4"
+   ],
+   "career": "Core for DevSecOps; pipeline security and IAM basics are expected of all DevOps/Cloud engineers.",
+   "coreVsOptional": "Mandatory for all: secrets handling, IAM least privilege, dependency and image scanning. DevSecOps specialisation: SAST/DAST tuning, supply chain, policy as code, SIEM, compliance.",
+   "deprecations": [
+    "DEP-11a",
+    "DEP-11c",
+    "DEP-32",
+    "DEP-33",
+    "DEP-34",
+    "DEP-35",
+    "DEP-41",
+    "DEP-52",
+    "DEP-73"
+   ]
+  },
+  {
+   "id": "14",
+   "slug": "14-monitoring-and-observability",
+   "title": "Monitoring, Observability & Logging",
+   "zone": "reliability-scale",
+   "overview": "You cannot run what you cannot see. Learn metrics (Prometheus), dashboards (Grafana), logs (Loki/ELK/OpenSearch), traces (OpenTelemetry/Jaeger), alerting that pages only for user-impacting symptoms, and how SLIs/SLOs connect monitoring to reliability.",
+   "concepts": [
+    "Metrics, logs, traces (and profiles); cardinality",
+    "Four golden signals, RED and USE methods",
+    "Prometheus data model, PromQL, exporters, Alertmanager",
+    "Grafana dashboards and dashboards-as-code",
+    "Log pipelines and aggregation (Loki, Elastic/OpenSearch, Fluent Bit, Alloy)",
+    "Distributed tracing and context propagation (OpenTelemetry, Jaeger)",
+    "Alerting principles: symptoms over causes, actionable alerts, runbooks",
+    "SLIs, SLOs, SLAs and error-budget alerting",
+    "Commercial platforms: Datadog, New Relic, Splunk"
+   ],
+   "resources": [
+    "splunk_training",
+    "grafana_docs",
+    "datadog_learning",
+    "newrelic_docs",
+    "prometheus_docs",
+    "elastic_docs",
+    "opensearch_docs",
+    "otel_docs",
+    "loki_docs",
+    "jaeger_docs",
+    "observability_eng_book",
+    "otel_demo",
+    "kube_prometheus",
+    "dapper_paper"
+   ],
+   "alsoRelevant": [
+    "art_of_slos",
+    "wazuh_docs",
+    "k6_docs",
+    "online_boutique"
+   ],
+   "exercises": [
+    "Deploy kube-prometheus on kind and build a dashboard for your app's RED metrics",
+    "Instrument a service with OpenTelemetry and view traces in Jaeger",
+    "Ship logs to Loki and correlate logs with traces in Grafana",
+    "Write SLO-based burn-rate alerts for an HTTP service",
+    "Use the OpenTelemetry Demo's feature flags to inject a failure and find it with traces"
+   ],
+   "projects": [
+    "I5",
+    "A5"
+   ],
+   "career": "Core for SRE; expected for DevOps, Platform and Cloud DevOps; Datadog/Splunk familiarity is a common 'preferred' skill.",
+   "coreVsOptional": "Mandatory: Prometheus + Grafana, logging basics, alerting principles. Optional: tracing depth, a commercial APM, ELK administration.",
+   "deprecations": [
+    "DEP-21a",
+    "DEP-21b",
+    "DEP-22",
+    "DEP-23a",
+    "DEP-23b",
+    "DEP-43",
+    "DEP-56",
+    "DEP-57",
+    "DEP-65",
+    "DEP-72"
+   ]
+  },
+  {
+   "id": "15",
+   "slug": "15-sre",
+   "title": "Site Reliability Engineering",
+   "zone": "reliability-scale",
+   "overview": "SRE applies software engineering to operations: define reliability with SLOs, spend error budgets deliberately, eliminate toil, respond to incidents calmly and learn from them blamelessly. It also covers capacity planning, load testing, chaos engineering and disaster recovery.",
+   "concepts": [
+    "SLIs, SLOs, SLAs and error budgets",
+    "Toil identification and automation",
+    "On-call, incident command, communication and escalation",
+    "Blameless postmortems and learning from incidents",
+    "Capacity planning, load and stress testing",
+    "High availability, fault tolerance, graceful degradation, load shedding",
+    "Disaster recovery (RTO/RPO) and backups",
+    "Chaos engineering",
+    "Release engineering and safe deployments",
+    "Non-abstract large system design (NALSD)"
+   ],
+   "resources": [
+    "lfs162",
+    "school_of_sre",
+    "pagerduty_incident_response",
+    "art_of_slos",
+    "k6_docs",
+    "sre_book",
+    "danluu_postmortems",
+    "how_complex_systems_fail",
+    "principles_of_chaos",
+    "sre_workbook",
+    "chaos_mesh",
+    "bsrs"
+   ],
+   "alsoRelevant": [
+    "prometheus_docs",
+    "sadservers",
+    "otel_docs",
+    "aws_well_architected",
+    "azure_waf",
+    "gregg_linuxperf",
+    "clusterlabs",
+    "runbook_template",
+    "observability_eng_book",
+    "aws_dr_whitepaper",
+    "netflix_blog",
+    "github_blog_eng",
+    "meta_engineering",
+    "google_cloud_blog",
+    "howtheysre",
+    "srecon",
+    "falco_docs",
+    "aws_builders_library",
+    "aws_orr"
+   ],
+   "exercises": [
+    "Define SLIs/SLOs and an error-budget policy for a sample service (Art of SLOs workbook)",
+    "Run a k6 load test, find the breaking point and document capacity",
+    "Inject pod and network faults with Chaos Mesh and verify alerts and recovery",
+    "Run a tabletop incident ('wheel of misfortune') and write a postmortem",
+    "Read 10 public postmortems and classify their root causes and contributing factors"
+   ],
+   "projects": [
+    "I5",
+    "A5",
+    "A8"
+   ],
+   "career": "Core for SRE; incident response and SLO thinking are increasingly expected of DevOps and Platform engineers.",
+   "coreVsOptional": "Mandatory for SRE: SLOs, incident management, postmortems, troubleshooting, Linux/networking depth, coding. Optional: chaos engineering tooling, formal capacity modelling.",
+   "deprecations": []
+  },
+  {
+   "id": "16",
+   "slug": "16-platform-engineering",
+   "title": "Platform Engineering",
+   "zone": "reliability-scale",
+   "overview": "Platform engineering builds internal developer platforms (IDPs) that offer self-service, paved 'golden paths' for building, deploying and operating software. It treats the platform as a product, measures developer experience and wraps Kubernetes, IaC, CI/CD and observability behind simple interfaces.",
+   "concepts": [
+    "Platform as a product; platform team topology",
+    "Internal developer platforms vs portals",
+    "Golden paths and software templates",
+    "Self-service infrastructure (Crossplane, Terraform modules, operators)",
+    "Service catalogues and ownership (Backstage)",
+    "Multi-tenancy and guardrails (policy as code, quotas)",
+    "GitOps-based delivery",
+    "Measuring success: DORA, SPACE, adoption, developer satisfaction"
+   ],
+   "resources": [
+    "cncf_platforms_whitepaper",
+    "fowler_platforms",
+    "cncf_maturity_model",
+    "platformengineering_org",
+    "backstage_docs",
+    "crossplane_docs",
+    "platforms_on_k8s",
+    "team_topologies"
+   ],
+   "alsoRelevant": [
+    "twelve_factor",
+    "nginx_docs",
+    "opengitops",
+    "dora_capabilities",
+    "argocd_docs",
+    "flux_docs",
+    "kyverno_docs",
+    "cncf_youtube",
+    "opa_docs",
+    "spotify_golden_paths",
+    "kubebuilder_book"
+   ],
+   "exercises": [
+    "Run Backstage locally, register three services in the catalogue and create a software template",
+    "Expose a 'database on request' API with Crossplane compositions",
+    "Design a golden path for a new microservice: repo template, CI, Helm chart, dashboards, alerts",
+    "Write a one-page platform product brief with users, problems, metrics and roadmap"
+   ],
+   "projects": [
+    "A2",
+    "A3"
+   ],
+   "career": "Core for Platform Engineer; senior DevOps/SRE roles at product companies increasingly expect platform thinking.",
+   "coreVsOptional": "Mandatory for Platform: Kubernetes, IaC, GitOps, CI/CD templates, developer-experience mindset. Optional: Backstage plugin development, Crossplane, operators.",
+   "deprecations": [
+    "DEP-02",
+    "DEP-03",
+    "DEP-04",
+    "DEP-05",
+    "DEP-06",
+    "DEP-07",
+    "DEP-24",
+    "DEP-30a",
+    "DEP-30b",
+    "DEP-45",
+    "DEP-46",
+    "DEP-47",
+    "DEP-48",
+    "DEP-49",
+    "DEP-50",
+    "DEP-63",
+    "DEP-71"
+   ]
+  },
+  {
+   "id": "17",
+   "slug": "17-infrastructure-engineering",
+   "title": "Infrastructure & Systems Engineering",
+   "zone": "reliability-scale",
+   "overview": "Infrastructure engineers run the foundations: Windows and Linux servers, Active Directory, DNS/DHCP, virtualization (VMware, Hyper-V, Proxmox), storage, backup and recovery, high availability, patching and hardening - increasingly automated with Ansible/PowerShell and connected to cloud (hybrid).",
+   "concepts": [
+    "Windows Server roles: AD DS, DNS, DHCP, Group Policy, IIS",
+    "Virtualization: vSphere, Hyper-V, KVM/Proxmox; live migration",
+    "Storage: block/file/object, SAN vs NAS, RAID, snapshots",
+    "Backup and recovery; 3-2-1 rule; DR testing",
+    "High availability and clustering (Pacemaker, failover clustering)",
+    "Patch management and change control",
+    "Server hardening (CIS Benchmarks) and configuration management",
+    "Data-centre and hybrid networking basics"
+   ],
+   "resources": [
+    "ad_ds_docs",
+    "hyperv_docs",
+    "proxmox_docs",
+    "vmware_hol",
+    "clusterlabs",
+    "velero_docs"
+   ],
+   "alsoRelevant": [
+    "redhat_topics",
+    "prof_messer_aplus",
+    "windows_server_docs",
+    "powershell_docs",
+    "systemd_docs",
+    "ansible_docs",
+    "arch_wiki",
+    "rhel_docs",
+    "chef_docs",
+    "puppet_docs",
+    "salt_docs",
+    "cis_benchmarks",
+    "zerodha_tech"
+   ],
+   "exercises": [
+    "Build a home lab on Proxmox or Hyper-V with an AD domain controller, DNS and DHCP",
+    "Join Linux and Windows VMs to the domain and apply a Group Policy",
+    "Automate patching with Ansible and produce a compliance report",
+    "Back up and restore a VM and a Kubernetes namespace (Velero); measure RTO",
+    "Build a two-node Pacemaker cluster with a floating IP"
+   ],
+   "projects": [
+    "B1",
+    "I8",
+    "A8"
+   ],
+   "career": "Core for Infrastructure Engineer; useful background for Cloud engineers working in hybrid/enterprise environments.",
+   "coreVsOptional": "Mandatory for Infrastructure: Windows/Linux administration, AD/DNS/DHCP, virtualization, backup/DR. Optional: VMware specialisation (employer dependent), clustering depth.",
+   "deprecations": [
+    "DEP-19",
+    "DEP-20",
+    "DEP-28a",
+    "DEP-28b",
+    "DEP-40a",
+    "DEP-40b",
+    "DEP-40c",
+    "DEP-58"
+   ]
+  },
+  {
+   "id": "18",
+   "slug": "18-distributed-systems",
+   "title": "Distributed Systems & Advanced Engineering",
+   "zone": "reliability-scale",
+   "overview": "Senior SRE, platform and cloud roles require reasoning about distributed systems: replication, consistency, consensus, partitioning, caching, queues and service meshes - and applying them in system-design interviews and real architecture decisions.",
+   "concepts": [
+    "Scalability: vertical vs horizontal; stateless services",
+    "Replication, partitioning/sharding, consistency models, CAP/PACELC",
+    "Consensus (Raft) and coordination (etcd, ZooKeeper)",
+    "Caching strategies (Redis), CDNs",
+    "Message queues and event streaming (RabbitMQ, Kafka)",
+    "Microservices patterns: API gateway, saga, CQRS, circuit breaker",
+    "Service mesh (Istio, Linkerd): mTLS, retries, traffic shifting",
+    "Databases: SQL vs NoSQL, indexes, transactions, backups",
+    "Timeouts, retries with jitter, backpressure and load shedding"
+   ],
+   "resources": [
+    "postgresql_docs",
+    "mongodb_university",
+    "redis_docs",
+    "rabbitmq_tutorials",
+    "kleppmann_notes",
+    "microservices_io",
+    "kafka_docs",
+    "system_design_primer",
+    "linkerd_docs",
+    "dynamo_paper",
+    "raft",
+    "mit_6824",
+    "istio_docs"
+   ],
+   "alsoRelevant": [
+    "azure_architecture_center",
+    "gcp_architecture_center",
+    "netflix_blog",
+    "flipkart_tech",
+    "aws_builders_library",
+    "dapper_paper"
+   ],
+   "exercises": [
+    "Implement MIT 6.5840 Lab 1 (MapReduce) and Lab 2 (Raft)",
+    "Add Redis caching to an API and measure latency and hit ratio",
+    "Build a producer/consumer with Kafka or RabbitMQ and test at-least-once delivery",
+    "Enable Istio mTLS and a 90/10 traffic split between two versions",
+    "Write up two system-design problems from the System Design Primer"
+   ],
+   "projects": [
+    "A7"
+   ],
+   "career": "Core for senior SRE and Platform roles and for FAANG/product-company system-design rounds; optional for entry-level DevOps.",
+   "coreVsOptional": "Mandatory for senior roles: system-design fundamentals, caching, queues, databases. Optional/specialisation: consensus internals, service mesh.",
+   "deprecations": [
+    "DEP-09",
+    "DEP-25",
+    "DEP-26",
+    "DEP-36"
+   ]
+  },
+  {
+   "id": "19",
+   "slug": "19-finops",
+   "title": "FinOps & Cloud Cost Optimization",
+   "zone": "cloud-security",
+   "overview": "Cloud cost is an engineering concern. FinOps brings engineering, finance and business together to allocate, forecast and optimise spend. Engineers are expected to tag resources, right-size, use commitments wisely and design cost-aware architectures.",
+   "concepts": [
+    "Cloud billing models; on-demand, reserved, savings plans, spot/preemptible",
+    "Cost allocation: tags, accounts/projects, showback/chargeback",
+    "Budgets, alerts and anomaly detection",
+    "Right-sizing, autoscaling and scheduling non-production",
+    "Kubernetes cost allocation (OpenCost)",
+    "Unit economics and cost-aware architecture",
+    "FinOps Framework phases and FOCUS billing data"
+   ],
+   "resources": [
+    "finops_intro",
+    "finops_framework",
+    "infracost",
+    "opencost"
+   ],
+   "alsoRelevant": [
+    "azure_caf"
+   ],
+   "exercises": [
+    "Create budgets and alerts on every cloud account you use",
+    "Add Infracost to a Terraform pull-request workflow",
+    "Install OpenCost and report cost per namespace",
+    "Write a monthly cost review: top services, waste found, savings actions"
+   ],
+   "projects": [
+    "A9"
+   ],
+   "career": "Valued for Cloud, Cloud DevOps and Platform engineers; increasingly listed as 'preferred' in senior job descriptions.",
+   "coreVsOptional": "Mandatory for all cloud roles: budgets, tagging, right-sizing. Optional: FinOps certification, commitment management.",
+   "deprecations": []
+  },
+  {
+   "id": "20",
+   "slug": "20-production-engineering",
+   "title": "Production Engineering & Real-World Operations",
+   "zone": "reliability-scale",
+   "overview": "This module ties everything together: production readiness, release and change management, incident response, root-cause analysis, runbooks, backups and disaster recovery, audits and production security. It is what separates someone who has 'done tutorials' from someone ready to be on call.",
+   "concepts": [
+    "Operational readiness reviews and launch checklists",
+    "Change management and safe rollout (with DORA evidence)",
+    "Incident response, on-call and escalation",
+    "Root-cause and contributing-factor analysis; blameless postmortems",
+    "Runbooks and playbooks",
+    "Backup strategies, restore testing, disaster recovery and business continuity",
+    "Infrastructure and security audits (CIS, Prowler)",
+    "Production security hygiene: patching, access reviews, secrets rotation"
+   ],
+   "resources": [
+    "dora_capabilities",
+    "runbook_template",
+    "prowler",
+    "aws_dr_whitepaper",
+    "dora_report",
+    "aws_orr"
+   ],
+   "alsoRelevant": [
+    "atlassian_devops",
+    "fowler_bluegreen",
+    "wireshark_docs",
+    "learnk8s_troubleshooting",
+    "sadservers",
+    "pagerduty_incident_response",
+    "cis_benchmarks",
+    "aws_well_architected",
+    "sre_book",
+    "gregg_linuxperf",
+    "azure_caf",
+    "danluu_postmortems",
+    "how_complex_systems_fail",
+    "sre_workbook",
+    "velero_docs",
+    "team_topologies"
+   ],
+   "exercises": [
+    "Write a production-readiness checklist and apply it to your capstone project",
+    "Write runbooks for the three most likely failures of your service",
+    "Run a DR drill: destroy and restore your environment from code and backups; record RTO/RPO",
+    "Audit a cloud account with Prowler and remediate the top findings",
+    "Measure your project's four DORA metrics over two weeks"
+   ],
+   "projects": [
+    "A8",
+    "A10"
+   ],
+   "career": "Core differentiator for every path at mid and senior level; interviewers probe real incidents you handled.",
+   "coreVsOptional": "Mandatory: incident response basics, runbooks, backups/restore, change safety. Optional: formal audit frameworks.",
+   "deprecations": []
+  }
+ ],
+ "names": {
+  "01": "Computer & IT Fundamentals",
+  "02": "Linux & Operating Systems",
+  "03": "Networking",
+  "04": "Programming & Scripting",
+  "05": "Git & Version Control",
+  "06": "Build & CI/CD",
+  "07": "Containers",
+  "08": "Kubernetes & Orchestration",
+  "09": "Infrastructure as Code, Config Mgmt & GitOps",
+  "10": "AWS",
+  "11": "Microsoft Azure",
+  "12": "Google Cloud",
+  "13": "DevSecOps & Security",
+  "14": "Monitoring & Observability",
+  "15": "Site Reliability Engineering",
+  "16": "Platform Engineering",
+  "17": "Infrastructure & Systems Engineering",
+  "18": "Distributed Systems & Advanced Engineering",
+  "19": "FinOps & Cloud Cost",
+  "20": "Production Engineering",
+  "21": "Hands-on Labs",
+  "22": "GitHub Projects",
+  "23": "Books & Research Papers",
+  "24": "Industry Case Studies",
+  "25": "Interview Preparation",
+  "26": "Career Learning Paths",
+  "27": "Certifications"
+ }
+}

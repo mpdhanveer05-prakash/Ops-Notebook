@@ -1,0 +1,3551 @@
+{
+ "verified_date": "2026-11-11",
+ "certifications": [
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified Cloud Practitioner",
+   "code": "CLF-C02",
+   "level": "Foundational",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "DevOps"
+   ],
+   "cost_usd": "100",
+   "cost_inr": "8553",
+   "validity": "3 years",
+   "exam_format": "MCQ (multiple choice / multiple response); 65 questions; 90 min; Pearson VUE test centre or online proctored",
+   "prerequisites": "None; designed for people new to cloud (up to 6 months AWS exposure optional)",
+   "official_url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan CLF-C02 (free-tier content; some items need a subscription)",
+     "url": "https://skillbuilder.aws/category/exam-prep/cloud-practitioner-foundational-CLF-C02"
+    },
+    {
+     "name": "Official exam guide CLF-C02",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html"
+    },
+    {
+     "name": "AWS Educate (free, no credit card)",
+     "url": "https://aws.amazon.com/education/awseducate/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Italian and German versions retire after 2026-12-31. INR price is only for vouchers bought on the Pearson Mindhub voucher store; taxes may apply. Recertify free via AWS Cloud Quest: Recertify Cloud Practitioner (within 6 months of expiry) or by passing any Associate/Professional exam.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Non-technical foundational cert; can help freshers pass HR keyword filters in Indian IT services, but adds little once you hold an Associate-level cert.",
+   "recommended_stage": "Stage 1 - Foundations (optional; skip if going straight to an Associate exam)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+    "https://aws.amazon.com/certification/policies/before-testing/",
+    "https://aws.amazon.com/certification/recertification/"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified AI Practitioner",
+   "code": "AIF-C01",
+   "level": "Foundational",
+   "career_paths": [
+    "Cloud",
+    "Platform"
+   ],
+   "cost_usd": "100",
+   "cost_inr": "8553",
+   "validity": "3 years",
+   "exam_format": "65 questions; 90 min; Pearson VUE test centre or online proctored (question types not stated on cert page)",
+   "prerequisites": "None; for people familiar with AI/ML on AWS who do not necessarily build AI/ML solutions",
+   "official_url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan AIF-C01 (includes free AI foundational training)",
+     "url": "https://skillbuilder.aws/category/exam-prep/ai-practitioner-AIF-C01"
+    },
+    {
+     "name": "Official exam guide AIF-C01",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Italian and German versions retired after 2026-10-15. Recertify via latest exam or by earning ML Engineer - Associate.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "AI-literacy credential; rarely a hiring requirement for DevOps/SRE roles. Optional for platform teams that support AI workloads.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-ai-practitioner/",
+    "https://aws.amazon.com/certification/policies/before-testing/"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified Solutions Architect - Associate",
+   "code": "SAA-C03",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "DevOps",
+    "SRE",
+    "Platform",
+    "Infrastructure",
+    "DevSecOps"
+   ],
+   "cost_usd": "150",
+   "cost_inr": "12829.50",
+   "validity": "3 years",
+   "exam_format": "MCQ (multiple choice / multiple response); 65 questions; 130 min; Pearson VUE test centre or online proctored",
+   "prerequisites": "None; about 1 year hands-on AWS design experience recommended; candidates with no IT experience advised to take Cloud Practitioner first",
+   "official_url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan SAA-C03",
+     "url": "https://skillbuilder.aws/category/exam-prep/solutions-architect-associate-SAA-C03"
+    },
+    {
+     "name": "Official exam guide SAA-C03",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+    },
+    {
+     "name": "AWS free webinars and digital training events",
+     "url": "https://aws.amazon.com/training/events/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Italian version retires after 2026-12-31. Recertify via latest exam or SA - Professional; can also be maintained +1 year with a paid AWS Skill Builder subscription (new option).",
+   "hiring_value": "High",
+   "hiring_value_reason": "The most commonly requested cloud certification; a frequent HR filter in Indian IT services and AWS partner firms; product companies treat it as a plus next to hands-on projects.",
+   "recommended_stage": "Stage 2 - Core cloud (first cloud associate cert)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+    "https://aws.amazon.com/certification/policies/before-testing/",
+    "https://aws.amazon.com/certification/recertification/"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified Developer - Associate",
+   "code": "DVA-C02 (last day 2026-11-30) / DVA-C03 (from 2026-12-01)",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud DevOps",
+    "DevOps",
+    "Cloud"
+   ],
+   "cost_usd": "150",
+   "cost_inr": "12829.50",
+   "validity": "3 years",
+   "exam_format": "MCQ (multiple choice / multiple response); 65 questions (DVA-C03: 50 scored + 15 unscored); 130 min; passing scaled score 720",
+   "prerequisites": "None; 1+ year hands-on AWS development experience recommended",
+   "official_url": "https://aws.amazon.com/certification/certified-developer-associate/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan DVA-C03",
+     "url": "https://skillbuilder.aws/category/exam-prep/developer-associate-DVA-C03"
+    },
+    {
+     "name": "Official exam guide DVA-C03 (incl. DVA-C02 vs C03 comparison)",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html"
+    },
+    {
+     "name": "AWS Training Live on Twitch (free)",
+     "url": "https://twitch.tv/awstraininglive"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Exam version change: DVA-C03 registration opened 2026-10-27; DVA-C02 last day 2026-11-30; DVA-C03 in use from 2026-12-01 (adds AI-assisted development, container build/deploy on ECS/EKS, AI-service security).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Useful for developer-leaning Cloud DevOps roles; less in demand than SAA or CloudOps for operations roles.",
+   "recommended_stage": "Stage 2/3 - Core cloud (developer track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-developer-associate/",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html",
+    "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified CloudOps Engineer - Associate (formerly SysOps Administrator - Associate)",
+   "code": "SOA-C03",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "SRE",
+    "Cloud",
+    "Cloud DevOps",
+    "Infrastructure"
+   ],
+   "cost_usd": "150",
+   "cost_inr": "12829.50",
+   "validity": "3 years",
+   "exam_format": "MCQ (multiple choice / multiple response); 65 questions; 130 min; no lab questions mentioned on the official page",
+   "prerequisites": "None; about 1 year deploying/operating AWS workloads recommended",
+   "official_url": "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan SOA-C03",
+     "url": "https://skillbuilder.aws/category/exam-prep/cloudops-engineer-associate-SOA-C03"
+    },
+    {
+     "name": "Official exam guide SOA-C03",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html"
+    }
+   ],
+   "status": "Renamed",
+   "status_notes": "Verification: full. Renamed from AWS Certified SysOps Administrator - Associate. SOA-C02 last day 2025-09-29; SOA-C03 first day 2025-09-30. Existing SysOps holders keep their credential for 3 years from earning it. Korean and Simplified Chinese versions retire after 2026-11-19. DevOps Engineer - Professional recertifies it.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Maps directly to day-to-day ops/SRE/DevOps work (monitoring, automation, networking, troubleshooting); strong second AWS cert after SAA.",
+   "recommended_stage": "Stage 2 - Core cloud (ops track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/",
+    "https://aws.amazon.com/certification/coming-soon/"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified DevOps Engineer - Professional",
+   "code": "DOP-C02",
+   "level": "Professional",
+   "career_paths": [
+    "DevOps",
+    "Cloud DevOps",
+    "SRE",
+    "Platform"
+   ],
+   "cost_usd": "300",
+   "cost_inr": "25659",
+   "validity": "3 years",
+   "exam_format": "MCQ (multiple choice / multiple response); 75 questions; 180 min; Pearson VUE test centre or online proctored",
+   "prerequisites": "None formally; 2+ years provisioning/operating/managing AWS environments plus SDLC and scripting experience recommended",
+   "official_url": "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan DOP-C02",
+     "url": "https://skillbuilder.aws/category/exam-prep/devops-engineer-professional-DOP-C02"
+    },
+    {
+     "name": "Official exam guide DOP-C02",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html"
+    },
+    {
+     "name": "AWS Training Live on Twitch (free)",
+     "url": "https://twitch.tv/awstraininglive"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Korean version retires after 2026-12-31. Passing it also recertifies Developer - Associate and CloudOps/SysOps - Associate.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Respected senior DevOps credential; often listed in senior/lead DevOps job ads and valued by AWS partners; still needs real CI/CD and IaC experience to back it.",
+   "recommended_stage": "Stage 3 - Specialisation (2+ years experience)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-devops-engineer-professional/",
+    "https://aws.amazon.com/certification/policies/before-testing/"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified Solutions Architect - Professional",
+   "code": "SAP-C02 (until 2026-11-16) / SAP-C03 (from 2026-11-17)",
+   "level": "Professional",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "300",
+   "cost_inr": "25659",
+   "validity": "3 years",
+   "exam_format": "MCQ (multiple choice / multiple response); 75 questions (SAP-C03: 65 scored + 10 unscored); 180 min; passing scaled score 720",
+   "prerequisites": "None formally; 2+ years designing and implementing AWS solutions recommended",
+   "official_url": "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan SAP-C03",
+     "url": "https://skillbuilder.aws/category/exam-prep/solutions-architect-professional-SAP-C03"
+    },
+    {
+     "name": "Official exam guide SAP-C03 (incl. SAP-C02 vs C03 comparison)",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. New exam version SAP-C03 in use from 2026-11-17 (SAP-C02 until 2026-11-16); adds GenAI/agent architectures, multi-cluster EKS/ECS DR, DevSecOps pipelines, observability and SLOs.",
+   "hiring_value": "High",
+   "hiring_value_reason": "One of the most respected cloud architecture certs; relevant for senior/architect and consulting roles; demanding exam.",
+   "recommended_stage": "Stage 4 - Advanced (3+ years)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-solutions-architect-professional/",
+    "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified Security - Specialty",
+   "code": "SCS-C03",
+   "level": "Specialty",
+   "career_paths": [
+    "DevSecOps",
+    "Cloud"
+   ],
+   "cost_usd": "300",
+   "cost_inr": "25659",
+   "validity": "3 years",
+   "exam_format": "65 questions (50 scored + 15 unscored); 170 min; multiple choice, multiple response, ordering and matching; passing scaled score 750",
+   "prerequisites": "None formally; exam guide targets 3-5 years securing cloud solutions; SAA commonly held first",
+   "official_url": "https://aws.amazon.com/certification/certified-security-specialty/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan SCS-C03",
+     "url": "https://skillbuilder.aws/category/exam-prep/security-specialty-SCS-C03"
+    },
+    {
+     "name": "Official exam guide SCS-C03",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. SCS-C03 replaced SCS-C02 on 2025-12-02 (adds GenAI guardrails, OCSF integrations). Simplified Chinese, Spanish (LatAm) and Portuguese (Brazil) versions retire after 2026-12-31.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Strong signal for cloud security and DevSecOps roles; consistently valued by employers and AWS partners.",
+   "recommended_stage": "Stage 3 - Specialisation",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-security-specialty/",
+    "https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-appendix-b.html"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified Advanced Networking - Specialty",
+   "code": "ANS-C01",
+   "level": "Specialty",
+   "career_paths": [
+    "Infrastructure",
+    "Cloud"
+   ],
+   "cost_usd": "300",
+   "cost_inr": "25659",
+   "validity": "3 years",
+   "exam_format": "MCQ (multiple choice / multiple response); 65 questions; 170 min",
+   "prerequisites": "None formally; 5+ years networking incl. 2+ years cloud/hybrid networking recommended",
+   "official_url": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan ANS-C01",
+     "url": "https://skillbuilder.aws/category/exam-prep/advanced-networking-specialty-ANS-C01"
+    },
+    {
+     "name": "Official exam guide ANS-C01",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/advanced-networking-specialty-01.html"
+    }
+   ],
+   "status": "Retiring",
+   "status_notes": "Verification: full. Last day to take the exam is 2026-12-31. Certifications earned before then stay active for 3 years; no successor certification named (AWS points to Skill Builder training).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Respected but retiring; only worth booking now if you are already prepared. Otherwise invest in networking skills directly.",
+   "recommended_stage": "Optional (only if already prepared before 2026-12-31)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
+    "https://aws.amazon.com/certification/"
+   ]
+  },
+  {
+   "vendor": "AWS",
+   "name": "AWS Certified Generative AI Developer - Professional",
+   "code": "AIP-C01",
+   "level": "Professional",
+   "career_paths": [
+    "Platform",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "300",
+   "cost_inr": "25659",
+   "validity": "Not stated on cert page (AWS renewal adds 3 years per recertification page)",
+   "exam_format": "MCQ (multiple choice / multiple response); 75 questions; 180 min",
+   "prerequisites": "None; 2+ years building production applications plus about 1 year hands-on generative AI recommended",
+   "official_url": "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+   "free_prep_resources": [
+    {
+     "name": "AWS Skill Builder Exam Prep Plan AIP-C01",
+     "url": "https://skillbuilder.aws/category/exam-prep/generative-ai-developer-professional-AIP-C01"
+    },
+    {
+     "name": "Official exam guide AIP-C01",
+     "url": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html"
+    }
+   ],
+   "status": "New",
+   "status_notes": "Verification: partial (validity not stated on page). New professional-level exam; excluded from the Skill Builder maintenance option. Related new AWS cert not catalogued: AWS Certified AI Business Strategist (beta, business role).",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Relevant for AI platform/MLOps-adjacent roles; not a requirement for mainstream DevOps/SRE hiring.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/",
+    "https://aws.amazon.com/certification/recertification/"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Azure Fundamentals",
+   "code": "AZ-900",
+   "level": "Foundational",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "DevOps",
+    "Infrastructure"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Does not expire (Fundamentals)",
+   "exam_format": "Proctored exam (Pearson VUE; Certiport for students/educators); 45 min; may include interactive components; passing score 700/1000",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+   "free_prep_resources": [
+    {
+     "name": "AZ-900 study guide",
+     "url": "https://aka.ms/AZ900-StudyGuide"
+    },
+    {
+     "name": "Free AZ-900 practice assessment (Microsoft Learn)",
+     "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/practice/assessment?assessment-type=practice&assessmentId=23&practice-assessment-type=certification"
+    },
+    {
+     "name": "Microsoft exam sandbox (demo of exam UI)",
+     "url": "https://go.microsoft.com/fwlink/?linkid=2226877"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Price is set per country at registration and is not in the static page; commonly reported US price USD 99 and India ~INR 3,691 (community reports on Microsoft Q&A) - unverified. Microsoft academic (student) pricing is NOT offered in India.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Foundational; mainly a fresher/HR-filter credential in Indian IT services. Skip if you go straight to AZ-104.",
+   "recommended_stage": "Stage 1 - Foundations (optional)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/",
+    "https://learn.microsoft.com/en-us/credentials/certifications/student-discounts"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Azure Administrator Associate",
+   "code": "AZ-104",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "DevOps",
+    "SRE",
+    "Infrastructure",
+    "Platform"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "12 months; renew free via online assessment on Microsoft Learn",
+   "exam_format": "Proctored exam (Pearson VUE); 100 min; may include interactive components; passing score 700/1000",
+   "prerequisites": "None; experience with PowerShell, Azure CLI, portal, ARM/Bicep and Microsoft Entra ID recommended",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
+   "free_prep_resources": [
+    {
+     "name": "AZ-104 study guide",
+     "url": "https://aka.ms/AZ104-StudyGuide"
+    },
+    {
+     "name": "Free practice assessment (AI Skills Navigator)",
+     "url": "https://aka.ms/az104-pa"
+    },
+    {
+     "name": "AZ-104 exam prep videos",
+     "url": "https://aka.ms/AZ104-ExamPrep"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Last updated 2026-04-17. Prerequisite for AZ-305 and the practical prerequisite route for AZ-400. Price per country (commonly reported USD 165; India ~INR 4,865 per community reports) - unverified.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Core Azure operations cert; heavily requested by Indian IT services (large Microsoft partner base) and Azure-centric enterprises.",
+   "recommended_stage": "Stage 2 - Core cloud (Azure track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/",
+    "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Azure AI Cloud Developer Associate",
+   "code": "AI-200",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud DevOps",
+    "Cloud"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "12 months; free online renewal assessment (per AI-200 study guide)",
+   "exam_format": "Proctored exam (Pearson VUE); 120 min; may include interactive components; passing score 700/1000",
+   "prerequisites": "None; proficiency with Azure SDKs, Python, containers, messaging/eventing and vector databases recommended",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/",
+   "free_prep_resources": [
+    {
+     "name": "AI-200 study guide",
+     "url": "https://aka.ms/AI200-StudyGuide"
+    },
+    {
+     "name": "Free practice assessment (AI Skills Navigator)",
+     "url": "http://aka.ms/AI200-PA"
+    },
+    {
+     "name": "AI-200 exam prep video",
+     "url": "https://aka.ms/AI200-ExamPrep"
+    }
+   ],
+   "status": "New",
+   "status_notes": "Verification: partial (price). New in 2026; Microsoft's AI-200 study guide reuses the AZ-204 training path and it is widely reported as AZ-204's successor (AZ-204 retired 2026-07-31). Covers ACR, Container Apps (KEDA), AKS, Functions, Cosmos DB/PostgreSQL vector search, Service Bus/Event Grid, Key Vault, OpenTelemetry, KQL. Not yet listed as an AZ-400 prerequisite.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Good fit for developer-leaning Cloud DevOps roles on Azure; recruiter recognition of the new code is still building.",
+   "recommended_stage": "Stage 2/3 - Core cloud (Azure developer track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/",
+    "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Azure Solutions Architect Expert",
+   "code": "AZ-305",
+   "level": "Expert",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "12 months; renew free via online assessment",
+   "exam_format": "Proctored exam (Pearson VUE); passing score 700/1000; duration not shown on exam page",
+   "prerequisites": "Must hold Microsoft Certified: Azure Administrator Associate (AZ-104)",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/",
+   "free_prep_resources": [
+    {
+     "name": "AZ-305 study guide",
+     "url": "https://aka.ms/AZ305-StudyGuide"
+    },
+    {
+     "name": "Free practice assessment (AI Skills Navigator)",
+     "url": "http://aka.ms/AZ305-PA"
+    },
+    {
+     "name": "AZ-305 exam prep videos",
+     "url": "https://aka.ms/AZ305-ExamPrep"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price, duration). English version updated 2026-04-17; no retirement date announced.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Standard Azure architect credential; valued for senior cloud/architect roles in services companies and Azure partners.",
+   "recommended_stage": "Stage 4 - Advanced (architect track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/",
+    "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-305/"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: DevOps Engineer Expert",
+   "code": "AZ-400",
+   "level": "Expert",
+   "career_paths": [
+    "DevOps",
+    "Cloud DevOps",
+    "SRE",
+    "Platform",
+    "DevSecOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "12 months; renew free via online assessment",
+   "exam_format": "Proctored exam (Pearson VUE); passing score 700/1000; duration not shown on exam page; build and release pipelines = 50-55% of skills",
+   "prerequisites": "Must hold Azure Administrator Associate (AZ-104) or Azure Developer Associate (AZ-204, now retired)",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/",
+   "free_prep_resources": [
+    {
+     "name": "AZ-400 study guide",
+     "url": "https://aka.ms/AZ400-StudyGuide"
+    },
+    {
+     "name": "Free practice assessment (AI Skills Navigator)",
+     "url": "http://aka.ms/AZ400-PA"
+    },
+    {
+     "name": "AZ-400 exam prep videos",
+     "url": "https://aka.ms/AZ400-ExamPrep"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price, duration). English version updated 2026-07-27; covers both GitHub and Azure DevOps. Because AZ-204 retired on 2026-07-31, new candidates should qualify via AZ-104.",
+   "hiring_value": "High",
+   "hiring_value_reason": "The main Azure DevOps credential; often requested in Azure-centric services companies. Still needs a pipeline/IaC portfolio to stand out.",
+   "recommended_stage": "Stage 3 - Specialisation",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/devops-engineer/",
+    "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-400/"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Cloud and AI Security Engineer Associate",
+   "code": "SC-500",
+   "level": "Associate",
+   "career_paths": [
+    "DevSecOps",
+    "Cloud"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Associate certifications expire after 12 months with free renewal (renewal frequency not yet shown on SC-500 page)",
+   "exam_format": "Proctored exam (Pearson VUE); 120 min; may include interactive components; passing score 700/1000",
+   "prerequisites": "None stated; practical Azure/hybrid administration experience and strong Microsoft Entra ID familiarity recommended",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/",
+   "free_prep_resources": [
+    {
+     "name": "SC-500 study guide",
+     "url": "https://aka.ms/SC500-StudyGuide"
+    },
+    {
+     "name": "Microsoft exam sandbox",
+     "url": "https://go.microsoft.com/fwlink/?linkid=2226877"
+    }
+   ],
+   "status": "New",
+   "status_notes": "Verification: partial (price, renewal). Successor to AZ-500 (retired 2026-08-31). Covers Entra ID/PIM, Key Vault, Azure Policy, Defender for Cloud/Servers/Containers, AKS and ACR security, Sentinel, Security Copilot and AI-workload security. Practice assessment not yet available.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "New in 2026; inherits AZ-500's demand but many recruiters still search for 'AZ-500'. Solid for Azure DevSecOps roles.",
+   "recommended_stage": "Stage 3 - Specialisation (security)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/",
+    "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-500",
+    "https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Azure Network Engineer Associate",
+   "code": "AZ-700",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "Cloud"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "12 months; renew free via online assessment",
+   "exam_format": "Proctored exam (Pearson VUE); 100 min; may include interactive components; passing score 700/1000",
+   "prerequisites": "None; experience with Azure compute/storage/networking and networking fundamentals recommended",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/",
+   "free_prep_resources": [
+    {
+     "name": "AZ-700 study guide",
+     "url": "https://aka.ms/az700-StudyGuide"
+    },
+    {
+     "name": "Free practice assessment (AI Skills Navigator)",
+     "url": "http://aka.ms/AZ700-PA"
+    },
+    {
+     "name": "AZ-700 exam prep videos",
+     "url": "https://aka.ms/AZ700-ExamPrep"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Last updated 2026-07-29.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Niche but valued for cloud network and infrastructure roles in Azure-heavy enterprises.",
+   "recommended_stage": "Stage 3 - Specialisation (networking)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Windows Server Administrator Associate (formerly Windows Server Hybrid Administrator Associate)",
+   "code": "AZ-802",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "12 months; free renewal assessment (per AZ-802 study guide)",
+   "exam_format": "Proctored exam (Pearson VUE); 120 min; English only; passing score 700/1000",
+   "prerequisites": "None stated; experience with Windows Admin Center, Hyper-V, PowerShell, Azure Arc, Azure Monitor and AD DS recommended",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-administrator-associate/",
+   "free_prep_resources": [
+    {
+     "name": "AZ-802 study guide",
+     "url": "https://aka.ms/AZ802-StudyGuide"
+    },
+    {
+     "name": "Free practice assessment (AI Skills Navigator)",
+     "url": "https://aiskillsnavigator.microsoft.com/en-us/credentials/cert-65f9f1e8bdd00485ea7b6478b69232f51dabd0615667541482015275478796e8"
+    }
+   ],
+   "status": "New",
+   "status_notes": "Verification: partial (price). Single exam replacing AZ-800 + AZ-801 (both retired 2026-09-30); credential renamed to Windows Server Administrator Associate.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Useful in Windows-heavy enterprises and Indian infrastructure-services roles; little weight for cloud-native DevOps/platform roles.",
+   "recommended_stage": "Stage 2/3 - Infrastructure track (Windows shops only)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-administrator-associate/",
+    "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Security, Compliance, and Identity Fundamentals",
+   "code": "SC-900",
+   "level": "Foundational",
+   "career_paths": [
+    "DevSecOps",
+    "Cloud"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Does not expire (Fundamentals)",
+   "exam_format": "Proctored exam (Pearson VUE; Certiport for students/educators); 45 min",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
+   "free_prep_resources": [
+    {
+     "name": "SC-900 study guide",
+     "url": "https://aka.ms/sc900-StudyGuide"
+    },
+    {
+     "name": "Free practice assessment (AI Skills Navigator)",
+     "url": "https://aiskillsnavigator.microsoft.com/credentials/cert-03a2dfb6333b73a032f6d4726b92b754c1705cd7df6ed39edb5020b7019ec582"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Last updated 2026-10-21.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Entry-level awareness credential; useful as a first security step, not a hiring differentiator.",
+   "recommended_stage": "Stage 1 - Foundations (optional, DevSecOps track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Azure Developer Associate",
+   "code": "AZ-204",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud DevOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Retired - can no longer be earned or renewed",
+   "exam_format": "",
+   "prerequisites": "",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/",
+   "free_prep_resources": [],
+   "status": "Retired",
+   "status_notes": "Verification: full. Exam AZ-204 retired 2026-07-31. Take AI-200 (Azure AI Cloud Developer Associate) instead. Earned credentials remain on the Learn transcript.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Retired; existing holders keep it on their transcript but new candidates cannot earn it.",
+   "recommended_stage": "Do not pursue (retired)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Azure Security Engineer Associate",
+   "code": "AZ-500",
+   "level": "Associate",
+   "career_paths": [
+    "DevSecOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Retired - can no longer be earned or renewed",
+   "exam_format": "",
+   "prerequisites": "",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/",
+   "free_prep_resources": [],
+   "status": "Retired",
+   "status_notes": "Verification: full. Exam AZ-500 retired 2026-08-31. Successor: SC-500 (Cloud and AI Security Engineer Associate).",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Retired; still recognised on CVs of existing holders, but new candidates should take SC-500.",
+   "recommended_stage": "Do not pursue (retired)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Certified: Windows Server Hybrid Administrator Associate",
+   "code": "AZ-800 + AZ-801",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Retired - can no longer be earned or renewed",
+   "exam_format": "",
+   "prerequisites": "",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-hybrid-administrator/",
+   "free_prep_resources": [],
+   "status": "Retired",
+   "status_notes": "Verification: full. AZ-800 and AZ-801 retired 2026-09-30. Replacement: single exam AZ-802 (Windows Server Administrator Associate).",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Retired; take AZ-802 instead.",
+   "recommended_stage": "Do not pursue (retired)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/support/retired-certification-exams",
+    "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-administrator-associate/"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Applied Skills: Implement security through a pipeline using Azure DevOps",
+   "code": "Applied Skills (Intermediate)",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "DevSecOps",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "0",
+   "cost_inr": "0",
+   "validity": "Not stated on official pages",
+   "exam_format": "Unproctored interactive lab assessment on Microsoft Learn; 45 min for intermediate labs; 72-hour wait between attempts",
+   "prerequisites": "None; familiarity with CI/CD and Azure Pipelines",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/implement-security-through-pipeline-using-devops/",
+   "free_prep_resources": [
+    {
+     "name": "Applied Skills study guide",
+     "url": "https://aka.ms/APL2001-StudyGuide"
+    },
+    {
+     "name": "Microsoft Learn training path",
+     "url": "https://learn.microsoft.com/en-us/training/paths/implement-security-through-pipeline-using-devops"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Microsoft describes Applied Skills assessments as free, interactive lab-based assessments. Listed on Microsoft's DevOps Engineer credential journey.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Little recruiter recognition, but free, hands-on and a good stepping stone towards AZ-400.",
+   "recommended_stage": "Stage 2 - Core (free practice credential)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/applied-skills/implement-security-through-pipeline-using-devops/",
+    "https://learn.microsoft.com/en-us/credentials/microsoft-credentials-ai-challenge",
+    "https://learn.microsoft.com/en-us/credentials/support/assessment-lab-frequently-asked-questions"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Applied Skills: Deploy and configure Azure Monitor",
+   "code": "Applied Skills (Intermediate)",
+   "level": "Associate",
+   "career_paths": [
+    "SRE",
+    "Cloud",
+    "Infrastructure",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "0",
+   "cost_inr": "0",
+   "validity": "Not stated on official pages",
+   "exam_format": "Unproctored interactive lab assessment on Microsoft Learn; 45 min for intermediate labs; 72-hour wait between attempts",
+   "prerequisites": "None; familiarity with operating systems, networking, servers and virtualization",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/deploy-and-configure-azure-monitor/",
+   "free_prep_resources": [
+    {
+     "name": "Applied Skills study guide",
+     "url": "https://aka.ms/APL1004-StudyGuide"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Covers Log Analytics, change analysis, app/VM/network monitoring, alerts. Page updated 2026-07-28.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Free proof of hands-on monitoring skills; useful on LinkedIn/CV for SRE freshers but rarely a hiring filter.",
+   "recommended_stage": "Stage 2 - Core (free practice credential)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/applied-skills/deploy-and-configure-azure-monitor/"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Applied Skills: Configure secure access to your workloads using Azure networking",
+   "code": "Applied Skills (Intermediate)",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "Cloud",
+    "DevSecOps"
+   ],
+   "cost_usd": "0",
+   "cost_inr": "0",
+   "validity": "Not stated on official pages",
+   "exam_format": "Unproctored interactive lab assessment on Microsoft Learn; 45 min for intermediate labs",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
+   "free_prep_resources": [
+    {
+     "name": "Microsoft Applied Skills catalogue",
+     "url": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. Listed on the official Applied Skills poster (updated July 2026); individual credential page URL not verified.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Free, practical networking lab credential; supports AZ-104/AZ-700 preparation.",
+   "recommended_stage": "Stage 2 - Core (free practice credential)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://arch-center.azureedge.net/Credentials/microsoft-applied-skills-poster.pdf"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Applied Skills: Secure storage for Azure Files and Azure Blob Storage",
+   "code": "Applied Skills (Intermediate)",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud",
+    "Infrastructure"
+   ],
+   "cost_usd": "0",
+   "cost_inr": "0",
+   "validity": "Not stated on official pages",
+   "exam_format": "Unproctored interactive lab assessment on Microsoft Learn; 45 min for intermediate labs",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
+   "free_prep_resources": [
+    {
+     "name": "Microsoft Applied Skills catalogue",
+     "url": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. Listed on the official Applied Skills poster (July 2026) and the Azure Administrator credential journey; individual page URL not verified.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Free hands-on credential that supports AZ-104 preparation.",
+   "recommended_stage": "Stage 2 - Core (free practice credential)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://arch-center.azureedge.net/Credentials/microsoft-applied-skills-poster.pdf"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Applied Skills: Deploy cloud-native apps using Azure Container Apps",
+   "code": "Applied Skills (Intermediate)",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "0",
+   "cost_inr": "0",
+   "validity": "Not stated on official pages",
+   "exam_format": "Unproctored interactive lab assessment on Microsoft Learn; 45 min for intermediate labs",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
+   "free_prep_resources": [
+    {
+     "name": "Microsoft Applied Skills catalogue",
+     "url": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. Listed on the official Applied Skills poster (July 2026); individual page URL not verified.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Free container-deployment lab credential; good AI-200 warm-up.",
+   "recommended_stage": "Stage 2 - Core (free practice credential)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://arch-center.azureedge.net/Credentials/microsoft-applied-skills-poster.pdf"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Applied Skills: Automate Azure Load Testing by using GitHub Actions",
+   "code": "Applied Skills (Intermediate)",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "SRE",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "0",
+   "cost_inr": "0",
+   "validity": "Not stated on official pages",
+   "exam_format": "Unproctored interactive lab assessment on Microsoft Learn; 45 min for intermediate labs",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
+   "free_prep_resources": [
+    {
+     "name": "Microsoft Applied Skills catalogue",
+     "url": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. Listed on the official Applied Skills poster (July 2026); individual page URL not verified.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Free proof of CI-driven performance testing; pairs well with GitHub Actions (GH-200).",
+   "recommended_stage": "Stage 2 - Core (free practice credential)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://arch-center.azureedge.net/Credentials/microsoft-applied-skills-poster.pdf"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Applied Skills: Secure Azure services and workloads with Microsoft Defender for Cloud regulatory compliance controls",
+   "code": "Applied Skills (Intermediate)",
+   "level": "Associate",
+   "career_paths": [
+    "DevSecOps",
+    "Cloud"
+   ],
+   "cost_usd": "0",
+   "cost_inr": "0",
+   "validity": "Not stated on official pages",
+   "exam_format": "Unproctored interactive lab assessment on Microsoft Learn; 45 min for intermediate labs",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
+   "free_prep_resources": [
+    {
+     "name": "Microsoft Applied Skills catalogue",
+     "url": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. Listed on the official Applied Skills poster (July 2026); individual page URL not verified.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Free hands-on cloud-security credential that supports SC-500 preparation.",
+   "recommended_stage": "Stage 2/3 - DevSecOps (free practice credential)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://arch-center.azureedge.net/Credentials/microsoft-applied-skills-poster.pdf"
+   ]
+  },
+  {
+   "vendor": "Microsoft",
+   "name": "Microsoft Applied Skills: Get started with Azure management tasks",
+   "code": "Applied Skills (Beginner)",
+   "level": "Foundational",
+   "career_paths": [
+    "Cloud",
+    "Infrastructure"
+   ],
+   "cost_usd": "0",
+   "cost_inr": "0",
+   "validity": "Not stated on official pages",
+   "exam_format": "Unproctored interactive lab assessment on Microsoft Learn; 30 min for beginner labs",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
+   "free_prep_resources": [
+    {
+     "name": "Microsoft Applied Skills catalogue",
+     "url": "https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. Beginner-level credential listed on the official Applied Skills poster (July 2026); individual page URL not verified.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Free beginner lab credential; a hands-on alternative to paying for AZ-900.",
+   "recommended_stage": "Stage 1 - Foundations (free)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://arch-center.azureedge.net/Credentials/microsoft-applied-skills-poster.pdf"
+   ]
+  },
+  {
+   "vendor": "GitHub (Microsoft)",
+   "name": "GitHub Foundations",
+   "code": "GH-900",
+   "level": "Foundational",
+   "career_paths": [
+    "DevOps",
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Does not expire (no renewal required under Microsoft fundamentals policy)",
+   "exam_format": "Proctored exam via Pearson VUE (scheduled through Microsoft Learn); 100 min",
+   "prerequisites": "None",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/",
+   "free_prep_resources": [
+    {
+     "name": "GH-900 study guide",
+     "url": "https://aka.ms/GH900-StudyGuide"
+    },
+    {
+     "name": "Free GH-900 practice assessment",
+     "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/practice/assessment?assessment-type=practice&assessmentId=954809103&practice-assessment-type=certification"
+    },
+    {
+     "name": "GitHub exam demo (sandbox)",
+     "url": "https://GHCertDemo.starttest.com"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Price set per country (commonly reported USD 99 - not verified). GitHub Education announced a fee waiver for verified students in Nov 2024 (PSI era); applicability after the move to Pearson VUE is unverified.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Shows Git/GitHub basics; employers check your actual GitHub profile instead.",
+   "recommended_stage": "Stage 1 - Foundations (optional)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/",
+    "https://github.blog/news-insights/company-news/students-start-building-your-skills-with-the-github-foundations-certification/"
+   ]
+  },
+  {
+   "vendor": "GitHub (Microsoft)",
+   "name": "GitHub Actions",
+   "code": "GH-200",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "Cloud DevOps",
+    "Platform",
+    "SRE"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "2 years (moving to Microsoft's recertification process; certs expiring before then get a 6-month extension)",
+   "exam_format": "Proctored exam via Pearson VUE (scheduled through Microsoft Learn); 100 min",
+   "prerequisites": "None; intermediate GitHub Actions experience expected",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/",
+   "free_prep_resources": [
+    {
+     "name": "GH-200 study guide",
+     "url": "https://aka.ms/GH200-StudyGuide"
+    },
+    {
+     "name": "Free GH-200 practice assessment",
+     "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/practice/assessment?assessment-type=practice&assessmentId=1001&practice-assessment-type=certification"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Last updated 2026-08-07. Expired GitHub cert holders can request one renewal voucher from learn@github.com (per official page).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "GitHub Actions is a very common CI/CD tool; a credible add-on when backed by real workflows in your repos.",
+   "recommended_stage": "Stage 2 - Core CI/CD",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/"
+   ]
+  },
+  {
+   "vendor": "GitHub (Microsoft)",
+   "name": "GitHub Advanced Security",
+   "code": "GH-500",
+   "level": "Associate",
+   "career_paths": [
+    "DevSecOps",
+    "DevOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "2 years (moving to Microsoft's recertification process)",
+   "exam_format": "Proctored exam via Pearson VUE (scheduled through Microsoft Learn); 100 min",
+   "prerequisites": "None; hands-on GHAS experience expected",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/",
+   "free_prep_resources": [
+    {
+     "name": "GH-500 study guide",
+     "url": "https://aka.ms/GH500-StudyGuide"
+    },
+    {
+     "name": "Free GH-500 practice assessment",
+     "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/practice/assessment?assessment-type=practice&assessmentId=590484996&practice-assessment-type=certification"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Skills outline updated 2026-05-04 (Secret Protection, Supply Chain Security, Code Security domains).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Relevant to DevSecOps teams standardised on GitHub; demonstrates secret scanning, Dependabot and CodeQL skills.",
+   "recommended_stage": "Stage 3 - DevSecOps specialisation",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/"
+   ]
+  },
+  {
+   "vendor": "GitHub (Microsoft)",
+   "name": "GitHub Administration",
+   "code": "GH-100",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "Platform"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "2 years (moving to Microsoft's recertification process)",
+   "exam_format": "Proctored exam via Pearson VUE (scheduled through Microsoft Learn); 100 min; English only",
+   "prerequisites": "None; GitHub Enterprise administration experience expected",
+   "official_url": "https://learn.microsoft.com/en-us/credentials/certifications/github-administration/",
+   "free_prep_resources": [
+    {
+     "name": "GH-100 study guide",
+     "url": "https://aka.ms/GH100-StudyGuide"
+    },
+    {
+     "name": "Free GH-100 practice assessment",
+     "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-administration/practice/assessment?assessment-type=practice&assessmentId=1841205577&practice-assessment-type=certification"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Skills outline updated 2026-05-04.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Niche; relevant mainly for platform teams that own a GitHub Enterprise estate.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://learn.microsoft.com/en-us/credentials/certifications/github-administration/"
+   ]
+  },
+  {
+   "vendor": "Google Cloud",
+   "name": "Cloud Digital Leader",
+   "code": "N/A (Google uses no exam codes)",
+   "level": "Foundational",
+   "career_paths": [
+    "Cloud"
+   ],
+   "cost_usd": "99",
+   "cost_inr": "",
+   "validity": "3 years; optional shorter renewal exam USD 60 (45 min, 20 questions) from 180 days before expiry",
+   "exam_format": "50-60 multiple-choice questions; 90 min; online-proctored or onsite (Pearson VUE test centres)",
+   "prerequisites": "None",
+   "official_url": "https://cloud.google.com/learn/certification/cloud-digital-leader",
+   "free_prep_resources": [
+    {
+     "name": "Cloud Digital Leader learning path (Google Cloud Skills Boost)",
+     "url": "https://www.cloudskillsboost.google/paths/9"
+    },
+    {
+     "name": "Official exam guide",
+     "url": "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Price plus tax where applicable; INR not published.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Business-level cloud literacy; not a technical hiring signal.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://cloud.google.com/learn/certification/cloud-digital-leader"
+   ]
+  },
+  {
+   "vendor": "Google Cloud",
+   "name": "Associate Cloud Engineer",
+   "code": "N/A (Google uses no exam codes)",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "DevOps",
+    "SRE",
+    "Platform",
+    "Infrastructure"
+   ],
+   "cost_usd": "125",
+   "cost_inr": "",
+   "validity": "3 years; optional renewal exam USD 75 (1 hour, 20 questions) from 180 days before expiry",
+   "exam_format": "50-60 multiple-choice and multiple-select questions; 2 hours; online-proctored or onsite",
+   "prerequisites": "None; 6+ months hands-on Google Cloud recommended",
+   "official_url": "https://cloud.google.com/learn/certification/cloud-engineer",
+   "free_prep_resources": [
+    {
+     "name": "Cloud Engineer learning path (Google Cloud Skills Boost)",
+     "url": "https://www.cloudskillsboost.google/paths/11"
+    },
+    {
+     "name": "Official exam guide",
+     "url": "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf"
+    },
+    {
+     "name": "Official sample questions",
+     "url": "https://docs.google.com/forms/d/e/1FAIpQLSfexWKtXT2OSFJ-obA4iT3GmzgiOCGvjrT9OfxilWC1yPtmfQ/viewform"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. New Google Cloud customers get USD 300 free credits (useful for hands-on practice).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Solid hands-on GCP cert; GCP appears in fewer Indian job ads than AWS/Azure, so value depends on the employer's stack.",
+   "recommended_stage": "Stage 2 - Core cloud (GCP track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://cloud.google.com/learn/certification/cloud-engineer",
+    "https://support.google.com/cloud-certification/answer/9907853"
+   ]
+  },
+  {
+   "vendor": "Google Cloud",
+   "name": "Professional Cloud Architect",
+   "code": "N/A (Google uses no exam codes)",
+   "level": "Professional",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "200",
+   "cost_inr": "",
+   "validity": "2 years; optional renewal exam USD 100 (1 hour, 25 questions, GenAI case study) from 60 days before expiry",
+   "exam_format": "50-60 multiple-choice/multiple-select questions incl. 2 case studies (20-30% of exam); 2 hours; online-proctored or onsite",
+   "prerequisites": "None; 3+ years industry experience incl. 1+ year designing on Google Cloud recommended",
+   "official_url": "https://cloud.google.com/learn/certification/cloud-architect",
+   "free_prep_resources": [
+    {
+     "name": "Professional Cloud Architect learning path",
+     "url": "https://www.cloudskillsboost.google/paths/12"
+    },
+    {
+     "name": "Official exam guide",
+     "url": "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    },
+    {
+     "name": "Official sample questions",
+     "url": "https://docs.google.com/forms/d/e/1FAIpQLSf54f7FbtSJcXUY6-DUHfBG31jZ3pujgb8-a5io_9biJsNpqg/viewform?usp=sf_link"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Languages: English, Japanese.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Long-standing, well-respected architecture cert; the strongest Google cert on a CV.",
+   "recommended_stage": "Stage 4 - Advanced (GCP architect track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://cloud.google.com/learn/certification/cloud-architect"
+   ]
+  },
+  {
+   "vendor": "Google Cloud",
+   "name": "Professional Cloud DevOps Engineer",
+   "code": "N/A (Google uses no exam codes)",
+   "level": "Professional",
+   "career_paths": [
+    "DevOps",
+    "SRE",
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "200",
+   "cost_inr": "",
+   "validity": "2 years (Professional certifications; per Google renewal FAQ)",
+   "exam_format": "50-60 multiple-choice/multiple-select questions; 2 hours; online-proctored or onsite",
+   "prerequisites": "None; 3+ years industry experience incl. 1+ year managing production systems on Google Cloud recommended",
+   "official_url": "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+   "free_prep_resources": [
+    {
+     "name": "Professional Cloud DevOps Engineer learning path",
+     "url": "https://www.cloudskillsboost.google/paths/20"
+    },
+    {
+     "name": "Official exam guide",
+     "url": "https://services.google.com/fh/files/misc/professional_cloud_devops_engineer_exam_guide_english.pdf"
+    },
+    {
+     "name": "Google SRE books (free online)",
+     "url": "https://sre.google/books/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Explicitly SRE-oriented (SLOs, CI/CD incl. ML workloads, observability, cost). No shorter renewal exam listed on the page.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "The most SRE-focused vendor cert, but GCP-specific; most valuable at GCP-based product companies.",
+   "recommended_stage": "Stage 3 - Specialisation (GCP SRE/DevOps)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://cloud.google.com/learn/certification/cloud-devops-engineer",
+    "https://support.google.com/cloud-certification/answer/9907853"
+   ]
+  },
+  {
+   "vendor": "Google Cloud",
+   "name": "Professional Cloud Security Engineer",
+   "code": "N/A (Google uses no exam codes)",
+   "level": "Professional",
+   "career_paths": [
+    "DevSecOps",
+    "Cloud"
+   ],
+   "cost_usd": "200",
+   "cost_inr": "",
+   "validity": "2 years (Professional certifications; per Google renewal FAQ)",
+   "exam_format": "50-60 multiple-choice/multiple-select questions; 2 hours; online-proctored or onsite",
+   "prerequisites": "None; 3+ years industry experience incl. 1+ year on Google Cloud recommended",
+   "official_url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+   "free_prep_resources": [
+    {
+     "name": "Professional Cloud Security Engineer learning path",
+     "url": "https://www.cloudskillsboost.google/paths/15"
+    },
+    {
+     "name": "Official exam guide",
+     "url": "https://services.google.com/fh/files/misc/professional_cloud_security_engineer_exam_guide_english.pdf"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Scope now includes securing AI workloads and the software supply chain.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Credible cloud-security cert; GCP-specific so narrower market than AWS Security Specialty.",
+   "recommended_stage": "Stage 3 - Specialisation (GCP security)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://cloud.google.com/learn/certification/cloud-security-engineer"
+   ]
+  },
+  {
+   "vendor": "Google Cloud",
+   "name": "Professional Cloud Network Engineer",
+   "code": "N/A (Google uses no exam codes)",
+   "level": "Professional",
+   "career_paths": [
+    "Infrastructure",
+    "Cloud"
+   ],
+   "cost_usd": "200",
+   "cost_inr": "",
+   "validity": "2 years (Professional certifications; per Google renewal FAQ)",
+   "exam_format": "50-60 multiple-choice/multiple-select questions; 2 hours; online-proctored or onsite",
+   "prerequisites": "None; 3+ years industry experience incl. 1+ year on Google Cloud recommended",
+   "official_url": "https://cloud.google.com/learn/certification/cloud-network-engineer",
+   "free_prep_resources": [
+    {
+     "name": "Professional Cloud Network Engineer learning path",
+     "url": "https://www.cloudskillsboost.google/paths/14"
+    },
+    {
+     "name": "Official exam guide (new version, from April 24)",
+     "url": "https://services.google.com/fh/files/misc/042426_professional_cloud_network_engineer_exam_guide_english.pdf"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. New English exam version live from April 24 (restructured and streamlined).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Niche networking specialisation; valuable for GCP-heavy infrastructure teams.",
+   "recommended_stage": "Stage 3 - Specialisation (networking)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://cloud.google.com/learn/certification/cloud-network-engineer"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Kubernetes and Cloud Native Associate (KCNA)",
+   "code": "KCNA",
+   "level": "Foundational",
+   "career_paths": [
+    "DevOps",
+    "Platform",
+    "Cloud DevOps",
+    "SRE"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake; 12 months to schedule",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Kubernetes documentation",
+     "url": "https://kubernetes.io/docs/home/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Bundles: exam + LFS250 course USD 299; exam + THRIVE-ONE subscription USD 495. Required for Kubestronaut.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Entry-level MCQ; signals interest rather than ability. Employers ask for CKA.",
+   "recommended_stage": "Stage 1/2 - Optional warm-up before CKA",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/",
+    "https://www.cncf.io/training/certification/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Kubernetes and Cloud Native Security Associate (KCSA)",
+   "code": "KCSA",
+   "level": "Foundational",
+   "career_paths": [
+    "DevSecOps",
+    "Platform"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake; 12 months to schedule",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Kubernetes security concepts (docs)",
+     "url": "https://kubernetes.io/docs/concepts/security/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Bundle with THRIVE-ONE USD 495. Required for Kubestronaut.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Conceptual security MCQ; CKS is the cert that carries weight.",
+   "recommended_stage": "Stage 2 - Optional (before CKS)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified Kubernetes Administrator (CKA)",
+   "code": "CKA",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "SRE",
+    "Platform",
+    "Cloud DevOps",
+    "DevSecOps",
+    "Infrastructure"
+   ],
+   "cost_usd": "445",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored performance-based (tasks on live clusters via command line); 2 hours; based on Kubernetes v1.37; one free retake; 2 killer.sh simulator sessions (36 h each)",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub; CKA v1.37)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Kubernetes documentation",
+     "url": "https://kubernetes.io/docs/home/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Bundles: + THRIVE-ONE USD 625; + LFS258 course USD 645. Exam environment tracks the latest Kubernetes minor version within ~4-8 weeks of release.",
+   "hiring_value": "High",
+   "hiring_value_reason": "The most requested Kubernetes credential; hands-on exam respected by interviewers in both services and product companies.",
+   "recommended_stage": "Stage 2/3 - Core containers/Kubernetes",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+    "https://github.com/cncf/curriculum"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified Kubernetes Application Developer (CKAD)",
+   "code": "CKAD",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud DevOps",
+    "DevOps",
+    "Platform"
+   ],
+   "cost_usd": "445",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored performance-based; 2 hours; Kubernetes v1.37; one free retake; 2 killer.sh simulator sessions",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Kubernetes documentation",
+     "url": "https://kubernetes.io/docs/home/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Bundles: + THRIVE-ONE USD 625; + LFD259 course USD 645.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Developer-focused; valued for application/platform roles, while ops-heavy DevOps roles prefer CKA.",
+   "recommended_stage": "Stage 3 - Specialisation (optional after CKA)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified Kubernetes Security Specialist (CKS)",
+   "code": "CKS",
+   "level": "Specialty",
+   "career_paths": [
+    "DevSecOps",
+    "Platform",
+    "SRE"
+   ],
+   "cost_usd": "445",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored performance-based; 2 hours; Kubernetes v1.37; one free retake; 2 killer.sh simulator sessions",
+   "prerequisites": "Must have passed CKA (page does not say whether CKA must still be active)",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Kubernetes security concepts (docs)",
+     "url": "https://kubernetes.io/docs/concepts/security/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Bundles: + THRIVE-ONE USD 625; + LFS260 course USD 645.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Hands-on Kubernetes security; a strong differentiator for DevSecOps and platform-security roles.",
+   "recommended_stage": "Stage 3 - Specialisation (security)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Prometheus Certified Associate (PCA)",
+   "code": "PCA",
+   "level": "Associate",
+   "career_paths": [
+    "SRE",
+    "DevOps",
+    "Platform"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/prometheus-certified-associate/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Prometheus documentation",
+     "url": "https://prometheus.io/docs/introduction/overview/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Domains: PromQL 28%, Prometheus fundamentals 20%, observability concepts 18%, alerting/dashboarding 18%, instrumentation/exporters 16%.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Prometheus/PromQL is core SRE tooling; MCQ-only, so pair it with dashboards and alert rules you have built.",
+   "recommended_stage": "Stage 3 - Specialisation (observability)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/prometheus-certified-associate/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified GitOps Associate (CGOA)",
+   "code": "CGOA",
+   "level": "Associate",
+   "career_paths": [
+    "Platform",
+    "DevOps",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-gitops-associate-cgoa/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "OpenGitOps principles",
+     "url": "https://opengitops.dev/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Conceptual GitOps MCQ; hands-on Argo CD/Flux projects matter far more.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-gitops-associate-cgoa/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Cilium Certified Associate (CCA)",
+   "code": "CCA",
+   "level": "Associate",
+   "career_paths": [
+    "Platform",
+    "Infrastructure",
+    "DevSecOps"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake",
+   "prerequisites": "None; Kubernetes and basic networking knowledge recommended",
+   "official_url": "https://training.linuxfoundation.org/certification/cilium-certified-associate-cca/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Cilium documentation",
+     "url": "https://docs.cilium.io/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Niche; useful learning structure for eBPF/CNI but rarely asked for in job ads.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/cilium-certified-associate-cca/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Istio Certified Associate (ICA)",
+   "code": "ICA",
+   "level": "Associate",
+   "career_paths": [
+    "Platform",
+    "SRE"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored performance-based and multiple-choice; 2 hours; one free retake",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/istio-certified-associate-ica/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Istio documentation",
+     "url": "https://istio.io/latest/docs/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Exam moved to a new curriculum (all sittings now use it); originally developed by Tetrate.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Service-mesh niche; valued only where Istio is in production.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/istio-certified-associate-ica/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "OpenTelemetry Certified Associate (OTCA)",
+   "code": "OTCA",
+   "level": "Associate",
+   "career_paths": [
+    "SRE",
+    "Platform",
+    "DevOps"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/opentelemetry-certified-associate-otca/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "OpenTelemetry documentation",
+     "url": "https://opentelemetry.io/docs/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Domains: API/SDK 46%, Collector 26%, observability fundamentals 18%, pipelines 10%.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "OpenTelemetry skills are in demand, but the MCQ cert itself carries limited weight; show instrumented services instead.",
+   "recommended_stage": "Optional (SRE/observability)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/opentelemetry-certified-associate-otca/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified Backstage Associate (CBA)",
+   "code": "CBA",
+   "level": "Associate",
+   "career_paths": [
+    "Platform"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-backstage-associate-cba/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Backstage documentation",
+     "url": "https://backstage.io/docs/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Relevant only for internal developer portal work; build a Backstage demo instead.",
+   "recommended_stage": "Optional (platform engineering)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-backstage-associate-cba/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Kyverno Certified Associate (KCA)",
+   "code": "KCA",
+   "level": "Associate",
+   "career_paths": [
+    "DevSecOps",
+    "Platform"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/kyverno-certified-associate-kca/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Kyverno documentation",
+     "url": "https://kyverno.io/docs/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Policy-as-code niche; CKS covers the broader security skill set employers want.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/kyverno-certified-associate-kca/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified Argo Project Associate (CAPA)",
+   "code": "CAPA",
+   "level": "Associate",
+   "career_paths": [
+    "Platform",
+    "DevOps",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 90 min; one free retake",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-argo-project-associate-capa/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Argo CD documentation",
+     "url": "https://argo-cd.readthedocs.io/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Domains: Argo Workflows 36%, Argo CD 34%, Argo Rollouts 18%, Argo Events 12%.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Argo CD is widely used, but hiring managers look for working GitOps repos rather than this MCQ.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-argo-project-associate-capa/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified Cloud Native Platform Engineering Associate (CNPA)",
+   "code": "CNPA",
+   "level": "Associate",
+   "career_paths": [
+    "Platform",
+    "DevOps"
+   ],
+   "cost_usd": "250",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 120 min; one free retake",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "CNCF Platforms White Paper",
+     "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Required for Golden Kubestronaut.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Conceptual platform-engineering cert; a useful learning map with limited hiring weight.",
+   "recommended_stage": "Stage 2/3 - Optional (platform track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified Cloud Native Platform Engineer (CNPE)",
+   "code": "CNPE",
+   "level": "Professional",
+   "career_paths": [
+    "Platform",
+    "DevOps",
+    "SRE"
+   ],
+   "cost_usd": "445",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored performance-based (terminal and web UIs on a remote desktop); 2 hours; one free retake; 2 killer.sh simulator attempts",
+   "prerequisites": "None (CKA, CNPA, CGOA, OTCA, CBA listed as complementary)",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "CNCF Platforms White Paper",
+     "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/"
+    }
+   ],
+   "status": "New",
+   "status_notes": "Verification: full. Launched by CNCF in November 2025. Domains: GitOps/CD 25%, platform APIs/self-service 25%, observability/operations 20%, architecture 15%, security/policy 15%.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "The only hands-on platform-engineering cert from a neutral body; still new, so recognition is growing.",
+   "recommended_stage": "Stage 3/4 - Specialisation (platform)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/",
+    "https://www.cncf.io/announcements/2025/11/11/cncf-launches-cnpe-certification-to-define-enterprise-scale-platform-engineering-globally/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation / CNCF",
+   "name": "Certified Kubernetes Network Engineer (CKNE)",
+   "code": "CKNE",
+   "level": "Specialty",
+   "career_paths": [
+    "Platform",
+    "Infrastructure",
+    "SRE"
+   ],
+   "cost_usd": "445",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored performance-based; 2 hours; one free retake; 2 killer.sh simulator attempts",
+   "prerequisites": "None formally; assumes CKA-level skills",
+   "official_url": "https://training.linuxfoundation.org/certification/certified-kubernetes-network-engineer-ckne/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curriculum (GitHub; CKNE_Curriculum)",
+     "url": "https://github.com/cncf/curriculum"
+    },
+    {
+     "name": "Kubernetes networking concepts (docs)",
+     "url": "https://kubernetes.io/docs/concepts/services-networking/"
+    }
+   ],
+   "status": "New",
+   "status_notes": "Verification: full. Announced Nov 2025, launched 2026. Becomes a requirement for Kubestronaut and Golden Kubestronaut from 2027-02-15.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Hands-on Kubernetes networking (CNI, DNS, traffic, policy); new, but fills a real skills gap.",
+   "recommended_stage": "Stage 3 - Specialisation (after CKA)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/certified-kubernetes-network-engineer-ckne/",
+    "https://training.linuxfoundation.org/resources/kubestronaut-program/"
+   ]
+  },
+  {
+   "vendor": "Linux Foundation",
+   "name": "Linux Foundation Certified System Administrator (LFCS)",
+   "code": "LFCS",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "DevOps",
+    "SRE",
+    "Platform"
+   ],
+   "cost_usd": "445",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored performance-based (Linux command line); 2 hours; distribution-independent; one free retake; 2 killer.sh simulator sessions",
+   "prerequisites": "None",
+   "official_url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/",
+   "free_prep_resources": [
+    {
+     "name": "LFCS domains and competencies (official page)",
+     "url": "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Bundles: + THRIVE-ONE USD 625; + LFS207 course USD 645. Required for Golden Kubestronaut.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Credible hands-on Linux cert; in India RHCSA is better known, internationally LFCS is well regarded.",
+   "recommended_stage": "Stage 1/2 - Linux foundations (alternative to RHCSA)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/"
+   ]
+  },
+  {
+   "vendor": "CNCF / Linux Foundation",
+   "name": "Kubestronaut (program title)",
+   "code": "KCNA + KCSA + CKA + CKAD + CKS (+ CKNE from 2027-02-15)",
+   "level": "Expert",
+   "career_paths": [
+    "Platform",
+    "DevOps",
+    "SRE",
+    "DevSecOps"
+   ],
+   "cost_usd": "1995 (official Kubestronaut bundle, 6 exams incl. CKNE); individual exams for the current five total 1835",
+   "cost_inr": "",
+   "validity": "Title based on passing all required exams; each certification is valid 2 years (page does not state whether all must stay active)",
+   "exam_format": "Program title (no separate exam)",
+   "prerequisites": "Pass all required exams (CKS requires CKA)",
+   "official_url": "https://training.linuxfoundation.org/resources/kubestronaut-program/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curricula (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Benefits: jacket, Credly badge, private Slack, five 50%-off certification coupons per year, 20% off three CNCF events per year. CKNE becomes a requirement from 2027-02-15.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Strong breadth signal and community recognition; employers still mostly screen for CKA/CKS specifically.",
+   "recommended_stage": "Stage 4 - Optional capstone",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/resources/kubestronaut-program/",
+    "https://training.linuxfoundation.org/certification/kubestronaut-bundle/"
+   ]
+  },
+  {
+   "vendor": "CNCF / Linux Foundation",
+   "name": "Golden Kubestronaut (program title)",
+   "code": "All required CNCF certifications + LFCS (17 exams listed in the official bundle)",
+   "level": "Expert",
+   "career_paths": [
+    "Platform"
+   ],
+   "cost_usd": "4595 (official Golden Kubestronaut bundle)",
+   "cost_inr": "",
+   "validity": "Title awarded for life; requirements expand as new CNCF certifications launch",
+   "exam_format": "Program title (no separate exam)",
+   "prerequisites": "Pass every required CNCF certification plus LFCS",
+   "official_url": "https://training.linuxfoundation.org/resources/kubestronaut-program/",
+   "free_prep_resources": [
+    {
+     "name": "CNCF exam curricula (GitHub)",
+     "url": "https://github.com/cncf/curriculum"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Bundle lists CKA, CKAD, CKS, LFCS, CNPE, CKNE, KCNA, KCSA, PCA, ICA, CCA, CAPA, CGOA, CBA, OTCA, KCA, CNPA; CKNE required from 2027-02-15. Benefits include THRIVE-ONE access while Kubestronaut is maintained and a 60% voucher for each new CNCF cert.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Diminishing returns: 17 mostly-MCQ exams (USD 4,595 bundle) add little hiring value beyond Kubestronaut plus real projects.",
+   "recommended_stage": "Optional (enthusiasts only)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.linuxfoundation.org/resources/kubestronaut-program/",
+    "https://training.linuxfoundation.org/certification/golden-kubestronaut-bundle/"
+   ]
+  },
+  {
+   "vendor": "FinOps Foundation",
+   "name": "FinOps Certified Practitioner (FOCP)",
+   "code": "FOCP",
+   "level": "Foundational",
+   "career_paths": [
+    "Cloud",
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Not verified (FinOps Foundation offers discounted recertification exams for this cert)",
+   "exam_format": "Online exam; three attempts per purchase (per FinOps Foundation FAQ); question count/duration not verified",
+   "prerequisites": "None known",
+   "official_url": "https://learn.finops.org/path/finops-certified-practitioner-self-paced",
+   "free_prep_resources": [
+    {
+     "name": "FinOps Framework (free, CC BY 4.0)",
+     "url": "https://www.finops.org/framework/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. learn.finops.org blocks automated access, so price and exam format could not be verified; third-party sources report USD 325 exam-only (unverified).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Cloud cost ownership is increasingly part of cloud/platform roles; FOCP is the recognised baseline FinOps credential.",
+   "recommended_stage": "Stage 3 - Optional add-on (cloud/platform)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.finops.org/training-certification/",
+    "https://www.finops.org/training-certification/training-faqs/"
+   ]
+  },
+  {
+   "vendor": "FinOps Foundation",
+   "name": "FinOps Certified Engineer",
+   "code": "FCE (unofficial abbreviation)",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud DevOps",
+    "Platform",
+    "Cloud",
+    "DevOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "24 months (per learn.finops.org, seen via search snippet)",
+   "exam_format": "Unproctored online exam; 12 months to pass after purchase (per learn.finops.org snippet); three attempts per purchase (FAQ)",
+   "prerequisites": "None stated",
+   "official_url": "https://learn.finops.org/path/finops-certified-engineer",
+   "free_prep_resources": [
+    {
+     "name": "FinOps Framework (free)",
+     "url": "https://www.finops.org/framework/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. Official page not directly fetchable; price unverified (third-party reports USD 325 exam-only).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Engineer-focused FinOps (tagging, rightsizing, commitments); useful for platform/cloud engineers who own cost.",
+   "recommended_stage": "Stage 3 - Optional add-on",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.finops.org/training-certification/training-faqs/",
+    "https://learn.finops.org/path/finops-certified-engineer"
+   ]
+  },
+  {
+   "vendor": "FinOps Foundation",
+   "name": "FinOps Certified Professional",
+   "code": "",
+   "level": "Professional",
+   "career_paths": [
+    "Cloud"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "2 years from date of issue (FinOps Foundation FAQ)",
+   "exam_format": "Not verified",
+   "prerequisites": "Not verified (third-party sources: Practitioner or Engineer plus further FinOps certifications and a community contribution)",
+   "official_url": "https://learn.finops.org/path/finops-certified-professional",
+   "free_prep_resources": [
+    {
+     "name": "FinOps Framework (free)",
+     "url": "https://www.finops.org/framework/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (validity only). FinOps Foundation also offers a FOCUS Analyst certification (recertification exam listed in FAQ).",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Advanced niche credential for dedicated FinOps practitioners, not typical DevOps hiring.",
+   "recommended_stage": "Optional (FinOps specialists)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.finops.org/training-certification/training-faqs/"
+   ]
+  },
+  {
+   "vendor": "HashiCorp (IBM)",
+   "name": "HashiCorp Certified: Terraform Associate",
+   "code": "004",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "Cloud DevOps",
+    "Platform",
+    "Cloud",
+    "SRE",
+    "Infrastructure",
+    "DevSecOps"
+   ],
+   "cost_usd": "70.50 (plus local taxes/fees)",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 1 hour; English; tests Terraform 1.12; no free retake",
+   "prerequisites": "None; basic terminal skills and understanding of on-prem/cloud architecture",
+   "official_url": "https://developer.hashicorp.com/certifications/terraform-associate",
+   "free_prep_resources": [
+    {
+     "name": "Terraform Associate (004) prep tutorials",
+     "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004"
+    },
+    {
+     "name": "Terraform Associate (004) study guide",
+     "url": "https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-study-004"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Version 004 is current; 003 last test day 2026-01-07 and 004 from 2026-01-08 (dates per HashiCorp page as surfaced in search). 002/003 holders may take 004 from 6 months before expiry (new separate credential).",
+   "hiring_value": "High",
+   "hiring_value_reason": "Terraform is the de facto IaC tool; this inexpensive cert is commonly listed in DevOps/cloud job ads.",
+   "recommended_stage": "Stage 2 - Core IaC",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://developer.hashicorp.com/certifications/terraform-associate",
+    "https://developer.hashicorp.com/certifications"
+   ]
+  },
+  {
+   "vendor": "HashiCorp (IBM)",
+   "name": "HashiCorp Certified: Terraform Infrastructure Engineer Professional",
+   "code": "002 (as shown on official page)",
+   "level": "Professional",
+   "career_paths": [
+    "DevOps",
+    "Cloud DevOps",
+    "Platform",
+    "Cloud"
+   ],
+   "cost_usd": "200 (plus local taxes/fees)",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice/multiple-answer; 90 min; English; tests Terraform 1.15; no free retake",
+   "prerequisites": "Terraform Associate strongly recommended; production Terraform experience",
+   "official_url": "https://developer.hashicorp.com/certifications/terraform-infrastructure-engineer-professional",
+   "free_prep_resources": [
+    {
+     "name": "Exam prep tutorials (learning path, sample questions)",
+     "url": "https://developer.hashicorp.com/terraform/tutorials/certification-infra-professional"
+    }
+   ],
+   "status": "New",
+   "status_notes": "Verification: full. New MCQ professional-level exam, open for registration.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "New, so recruiter recognition is still building; a cheaper MCQ route to a professional-level Terraform credential.",
+   "recommended_stage": "Stage 3 - Specialisation (IaC)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://developer.hashicorp.com/certifications/terraform-infrastructure-engineer-professional",
+    "https://developer.hashicorp.com/certifications/infrastructure-automation"
+   ]
+  },
+  {
+   "vendor": "HashiCorp (IBM)",
+   "name": "HashiCorp Certified: Terraform Authoring & Operations Advanced (formerly Terraform Authoring and Operations Professional)",
+   "code": "Lab-based exam (no code shown)",
+   "level": "Expert",
+   "career_paths": [
+    "DevOps",
+    "Platform",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "295 (plus local taxes/fees; includes one free retake)",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored lab-based scenarios plus multiple choice; 4 hours with one 15-min break; AWS or Azure version; tests Terraform 1.6",
+   "prerequisites": "Terraform Associate strongly recommended; production Terraform experience necessary",
+   "official_url": "https://developer.hashicorp.com/certifications/terraform-advanced",
+   "free_prep_resources": [
+    {
+     "name": "Advanced exam prep tutorials",
+     "url": "https://developer.hashicorp.com/terraform/tutorials/pro-cert"
+    },
+    {
+     "name": "Learning path - Terraform Authoring and Operations Advanced",
+     "url": "https://developer.hashicorp.com/terraform/tutorials/pro-cert/adv-study"
+    }
+   ],
+   "status": "Renamed",
+   "status_notes": "Verification: full. 'Professional' level renamed 'Advanced' (goes live Fall 2026; applies to previously earned credentials; badges update automatically; content and format unchanged).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Hard lab exam respected by practitioners, but far less known to recruiters than the Associate.",
+   "recommended_stage": "Stage 4 - Advanced (IaC)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://developer.hashicorp.com/certifications/terraform-advanced",
+    "https://developer.hashicorp.com/terraform/tutorials/pro-cert/adv-update"
+   ]
+  },
+  {
+   "vendor": "HashiCorp (IBM)",
+   "name": "HashiCorp Certified: Vault Associate",
+   "code": "003",
+   "level": "Associate",
+   "career_paths": [
+    "DevSecOps",
+    "Platform",
+    "DevOps"
+   ],
+   "cost_usd": "70.50 (plus local taxes/fees)",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Online proctored multiple-choice; 1 hour; English; tests Vault 1.19; no free retake",
+   "prerequisites": "None; basic terminal skills and security understanding",
+   "official_url": "https://developer.hashicorp.com/certifications/vault-associate",
+   "free_prep_resources": [
+    {
+     "name": "Vault Associate (003) prep tutorials",
+     "url": "https://developer.hashicorp.com/vault/tutorials/associate-cert-003"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. 002 holders can recertify via 003 (from 6 months before expiry) or the Vault Advanced exam.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Secrets management is core DevSecOps; an affordable credential that complements CKS or cloud security certs.",
+   "recommended_stage": "Stage 3 - Specialisation (security)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://developer.hashicorp.com/certifications/vault-associate"
+   ]
+  },
+  {
+   "vendor": "HashiCorp (IBM)",
+   "name": "HashiCorp Certified: Vault Operations Advanced (formerly Vault Operations Professional)",
+   "code": "Lab-based exam (no code shown)",
+   "level": "Expert",
+   "career_paths": [
+    "DevSecOps",
+    "Platform"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Not shown on listing page (other HashiCorp credentials expire after 2 years)",
+   "exam_format": "Intensive lab-based exam; tests Vault 1.16 (duration not shown on listing page)",
+   "prerequisites": "Not verified",
+   "official_url": "https://developer.hashicorp.com/certifications/security-automation",
+   "free_prep_resources": [
+    {
+     "name": "HashiCorp security automation certifications (official listing)",
+     "url": "https://developer.hashicorp.com/certifications/security-automation"
+    }
+   ],
+   "status": "Renamed",
+   "status_notes": "Verification: partial (price, duration). Renamed from Vault Operations Professional per HashiCorp announcement; navigation also labels it 'Vault Authoring and Operations Advanced'.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Niche; valued mainly by teams running Vault at scale.",
+   "recommended_stage": "Optional (security specialists)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://developer.hashicorp.com/certifications/security-automation",
+    "https://developer.hashicorp.com/certifications"
+   ]
+  },
+  {
+   "vendor": "HashiCorp (IBM)",
+   "name": "HashiCorp Certified: Consul Associate",
+   "code": "003",
+   "level": "Associate",
+   "career_paths": [
+    "Platform",
+    "Infrastructure"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Retired",
+   "exam_format": "",
+   "prerequisites": "",
+   "official_url": "https://developer.hashicorp.com/certifications/networking-automation",
+   "free_prep_resources": [],
+   "status": "Retired",
+   "status_notes": "Verification: partial. Last day to test 2026-07-15 and HashiCorp states it will not be replaced (support article via search). No Consul exam appears on the current certifications pages; the old prep page now redirects to an archived PDF.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Retired; cannot be earned.",
+   "recommended_stage": "Do not pursue (retired)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://developer.hashicorp.com/certifications/networking-automation",
+    "https://hashicorp-certifications.zendesk.com/hc/en-us/articles/46488759177741"
+   ]
+  },
+  {
+   "vendor": "Red Hat",
+   "name": "Red Hat Certified System Administrator (RHCSA)",
+   "code": "EX200",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "DevOps",
+    "SRE",
+    "Platform",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years",
+   "exam_format": "Performance-based hands-on tasks on live systems; based on RHEL 10; no internet or outside documentation (duration not shown on page)",
+   "prerequisites": "None formally; RH124 + RH134 or RH199, or comparable RHEL admin experience recommended",
+   "official_url": "https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam",
+   "free_prep_resources": [
+    {
+     "name": "EX200 study points (official exam page)",
+     "url": "https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam"
+    },
+    {
+     "name": "Red Hat Developer program - no-cost RHEL subscription for practice",
+     "url": "https://developers.redhat.com/products/rhel/download"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Price not published on the exam page (shown at checkout by country; commonly reported US list price USD 500 - unverified). Exam now based on RHEL 10. Administrator level of the Enterprise Linux track in Red Hat's framework effective 2026-05-11.",
+   "hiring_value": "High",
+   "hiring_value_reason": "The best-known hands-on Linux cert in India; frequently requested for infrastructure/ops roles at services firms, banks and telcos.",
+   "recommended_stage": "Stage 1/2 - Linux foundations",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam",
+    "https://www.redhat.com/en/blog/validate-targeted-expertise-major-updates-red-hat-certification"
+   ]
+  },
+  {
+   "vendor": "Red Hat",
+   "name": "Red Hat Certified Advanced System Administrator in Ansible (exam EX294; with EX200 earns Red Hat Certified Engineer in Ansible / RHCE)",
+   "code": "EX294",
+   "level": "Professional",
+   "career_paths": [
+    "DevOps",
+    "Infrastructure",
+    "SRE",
+    "Platform"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years",
+   "exam_format": "Performance-based: write Ansible Automation Platform playbooks applied to freshly installed systems; results usually within 3 US business days",
+   "prerequisites": "RHCSA-level skills (RH124/RH134 or RH199) plus RH294 or equivalent Ansible experience; the Engineer (RHCE) credential requires both EX200 and EX294",
+   "official_url": "https://www.redhat.com/en/services/training/ex294-red-hat-certified-engineer-rhce-exam-red-hat-enterprise-linux-9",
+   "free_prep_resources": [
+    {
+     "name": "EX294 objectives (official exam page)",
+     "url": "https://www.redhat.com/en/services/training/ex294-red-hat-certified-engineer-rhce-exam-red-hat-enterprise-linux-9"
+    },
+    {
+     "name": "Red Hat Developer program - no-cost RHEL subscription for practice",
+     "url": "https://developers.redhat.com/products/rhel/download"
+    }
+   ],
+   "status": "Renamed",
+   "status_notes": "Verification: partial (price). Under the framework effective 2026-05-11 the EX294 exam is titled 'Red Hat Certified Advanced System Administrator in Ansible'; Red Hat Certified Engineer in Ansible = EX200 + EX294. Exam content unchanged.",
+   "hiring_value": "High",
+   "hiring_value_reason": "RHCE remains a strong automation credential in India; Ansible skills are widely requested for infrastructure and DevOps roles.",
+   "recommended_stage": "Stage 2/3 - Automation",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.redhat.com/en/services/training/ex294-red-hat-certified-engineer-rhce-exam-red-hat-enterprise-linux-9",
+    "https://www.redhat.com/en/services/certification/rhce",
+    "https://www.redhat.com/en/blog/validate-targeted-expertise-major-updates-red-hat-certification"
+   ]
+  },
+  {
+   "vendor": "Red Hat",
+   "name": "Red Hat Certified System Administrator in OpenShift (formerly Red Hat Certified OpenShift Administrator)",
+   "code": "EX280",
+   "level": "Associate",
+   "career_paths": [
+    "Platform",
+    "DevOps",
+    "Infrastructure",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years",
+   "exam_format": "Performance-based on a live cluster; 3 hours; based on OpenShift Container Platform 4.22; product documentation available",
+   "prerequisites": "None formally; RHCSA strongly recommended; DO180 + DO280 or equivalent experience",
+   "official_url": "https://www.redhat.com/en/services/training/red-hat-certified-openshift-administrator-exam",
+   "free_prep_resources": [
+    {
+     "name": "EX280 objectives (official exam page)",
+     "url": "https://www.redhat.com/en/services/training/red-hat-certified-openshift-administrator-exam"
+    },
+    {
+     "name": "Red Hat Developer program (no-cost membership)",
+     "url": "https://developers.redhat.com/products/rhel/download"
+    }
+   ],
+   "status": "Renamed",
+   "status_notes": "Verification: partial (price). Renamed effective 2026-05-11; content unchanged. Counts toward Red Hat Certified Architect in OpenShift.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "High value where OpenShift is the platform (common in Indian banking, telecom and government projects); limited elsewhere.",
+   "recommended_stage": "Stage 3 - Specialisation (OpenShift shops)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.redhat.com/en/services/training/red-hat-certified-openshift-administrator-exam",
+    "https://www.redhat.com/en/blog/validate-targeted-expertise-major-updates-red-hat-certification"
+   ]
+  },
+  {
+   "vendor": "Red Hat",
+   "name": "Red Hat Certified Developer in Cloud-native Applications (formerly Red Hat Certified Specialist in Containers)",
+   "code": "EX188",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud DevOps",
+    "Platform",
+    "DevOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years",
+   "exam_format": "Performance-based; 2.5 hours; RHEL 10, Podman v5, OpenShift 4.22",
+   "prerequisites": "None; Podman experience and DO188 recommended",
+   "official_url": "https://www.redhat.com/en/services/training/ex188-red-hat-certified-specialist-containers-exam",
+   "free_prep_resources": [
+    {
+     "name": "EX188 objectives and no-cost skills assessment (official exam page)",
+     "url": "https://www.redhat.com/en/services/training/ex188-red-hat-certified-specialist-containers-exam"
+    }
+   ],
+   "status": "Renamed",
+   "status_notes": "Verification: partial (price). Renamed effective 2026-05-11; content unchanged.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Podman/container basics; CKA or CKAD carry more weight for container roles.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.redhat.com/en/services/training/ex188-red-hat-certified-specialist-containers-exam",
+    "https://www.redhat.com/en/blog/validate-targeted-expertise-major-updates-red-hat-certification"
+   ]
+  },
+  {
+   "vendor": "CompTIA",
+   "name": "CompTIA A+ (V15)",
+   "code": "220-1201 + 220-1202",
+   "level": "Foundational",
+   "career_paths": [
+    "Infrastructure"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years; renew via CompTIA Continuing Education (20 CEUs for A+)",
+   "exam_format": "Two exams (Core 1 and Core 2); each max 90 questions, 90 min; multiple choice, drag-and-drop and performance-based; Core 1 passing 675/900",
+   "prerequisites": "None; 12 months IT support experience recommended",
+   "official_url": "https://www.comptia.org/en-us/certifications/a/",
+   "free_prep_resources": [
+    {
+     "name": "Core 1 (220-1201) exam details and objectives summary",
+     "url": "https://www.comptia.org/en-us/certifications/a/core-1-v15/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). V15 launched 2025-03-25; retirement estimated 2028. Price not shown on official page (third-party sources report USD 274 per exam after a June 2026 increase - unverified).",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Help-desk entry cert; little relevance to DevOps beyond landing a first IT support job.",
+   "recommended_stage": "Optional (career changers into IT support)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.comptia.org/en-us/certifications/a/",
+    "https://www.comptia.org/en-us/certifications/a/core-1-v15/"
+   ]
+  },
+  {
+   "vendor": "CompTIA",
+   "name": "CompTIA Network+ (V9)",
+   "code": "N10-009",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "SRE",
+    "Cloud"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years; renew via Continuing Education (30 CEUs for Network+)",
+   "exam_format": "Max 90 questions; 90 min; multiple choice and performance-based; passing 720/900",
+   "prerequisites": "None; A+ and 9-12 months networking experience recommended",
+   "official_url": "https://www.comptia.org/en-us/certifications/network/",
+   "free_prep_resources": [
+    {
+     "name": "Exam objectives summary (official page)",
+     "url": "https://www.comptia.org/en-us/certifications/network/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Launched 2024-06-20; retirement estimated 2027.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Solid vendor-neutral networking baseline; valued more in US/Europe and infrastructure roles than in Indian product companies.",
+   "recommended_stage": "Stage 1 - Foundations (networking; alternative to CCNA)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.comptia.org/en-us/certifications/network/"
+   ]
+  },
+  {
+   "vendor": "CompTIA",
+   "name": "CompTIA Security+",
+   "code": "SY0-701 (V7) / SY0-801 (V8, from ~2026-11-17)",
+   "level": "Associate",
+   "career_paths": [
+    "DevSecOps",
+    "Infrastructure",
+    "Cloud"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years; renew via Continuing Education (50 CEUs for Security+)",
+   "exam_format": "Max 90 questions; 90 min; multiple choice and performance-based; passing 750/900",
+   "prerequisites": "None; Network+ and about 2 years security/sysadmin experience recommended",
+   "official_url": "https://www.comptia.org/en-us/certifications/security/",
+   "free_prep_resources": [
+    {
+     "name": "Security+ V7 (SY0-701) exam details",
+     "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+    },
+    {
+     "name": "Security+ V8 (SY0-801) exam details",
+     "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). New version V8 (SY0-801) expected on or around 2026-11-17; SY0-701 English retires 2027-06-11 (Japanese, Portuguese, Spanish, Thai 2027-08-13).",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Widely recognised security baseline (often mandatory for US government/defence roles); moderate value in India.",
+   "recommended_stage": "Stage 1/2 - Security foundations (DevSecOps track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.comptia.org/en-us/certifications/security/",
+    "https://www.comptia.org/en-us/certifications/security/v7/",
+    "https://www.comptia.org/en-us/certifications/security/v8/"
+   ]
+  },
+  {
+   "vendor": "CompTIA",
+   "name": "CompTIA Linux+ (V8)",
+   "code": "XK0-006",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "DevOps",
+    "SRE"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years; renew via Continuing Education",
+   "exam_format": "Max 90 questions; 90 min; multiple choice and performance-based; passing 720/900",
+   "prerequisites": "None; 12 months Linux server experience recommended",
+   "official_url": "https://www.comptia.org/en-us/certifications/linux/",
+   "free_prep_resources": [
+    {
+     "name": "Exam details and objectives summary (official page)",
+     "url": "https://www.comptia.org/en-us/certifications/linux/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). V8 launched 2025-07-15; retirement estimated 2028.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Reasonable vendor-neutral Linux cert, but Indian employers prefer hands-on RHCSA or LFCS.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.comptia.org/en-us/certifications/linux/"
+   ]
+  },
+  {
+   "vendor": "CompTIA",
+   "name": "CompTIA Cloud+ (V4)",
+   "code": "CV0-004",
+   "level": "Associate",
+   "career_paths": [
+    "Cloud",
+    "Infrastructure"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years; renew via Continuing Education",
+   "exam_format": "Max 90 questions; 90 min; multiple choice and performance-based; passing 750/900",
+   "prerequisites": "None; 2-3 years sysadmin/cloud engineering experience recommended",
+   "official_url": "https://www.comptia.org/en-us/certifications/cloud/",
+   "free_prep_resources": [
+    {
+     "name": "Exam details and objectives summary (official page)",
+     "url": "https://www.comptia.org/en-us/certifications/cloud/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial (price). Launched 2024-09-24; retirement estimated 2027.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Low demand compared with AWS/Azure/GCP associate certs.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.comptia.org/en-us/certifications/cloud/"
+   ]
+  },
+  {
+   "vendor": "Cisco",
+   "name": "Cisco Certified Support Technician (CCST) Networking",
+   "code": "100-150",
+   "level": "Foundational",
+   "career_paths": [
+    "Infrastructure"
+   ],
+   "cost_usd": "125",
+   "cost_inr": "",
+   "validity": "Not stated on exam page",
+   "exam_format": "50 min; scheduled via Cisco CertMetrics portal (question format not stated)",
+   "prerequisites": "None",
+   "official_url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html",
+   "free_prep_resources": [
+    {
+     "name": "Cisco Networking Academy",
+     "url": "https://www.netacad.com/"
+    },
+    {
+     "name": "Cisco Packet Tracer (free)",
+     "url": "https://www.netacad.com/cisco-packet-tracer"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full (price, duration). Positioned as a first step toward CCNA.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Entry-level; mainly useful for students and career changers.",
+   "recommended_stage": "Optional (Stage 1)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-networking.html"
+   ]
+  },
+  {
+   "vendor": "Cisco",
+   "name": "Cisco Certified Support Technician (CCST) Cybersecurity",
+   "code": "100-160",
+   "level": "Foundational",
+   "career_paths": [
+    "DevSecOps"
+   ],
+   "cost_usd": "125",
+   "cost_inr": "",
+   "validity": "Not stated on exam page",
+   "exam_format": "50 min",
+   "prerequisites": "None",
+   "official_url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html",
+   "free_prep_resources": [
+    {
+     "name": "Cisco Networking Academy (Junior Cybersecurity Analyst path)",
+     "url": "https://www.netacad.com/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full (price, duration).",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Entry-level security awareness; not a DevSecOps differentiator.",
+   "recommended_stage": "Optional (Stage 1)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html"
+   ]
+  },
+  {
+   "vendor": "Cisco",
+   "name": "Cisco Certified Network Associate (CCNA)",
+   "code": "200-301 (v1.1)",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "SRE",
+    "Cloud"
+   ],
+   "cost_usd": "300",
+   "cost_inr": "",
+   "validity": "3 years; recertify by exam or 30 Continuing Education credits",
+   "exam_format": "120 min; pass/fail; Pearson VUE; English and Japanese",
+   "prerequisites": "None",
+   "official_url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+   "free_prep_resources": [
+    {
+     "name": "Cisco Networking Academy",
+     "url": "https://www.netacad.com/"
+    },
+    {
+     "name": "Cisco Packet Tracer (free)",
+     "url": "https://www.netacad.com/cisco-packet-tracer"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Exam Safeguard Plus (USD 450) includes a second attempt within 90 days; 5-day wait after a failed attempt.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Strong for network/infrastructure roles, especially in India; for cloud-native DevOps the networking knowledge matters more than the cert.",
+   "recommended_stage": "Stage 1/2 - Infrastructure track",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html"
+   ]
+  },
+  {
+   "vendor": "Cisco",
+   "name": "CCNA Automation (formerly Cisco Certified DevNet Associate)",
+   "code": "200-901 CCNAAUTO",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "DevOps"
+   ],
+   "cost_usd": "300",
+   "cost_inr": "",
+   "validity": "3 years",
+   "exam_format": "120 min; English and Japanese",
+   "prerequisites": "None",
+   "official_url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnaauto.html",
+   "free_prep_resources": [
+    {
+     "name": "Cisco Networking Academy",
+     "url": "https://www.netacad.com/"
+    }
+   ],
+   "status": "Renamed",
+   "status_notes": "Verification: full. DevNet Associate (200-901 DEVASC) rebranded as CCNA Automation (200-901 CCNAAUTO) on 2026-02-03; active DevNet holders automatically recognised as CCNA Automation.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Useful for network automation / NetDevOps roles; little weight for cloud-native DevOps.",
+   "recommended_stage": "Stage 3 - Specialisation (network automation)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnaauto.html",
+    "https://blogs.cisco.com/?p=473181"
+   ]
+  },
+  {
+   "vendor": "ISC2",
+   "name": "Certified in Cybersecurity (CC)",
+   "code": "CC",
+   "level": "Foundational",
+   "career_paths": [
+    "DevSecOps"
+   ],
+   "cost_usd": "199",
+   "cost_inr": "",
+   "validity": "Maintained through ISC2 membership with USD 50 annual maintenance fee (CPE cycle details not verified)",
+   "exam_format": "Not stated on cert page (see official exam outline); Pearson delivery",
+   "prerequisites": "None (no work experience required)",
+   "official_url": "https://www.isc2.org/certifications/cc",
+   "free_prep_resources": [
+    {
+     "name": "CC exam outline",
+     "url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. The free 'One Million Certified in Cybersecurity' program closed to new enrolments on 2026-05-20; previously issued free exam codes must be used by 2026-12-31. Standard exam price USD 199.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Entry-level security awareness; useful for freshers moving toward security, not a DevSecOps differentiator.",
+   "recommended_stage": "Stage 1 - Optional (DevSecOps track)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.isc2.org/landing/1mcc",
+    "https://www.isc2.org/certifications/cc"
+   ]
+  },
+  {
+   "vendor": "ISC2",
+   "name": "Certified Cloud Security Professional (CCSP)",
+   "code": "CCSP",
+   "level": "Professional",
+   "career_paths": [
+    "DevSecOps",
+    "Cloud"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Not verified",
+   "exam_format": "Not verified (see official exam outline)",
+   "prerequisites": "5 years required work experience (details per ISC2)",
+   "official_url": "https://www.isc2.org/certifications/ccsp",
+   "free_prep_resources": [
+    {
+     "name": "CCSP exam outline",
+     "url": "https://www.isc2.org/certifications/ccsp/ccsp-certification-exam-outline"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. Price shown only at checkout; not verified.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Respected senior cloud-security credential; requires years of experience, so it is a later-career goal.",
+   "recommended_stage": "Stage 4 - Senior (optional)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.isc2.org/certifications/ccsp",
+    "https://www.isc2.org/register-for-exam"
+   ]
+  },
+  {
+   "vendor": "ISC2",
+   "name": "Certified Information Systems Security Professional (CISSP)",
+   "code": "CISSP",
+   "level": "Expert",
+   "career_paths": [
+    "DevSecOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "Not verified",
+   "exam_format": "Not verified (see official exam outline); exam-only purchase gives 365 days to sit",
+   "prerequisites": "5 years required work experience (details per ISC2)",
+   "official_url": "https://www.isc2.org/certifications/cissp",
+   "free_prep_resources": [
+    {
+     "name": "CISSP exam outline",
+     "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: partial. A new CISSP exam outline takes effect 2027-04-15. Price shown only at checkout; not verified.",
+   "hiring_value": "High",
+   "hiring_value_reason": "Gold-standard senior security credential; most relevant for security leadership/architecture, optional for DevSecOps engineers.",
+   "recommended_stage": "Stage 4 - Senior (optional)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.isc2.org/certifications/cissp"
+   ]
+  },
+  {
+   "vendor": "GitLab",
+   "name": "GitLab Certified CI/CD Associate",
+   "code": "",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "",
+   "exam_format": "",
+   "prerequisites": "",
+   "official_url": "https://university.gitlab.com/courses/gitlab-ci-cd-certification-exam",
+   "free_prep_resources": [
+    {
+     "name": "GitLab University",
+     "url": "https://university.gitlab.com/"
+    },
+    {
+     "name": "GitLab documentation",
+     "url": "https://docs.gitlab.com/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: unverifiable. The exam listing exists on GitLab University, but its pages are script-rendered and price, format and validity could not be confirmed.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Rarely requested by recruiters; a working .gitlab-ci.yml pipeline in your portfolio is more persuasive.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://university.gitlab.com/pages/certifications",
+    "https://university.gitlab.com/courses/gitlab-ci-cd-certification-exam"
+   ]
+  },
+  {
+   "vendor": "GitLab",
+   "name": "GitLab Certified Git Associate",
+   "code": "",
+   "level": "Foundational",
+   "career_paths": [
+    "DevOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "",
+   "exam_format": "",
+   "prerequisites": "",
+   "official_url": "https://university.gitlab.com/courses/gitlab-with-git-essentials-certification-exam",
+   "free_prep_resources": [
+    {
+     "name": "GitLab University",
+     "url": "https://university.gitlab.com/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: unverifiable. Listing exists on GitLab University; details could not be confirmed.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Basic Git credential with little hiring weight.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://university.gitlab.com/courses/gitlab-with-git-essentials-certification-exam"
+   ]
+  },
+  {
+   "vendor": "Mirantis",
+   "name": "Docker Certified Associate (DCA)",
+   "code": "DCA",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps",
+    "Cloud DevOps",
+    "Platform"
+   ],
+   "cost_usd": "199",
+   "cost_inr": "",
+   "validity": "2 years",
+   "exam_format": "Remote proctored; 55 questions (13 multiple choice + 42 discrete-option multiple choice); 90 min; English",
+   "prerequisites": "None stated",
+   "official_url": "https://training.mirantis.com/certification/dca-certification-exam/",
+   "free_prep_resources": [
+    {
+     "name": "Official DCA study guide v1.5 (Jan 2025)",
+     "url": "https://a.storyblok.com/f/146871/x/2001ce939c/docker-study-guide_v1-5-jan-2025.pdf"
+    },
+    {
+     "name": "Docker documentation",
+     "url": "https://docs.docker.com/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Still offered by Mirantis (not Docker Inc.); EUR 200 alternative price.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Dated scope (Swarm/enterprise engine era) and low recruiter demand; learn Docker hands-on and take CKA/CKAD instead.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://training.mirantis.com/certification/dca-certification-exam/"
+   ]
+  },
+  {
+   "vendor": "Linux Professional Institute",
+   "name": "Linux Essentials",
+   "code": "010-200 (v2.0); 010-160 (v1.6) available until April 2027",
+   "level": "Foundational",
+   "career_paths": [
+    "Infrastructure",
+    "DevOps"
+   ],
+   "cost_usd": "120 / 100 / 80 (country price tiers)",
+   "cost_inr": "",
+   "validity": "Lifetime",
+   "exam_format": "40 questions; 60 min; Pearson VUE test centre or OnVUE online; English",
+   "prerequisites": "None",
+   "official_url": "https://www.lpi.org/our-certifications/linux-essentials-overview/",
+   "free_prep_resources": [
+    {
+     "name": "LPI Learning Materials 010-200",
+     "url": "https://learning.lpi.org/en/learning-materials/010-200/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. New version 2.0; India's price tier not shown on the pricing page.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Entry-level; rarely screened for in DevOps hiring.",
+   "recommended_stage": "Optional (Stage 1)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.lpi.org/our-certifications/linux-essentials-overview/",
+    "https://www.lpi.org/our-certifications/exam-pricing/"
+   ]
+  },
+  {
+   "vendor": "Linux Professional Institute",
+   "name": "LPIC-1",
+   "code": "101-500 + 102-500 (v5.0)",
+   "level": "Associate",
+   "career_paths": [
+    "Infrastructure",
+    "DevOps",
+    "SRE"
+   ],
+   "cost_usd": "200 / 165 / 132 per exam (country price tiers; two exams required)",
+   "cost_inr": "",
+   "validity": "5 years",
+   "exam_format": "Two exams; each 60 questions (multiple choice and fill-in-the-blank), 90 min; VUE test centre or OnVUE",
+   "prerequisites": "None",
+   "official_url": "https://www.lpi.org/our-certifications/lpic-1-overview/",
+   "free_prep_resources": [
+    {
+     "name": "LPI Learning Materials 101-500",
+     "url": "https://learning.lpi.org/en/learning-materials/101-500/"
+    },
+    {
+     "name": "LPI Learning Materials 102-500",
+     "url": "https://learning.lpi.org/en/learning-materials/102-500/"
+    },
+    {
+     "name": "LPIC-1 exam objectives",
+     "url": "https://www.lpi.org/our-certifications/exam-101-102-objectives/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full.",
+   "hiring_value": "Medium",
+   "hiring_value_reason": "Vendor-neutral with 5-year validity and recognised in Europe/Latin America; in India hands-on RHCSA is usually preferred.",
+   "recommended_stage": "Stage 1/2 - Linux foundations (alternative to RHCSA/LFCS)",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.lpi.org/our-certifications/lpic-1-overview/",
+    "https://www.lpi.org/our-certifications/exam-pricing/"
+   ]
+  },
+  {
+   "vendor": "Linux Professional Institute",
+   "name": "LPI DevOps Tools Engineer",
+   "code": "701-200 (v2.0)",
+   "level": "Associate",
+   "career_paths": [
+    "DevOps"
+   ],
+   "cost_usd": "200 / 165 / 132 (country price tiers)",
+   "cost_inr": "",
+   "validity": "5 years",
+   "exam_format": "60 questions (multiple choice and fill-in-the-blank); 90 min; English only at VUE test centres for v2.0",
+   "prerequisites": "None (LPIC-1 or a developer certification recommended)",
+   "official_url": "https://www.lpi.org/our-certifications/devops-overview/",
+   "free_prep_resources": [
+    {
+     "name": "Exam overview and objectives (official page)",
+     "url": "https://www.lpi.org/our-certifications/devops-overview/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Version 2.0 is current; Japanese translation due in 2026.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Little recruiter recognition; tool-specific certs (CKA, Terraform) carry more weight.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.lpi.org/our-certifications/devops-overview/"
+   ]
+  },
+  {
+   "vendor": "Splunk (Cisco)",
+   "name": "Splunk Core Certified User",
+   "code": "",
+   "level": "Foundational",
+   "career_paths": [
+    "SRE",
+    "DevSecOps"
+   ],
+   "cost_usd": "130",
+   "cost_inr": "",
+   "validity": "Not stated on page",
+   "exam_format": "60 multiple-choice questions; 60 min; Pearson VUE; registration via Cisco CertMetrics",
+   "prerequisites": "None",
+   "official_url": "https://www.splunk.com/en_us/training/certification-track/splunk-core-certified-user.html",
+   "free_prep_resources": [
+    {
+     "name": "Test blueprint (official page)",
+     "url": "https://www.splunk.com/en_us/training/certification-track/splunk-core-certified-user.html"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Splunk is now a Cisco company; candidates use Cisco registration, exam history and support.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Useful for SOC/SIEM-adjacent roles on Splunk; marginal for general DevOps.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.splunk.com/en_us/training/certification-track/splunk-core-certified-user.html"
+   ]
+  },
+  {
+   "vendor": "Datadog",
+   "name": "Datadog Fundamentals",
+   "code": "",
+   "level": "Foundational",
+   "career_paths": [
+    "SRE",
+    "DevOps",
+    "Cloud DevOps"
+   ],
+   "cost_usd": "100",
+   "cost_inr": "",
+   "validity": "3 years",
+   "exam_format": "Multiple choice; 120 min; online proctored or Kryterion test centre (Webassessor)",
+   "prerequisites": "None",
+   "official_url": "https://www.datadoghq.com/certification/overview/",
+   "free_prep_resources": [
+    {
+     "name": "Exam guide, practice exam and learning path (linked from official overview)",
+     "url": "https://www.datadoghq.com/certification/overview/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full. Datadog also offers Log Management, APM and Distributed Tracing, Cloud SIEM for AWS and Database Monitoring Fundamentals exams (USD 100 each; retakes paid).",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Vendor-tool cert; helpful only where Datadog is the observability stack.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.datadoghq.com/certification/overview/"
+   ]
+  },
+  {
+   "vendor": "PeopleCert / DevOps Institute",
+   "name": "Site Reliability Engineering (SRE) Foundation",
+   "code": "",
+   "level": "Foundational",
+   "career_paths": [
+    "SRE",
+    "DevOps"
+   ],
+   "cost_usd": "",
+   "cost_inr": "",
+   "validity": "3 years; renew with 60 CPD points or another exam in the same suite",
+   "exam_format": "40 multiple-choice questions; 60 min; open book; pass mark 65%; online via PeopleCert",
+   "prerequisites": "None",
+   "official_url": "https://www.peoplecert.org/browse-certifications/devops/DevOps-13/sre-foundation-3782",
+   "free_prep_resources": [
+    {
+     "name": "Google SRE books (free online)",
+     "url": "https://sre.google/books/"
+    }
+   ],
+   "status": "Active",
+   "status_notes": "Verification: full except USD price. PeopleCert lists the online exam voucher at GBP 213; USD/INR not published. DevOps Institute also offers SRE Practitioner, DevOps Foundation and DevSecOps Foundation.",
+   "hiring_value": "Low",
+   "hiring_value_reason": "Knowledge-level, open-book exam that few hiring managers screen for; reading the Google SRE books and running SLOs on a real project is worth more.",
+   "recommended_stage": "Optional",
+   "verified_date": "2026-11-11",
+   "source_urls": [
+    "https://www.peoplecert.org/browse-certifications/devops/DevOps-13/sre-foundation-3782",
+    "https://www.devopsinstitute.com/certifications/sre-foundation/"
+   ]
+  }
+ ],
+ "discount_programs": [
+  {
+   "name": "AWS 50% exam discount voucher",
+   "provider": "AWS",
+   "details": "After earning any AWS Certification you get a 50% discount voucher (in your AWS Certification Account) usable for recertification or any other AWS exam.",
+   "url": "https://aws.amazon.com/certification/benefits/",
+   "verified": true
+  },
+  {
+   "name": "AWS Cloud Quest: Recertify Cloud Practitioner",
+   "provider": "AWS",
+   "details": "Game-based recertification course listed as free on the recertification page; extends Cloud Practitioner validity by 3 years when within 6 months of expiry. The CLF page notes an earlier free beta ended July 2025, so confirm current terms.",
+   "url": "https://aws.amazon.com/certification/recertification/",
+   "verified": true
+  },
+  {
+   "name": "AWS Skill Builder free tier and AWS Educate",
+   "provider": "AWS",
+   "details": "Skill Builder offers 900+ free digital courses; Individual subscription (USD 29/month or USD 449/year) adds the full exam-prep suite. AWS Educate is free (age 13+, no credit card) but its page mentions no exam vouchers.",
+   "url": "https://aws.amazon.com/training/digital/",
+   "verified": true
+  },
+  {
+   "name": "Free annual certification renewal",
+   "provider": "Microsoft",
+   "details": "Associate/Expert/Specialty certs renew free via an unproctored, open-book online assessment during a 6-month window; Fundamentals never expire.",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification",
+   "verified": true
+  },
+  {
+   "name": "Microsoft Applied Skills (free lab assessments)",
+   "provider": "Microsoft",
+   "details": "Scenario-based credentials earned through free, interactive lab assessments on Microsoft Learn (72-hour wait between attempts). Good free practice for AZ-104/AZ-400/SC-500.",
+   "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/",
+   "verified": true
+  },
+  {
+   "name": "Exam Replay",
+   "provider": "Microsoft / Pearson VUE",
+   "details": "Bundle of one exam voucher plus one retake of the same exam, both within 12 months of purchase; price not stated on the offers page.",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/deals",
+   "verified": true
+  },
+  {
+   "name": "Microsoft academic (student) exam pricing",
+   "provider": "Microsoft",
+   "details": "Discounted academic pricing in most countries EXCEPT India and China; verify student status in your Microsoft Learn profile.",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/student-discounts",
+   "verified": true
+  },
+  {
+   "name": "Microsoft Virtual Training Days exam discount",
+   "provider": "Microsoft",
+   "details": "Attendees of Azure Virtual Training Day: Fundamentals reportedly receive 50% off AZ-900 (multiple 2026 Microsoft Q&A threads); official 2026 offer terms could not be verified.",
+   "url": "https://www.microsoft.com/events/category/microsoft-virtual-training-days",
+   "verified": false
+  },
+  {
+   "name": "Microsoft Credentials AI Challenge 2026 (EXPIRED)",
+   "provider": "Microsoft",
+   "details": "Ran 2026-01-20 to 2026-03-02; 5,000 winners received 50% vouchers for AB-730/AB-731/AB-900 (redeem by 2026-06-30). Expired, but Microsoft runs similar challenges periodically.",
+   "url": "https://learn.microsoft.com/en-us/credentials/microsoft-credentials-ai-challenge",
+   "verified": true
+  },
+  {
+   "name": "GitHub expired-certification renewal voucher",
+   "provider": "GitHub",
+   "details": "During the move to Microsoft's recertification process, holders whose GitHub certification already expired can email learn@github.com for one exam voucher for their first renewal attempt; certs expiring before the new process get a 6-month extension.",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/",
+   "verified": true
+  },
+  {
+   "name": "GitHub Education student fee waiver (GitHub Foundations)",
+   "provider": "GitHub",
+   "details": "Announced Nov 2024: GH-900 exam fee waived for students verified through GitHub Education (registered via PSI). Whether it still applies after the move to Pearson VUE/Microsoft Learn is unverified.",
+   "url": "https://github.blog/news-insights/company-news/students-start-building-your-skills-with-the-github-foundations-certification/",
+   "verified": false
+  },
+  {
+   "name": "Google Cloud renewal exams",
+   "provider": "Google Cloud",
+   "details": "Shorter, cheaper renewal exams: Cloud Digital Leader USD 60, Associate Cloud Engineer USD 75, Professional Cloud Architect USD 100 (vs 99/125/200 standard).",
+   "url": "https://cloud.google.com/learn/certification/cloud-engineer",
+   "verified": true
+  },
+  {
+   "name": "Google Cloud USD 300 free trial credits",
+   "provider": "Google Cloud",
+   "details": "New Google Cloud customers get USD 300 in credits plus always-free usage, useful for hands-on exam practice.",
+   "url": "https://cloud.google.com/learn/certification/cloud-engineer",
+   "verified": true
+  },
+  {
+   "name": "Google Developer Program premium",
+   "provider": "Google",
+   "details": "USD 19.99/month: full Skills Boost catalogue (700+ courses, labs, skill badges) and a USD 10 monthly GenAI/cloud credit; no exam vouchers mentioned.",
+   "url": "https://developers.google.com/program/plans-and-pricing",
+   "verified": true
+  },
+  {
+   "name": "Free retake and killer.sh simulators",
+   "provider": "Linux Foundation / CNCF",
+   "details": "Every LF/CNCF exam checked includes one free retake and 12 months to schedule; CKA, CKAD, CKS, LFCS, CKNE and CNPE include two killer.sh simulator sessions.",
+   "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+   "verified": true
+  },
+  {
+   "name": "Exam bundles",
+   "provider": "Linux Foundation / CNCF",
+   "details": "Exam + THRIVE-ONE annual subscription bundles (USD 495 for USD 250 associate exams; USD 625 for USD 445 performance exams); Kubestronaut bundle USD 1,995 (6 exams incl. CKNE); Golden Kubestronaut bundle USD 4,595 (17 exams).",
+   "url": "https://training.linuxfoundation.org/certification/kubestronaut-bundle/",
+   "verified": true
+  },
+  {
+   "name": "Kubestronaut coupons",
+   "provider": "CNCF",
+   "details": "Kubestronauts receive five 50%-off certification coupons per year (usable or shareable) and 20% off three CNCF events per year; Golden Kubestronauts get a 60% voucher for each new CNCF certification.",
+   "url": "https://training.linuxfoundation.org/resources/kubestronaut-program/",
+   "verified": true
+  },
+  {
+   "name": "Linux Foundation seasonal sales",
+   "provider": "Linux Foundation",
+   "details": "LF regularly runs sitewide sales (e.g., Cyber Monday; third-party reports of up to 65% off in May 2026). 2026 Cyber Monday terms not verifiable on 2026-11-11; buy only via training.linuxfoundation.org.",
+   "url": "https://training.linuxfoundation.org/",
+   "verified": false
+  },
+  {
+   "name": "LiFT Scholarship",
+   "provider": "Linux Foundation",
+   "details": "Free training courses and certification exams for selected applicants; 2026 recipients announced, 2027 applications open in April.",
+   "url": "https://training.linuxfoundation.org/about/scholarships/",
+   "verified": true
+  },
+  {
+   "name": "One Million Certified in Cybersecurity (CLOSED)",
+   "provider": "ISC2",
+   "details": "Free CC course and exam program closed to new enrolments on 2026-05-20; previously issued exam codes must be used by 2026-12-31. Standard CC exam now USD 199.",
+   "url": "https://www.isc2.org/landing/1mcc",
+   "verified": true
+  },
+  {
+   "name": "Cisco Networking Academy exam discounts",
+   "provider": "Cisco",
+   "details": "Qualifying NetAcad students/instructors can receive exam discount vouchers; amount and eligibility vary by course (third-party reports 50-58%) - not verified on an official page.",
+   "url": "https://www.netacad.com/",
+   "verified": false
+  },
+  {
+   "name": "Cisco Exam Safeguard Plus",
+   "provider": "Cisco",
+   "details": "USD 450 CCNA package including a second attempt within 90 days (vs USD 300 for a single attempt).",
+   "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+   "verified": true
+  },
+  {
+   "name": "Red Hat Developer program",
+   "provider": "Red Hat",
+   "details": "No-cost membership including developer access to RHEL for practice labs; Red Hat exam pages also link free skills assessments and free technical overview courses.",
+   "url": "https://developers.redhat.com/products/rhel/download",
+   "verified": true
+  },
+  {
+   "name": "Free retake on Terraform Advanced exam",
+   "provider": "HashiCorp (IBM)",
+   "details": "Terraform Authoring & Operations Advanced (USD 295) includes a free retake; Associate exams (USD 70.50) and the new Infrastructure Engineer Professional (USD 200) do not.",
+   "url": "https://developer.hashicorp.com/certifications/terraform-advanced",
+   "verified": true
+  },
+  {
+   "name": "FinOps Foundation scholarships and recertification discounts",
+   "provider": "FinOps Foundation",
+   "details": "FinOps Foundation Scholarship Program; recertification exams discounted from full price; bulk discounts for 10+ seats.",
+   "url": "https://www.finops.org/training-certification/training-faqs/",
+   "verified": true
+  }
+ ],
+ "recommended_sequences": [
+  {
+   "career_path": "DevOps",
+   "sequence": [
+    "Linux: RHCSA (EX200) or LFCS",
+    "Optional: AWS Cloud Practitioner or AZ-900 (only if new to cloud)",
+    "One cloud associate: AWS Solutions Architect - Associate (SAA-C03) or Azure Administrator (AZ-104)",
+    "HashiCorp Terraform Associate (004)",
+    "Certified Kubernetes Administrator (CKA)",
+    "Optional CI/CD add-on: GitHub Actions (GH-200)",
+    "Professional: AWS DevOps Engineer - Professional (DOP-C02) or Microsoft DevOps Engineer Expert (AZ-400)",
+    "Later specialisation: CKS or CKAD; RHCE in Ansible (EX294)"
+   ],
+   "rationale": "Linux + one cloud + IaC + Kubernetes matches most DevOps job ads; the professional DevOps cert caps it after real project experience. Do not collect several clouds early."
+  },
+  {
+   "career_path": "SRE",
+   "sequence": [
+    "Linux: RHCSA (EX200) or LFCS",
+    "One cloud associate: AWS SAA-C03 or AWS CloudOps Engineer - Associate (SOA-C03); or AZ-104; or Google Associate Cloud Engineer",
+    "Certified Kubernetes Administrator (CKA)",
+    "Prometheus Certified Associate (PCA)",
+    "HashiCorp Terraform Associate (004)",
+    "Professional: AWS DevOps Engineer - Professional or Google Professional Cloud DevOps Engineer (the most SRE-focused)",
+    "Optional: OpenTelemetry Certified Associate (OTCA), CKS"
+   ],
+   "rationale": "SRE hiring rewards Linux, debugging, Kubernetes and observability; certs only support a portfolio of SLOs, dashboards, alerts and incident write-ups. PeopleCert SRE Foundation is optional and low-value."
+  },
+  {
+   "career_path": "Platform Engineering",
+   "sequence": [
+    "Linux: LFCS or RHCSA",
+    "Certified Kubernetes Administrator (CKA)",
+    "HashiCorp Terraform Associate (004)",
+    "CKAD (developer empathy)",
+    "Optional: CNPA (concepts) plus CGOA or CAPA (GitOps)",
+    "Certified Cloud Native Platform Engineer (CNPE)",
+    "Optional: CKS, CBA (Backstage), CKNE, Kubestronaut, FinOps Certified Engineer"
+   ],
+   "rationale": "Platform roles are Kubernetes- and IaC-centric; CNPE is the only hands-on platform-engineering exam. MCQ associate certs are optional learning aids, not hiring signals."
+  },
+  {
+   "career_path": "Cloud Engineering",
+   "sequence": [
+    "Optional: AWS Cloud Practitioner / AZ-900 / Cloud Digital Leader",
+    "One cloud associate: AWS SAA-C03 (or AZ-104 or Google Associate Cloud Engineer)",
+    "HashiCorp Terraform Associate (004)",
+    "Second associate in the same cloud: AWS CloudOps (SOA-C03) or Developer (DVA-C03)",
+    "Architect level: AWS Solutions Architect - Professional (SAP-C03), AZ-305 or Google Professional Cloud Architect",
+    "Optional: FinOps Certified Practitioner; AWS Security - Specialty (SCS-C03) or SC-500"
+   ],
+   "rationale": "Depth in one cloud beats shallow coverage of three; add a second cloud only when a job requires it."
+  },
+  {
+   "career_path": "DevSecOps",
+   "sequence": [
+    "Optional security basics: CompTIA Security+, ISC2 CC or SC-900",
+    "One cloud associate: AWS SAA-C03 or AZ-104",
+    "Certified Kubernetes Administrator (CKA)",
+    "Certified Kubernetes Security Specialist (CKS)",
+    "Cloud security: AWS Security - Specialty (SCS-C03) or Microsoft SC-500",
+    "Pipeline and secrets: GitHub Advanced Security (GH-500) and/or HashiCorp Vault Associate (003); optional KCSA or KCA",
+    "Senior: CCSP (later CISSP)"
+   ],
+   "rationale": "DevSecOps engineers need platform skills first (cloud + Kubernetes), then hands-on security (CKS, cloud security specialty); CCSP/CISSP are later-career credentials with experience requirements."
+  },
+  {
+   "career_path": "Infrastructure Engineering",
+   "sequence": [
+    "Networking: CompTIA Network+ or CCNA (200-301)",
+    "Linux: RHCSA (EX200)",
+    "Automation: EX294 (RHCE in Ansible)",
+    "HashiCorp Terraform Associate (004)",
+    "Cloud associate: AZ-104 or AWS CloudOps Engineer - Associate (SOA-C03)",
+    "Specialise by stack: AZ-802 (Windows shops), EX280 (OpenShift), AZ-700 or Google Professional Cloud Network Engineer (cloud networking), CCNA Automation (network automation)"
+   ],
+   "rationale": "Infrastructure roles, especially in Indian services firms, still screen on RHCSA/RHCE, CCNA and one cloud admin cert; specialise according to the employer's stack."
+  },
+  {
+   "career_path": "Cloud DevOps",
+   "sequence": [
+    "One cloud associate: AWS SAA-C03 or AZ-104",
+    "HashiCorp Terraform Associate (004)",
+    "Developer/ops associate in the same cloud: AWS Developer (DVA-C03) or CloudOps (SOA-C03); Azure AI-200",
+    "GitHub Actions (GH-200)",
+    "CKA (or CKAD for app-focused roles)",
+    "AWS DevOps Engineer - Professional or AZ-400",
+    "Optional: FinOps Certified Practitioner; free Microsoft Applied Skills labs"
+   ],
+   "rationale": "Cloud DevOps blends cloud-native delivery with IaC and CI/CD on one hyperscaler; keep everything on the same cloud until you have production experience."
+  }
+ ],
+ "notes": "Verified live against official vendor pages on 2026-11-11 (WebFetch/WebSearch). Catalogue: 93 entries - 54 fully verified (PeopleCert price published only in GBP), 37 partially verified (typically price not published in static official pages: Microsoft, GitHub, Red Hat, CompTIA, ISC2 CISSP/CCSP; FinOps pages block automated access), 2 unverifiable (GitLab University pages are script-rendered). Grafana and Elastic certifications were excluded because no official page could be verified. Blank cost/validity fields mean 'not verifiable on an official page', not 'free'. Status 'Active' entries may still carry version changes in status_notes (e.g., AWS SAP-C03 from 2026-11-17, DVA-C03 from 2026-12-01, CompTIA Security+ V8 ~2026-11-17). Other changes found but not catalogued: AWS Machine Learning - Specialty retired (last exam 2026-03-31); Microsoft AI-900 and AI-102 retired 2026-06-30; MS-102 retires 2026-11-30; HashiCorp Terraform Associate 003 ended 2026-01-07; AWS AI Business Strategist (beta) and Generative AI Developer - Professional are new; LF LFCA is 'being updated' (LFCA-JP retired); CNCF lists a Cloud Native Network Function (CNF) beta. INR is only officially published by AWS (Pearson Mindhub vouchers). hiring_value is an editorial judgement, not vendor data: certifications act as HR filters and partner-programme requirements mainly in Indian IT services and vendor partners, while product companies weigh projects, GitHub work and interviews more. Stage legend: Stage 1 Foundations (0-6 months), Stage 2 Core (first job/0-2 years), Stage 3 Specialisation (2-4 years), Stage 4 Advanced/Senior (4+ years)."
+}

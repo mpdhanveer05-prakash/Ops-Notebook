@@ -1,0 +1,515 @@
+[
+ {
+  "id": "B1",
+  "level": "Beginner",
+  "title": "Linux server administration home lab",
+  "skills": "Linux CLI, users/permissions, SSH hardening, systemd, firewall, logs",
+  "prereq": "Module 01-02 basics",
+  "refs": [
+   "linux_upskill",
+   "tlcl",
+   "systemd_docs",
+   "do_ssh_essentials"
+  ],
+  "examples": [
+   "sadservers"
+  ],
+  "build": "Create 2 VMs (local or free tier). Configure users/groups and sudo, key-only SSH, ufw/nftables, unattended upgrades, a systemd service with logs, and a weekly report of disk/CPU/login activity. Document everything in a README with a troubleshooting log.",
+  "time": "1-2 weeks",
+  "cost": "Free (local VMs) or cloud free tier",
+  "value": "Proves you can run and secure a Linux server, the baseline for every DevOps/SRE/infra job."
+ },
+ {
+  "id": "B2",
+  "level": "Beginner",
+  "title": "Bash + Python automation toolkit",
+  "skills": "Bash, Python, cron/systemd timers, logging, error handling, ShellCheck",
+  "prereq": "B1",
+  "refs": [
+   "bashguide",
+   "shellcheck",
+   "automate_boring",
+   "python_tutorial",
+   "jq_manual"
+  ],
+  "examples": [
+   "devops_exercises"
+  ],
+  "build": "Write scripts for: log rotation and archiving to object storage, service health checks with alerts (email/Slack webhook), and a Python CLI that queries a REST API and outputs JSON. Add tests, ShellCheck/flake8 linting and a Makefile.",
+  "time": "1-2 weeks",
+  "cost": "Free",
+  "value": "Shows automation ability and code quality - recruiters look for real scripts, not just tool names."
+ },
+ {
+  "id": "B3",
+  "level": "Beginner",
+  "title": "Team Git workflow repository",
+  "skills": "Git branching, pull requests, code review, protected branches, releases",
+  "prereq": "Module 05",
+  "refs": [
+   "pro_git",
+   "learn_git_branching",
+   "github_docs",
+   "trunk_based"
+  ],
+  "examples": [
+   "github_skills"
+  ],
+  "build": "Create an organisation repo with protected main, required reviews, CODEOWNERS, PR template, issue templates, conventional commits and semantic-version releases with generated changelogs. Simulate a feature, a hotfix and a conflict resolution.",
+  "time": "2-4 days",
+  "cost": "Free",
+  "value": "Demonstrates collaboration habits every team expects on day one."
+ },
+ {
+  "id": "B4",
+  "level": "Beginner",
+  "title": "First CI pipeline",
+  "skills": "GitHub Actions or GitLab CI, linting, unit tests, artifacts, badges",
+  "prereq": "B3, basic Python/Node",
+  "refs": [
+   "gha_docs",
+   "gitlab_ci_docs",
+   "fowler_ci"
+  ],
+  "examples": [
+   "github_skills"
+  ],
+  "build": "For a small web app, build a pipeline that lints, runs unit tests on a matrix of versions, caches dependencies, publishes test reports as artifacts and blocks merges on failure.",
+  "time": "3-5 days",
+  "cost": "Free (public repo minutes)",
+  "value": "Entry-level proof of CI understanding; most junior JDs list a CI tool."
+ },
+ {
+  "id": "B5",
+  "level": "Beginner",
+  "title": "Dockerise a multi-service application",
+  "skills": "Dockerfile, multi-stage builds, Compose, networking, volumes, image scanning",
+  "prereq": "Module 07",
+  "refs": [
+   "docker_get_started",
+   "dockerfile_best_practices",
+   "docker_compose_docs",
+   "owasp_docker_cheatsheet"
+  ],
+  "examples": [
+   "voting_app",
+   "devops_directive_docker"
+  ],
+  "build": "Containerise a 3-tier app (frontend, API, database). Use multi-stage builds, non-root users, health checks and a Compose file with named volumes and networks. Scan images with Trivy and document size/CVE reductions.",
+  "time": "1 week",
+  "cost": "Free",
+  "value": "Containers appear in nearly every DevOps JD; optimisation and security details stand out."
+ },
+ {
+  "id": "B6",
+  "level": "Beginner",
+  "title": "Deploy a web app on a cloud VM with DNS and HTTPS",
+  "skills": "Cloud account security, VM/networking, DNS, TLS (Let's Encrypt), NGINX",
+  "prereq": "B1, Module 03",
+  "refs": [
+   "aws_free_tier",
+   "azure_free_students",
+   "gcp_free",
+   "nginx_docs",
+   "letsencrypt_how"
+  ],
+  "examples": [
+   "cloud_resume_challenge"
+  ],
+  "build": "Secure a cloud account (MFA, budget alarm, no root keys). Launch a VM in a custom network, serve an app through NGINX with a Let's Encrypt certificate on your own domain/subdomain, restrict inbound ports, and document the architecture with a diagram.",
+  "time": "3-5 days",
+  "cost": "Free tier / student credits; domain optional (~USD 10/yr)",
+  "value": "Shows end-to-end understanding of networking, DNS, TLS and cloud basics."
+ },
+ {
+  "id": "I1",
+  "level": "Intermediate",
+  "title": "Complete CI/CD pipeline to production-like deployment",
+  "skills": "CI/CD, container registry, OIDC auth to cloud, environments, approvals, rollback",
+  "prereq": "B4, B5",
+  "refs": [
+   "gha_docs",
+   "gha_security_hardening",
+   "jenkins_docs",
+   "azure_pipelines_docs"
+  ],
+  "examples": [
+   "jenkins_zero_to_hero",
+   "podinfo"
+  ],
+  "build": "Build -> test -> scan -> push image to GHCR/ECR -> deploy to staging automatically and to production after approval (Cloud Run, ECS or Kubernetes). Use OIDC instead of static keys, environment protection rules and one-click rollback. Re-implement in Jenkins or Azure DevOps for breadth.",
+  "time": "2-3 weeks",
+  "cost": "Free tier",
+  "value": "The most common DevOps interview project; recruiters ask you to walk through it."
+ },
+ {
+  "id": "I2",
+  "level": "Intermediate",
+  "title": "Kubernetes application deployment with Helm",
+  "skills": "Kubernetes objects, Helm, probes, resources, HPA, Gateway API, RBAC",
+  "prereq": "Module 08",
+  "refs": [
+   "k8s_docs",
+   "helm_docs",
+   "gateway_api",
+   "learnk8s_troubleshooting"
+  ],
+  "examples": [
+   "online_boutique",
+   "podinfo"
+  ],
+  "build": "Deploy Online Boutique (or your app) on kind/k3s with a custom Helm chart: probes, requests/limits, HPA, PodDisruptionBudgets, ConfigMaps/Secrets, Gateway API routing, namespaces and least-privilege RBAC. Document 5 failure scenarios and how you debugged them.",
+  "time": "2-3 weeks",
+  "cost": "Free (local cluster)",
+  "value": "Kubernetes skills are among the most requested; troubleshooting write-ups show real depth."
+ },
+ {
+  "id": "I3",
+  "level": "Intermediate",
+  "title": "Terraform infrastructure with modules and remote state",
+  "skills": "Terraform/OpenTofu, modules, remote state + locking, workspaces/environments, CI plan/apply",
+  "prereq": "Module 09-10",
+  "refs": [
+   "terraform_docs",
+   "terraform_tutorials",
+   "terraform_best_practices",
+   "opentofu_docs"
+  ],
+  "examples": [
+   "tf_aws_modules",
+   "devops_directive_terraform"
+  ],
+  "build": "Provision a multi-AZ VPC/VNet, bastion-less access (SSM/IAP), an autoscaled app tier and a managed database using your own reusable modules, remote state with locking, and a pipeline that posts `plan` on PRs and applies on merge. Add Checkov and Infracost.",
+  "time": "2-3 weeks",
+  "cost": "Low (destroy after use; stay within free tier)",
+  "value": "Directly matches the most common Cloud/DevOps JD requirement (Terraform + a cloud)."
+ },
+ {
+  "id": "I4",
+  "level": "Intermediate",
+  "title": "Ansible configuration management",
+  "skills": "Ansible inventory, roles, templates, Vault, idempotency, testing",
+  "prereq": "B1",
+  "refs": [
+   "ansible_docs",
+   "redhat_interactive_labs"
+  ],
+  "examples": [
+   "ansible_for_devops"
+  ],
+  "build": "Write roles that configure web servers (NGINX + TLS), a database and monitoring agents across dev/prod inventories, with secrets in Ansible Vault, idempotency checks (second run = no changes) and linting in CI.",
+  "time": "1-2 weeks",
+  "cost": "Free",
+  "value": "Ansible is heavily requested in Indian IT services and enterprise roles."
+ },
+ {
+  "id": "I5",
+  "level": "Intermediate",
+  "title": "Monitoring, logging and alerting stack",
+  "skills": "Prometheus, Grafana, Loki, Alertmanager, exporters, SLO alerts",
+  "prereq": "I2",
+  "refs": [
+   "prometheus_docs",
+   "grafana_docs",
+   "loki_docs",
+   "sre_workbook"
+  ],
+  "examples": [
+   "kube_prometheus",
+   "otel_demo"
+  ],
+  "build": "Deploy kube-prometheus and Loki; build RED dashboards for your services, define SLOs and multi-window burn-rate alerts routed to Slack/email, and write a runbook linked from every alert.",
+  "time": "1-2 weeks",
+  "cost": "Free",
+  "value": "Observability with SLOs is the clearest signal for SRE roles."
+ },
+ {
+  "id": "I6",
+  "level": "Intermediate",
+  "title": "Secure CI/CD pipeline (DevSecOps)",
+  "skills": "Secret scanning, SAST, SCA, IaC scanning, image scanning, DAST, SBOM, signing",
+  "prereq": "I1",
+  "refs": [
+   "owasp_cicd_top10",
+   "gitleaks",
+   "semgrep_docs",
+   "trivy_docs",
+   "checkov",
+   "zap_docs",
+   "sigstore"
+  ],
+  "examples": [
+   "juice_shop",
+   "cicd_goat"
+  ],
+  "build": "Extend I1 with Gitleaks (pre-commit + CI), Semgrep, dependency scanning, Checkov on IaC, Trivy on images, a ZAP baseline scan against a staging deployment of OWASP Juice Shop, SBOM generation and cosign signing. Fail builds on policy; publish a security report.",
+  "time": "2 weeks",
+  "cost": "Free",
+  "value": "Shows you understand shift-left security - required for DevSecOps and valued everywhere."
+ },
+ {
+  "id": "I7",
+  "level": "Intermediate",
+  "title": "Cloud networking design",
+  "skills": "VPC/VNet design, subnetting, routing, NAT, private endpoints, peering/hub-spoke, DNS",
+  "prereq": "Module 03, 10 or 11",
+  "refs": [
+   "aws_docs",
+   "azure_architecture_center",
+   "cn_systems_approach"
+  ],
+  "examples": [
+   "tf_aws_modules",
+   "azure_verified_modules"
+  ],
+  "build": "Design and build (with IaC) a hub-and-spoke or multi-VPC network with private subnets, centralised egress, private service endpoints, internal DNS and flow logs. Prove reachability rules with tests and document the CIDR plan.",
+  "time": "1-2 weeks",
+  "cost": "Low (NAT gateways cost money - destroy quickly)",
+  "value": "Networking depth is a frequent gap; this differentiates Cloud and SRE candidates."
+ },
+ {
+  "id": "I8",
+  "level": "Intermediate",
+  "title": "Automated backups and restore testing",
+  "skills": "Backup scheduling, object storage lifecycle, Velero, restore drills, RPO/RTO",
+  "prereq": "I2 or B1",
+  "refs": [
+   "velero_docs",
+   "aws_dr_whitepaper",
+   "postgresql_docs"
+  ],
+  "examples": [
+   "runbook_template"
+  ],
+  "build": "Automate database dumps and file backups to object storage with lifecycle rules and encryption; back up a Kubernetes namespace with Velero; run a scheduled restore test that verifies data integrity and reports RTO/RPO.",
+  "time": "1 week",
+  "cost": "Low",
+  "value": "Restore testing is what real operations teams care about; few candidates show it."
+ },
+ {
+  "id": "I9",
+  "level": "Intermediate",
+  "title": "Cloud Resume Challenge",
+  "skills": "Static hosting, DNS, HTTPS, serverless API, database, IaC, CI/CD, testing",
+  "prereq": "B6",
+  "refs": [
+   "cloud_resume_challenge"
+  ],
+  "examples": [
+   "cloud_resume_challenge"
+  ],
+  "build": "Follow the challenge on AWS, Azure or GCP: static resume site, visitor counter API (serverless + NoSQL), IaC, CI/CD for front and back end, tests, and a blog post explaining your decisions.",
+  "time": "2-4 weeks",
+  "cost": "Free tier (domain optional)",
+  "value": "Widely recognised by hiring managers as proof of end-to-end cloud skills."
+ },
+ {
+  "id": "A1",
+  "level": "Advanced",
+  "title": "Multi-environment cloud infrastructure (landing zone lite)",
+  "skills": "Account/subscription structure, IaC at scale, policy as code, CI/CD for infra, secrets",
+  "prereq": "I3, I6",
+  "refs": [
+   "aws_well_architected",
+   "azure_caf",
+   "terraform_best_practices",
+   "opa_docs"
+  ],
+  "examples": [
+   "gcp_terraform_foundation",
+   "tf_aws_modules"
+  ],
+  "build": "Create dev/stage/prod accounts or subscriptions with centralised logging, guardrail policies (SCPs/Azure Policy/OPA), shared networking, environment promotion through PRs, drift detection and documented break-glass access.",
+  "time": "3-4 weeks",
+  "cost": "Low-moderate (destroy when idle)",
+  "value": "Mirrors real enterprise cloud foundations - strong for senior Cloud/Platform roles."
+ },
+ {
+  "id": "A2",
+  "level": "Advanced",
+  "title": "Production-grade Kubernetes cluster",
+  "skills": "Managed K8s (EKS/AKS/GKE) or HA k3s, Gateway API, cert-manager, autoscaling, policies, backups, upgrades",
+  "prereq": "I2, I3",
+  "refs": [
+   "eks_best_practices",
+   "aks_baseline",
+   "k8s_security_checklist",
+   "kyverno_docs"
+  ],
+  "examples": [
+   "k8s_hard_way",
+   "eks_workshop"
+  ],
+  "build": "Provision a cluster with IaC; add Gateway API ingress, cert-manager, external-dns, node and pod autoscaling, Pod Security Standards, Kyverno policies, NetworkPolicies, Velero backups and monitoring. Perform and document a version upgrade with zero downtime.",
+  "time": "3-5 weeks",
+  "cost": "Moderate on cloud (use spot/small nodes, tear down) or free with k3s",
+  "value": "Demonstrates production Kubernetes ownership, the core of senior DevOps/SRE/Platform roles."
+ },
+ {
+  "id": "A3",
+  "level": "Advanced",
+  "title": "GitOps deployment platform",
+  "skills": "Argo CD or Flux, ApplicationSets, environment promotion, progressive delivery, secrets",
+  "prereq": "A2",
+  "refs": [
+   "argocd_docs",
+   "flux_docs",
+   "opengitops",
+   "argo_rollouts"
+  ],
+  "examples": [
+   "podinfo",
+   "online_boutique"
+  ],
+  "build": "Manage all cluster add-ons and apps from Git with app-of-apps/ApplicationSets, promote releases dev->prod via PRs, use sealed/external secrets, and run canary releases with Argo Rollouts gated on Prometheus metrics.",
+  "time": "2-3 weeks",
+  "cost": "Free locally",
+  "value": "GitOps is now a common senior requirement; shows modern delivery practice."
+ },
+ {
+  "id": "A4",
+  "level": "Advanced",
+  "title": "End-to-end DevSecOps / software supply-chain security",
+  "skills": "SLSA provenance, SBOMs, signing and verification, admission control, runtime detection, SIEM",
+  "prereq": "I6, A2",
+  "refs": [
+   "slsa",
+   "sigstore",
+   "cyclonedx",
+   "kyverno_docs",
+   "falco_docs",
+   "wazuh_docs"
+  ],
+  "examples": [
+   "k8s_goat",
+   "juice_shop"
+  ],
+  "build": "Generate SLSA provenance and SBOMs in CI, sign images, enforce 'only signed images from our registry' at admission, detect suspicious runtime behaviour with Falco, forward events to Wazuh/Elastic and write detection runbooks. Attack your own cluster with Kubernetes Goat scenarios and show detections.",
+  "time": "3-4 weeks",
+  "cost": "Free locally",
+  "value": "Rare, highly valued portfolio piece for DevSecOps and security-minded platform roles."
+ },
+ {
+  "id": "A5",
+  "level": "Advanced",
+  "title": "Observability architecture with OpenTelemetry",
+  "skills": "OTel Collector, traces/metrics/logs correlation, tail sampling, SLOs, dashboards-as-code",
+  "prereq": "I5",
+  "refs": [
+   "otel_docs",
+   "jaeger_docs",
+   "observability_eng_book",
+   "art_of_slos"
+  ],
+  "examples": [
+   "otel_demo",
+   "kube_prometheus"
+  ],
+  "build": "Run the OpenTelemetry Demo, route telemetry through a Collector pipeline (processing, sampling) to Prometheus, Loki and Jaeger/Tempo, define SLOs per user journey, inject failures with feature flags and document how you found root causes.",
+  "time": "2-3 weeks",
+  "cost": "Free",
+  "value": "Shows modern observability and debugging skill - a standout for SRE interviews."
+ },
+ {
+  "id": "A6",
+  "level": "Advanced",
+  "title": "Internal Developer Platform",
+  "skills": "Backstage, software templates, self-service infrastructure, GitOps, golden paths",
+  "prereq": "A2, A3",
+  "refs": [
+   "backstage_docs",
+   "crossplane_docs",
+   "cncf_platforms_whitepaper",
+   "team_topologies"
+  ],
+  "examples": [
+   "platforms_on_k8s"
+  ],
+  "build": "Stand up Backstage with a software catalogue and a golden-path template that creates a repo, CI pipeline, Helm chart, Argo CD app, dashboard and alerts; offer self-service databases via Crossplane or Terraform modules; measure lead time before/after.",
+  "time": "4-6 weeks",
+  "cost": "Free locally",
+  "value": "The flagship project for Platform Engineer roles."
+ },
+ {
+  "id": "A7",
+  "level": "Advanced",
+  "title": "Highly available distributed application",
+  "skills": "Multi-AZ design, caching, queues, database replication, retries/timeouts, load testing, chaos",
+  "prereq": "A2, Module 18",
+  "refs": [
+   "aws_builders_library",
+   "microservices_io",
+   "kafka_docs",
+   "redis_docs",
+   "k6_docs",
+   "chaos_mesh"
+  ],
+  "examples": [
+   "online_boutique"
+  ],
+  "build": "Build or extend a service with Redis caching, an async queue, a replicated database, sensible timeouts/retries with jitter and circuit breaking; load-test to find limits; run chaos experiments (pod kill, latency, AZ loss) and show SLOs hold.",
+  "time": "3-4 weeks",
+  "cost": "Free locally; moderate if multi-AZ cloud",
+  "value": "Answers the system-design and reliability questions senior interviews focus on."
+ },
+ {
+  "id": "A8",
+  "level": "Advanced",
+  "title": "Automated incident response",
+  "skills": "Alert routing, ChatOps, runbook automation, auto-remediation, postmortems",
+  "prereq": "I5",
+  "refs": [
+   "pagerduty_incident_response",
+   "sre_book",
+   "runbook_template",
+   "danluu_postmortems"
+  ],
+  "examples": [
+   "runbook_template"
+  ],
+  "build": "Route alerts to an on-call tool or Slack, attach runbooks, automate safe remediations (restart, scale, roll back) behind approval, run a game day, and publish a blameless postmortem with action items tracked to closure.",
+  "time": "2-3 weeks",
+  "cost": "Free tiers",
+  "value": "Shows operational maturity that interviewers probe with 'tell me about an incident'."
+ },
+ {
+  "id": "A9",
+  "level": "Advanced",
+  "title": "Cloud cost optimisation system",
+  "skills": "Cost allocation, tagging policy, OpenCost, Infracost, budgets, rightsizing automation",
+  "prereq": "I3, A2",
+  "refs": [
+   "finops_framework",
+   "opencost",
+   "infracost",
+   "karpenter"
+  ],
+  "examples": [
+   "prowler"
+  ],
+  "build": "Enforce tagging with policy, collect cost per team/namespace with OpenCost and cloud billing exports, add Infracost to PRs, and automate a weekly report recommending rightsizing, idle-resource cleanup and commitment coverage.",
+  "time": "2 weeks",
+  "cost": "Low",
+  "value": "FinOps-aware engineers are in demand for senior Cloud/Platform roles."
+ },
+ {
+  "id": "A10",
+  "level": "Advanced",
+  "title": "Multi-cloud infrastructure with DNS failover",
+  "skills": "Terraform across providers, identity federation, cross-cloud networking/DNS, DR",
+  "prereq": "A1",
+  "refs": [
+   "terraform_docs",
+   "gcp_architecture_center",
+   "aws_dr_whitepaper"
+  ],
+  "examples": [
+   "tf_aws_modules",
+   "gcp_terraform_foundation"
+  ],
+  "build": "Deploy the same containerised service on two clouds (e.g., AWS + GCP) from one Terraform codebase, with health-checked DNS failover, centralised logging and a documented DR test. Explain when multi-cloud is (and is not) worth the complexity.",
+  "time": "3-4 weeks",
+  "cost": "Moderate (destroy promptly)",
+  "value": "Demonstrates architectural judgment; most valuable for consulting and senior cloud roles."
+ }
+]

@@ -1,0 +1,1441 @@
+{
+ "india": {
+  "region": "India",
+  "researchDate": "2026-11-11",
+  "totalPostings": 105,
+  "method": "Snapshot of live India-located job postings, all accessed 2026-11-11. Collection (scripted, Python standard library + PowerShell): (1) public ATS/career JSON APIs - Greenhouse boards-api (Stripe, Cloudflare, GitLab, Okta, Zscaler, SolarWinds, Sumo Logic, Smartsheet, HighRadius, MongoDB, LogicMonitor, InMobi, Thoughtworks, Observe.AI), Lever postings API (Zeta, Paytm, Hevo Data), Ashby posting API (Sarvam AI, Atlan), Workday CXS API (Cisco, NVIDIA, Mastercard, Target, Accenture), Oracle Recruiting Cloud REST (Oracle, JPMorgan Chase), SmartRecruiters API (ServiceNow, Freshworks), amazon.jobs search.json, Atlassian careers listings endpoint, IBM careers search API, Microsoft careers PCSX API and the Google careers results page; (2) LinkedIn public guest job pages (no login, paced, past-30-days filter) for IT-services firms, Indian product companies, startups and bank/industrial GCCs whose portals expose no public API. Candidate pools (373 ATS matches incl. 242 Accenture India postings, 186 portal matches, ~150 LinkedIn search cards) were filtered to India locations and DevOps-family titles; a balanced sample of 105 postings was then hand-selected (max ~10 per company; Accenture capped at 10; duplicates/reposts removed; data-platform, Salesforce-metadata 'DevOps', ERP 'systems engineer' and pure software roles excluded). Full JD text of every posting is saved in _build/jd_raw_india/. Keyword tally: case-insensitive word-boundary regexes for ~90 skills and India-specific signals, each counted once per posting; 'Go' matched case-sensitively and all 38 matches were manually verified as the Go language. required_skills = skill mentioned anywhere outside an explicitly marked preferred/nice-to-have/good-to-have section (includes responsibilities); preferred_skills = mentioned only inside such a section. Level = from the minimum years stated (Junior <3, Mid 3-6.x, Senior 7-11.x, Staff+ >=12) with title overrides only for Staff/Principal/Architect/Director (Staff+) and Intern/Junior/Graduate (Junior); title seniority words are otherwise ignored because Indian titles map loosely to experience. Role family = title keywords (DevSecOps > Cloud DevOps [cloud-vendor + DevOps titles] > SRE > DevOps > Platform > Cloud > Infrastructure) with a few manual overrides. Company groups: MNC = global companies and global capability centres (GCCs) incl. banks; Indian product = India-founded scale-ups/unicorns and listed product companies; Startup = seed-to-growth companies hiring engineers in India (some US/Singapore-HQ); IT services = services/consulting firms. Classification: Core >=50% of postings, Common 25-49%, Specialization 10-24%, Rare <10%. Market reports and interview sources were found by web search and opened where possible; secondary coverage is labelled.",
+  "limitations": "One-day snapshot (2026-11-11) of 105 hand-selected postings - indicative, not a statistically representative sample of the Indian market. Companies with public ATS APIs (mostly MNCs and well-funded startups) are over-represented; Naukri, the largest Indian job board, blocked automated access, so services-firm and smaller-company postings come from LinkedIn public pages (first results page per query). Group sizes are small (Indian product 14, startups 17), so group percentages carry wide uncertainty (roughly +/-20-25 points). Accenture was capped at 10 of 242 India matches and other companies at ~10 to limit single-employer bias; company-specific JD templates still influence results (e.g. Accenture's one-line 'must have skills'). Keyword regexes count mentions, not importance, and cannot read implied skills (Linux is likely under-counted) or distinguish 'use' from 'familiarity'; generic terms (security, monitoring, AI, CI/CD, networking, scalable) are inflated by boilerplate and are labelled. Required vs preferred split is heuristic (section headings); IBM search-API texts lack headings. Levels are derived from minimum years and may differ from employers' internal levels; 14 postings state no years. A few postings were first published earlier but were still live (e.g. Zeta DevSecOps Engineer II, created 2024-08-19). Several market figures come from press coverage or search-index extraction of PDFs that could not be machine-read here, and interview-process evidence beyond Amazon/Atlassian official pages is community or self-reported. Salary data was not collected.",
+  "skills": [
+   {
+    "skill": "Monitoring/observability (generic term)",
+    "category": "Observability",
+    "count": 84,
+    "pct": 80.0
+   },
+   {
+    "skill": "Security (generic term)",
+    "category": "Security",
+    "count": 82,
+    "pct": 78.1
+   },
+   {
+    "skill": "Kubernetes (incl. EKS/AKS/GKE/OpenShift)",
+    "category": "Containers & orchestration",
+    "count": 80,
+    "pct": 76.2
+   },
+   {
+    "skill": "CI/CD (generic term)",
+    "category": "CI/CD",
+    "count": 79,
+    "pct": 75.2
+   },
+   {
+    "skill": "Networking fundamentals (TCP/IP, DNS, LB, VPC, firewalls)",
+    "category": "Networking",
+    "count": 73,
+    "pct": 69.5
+   },
+   {
+    "skill": "Distributed systems/system design/HA",
+    "category": "Reliability practice",
+    "count": 73,
+    "pct": 69.5
+   },
+   {
+    "skill": "Python",
+    "category": "Programming",
+    "count": 70,
+    "pct": 66.7
+   },
+   {
+    "skill": "Terraform/OpenTofu",
+    "category": "IaC & config mgmt",
+    "count": 65,
+    "pct": 61.9
+   },
+   {
+    "skill": "Troubleshooting/debugging",
+    "category": "Ways of working",
+    "count": 64,
+    "pct": 61.0
+   },
+   {
+    "skill": "AI/ML (any mention, incl. boilerplate)",
+    "category": "AI",
+    "count": 62,
+    "pct": 59.0
+   },
+   {
+    "skill": "AWS",
+    "category": "Cloud",
+    "count": 61,
+    "pct": 58.1
+   },
+   {
+    "skill": "Containers (generic term)",
+    "category": "Containers & orchestration",
+    "count": 60,
+    "pct": 57.1
+   },
+   {
+    "skill": "Infrastructure as Code (term)",
+    "category": "IaC & config mgmt",
+    "count": 59,
+    "pct": 56.2
+   },
+   {
+    "skill": "Incident management/on-call",
+    "category": "Reliability practice",
+    "count": 58,
+    "pct": 55.2
+   },
+   {
+    "skill": "Communication/stakeholder skills",
+    "category": "Ways of working",
+    "count": 58,
+    "pct": 55.2
+   },
+   {
+    "skill": "Git/version control",
+    "category": "CI/CD",
+    "count": 45,
+    "pct": 42.9
+   },
+   {
+    "skill": "Linux",
+    "category": "OS & scripting",
+    "count": 43,
+    "pct": 41.0
+   },
+   {
+    "skill": "Azure",
+    "category": "Cloud",
+    "count": 43,
+    "pct": 41.0
+   },
+   {
+    "skill": "Docker",
+    "category": "Containers & orchestration",
+    "count": 42,
+    "pct": 40.0
+   },
+   {
+    "skill": "Mentoring/leadership",
+    "category": "Ways of working",
+    "count": 42,
+    "pct": 40.0
+   },
+   {
+    "skill": "Bash/Shell scripting",
+    "category": "OS & scripting",
+    "count": 41,
+    "pct": 39.0
+   },
+   {
+    "skill": "Go",
+    "category": "Programming",
+    "count": 38,
+    "pct": 36.2
+   },
+   {
+    "skill": "Jenkins",
+    "category": "CI/CD",
+    "count": 38,
+    "pct": 36.2
+   },
+   {
+    "skill": "Grafana",
+    "category": "Observability",
+    "count": 38,
+    "pct": 36.2
+   },
+   {
+    "skill": "Prometheus",
+    "category": "Observability",
+    "count": 37,
+    "pct": 35.2
+   },
+   {
+    "skill": "Documentation/runbooks",
+    "category": "Ways of working",
+    "count": 36,
+    "pct": 34.3
+   },
+   {
+    "skill": "GenAI/LLM/AI-agent tooling",
+    "category": "AI",
+    "count": 35,
+    "pct": 33.3
+   },
+   {
+    "skill": "GCP",
+    "category": "Cloud",
+    "count": 33,
+    "pct": 31.4
+   },
+   {
+    "skill": "SQL/RDBMS (MySQL, PostgreSQL...)",
+    "category": "Data",
+    "count": 33,
+    "pct": 31.4
+   },
+   {
+    "skill": "IAM/RBAC/SSO",
+    "category": "Security",
+    "count": 33,
+    "pct": 31.4
+   },
+   {
+    "skill": "Argo CD/GitOps (Argo, Flux)",
+    "category": "CI/CD",
+    "count": 27,
+    "pct": 25.7
+   },
+   {
+    "skill": "SLO/SLI/SLA/error budgets",
+    "category": "Reliability practice",
+    "count": 26,
+    "pct": 24.8
+   },
+   {
+    "skill": "Storage (SAN/NAS/Ceph)",
+    "category": "Enterprise infra",
+    "count": 26,
+    "pct": 24.8
+   },
+   {
+    "skill": "Helm",
+    "category": "Containers & orchestration",
+    "count": 25,
+    "pct": 23.8
+   },
+   {
+    "skill": "Java",
+    "category": "Programming",
+    "count": 24,
+    "pct": 22.9
+   },
+   {
+    "skill": "Ansible",
+    "category": "IaC & config mgmt",
+    "count": 24,
+    "pct": 22.9
+   },
+   {
+    "skill": "Platform engineering/IDP (Backstage, self-service, golden paths)",
+    "category": "Architecture",
+    "count": 24,
+    "pct": 22.9
+   },
+   {
+    "skill": "GitHub Actions",
+    "category": "CI/CD",
+    "count": 22,
+    "pct": 21.0
+   },
+   {
+    "skill": "Vault/secrets management",
+    "category": "Security",
+    "count": 21,
+    "pct": 20.0
+   },
+   {
+    "skill": "CloudFormation/ARM/Bicep/Pulumi/CDK",
+    "category": "IaC & config mgmt",
+    "count": 20,
+    "pct": 19.0
+   },
+   {
+    "skill": "CloudWatch/Azure Monitor/Cloud Monitoring",
+    "category": "Observability",
+    "count": 20,
+    "pct": 19.0
+   },
+   {
+    "skill": "FinOps/cloud cost optimisation",
+    "category": "Architecture",
+    "count": 19,
+    "pct": 18.1
+   },
+   {
+    "skill": "Multi-cloud/hybrid (term)",
+    "category": "Cloud",
+    "count": 16,
+    "pct": 15.2
+   },
+   {
+    "skill": "ELK/EFK/OpenSearch",
+    "category": "Observability",
+    "count": 16,
+    "pct": 15.2
+   },
+   {
+    "skill": "NoSQL/caches (MongoDB, Redis, Cassandra...)",
+    "category": "Data",
+    "count": 15,
+    "pct": 14.3
+   },
+   {
+    "skill": "Capacity/performance engineering",
+    "category": "Reliability practice",
+    "count": 15,
+    "pct": 14.3
+   },
+   {
+    "skill": "Microservices",
+    "category": "Architecture",
+    "count": 15,
+    "pct": 14.3
+   },
+   {
+    "skill": "GitLab CI",
+    "category": "CI/CD",
+    "count": 14,
+    "pct": 13.3
+   },
+   {
+    "skill": "Azure DevOps (Pipelines)",
+    "category": "CI/CD",
+    "count": 14,
+    "pct": 13.3
+   },
+   {
+    "skill": "Disaster recovery/backup",
+    "category": "Reliability practice",
+    "count": 14,
+    "pct": 13.3
+   },
+   {
+    "skill": "Agile/Scrum/Jira",
+    "category": "Ways of working",
+    "count": 14,
+    "pct": 13.3
+   },
+   {
+    "skill": "PowerShell",
+    "category": "OS & scripting",
+    "count": 13,
+    "pct": 12.4
+   },
+   {
+    "skill": "Datadog",
+    "category": "Observability",
+    "count": 12,
+    "pct": 11.4
+   },
+   {
+    "skill": "OpenTelemetry",
+    "category": "Observability",
+    "count": 12,
+    "pct": 11.4
+   },
+   {
+    "skill": "Serverless (Lambda/Functions)",
+    "category": "Cloud",
+    "count": 11,
+    "pct": 10.5
+   },
+   {
+    "skill": "Other CI (CircleCI/TeamCity/Bamboo/Spinnaker/Tekton)",
+    "category": "CI/CD",
+    "count": 10,
+    "pct": 9.5
+   },
+   {
+    "skill": "Splunk",
+    "category": "Observability",
+    "count": 10,
+    "pct": 9.5
+   },
+   {
+    "skill": "Compliance frameworks (SOC2/ISO27001/PCI/FedRAMP)",
+    "category": "Security",
+    "count": 10,
+    "pct": 9.5
+   },
+   {
+    "skill": "VMware/virtualization",
+    "category": "Enterprise infra",
+    "count": 10,
+    "pct": 9.5
+   },
+   {
+    "skill": "GPU/HPC",
+    "category": "AI",
+    "count": 10,
+    "pct": 9.5
+   },
+   {
+    "skill": "Ruby/Perl",
+    "category": "Programming",
+    "count": 9,
+    "pct": 8.6
+   },
+   {
+    "skill": "SAST/DAST/SCA/OWASP tools",
+    "category": "Security",
+    "count": 9,
+    "pct": 8.6
+   },
+   {
+    "skill": "Kafka",
+    "category": "Data",
+    "count": 8,
+    "pct": 7.6
+   },
+   {
+    "skill": "Service mesh (Istio/Linkerd/Envoy)",
+    "category": "Containers & orchestration",
+    "count": 7,
+    "pct": 6.7
+   },
+   {
+    "skill": "Chef/Puppet/Salt",
+    "category": "IaC & config mgmt",
+    "count": 7,
+    "pct": 6.7
+   },
+   {
+    "skill": "Artifact repos (Artifactory/Nexus)",
+    "category": "CI/CD",
+    "count": 7,
+    "pct": 6.7
+   },
+   {
+    "skill": "JavaScript/TypeScript/Node.js",
+    "category": "Programming",
+    "count": 6,
+    "pct": 5.7
+   },
+   {
+    "skill": "MLOps/ML platform/inference",
+    "category": "AI",
+    "count": 6,
+    "pct": 5.7
+   },
+   {
+    "skill": "C/C++",
+    "category": "Programming",
+    "count": 5,
+    "pct": 4.8
+   },
+   {
+    "skill": "OpenShift",
+    "category": "Containers & orchestration",
+    "count": 5,
+    "pct": 4.8
+   },
+   {
+    "skill": "Oracle Cloud (OCI)",
+    "category": "Cloud",
+    "count": 5,
+    "pct": 4.8
+   },
+   {
+    "skill": "Dynatrace/AppDynamics",
+    "category": "Observability",
+    "count": 5,
+    "pct": 4.8
+   },
+   {
+    "skill": "Other messaging (RabbitMQ/SQS/PubSub/Kinesis)",
+    "category": "Data",
+    "count": 5,
+    "pct": 4.8
+   },
+   {
+    "skill": "Cloud/container security platforms (Prisma, Wiz, Aqua, Falco...)",
+    "category": "Security",
+    "count": 5,
+    "pct": 4.8
+   },
+   {
+    "skill": "Policy-as-code (OPA/Kyverno)",
+    "category": "Security",
+    "count": 5,
+    "pct": 4.8
+   },
+   {
+    "skill": "Chaos engineering",
+    "category": "Reliability practice",
+    "count": 5,
+    "pct": 4.8
+   },
+   {
+    "skill": "Windows/Windows Server",
+    "category": "Enterprise infra",
+    "count": 4,
+    "pct": 3.8
+   },
+   {
+    "skill": "ITIL/ITSM",
+    "category": "Enterprise infra",
+    "count": 4,
+    "pct": 3.8
+   },
+   {
+    "skill": "SonarQube",
+    "category": "Security",
+    "count": 3,
+    "pct": 2.9
+   },
+   {
+    "skill": "New Relic",
+    "category": "Observability",
+    "count": 2,
+    "pct": 1.9
+   },
+   {
+    "skill": "Snyk",
+    "category": "Security",
+    "count": 2,
+    "pct": 1.9
+   },
+   {
+    "skill": "Active Directory/Entra ID",
+    "category": "Enterprise infra",
+    "count": 2,
+    "pct": 1.9
+   },
+   {
+    "skill": "Trivy",
+    "category": "Security",
+    "count": 1,
+    "pct": 1.0
+   },
+   {
+    "skill": "Mainframe",
+    "category": "Enterprise infra",
+    "count": 0,
+    "pct": 0.0
+   }
+  ],
+  "certifications": [
+   {
+    "certification": "Generic \"relevant cloud certifications\"",
+    "mentions": 7,
+    "typical_wording": "nice-to-have",
+    "notes": "postings mentioning: 7/105; wording counts {'listed (no section marker)': 2, 'nice-to-have': 3, 'listed under qualifications (no preference marker)': 1, 'preferred': 1}; by group {'MNC': 3, 'Indian product': 1, 'IT services': 2, 'Startup': 1}; companies: Capgemini, IBM, Infosys, Smartsheet, Tazapay, Zeta. typical_wording = most common explicit marker; 'listed under qualifications' mapped to required; unmarked mapped to preferred."
+   },
+   {
+    "certification": "Microsoft Azure certification (AZ-104/AZ-400/AZ-305 etc.)",
+    "mentions": 4,
+    "typical_wording": "preferred",
+    "notes": "postings mentioning: 4/105; wording counts {'listed (no section marker)': 1, 'preferred': 3}; by group {'MNC': 1, 'IT services': 3}; companies: IBM, Infosys, TCS. typical_wording = most common explicit marker; 'listed under qualifications' mapped to required; unmarked mapped to preferred."
+   },
+   {
+    "certification": "Kubernetes certification (CKA/CKAD/CKS)",
+    "mentions": 3,
+    "typical_wording": "preferred",
+    "notes": "postings mentioning: 3/105; wording counts {'preferred': 2, 'listed under qualifications (no preference marker)': 1}; by group {'MNC': 1, 'Indian product': 1, 'IT services': 1}; companies: TCS, Target, Zeta. typical_wording = most common explicit marker; 'listed under qualifications' mapped to required; unmarked mapped to preferred."
+   },
+   {
+    "certification": "AWS certification",
+    "mentions": 3,
+    "typical_wording": "preferred",
+    "notes": "postings mentioning: 3/105; wording counts {'listed under qualifications (no preference marker)': 1, 'preferred': 1, 'nice-to-have': 1}; by group {'Indian product': 1, 'IT services': 1, 'Startup': 1}; companies: Amura Health, TCS, Zeta. typical_wording = most common explicit marker; 'listed under qualifications' mapped to required; unmarked mapped to preferred."
+   },
+   {
+    "certification": "Security certs (CISSP/CEH/OSCP/Security+/CCSP)",
+    "mentions": 1,
+    "typical_wording": "nice-to-have",
+    "notes": "postings mentioning: 1/105; wording counts {'nice-to-have': 1}; by group {'MNC': 1}; companies: Smartsheet. typical_wording = most common explicit marker; 'listed under qualifications' mapped to required; unmarked mapped to preferred."
+   },
+   {
+    "certification": "Cisco (CCNA/CCNP)",
+    "mentions": 1,
+    "typical_wording": "nice-to-have",
+    "notes": "postings mentioning: 1/105; wording counts {'nice-to-have': 1}; by group {'Startup': 1}; companies: Observe.AI. typical_wording = most common explicit marker; 'listed under qualifications' mapped to required; unmarked mapped to preferred."
+   },
+   {
+    "certification": "HashiCorp Terraform Associate",
+    "mentions": 1,
+    "typical_wording": "preferred",
+    "notes": "postings mentioning: 1/105; wording counts {'preferred': 1}; by group {'IT services': 1}; companies: TCS. typical_wording = most common explicit marker; 'listed under qualifications' mapped to required; unmarked mapped to preferred."
+   },
+   {
+    "certification": "Google Cloud certification",
+    "mentions": 1,
+    "typical_wording": "preferred",
+    "notes": "postings mentioning: 1/105; wording counts {'preferred': 1}; by group {'IT services': 1}; companies: TCS. typical_wording = most common explicit marker; 'listed under qualifications' mapped to required; unmarked mapped to preferred."
+   }
+  ],
+  "levelExpectations": [
+   {
+    "level": "Junior (0-2 yrs)",
+    "years": "Postings asked 1+ to 2-4 years; none in the sample accepted 0 years. 11 of 105 postings (10%).",
+    "expectations": "Linux and networking basics, one cloud (AWS most often), scripting in Python/Bash, CI/CD basics (Jenkins or GitHub Actions), Docker and Kubernetes fundamentals, Terraform basics, monitoring basics, troubleshooting, and participation in on-call/incident response (e.g. Amazon System Development Engineer I 1+ yr; PhonePe SRE On-Prem 1-4 yrs 'participate actively in the on-call rotation'; Aftershoot Cloud Platform Engineer SDE 1 1+ yr; Cisco Cloud Engineer 1-3 yrs; Netomi DevOps Engineer I 2+; Accenture DevOps/Infrastructure Engineer 2 yrs min). Junior titles can be misleading: Platform9 'DevOps Engineer-1' asks 3-6 yrs and eBay 'MTS 1, SRE' asks 6+."
+   },
+   {
+    "level": "Mid (3-6 yrs)",
+    "years": "Most common band: 50 of 105 postings (48%); median minimum ask 5 yrs at MNCs and IT services.",
+    "expectations": "Own CI/CD pipelines end-to-end; run production Kubernetes (EKS/AKS/GKE) with Helm; write Terraform modules; deep knowledge of one cloud (AWS or Azure); Python/Bash automation (Go at product companies/startups); observability with Prometheus/Grafana/ELK/Datadog; incident handling, RCA and on-call; secrets/IAM basics. IT-services mid roles are framed around one 'must-have skill' (e.g. Azure DevOps, Kubernetes, GCP) plus years; product-company mid roles add SLOs, capacity planning and coding."
+   },
+   {
+    "level": "Senior (7-11 yrs)",
+    "years": "18 of 105 postings (17%); typical asks 7+, 8+ or 8-12 yrs.",
+    "expectations": "Design and own platforms and reliability (SLOs, DR/multi-region, capacity, cost), lead migrations and incident reviews, set standards for IaC/CI/CD/security, mentor engineers, work with stakeholders/clients; strong troubleshooting across Linux, networking and distributed systems."
+   },
+   {
+    "level": "Staff+ (Staff/Principal/Architect/Director or 12+ yrs)",
+    "years": "12 of 105 postings (11%); asks range 5+ (Oracle Principal SRE) to 12+ (Stripe Staff Engineer).",
+    "expectations": "Org-wide technical direction for infrastructure/reliability, deep distributed-systems and coding ability (Go/Python/Java), architecture of multi-cloud or large Kubernetes estates, leading major incidents, mentoring (100% of Staff+ postings mention mentoring/leadership) and cross-team influence."
+   },
+   {
+    "level": "Unspecified",
+    "years": "14 postings state no years (e.g. Sarvam AI, IBM, GitLab, Microsoft-style templates).",
+    "expectations": "Skill-based descriptions; these skew towards Kubernetes (93%), networking and IaC."
+   }
+  ]
+ },
+ "international": {
+  "region": "International",
+  "researchDate": "2026-11-11",
+  "totalPostings": 276,
+  "method": "Live job descriptions were pulled on 2026-11-11 by Python 3.13 standard-library scripts from public careers/ATS JSON endpoints: Greenhouse boards API (79 boards incl. Cloudflare, Datadog, GitLab, Stripe, Airbnb, Grafana Labs, Elastic, DoorDash, Canonical), Lever postings API (Spotify and 7 others), Ashby posting API (Snowflake and 30 others), amazon.jobs search.json, Microsoft's apply.careers.microsoft.com (Eightfold PCSX) API, Google Careers server-rendered HTML, Netflix's Eightfold API (netflix.eightfold.ai), Oracle Recruiting Cloud REST (Oracle and Uber), IBM's careers search API, Workday CXS (Adobe, Salesforce, Red Hat), SmartRecruiters (ServiceNow), GitHub's Jibe API, Atlassian's listings endpoint and Shopify careers HTML. Role relevance was decided by job title using regex rules for seven families (DevOps, SRE/Production Engineering, Platform, Cloud, DevSecOps/cloud & infrastructure security, Infrastructure/Systems, Cloud DevOps); managers, architects, sales/solutions, support (except AWS/Canonical cloud-support entry roles), data/ML-platform, hardware and corporate-IT titles were excluded. Postings whose only location is in India were excluded (another workstream covers India). Same-title duplicates across locations were merged. To avoid a few large boards dominating, a per-company cap was applied (10 for the 19 target companies, 6 for user-suggested additions, 2 for other firms), choosing a spread of families and levels, most recent first. Company boilerplate (paragraph lines repeated in >=20% of a company's postings and not containing requirement cue words) and URLs were stripped before matching. Each skill was counted once per posting using word-boundary regexes (e.g., Go = case-sensitive 'Go'/'Golang' with exclusions for 'go-to', 'go above' etc.; Java excludes JavaScript; security-clearance pattern excludes EEO 'citizenship' boilerplate); contexts were spot-checked. Requirement vs preferred: postings were split on headings (Requirements/Qualifications/What you'll need vs Preferred/Nice to have/Bonus) and inline '(preferred)/a plus' bullets; a skill is 'preferred' for a posting only if it appears exclusively in preferred text. Level comes from the title (Junior/Associate/Intern/I, II/2, Senior/III, Staff/Principal/Distinguished; Netflix L-levels, Oracle/Microsoft numeric grades), else employer level label, else minimum years (<=1 Junior, 2-4 Mid, 5-7 Senior, >=8 Staff+). Years = smallest 'N+ years ... experience' found. Classification: Core >=50% of postings; Common 25-49%; Specialization 8-24% or >=35% within one family (n>=8); Rare <8%. Four GitLab job-family level descriptions (source_type 'Job family page') are appended to the postings list for level expectations but are NOT counted in the tallies. Interview topics and market-report figures were taken only from pages fetched on 2026-11-11 (WebFetch/WebSearch). Funnel: 17890 postings scanned -> 858 title matches -> 811 after removing India-only (46), pre-sales (1) and too-short (0) postings -> 683 after de-duplication -> 276 analysed after per-company caps (95 companies).",
+  "limitations": "(1) Snapshot of openings live on 2026-11-11; demand is seasonal and companies' open roles change daily. (2) Sample is weighted to US-headquartered cloud-native/SaaS employers using public ATS APIs; ~73% of analysed postings include a US location, while Singapore (1), Australia (5), Japan (2) and UAE (0) are thin - regional conclusions outside US/Canada/UK/EU are weak. Enterprise-IT, consultancies, banks and public-sector employers are under-represented, which lowers counts for Windows/AD, virtualization, ITIL and certifications. (3) Title-based role filtering has false positives/negatives (e.g., Cloudflare's generic 'Systems Engineer' title was excluded unless infrastructure words appear; product 'platform' teams were excluded). (4) Keyword matching counts mentions, not proficiency; long 'any of C/C++/C#/Java/Go/Python' lists at large companies inflate Java/C++/Rust/Go counts; generic categories (cloud, security, communication, AI) include context sentences, not only requirements. (5) Section splitting into required vs preferred is heuristic (237 of 276 postings had detectable sections). (6) Level inference: 181 levels from titles, 1 from an employer level label, 53 from stated years (circular for years-by-level), 41 unspecified; junior postings are few (n=11), so junior statistics are indicative only. (7) Per-company caps trade completeness for balance; uncapped counts would over-weight a few large boards. (8) Interview-topic items for Atlassian and Meta-PE candidate reports rely partly on search-indexed text that could not be fully fetched; they are flagged in the item text. (9) Market-report figures are quoted from publisher pages fetched on 2026-11-11; survey populations (developers vs organisations) differ from job-posting populations, so comparisons are directional.",
+  "skills": [
+   {
+    "skill": "Communication / collaboration",
+    "category": "Practices & soft skills",
+    "count": 214,
+    "pct": 77.5
+   },
+   {
+    "skill": "Public cloud (generic mention)",
+    "category": "Cloud platforms",
+    "count": 213,
+    "pct": 77.2
+   },
+   {
+    "skill": "Automation / toil reduction",
+    "category": "Reliability & operations",
+    "count": 190,
+    "pct": 68.8
+   },
+   {
+    "skill": "Coding / software development (generic)",
+    "category": "Programming & scripting",
+    "count": 186,
+    "pct": 67.4
+   },
+   {
+    "skill": "AI / ML / LLM (any mention)",
+    "category": "AI",
+    "count": 185,
+    "pct": 67.0
+   },
+   {
+    "skill": "Security (generic mention)",
+    "category": "Security",
+    "count": 171,
+    "pct": 62.0
+   },
+   {
+    "skill": "Observability / monitoring (generic)",
+    "category": "Observability",
+    "count": 167,
+    "pct": 60.5
+   },
+   {
+    "skill": "Python",
+    "category": "Programming & scripting",
+    "count": 165,
+    "pct": 59.8
+   },
+   {
+    "skill": "Kubernetes (incl. EKS/GKE/AKS/OpenShift)",
+    "category": "Containers & orchestration",
+    "count": 162,
+    "pct": 58.7
+   },
+   {
+    "skill": "Go (Golang)",
+    "category": "Programming & scripting",
+    "count": 152,
+    "pct": 55.1
+   },
+   {
+    "skill": "AWS",
+    "category": "Cloud platforms",
+    "count": 136,
+    "pct": 49.3
+   },
+   {
+    "skill": "Incident response / management",
+    "category": "Reliability & operations",
+    "count": 130,
+    "pct": 47.1
+   },
+   {
+    "skill": "Mentoring / technical leadership",
+    "category": "Practices & soft skills",
+    "count": 129,
+    "pct": 46.7
+   },
+   {
+    "skill": "Distributed systems",
+    "category": "Architecture & design",
+    "count": 127,
+    "pct": 46.0
+   },
+   {
+    "skill": "Troubleshooting / debugging",
+    "category": "Reliability & operations",
+    "count": 121,
+    "pct": 43.8
+   },
+   {
+    "skill": "CI/CD (generic)",
+    "category": "CI/CD & delivery",
+    "count": 114,
+    "pct": 41.3
+   },
+   {
+    "skill": "Networking fundamentals (generic)",
+    "category": "Networking",
+    "count": 109,
+    "pct": 39.5
+   },
+   {
+    "skill": "On-call rotation",
+    "category": "Reliability & operations",
+    "count": 107,
+    "pct": 38.8
+   },
+   {
+    "skill": "Degree mentioned (BS/MS in CS or related)",
+    "category": "Practices & soft skills",
+    "count": 107,
+    "pct": 38.8
+   },
+   {
+    "skill": "System design / architecture",
+    "category": "Architecture & design",
+    "count": 106,
+    "pct": 38.4
+   },
+   {
+    "skill": "Docker / containers",
+    "category": "Containers & orchestration",
+    "count": 103,
+    "pct": 37.3
+   },
+   {
+    "skill": "Terraform / OpenTofu",
+    "category": "Infrastructure as Code & config",
+    "count": 99,
+    "pct": 35.9
+   },
+   {
+    "skill": "Internal developer platform / DevEx / self-service",
+    "category": "Platform engineering",
+    "count": 98,
+    "pct": 35.5
+   },
+   {
+    "skill": "'Or equivalent experience' accepted in lieu of degree",
+    "category": "Practices & soft skills",
+    "count": 98,
+    "pct": 35.5
+   },
+   {
+    "skill": "GCP (Google Cloud)",
+    "category": "Cloud platforms",
+    "count": 92,
+    "pct": 33.3
+   },
+   {
+    "skill": "Infrastructure as Code (generic)",
+    "category": "Infrastructure as Code & config",
+    "count": 91,
+    "pct": 33.0
+   },
+   {
+    "skill": "AI-assisted engineering tools (Copilot, AI agents, AIOps)",
+    "category": "AI",
+    "count": 86,
+    "pct": 31.2
+   },
+   {
+    "skill": "Azure",
+    "category": "Cloud platforms",
+    "count": 81,
+    "pct": 29.3
+   },
+   {
+    "skill": "APIs (REST / gRPC)",
+    "category": "Architecture & design",
+    "count": 81,
+    "pct": 29.3
+   },
+   {
+    "skill": "Java",
+    "category": "Programming & scripting",
+    "count": 79,
+    "pct": 28.6
+   },
+   {
+    "skill": "Storage systems (block, object, file, Ceph)",
+    "category": "Infrastructure & hardware",
+    "count": 78,
+    "pct": 28.3
+   },
+   {
+    "skill": "Linux / Unix",
+    "category": "Operating systems",
+    "count": 74,
+    "pct": 26.8
+   },
+   {
+    "skill": "Postmortems / root-cause analysis",
+    "category": "Reliability & operations",
+    "count": 71,
+    "pct": 25.7
+   },
+   {
+    "skill": "High availability / DR / backups",
+    "category": "Reliability & operations",
+    "count": 67,
+    "pct": 24.3
+   },
+   {
+    "skill": "Databases (generic)",
+    "category": "Data & messaging",
+    "count": 64,
+    "pct": 23.2
+   },
+   {
+    "skill": "Documentation / runbooks",
+    "category": "Practices & soft skills",
+    "count": 61,
+    "pct": 22.1
+   },
+   {
+    "skill": "Bare metal / data centers / hardware",
+    "category": "Infrastructure & hardware",
+    "count": 58,
+    "pct": 21.0
+   },
+   {
+    "skill": "C / C++",
+    "category": "Programming & scripting",
+    "count": 54,
+    "pct": 19.6
+   },
+   {
+    "skill": "IAM / RBAC / SSO / least privilege",
+    "category": "Security",
+    "count": 49,
+    "pct": 17.8
+   },
+   {
+    "skill": "Testing / code review",
+    "category": "Practices & soft skills",
+    "count": 48,
+    "pct": 17.4
+   },
+   {
+    "skill": "Multi-cloud / hybrid cloud",
+    "category": "Cloud platforms",
+    "count": 45,
+    "pct": 16.3
+   },
+   {
+    "skill": "JavaScript / TypeScript / Node.js",
+    "category": "Programming & scripting",
+    "count": 42,
+    "pct": 15.2
+   },
+   {
+    "skill": "SLOs / SLIs / error budgets",
+    "category": "Reliability & operations",
+    "count": 39,
+    "pct": 14.1
+   },
+   {
+    "skill": "Prometheus",
+    "category": "Observability",
+    "count": 38,
+    "pct": 13.8
+   },
+   {
+    "skill": "Performance tuning / load testing",
+    "category": "Reliability & operations",
+    "count": 38,
+    "pct": 13.8
+   },
+   {
+    "skill": "FinOps / cloud cost optimization",
+    "category": "FinOps",
+    "count": 37,
+    "pct": 13.4
+   },
+   {
+    "skill": "Rust",
+    "category": "Programming & scripting",
+    "count": 36,
+    "pct": 13.0
+   },
+   {
+    "skill": "Scripting (generic mention)",
+    "category": "Programming & scripting",
+    "count": 35,
+    "pct": 12.7
+   },
+   {
+    "skill": "Grafana",
+    "category": "Observability",
+    "count": 34,
+    "pct": 12.3
+   },
+   {
+    "skill": "DNS",
+    "category": "Networking",
+    "count": 34,
+    "pct": 12.3
+   },
+   {
+    "skill": "GitOps / Argo CD / Flux",
+    "category": "CI/CD & delivery",
+    "count": 33,
+    "pct": 12.0
+   },
+   {
+    "skill": "Ruby",
+    "category": "Programming & scripting",
+    "count": 32,
+    "pct": 11.6
+   },
+   {
+    "skill": "Capacity planning",
+    "category": "Reliability & operations",
+    "count": 32,
+    "pct": 11.6
+   },
+   {
+    "skill": "Vulnerability management / scanning (SAST, DAST, SCA)",
+    "category": "Security",
+    "count": 32,
+    "pct": 11.6
+   },
+   {
+    "skill": "Ansible",
+    "category": "Infrastructure as Code & config",
+    "count": 30,
+    "pct": 10.9
+   },
+   {
+    "skill": "Git / version control",
+    "category": "CI/CD & delivery",
+    "count": 29,
+    "pct": 10.5
+   },
+   {
+    "skill": "Secrets management / Vault / KMS",
+    "category": "Security",
+    "count": 29,
+    "pct": 10.5
+   },
+   {
+    "skill": "Linux internals (kernel, systemd, cgroups, strace/perf)",
+    "category": "Operating systems",
+    "count": 28,
+    "pct": 10.1
+   },
+   {
+    "skill": "Bash / shell scripting",
+    "category": "Programming & scripting",
+    "count": 27,
+    "pct": 9.8
+   },
+   {
+    "skill": "Configuration management (generic)",
+    "category": "Infrastructure as Code & config",
+    "count": 27,
+    "pct": 9.8
+   },
+   {
+    "skill": "C# / .NET",
+    "category": "Programming & scripting",
+    "count": 25,
+    "pct": 9.1
+   },
+   {
+    "skill": "PostgreSQL",
+    "category": "Data & messaging",
+    "count": 25,
+    "pct": 9.1
+   },
+   {
+    "skill": "ML infrastructure / MLOps / model serving",
+    "category": "AI",
+    "count": 25,
+    "pct": 9.1
+   },
+   {
+    "skill": "Other CI/CD tools (CircleCI, Buildkite, Azure DevOps, Tekton, Spinnaker, Harness...)",
+    "category": "CI/CD & delivery",
+    "count": 24,
+    "pct": 8.7
+   },
+   {
+    "skill": "Bazel / build systems",
+    "category": "CI/CD & delivery",
+    "count": 24,
+    "pct": 8.7
+   },
+   {
+    "skill": "HTTP / TLS / SSL",
+    "category": "Networking",
+    "count": 24,
+    "pct": 8.7
+   },
+   {
+    "skill": "Cloud networking (VPC, subnets, VPN, peering)",
+    "category": "Networking",
+    "count": 24,
+    "pct": 8.7
+   },
+   {
+    "skill": "Load balancing / reverse proxies",
+    "category": "Networking",
+    "count": 23,
+    "pct": 8.3
+   },
+   {
+    "skill": "Threat modeling",
+    "category": "Security",
+    "count": 23,
+    "pct": 8.3
+   },
+   {
+    "skill": "GPU / HPC / accelerator infrastructure",
+    "category": "Infrastructure & hardware",
+    "count": 23,
+    "pct": 8.3
+   },
+   {
+    "skill": "Service mesh (Istio / Linkerd)",
+    "category": "Containers & orchestration",
+    "count": 22,
+    "pct": 8.0
+   },
+   {
+    "skill": "Distributed tracing (Jaeger, Zipkin, Tempo)",
+    "category": "Observability",
+    "count": 21,
+    "pct": 7.6
+   },
+   {
+    "skill": "SQL",
+    "category": "Programming & scripting",
+    "count": 20,
+    "pct": 7.2
+   },
+   {
+    "skill": "TCP/IP, UDP, OSI",
+    "category": "Networking",
+    "count": 20,
+    "pct": 7.2
+   },
+   {
+    "skill": "Virtualization (VMware, KVM, Hyper-V, OpenStack)",
+    "category": "Infrastructure & hardware",
+    "count": 20,
+    "pct": 7.2
+   },
+   {
+    "skill": "Agile / Scrum",
+    "category": "Practices & soft skills",
+    "count": 20,
+    "pct": 7.2
+   },
+   {
+    "skill": "CloudFormation / CDK / Bicep / ARM",
+    "category": "Infrastructure as Code & config",
+    "count": 19,
+    "pct": 6.9
+   },
+   {
+    "skill": "Kafka",
+    "category": "Data & messaging",
+    "count": 19,
+    "pct": 6.9
+   },
+   {
+    "skill": "GitHub Actions",
+    "category": "CI/CD & delivery",
+    "count": 18,
+    "pct": 6.5
+   },
+   {
+    "skill": "ELK / Elasticsearch / OpenSearch",
+    "category": "Observability",
+    "count": 18,
+    "pct": 6.5
+   },
+   {
+    "skill": "Firewalls / WAF / DDoS",
+    "category": "Networking",
+    "count": 18,
+    "pct": 6.5
+   },
+   {
+    "skill": "Encryption / PKI / certificates",
+    "category": "Security",
+    "count": 18,
+    "pct": 6.5
+   },
+   {
+    "skill": "Security clearance / citizenship requirement",
+    "category": "Security",
+    "count": 18,
+    "pct": 6.5
+   },
+   {
+    "skill": "Helm / Kustomize",
+    "category": "Containers & orchestration",
+    "count": 17,
+    "pct": 6.2
+   },
+   {
+    "skill": "Proxies (Envoy / NGINX / HAProxy)",
+    "category": "Containers & orchestration",
+    "count": 17,
+    "pct": 6.2
+   },
+   {
+    "skill": "Microservices",
+    "category": "Architecture & design",
+    "count": 17,
+    "pct": 6.2
+   },
+   {
+    "skill": "Compliance frameworks (SOC 2, ISO 27001, PCI, FedRAMP, HIPAA)",
+    "category": "Security",
+    "count": 17,
+    "pct": 6.2
+   },
+   {
+    "skill": "MySQL / MariaDB / Vitess",
+    "category": "Data & messaging",
+    "count": 16,
+    "pct": 5.8
+   },
+   {
+    "skill": "Cloud/container security tools (Wiz, Prisma, Falco, GuardDuty, CSPM)",
+    "category": "Security",
+    "count": 16,
+    "pct": 5.8
+   },
+   {
+    "skill": "Windows Server / Active Directory",
+    "category": "Operating systems",
+    "count": 15,
+    "pct": 5.4
+   },
+   {
+    "skill": "Chef / Puppet / Salt",
+    "category": "Infrastructure as Code & config",
+    "count": 15,
+    "pct": 5.4
+   },
+   {
+    "skill": "OpenTelemetry",
+    "category": "Observability",
+    "count": 15,
+    "pct": 5.4
+   },
+   {
+    "skill": "NoSQL (MongoDB, Cassandra, DynamoDB...)",
+    "category": "Data & messaging",
+    "count": 15,
+    "pct": 5.4
+   },
+   {
+    "skill": "Pulumi",
+    "category": "Infrastructure as Code & config",
+    "count": 14,
+    "pct": 5.1
+   },
+   {
+    "skill": "Datadog",
+    "category": "Observability",
+    "count": 14,
+    "pct": 5.1
+   },
+   {
+    "skill": "Serverless (Lambda / Cloud Run / Functions)",
+    "category": "Cloud platforms",
+    "count": 13,
+    "pct": 4.7
+   },
+   {
+    "skill": "Jenkins",
+    "category": "CI/CD & delivery",
+    "count": 13,
+    "pct": 4.7
+   },
+   {
+    "skill": "eBPF / Cilium",
+    "category": "Containers & orchestration",
+    "count": 12,
+    "pct": 4.3
+   },
+   {
+    "skill": "PowerShell",
+    "category": "Programming & scripting",
+    "count": 11,
+    "pct": 4.0
+   },
+   {
+    "skill": "Progressive delivery (canary, blue-green, feature flags)",
+    "category": "CI/CD & delivery",
+    "count": 11,
+    "pct": 4.0
+   },
+   {
+    "skill": "Software supply-chain security (SBOM, SLSA, signing)",
+    "category": "Security",
+    "count": 11,
+    "pct": 4.0
+   },
+   {
+    "skill": "Kubernetes operators / CRDs / controllers",
+    "category": "Containers & orchestration",
+    "count": 10,
+    "pct": 3.6
+   },
+   {
+    "skill": "Splunk",
+    "category": "Observability",
+    "count": 10,
+    "pct": 3.6
+   },
+   {
+    "skill": "Policy as code (OPA, Kyverno, Sentinel)",
+    "category": "Security",
+    "count": 10,
+    "pct": 3.6
+   },
+   {
+    "skill": "HashiCorp Nomad / Consul",
+    "category": "Containers & orchestration",
+    "count": 9,
+    "pct": 3.3
+   },
+   {
+    "skill": "Redis / Memcached",
+    "category": "Data & messaging",
+    "count": 9,
+    "pct": 3.3
+   },
+   {
+    "skill": "Zero trust",
+    "category": "Security",
+    "count": 9,
+    "pct": 3.3
+   },
+   {
+    "skill": "SIEM / detection pipelines",
+    "category": "Security",
+    "count": 9,
+    "pct": 3.3
+   },
+   {
+    "skill": "Loki / Mimir / Thanos / VictoriaMetrics",
+    "category": "Observability",
+    "count": 8,
+    "pct": 2.9
+   },
+   {
+    "skill": "BGP / routing / anycast",
+    "category": "Networking",
+    "count": 8,
+    "pct": 2.9
+   },
+   {
+    "skill": "SLAs",
+    "category": "Reliability & operations",
+    "count": 8,
+    "pct": 2.9
+   },
+   {
+    "skill": "CDN / edge",
+    "category": "Networking",
+    "count": 7,
+    "pct": 2.5
+   },
+   {
+    "skill": "Other messaging (RabbitMQ, SQS, Pub/Sub, Kinesis, NATS)",
+    "category": "Data & messaging",
+    "count": 7,
+    "pct": 2.5
+   },
+   {
+    "skill": "GitLab CI",
+    "category": "CI/CD & delivery",
+    "count": 6,
+    "pct": 2.2
+   },
+   {
+    "skill": "DORA metrics / MTTR",
+    "category": "Reliability & operations",
+    "count": 6,
+    "pct": 2.2
+   },
+   {
+    "skill": "CloudWatch / Azure Monitor / Cloud Monitoring",
+    "category": "Observability",
+    "count": 5,
+    "pct": 1.8
+   },
+   {
+    "skill": "Chaos engineering / game days",
+    "category": "Reliability & operations",
+    "count": 5,
+    "pct": 1.8
+   },
+   {
+    "skill": "Incident tooling (PagerDuty, Opsgenie, incident.io)",
+    "category": "Observability",
+    "count": 4,
+    "pct": 1.4
+   },
+   {
+    "skill": "Crossplane",
+    "category": "Infrastructure as Code & config",
+    "count": 2,
+    "pct": 0.7
+   },
+   {
+    "skill": "New Relic",
+    "category": "Observability",
+    "count": 1,
+    "pct": 0.4
+   },
+   {
+    "skill": "Backstage",
+    "category": "Platform engineering",
+    "count": 1,
+    "pct": 0.4
+   },
+   {
+    "skill": "Packer / image pipelines",
+    "category": "Infrastructure as Code & config",
+    "count": 0,
+    "pct": 0.0
+   }
+  ],
+  "certifications": [
+   {
+    "certification": "Generic 'certification' mention",
+    "mentions": 27,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 15, 'mentioned': 12}. Examples: Adobe - Senior Security Automation Engineer; Amazon - Cloud Support Associate (German & English speaking); Amazon - Systems Development Engineer, ADC2S - USACO; Amazon - System Development Engineer II, Platform Engineering and Emerging Technologies."
+   },
+   {
+    "certification": "AWS certification (any)",
+    "mentions": 6,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 6}. Examples: IBM - Senior AWS DevOps Engineer - eSC or eDV Clearance Required; Kong - Senior SRE, Managed Gateways; Riot Games - Cloud Infrastructure and Security Engineer (Contract); Scale AI - Security Engineer, Infrastructure."
+   },
+   {
+    "certification": "CISSP",
+    "mentions": 4,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'mentioned': 1, 'preferred': 3}. Examples: IBM - Senior Systems Engineer; Microsoft - Senior Cloud Security Engineer; ServiceNow - Senior Staff Security Engineer | Systems Engineering; Vercel - Security Engineer, Cloud."
+   },
+   {
+    "certification": "GIAC (GCSA, GCLD, GSEC...)",
+    "mentions": 3,
+    "typical_wording": "nice-to-have",
+    "notes": "Wording split: {'mentioned': 2, 'preferred': 1}. Examples: Amazon - Software Development Engineer, Platform Engineering & Emerging Technology; GitHub - Senior Cloud Security Engineer; Microsoft - Senior Cloud Security Engineer."
+   },
+   {
+    "certification": "CISM / CISA",
+    "mentions": 3,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 2, 'mentioned': 1}. Examples: Microsoft - Senior Cloud Security Engineer; PagerDuty - Senior Security Engineer - Cloud Security ; ServiceNow - Senior Staff Security Engineer | Systems Engineering."
+   },
+   {
+    "certification": "OSCP / offensive security",
+    "mentions": 2,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 2}. Examples: Microsoft - Senior Cloud Security Engineer; Vercel - Security Engineer, Cloud."
+   },
+   {
+    "certification": "CCSP / CCSK (cloud security)",
+    "mentions": 2,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 2}. Examples: ServiceNow - Senior Staff Security Engineer | Systems Engineering; Toast - Staff Engineer, Cloud Security."
+   },
+   {
+    "certification": "Microsoft Azure certification (any)",
+    "mentions": 1,
+    "typical_wording": "nice-to-have",
+    "notes": "Wording split: {'mentioned': 1}. Examples: GitHub - Senior Cloud Security Engineer."
+   },
+   {
+    "certification": "HashiCorp Terraform Associate / HashiCorp certified",
+    "mentions": 1,
+    "typical_wording": "nice-to-have",
+    "notes": "Wording split: {'mentioned': 1}. Examples: GitHub - Senior Cloud Security Engineer."
+   },
+   {
+    "certification": "Kubernetes (CKA / CKAD / CKS / KCNA)",
+    "mentions": 1,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 1}. Examples: Kong - Senior SRE, Managed Gateways."
+   },
+   {
+    "certification": "CompTIA Security+ / CompTIA",
+    "mentions": 1,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 1}. Examples: Microsoft - Senior Cloud Security Engineer."
+   },
+   {
+    "certification": "Cisco (CCNA / CCNP / CCIE)",
+    "mentions": 1,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 1}. Examples: Microsoft - Senior Cloud Security Engineer."
+   },
+   {
+    "certification": "Google Cloud certification (any)",
+    "mentions": 1,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 1}. Examples: Replit - Cloud Security Lead."
+   },
+   {
+    "certification": "ITIL",
+    "mentions": 1,
+    "typical_wording": "preferred",
+    "notes": "Wording split: {'preferred': 1}. Examples: ServiceNow - Senior Staff Security Engineer | Systems Engineering."
+   }
+  ],
+  "levelExpectations": [
+   {
+    "level": "Junior",
+    "years": "median 1.0 yrs (IQR 1.0-1.75, range 0-2); 8 of 11 postings at this level state years; title-levelled postings only: median 2.0 (IQR 2-2, n=2)",
+    "expectations": "Entry roles are scarce in the international sample (interns, new-grad, associate, 'I'/'Early' levels). They test fundamentals rather than tool stacks: coding, troubleshooting, Linux and Python dominate while Kubernetes and Terraform are rarely named. Examples: AWS Cloud Support Associate, IBM SRE Intern, Google SRE (SWE) early-career, Atlassian SRE (1+ yrs), Waymo developer-platform intern. GitLab's Associate SRE level: 'basic knowledge of 4 technical expertise areas, with a strong interest in 1'; follows established processes and runbooks and submits improvements; plans and executes configuration changes; improves documentation and shares learnings. JD signal at this level (share of 11 postings): mentoring/leadership 45.5%, system design 36.4%, distributed systems 18.2%, on-call 27.3%, incident response 27.3%, SLOs 0.0%, coding 81.8%, Kubernetes 9.1%, Terraform 0.0%, Linux 54.5%, Python 72.7%, Go 36.4%, troubleshooting 72.7%, FinOps/cost 9.1%, capacity planning 9.1%."
+   },
+   {
+    "level": "Mid",
+    "years": "median 2.0 yrs (IQR 2.0-3.0, range 1-7); 36 of 41 postings at this level state years; title-levelled postings only: median 2.0 (IQR 1.75-4.0, n=6)",
+    "expectations": "Owns services/components and joins the on-call rotation; expected to build automation and infrastructure-as-code, operate Kubernetes and contribute designs. GitLab's (intermediate) SRE level: 'general knowledge of 4 technical expertise areas, with deep knowledge in 1'; provides emergency response through on-call or monitoring-driven escalation; performs root cause analysis and corrective actions; plans, designs and executes solutions toward team goals; contributes to hiring. JD signal at this level (share of 41 postings): mentoring/leadership 19.5%, system design 46.3%, distributed systems 48.8%, on-call 39.0%, incident response 31.7%, SLOs 9.8%, coding 73.2%, Kubernetes 43.9%, Terraform 39.0%, Linux 17.1%, Python 61.0%, Go 48.8%, troubleshooting 34.1%, FinOps/cost 9.8%, capacity planning 2.4%."
+   },
+   {
+    "level": "Senior",
+    "years": "median 5.0 yrs (IQR 4.0-6.0, range 1-10); 78 of 117 postings at this level state years; title-levelled postings only: median 5 (IQR 3.0-6.0, n=63)",
+    "expectations": "Leads projects end to end, sets reliability targets and mentors others; Kubernetes and Go peak at this level. GitLab Senior SRE: 'general knowledge of most technical expertise areas, with deep knowledge in 2'; identifies projects with substantial reliability, cost or revenue impact; takes a data-driven approach to architecture; defines SLIs for latency and availability objectives; leads initiatives from scoping through planning; runs blameless RCAs; owns a major part of the infrastructure. JD signal at this level (share of 117 postings): mentoring/leadership 50.4%, system design 34.2%, distributed systems 49.6%, on-call 41.0%, incident response 50.4%, SLOs 14.5%, coding 72.6%, Kubernetes 68.4%, Terraform 41.0%, Linux 26.5%, Python 63.2%, Go 65.8%, troubleshooting 47.0%, FinOps/cost 12.8%, capacity planning 14.5%."
+   },
+   {
+    "level": "Staff+",
+    "years": "median 8 yrs (IQR 4.5-10.0, range 2-15); 53 of 66 postings at this level state years; title-levelled postings only: median 8 (IQR 4.0-10.0, n=51)",
+    "expectations": "Sets technical direction across teams and the organisation; mentoring/leadership, incident leadership, distributed-systems depth and cost/capacity ownership are most frequent at this level. GitLab Staff SRE: deep knowledge of GitLab and 4 areas of expertise, enough to mentor others; proposes company-wide architectural changes; leads OKR-level project work; develops team members into senior roles and leaders; leads the organisation in identifying trends. JD signal at this level (share of 66 postings): mentoring/leadership 71.2%, system design 43.9%, distributed systems 54.5%, on-call 43.9%, incident response 60.6%, SLOs 19.7%, coding 59.1%, Kubernetes 51.5%, Terraform 25.8%, Linux 16.7%, Python 50.0%, Go 50.0%, troubleshooting 28.8%, FinOps/cost 16.7%, capacity planning 15.2%."
+   }
+  ]
+ }
+}
