@@ -1,0 +1,17 @@
+%% C01-D13 The software development lifecycle as a loop
+%% Used in: C01-L16. Alt text: A loop of nine stages, plan, design, build, test, release, deploy, operate, monitor and feedback, with feedback leading back to plan. A dashed arrow returns from test to build when a defect is found, and version control is linked to build, test and release as the shared record of every change.
+flowchart LR
+    PLAN["1 Plan<br/>requirements,<br/>user stories"] --> DESIGN["2 Design<br/>how it will work"]
+    DESIGN --> BUILD["3 Build<br/>write code and<br/>configuration"]
+    BUILD --> TEST["4 Test<br/>unit, integration,<br/>end-to-end, UAT"]
+    TEST --> RELEASE["5 Release<br/>version, notes,<br/>change approval"]
+    RELEASE --> DEPLOY["6 Deploy<br/>staging, then<br/>production"]
+    DEPLOY --> OPERATE["7 Operate<br/>run, support,<br/>handle incidents"]
+    OPERATE --> MONITOR["8 Monitor<br/>metrics, logs,<br/>alerts"]
+    MONITOR --> FEEDBACK["9 Feedback<br/>users, data,<br/>incident reviews"]
+    FEEDBACK --> PLAN
+    TEST -. "defect found" .-> BUILD
+    VCS[("Version control<br/>shared history of<br/>code and config")]
+    VCS -.- BUILD
+    VCS -.- TEST
+    VCS -.- RELEASE

@@ -1,0 +1,31 @@
+%% C01-D09 Synchronous API call vs message queue
+%% Used in: C01-L11. Alt text: Two ways Brewbase can handle a new order. In the synchronous version the orders API calls the inventory API and the customer waits until both have answered; in the queued version the orders API saves the order, drops an order.placed message on a queue and answers 201 at once, while a worker takes the message later, reserves stock and updates the order, and the web front end checks the status with GET requests.
+sequenceDiagram
+    autonumber
+    participant W as web (customer's browser)
+    participant O as orders-api
+    participant I as inventory-api
+    participant Q as queue (RabbitMQ)
+    participant K as worker
+
+    rect rgba(128, 128, 128, 0.12)
+    Note over W,I: A. Synchronous request/response: every caller waits for the next
+    W->>O: POST /orders {"item_id": 2}
+    O->>I: POST /reservations
+    Note right of I: customer waits while stock is checked
+    I-->>O: 201 Created (stock reserved)
+    O-->>W: 201 Created {"id": 41, "status": "CONFIRMED"}
+    end
+
+    rect rgba(128, 128, 128, 0.12)
+    Note over W,K: B. Asynchronous messaging: the queue holds the work until a worker is ready
+    W->>O: POST /orders {"item_id": 2}
+    O->>Q: publish order.placed (id 42)
+    O-->>W: 201 Created {"id": 42, "status": "PENDING"}
+    Q->>K: deliver order.placed when the worker is free
+    K->>I: POST /reservations
+    I-->>K: 201 Created
+    K->>O: set order 42 to CONFIRMED
+    W->>O: GET /orders/42
+    O-->>W: 200 OK {"id": 42, "status": "CONFIRMED"}
+    end

@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+"""Brewbase order ticker (C01-LAB09, written for this course).
+
+A long-running program for observing processes and for running as a service:
+it prints a line every 5 seconds until it is stopped (or for --minutes minutes).
+"""
+import argparse
+import os
+import time
+
+parser = argparse.ArgumentParser(description="Print a tick every 5 seconds.")
+parser.add_argument("--minutes", type=float, default=10, help="stop after this many minutes (default 10)")
+args = parser.parse_args()
+
+end = time.monotonic() + args.minutes * 60
+tick = 0
+while time.monotonic() < end:
+    tick += 1
+    print(f"brew-ticker pid={os.getpid()}: tick {tick}, {tick % 4} orders waiting", flush=True)
+    time.sleep(5)
+print("brew-ticker: finished", flush=True)

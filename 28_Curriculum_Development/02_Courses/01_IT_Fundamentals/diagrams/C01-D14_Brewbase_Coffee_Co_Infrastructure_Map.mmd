@@ -1,0 +1,53 @@
+%% C01-D14 Brewbase Coffee Co. infrastructure map
+%% Used in: C01-L17. Alt text: A map of Brewbase Coffee Co.'s IT estate. Shops and the head office connect over the internet through VPN tunnels to a rented rack in a colocation data centre; customers reach the ordering application in a public cloud region through a load balancer; staff sign in through a cloud identity service that is synchronised from Active Directory in the rack; backups are copied from the rack to cloud object storage.
+flowchart LR
+    CUST["Customers'<br/>phones and browsers"]
+    NET(("Internet"))
+
+    subgraph SHOP["Each shop (x6)"]
+      TILL["Till tablets and<br/>barista screen"]
+      SAP["Wi-Fi access point<br/>+ small switch"]
+      SFW["Shop router/firewall"]
+      TILL --- SAP --- SFW
+    end
+
+    subgraph HQ["Head office"]
+      LAP["Staff laptops<br/>and printers"]
+      HSW["Office switch<br/>+ Wi-Fi"]
+      HFW["Office firewall"]
+      DESK["Help desk"]
+      LAP --- HSW --- HFW
+    end
+
+    subgraph COLO["Rented half rack in a colocation data centre"]
+      CFW["Firewall"]
+      CSW["2 x switches"]
+      HV["2 x virtualisation hosts<br/>VMs: domain controllers,<br/>file shares, monitoring,<br/>backup server"]
+      NAS["NAS<br/>(file storage + backup target)"]
+      CFW --- CSW --- HV
+      CSW --- NAS
+    end
+
+    subgraph CLOUD["Public cloud region"]
+      LB["Load balancer"]
+      APP["Brewbase ordering app<br/>web, orders-api,<br/>inventory-api, worker"]
+      DB["PostgreSQL"]
+      OBJ["Object storage<br/>(off-site backup copies)"]
+      LB --> APP --> DB
+    end
+
+    subgraph SAAS["Software as a service"]
+      IDP["Microsoft Entra ID<br/>(single sign-on)"]
+      ITSM["Ticketing / ITSM tool"]
+    end
+
+    CUST --> NET
+    SFW <-->|"VPN tunnel"| NET
+    HFW <-->|"VPN tunnel"| NET
+    CFW <--> NET
+    NET --> LB
+    TILL -.->|"HTTPS orders"| LB
+    HV -.->|"user and group sync"| IDP
+    LAP -.->|"sign-in"| IDP
+    HV -.->|"nightly backup copy"| OBJ
+    DESK -.-> ITSM

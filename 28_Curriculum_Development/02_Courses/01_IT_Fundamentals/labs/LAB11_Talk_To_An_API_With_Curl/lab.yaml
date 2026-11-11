@@ -1,0 +1,9 @@
+id: C01-LAB11
+lesson: C01-L11
+title: Talk to an API with curl
+automation: full          # the optional public-API step is not part of the automated check
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # only to install curl with apt when it is missing
+broken_start: false
+timeout_minutes: 10

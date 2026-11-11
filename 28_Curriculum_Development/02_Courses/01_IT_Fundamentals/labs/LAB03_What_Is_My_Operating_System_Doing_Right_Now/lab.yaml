@@ -1,0 +1,9 @@
+id: C01-LAB03
+lesson: C01-L03
+title: What is my operating system doing right now?
+automation: partial
+reason: "Windows and macOS learners use graphical tools (Settings, winver, Device Manager, Task Manager, System Information, Activity Monitor) that cannot run in CI. The Linux-host path is scripted: solution.sh writes os-profile.txt from /etc/os-release, uname, ps, who, /sys and the apt history, and check.sh compares the profile with the machine it runs on."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10

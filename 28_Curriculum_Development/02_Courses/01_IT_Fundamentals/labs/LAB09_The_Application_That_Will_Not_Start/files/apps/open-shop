@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Brewbase open-shop (C01-LAB09, written for this course): marks shop 12 as open for orders.
+echo "OK open-shop: shop 12 is open for orders at $(date +%H:%M)"

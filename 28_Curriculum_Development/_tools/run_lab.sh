@@ -32,10 +32,11 @@ step() { # step <name> <script> <expect: pass|fail>
   fi
 }
 
-if [[ $automation != full ]]; then
+if [[ $automation == manual ]] || { [[ $automation == partial ]] && [[ ! -f "$lab_dir/solution.sh" ]]; }; then
   echo "[$name] automation=$automation: skipped ($(field reason))"
   status=skipped
 else
+  [[ $automation == partial ]] && echo "[$name] automation=partial: running the scripted part ($(field reason))"
   step setup setup.sh pass
   [[ $broken == true ]] && step broken_check check.sh fail
   step solution solution.sh pass

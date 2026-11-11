@@ -1,0 +1,16 @@
+{
+  "shop": "Brewbase Riverside",
+  "open_now": true,
+  "seats": 24,
+  "manager": null,
+  "address": {
+    "street": "12 Mill Lane",
+    "city": "Northbridge",
+    "postcode": "NB1 4QT"
+  },
+  "hours": [
+    {"days": "Mon-Fri", "opens": "07:00", "closes": "18:00"},
+    {"days": "Sat-Sun", "opens": "08:00", "closes": "16:00"}
+  ],
+  "features": ["wifi", "oat milk", "outdoor seating"]
+}

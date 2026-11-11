@@ -1,0 +1,10 @@
+id: C01-LAB14
+lesson: C01-L14
+title: The Brewbase menu in SQLite
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # setup.sh installs the sqlite3 command-line shell with apt if it is missing
+broken_start: false
+timeout_minutes: 10
+# Work directory: ~/c01-lab14 (created by setup.sh, removed by cleanup.sh). check.sh uses python3's built-in sqlite3 module.

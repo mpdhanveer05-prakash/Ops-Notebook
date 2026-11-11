@@ -1,0 +1,9 @@
+# C01-LAB11 request log. One request per line, six fields separated by |
+#
+#   METHOD | URL | DATA you sent (or -) | STATUS code | FIELD you read | VALUE of that field
+#
+# FIELD can be a JSON path such as address.city or [0].name, or a header name such as Content-Type.
+# Lines starting with # are ignored. Example of a finished line (this one is not counted):
+# GET | http://127.0.0.1:8000/shop.json | - | 200 | seats | 24
+#
+# Write your rows below this line.

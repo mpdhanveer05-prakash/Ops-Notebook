@@ -1,0 +1,22 @@
+# C01-LAB02 hardware inventory
+# Fill in every value after the colon. Keep the key names exactly as they are.
+# Units: RAM in MiB (1 GiB = 1024 MiB), free disk in GiB.
+
+cpu_model:
+cpu_arch:
+cpu_cores:
+cpu_threads:
+ram_total_mib:
+disk_type:
+disk_free_gib:
+gpu:
+network:
+virtualisation:
+
+# ---- save the lines below as vm-plan.txt ----
+vm_vcpus:
+vm_ram_mib:
+vm_disk_gib:
+iso_arch:
+fallback:
+justification:

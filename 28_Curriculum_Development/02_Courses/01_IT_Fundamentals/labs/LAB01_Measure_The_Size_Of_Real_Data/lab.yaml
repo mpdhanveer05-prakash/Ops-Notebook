@@ -1,0 +1,9 @@
+id: C01-LAB01
+lesson: C01-L01
+title: Measure the size of real data
+automation: manual
+reason: "Uses the learner's desktop tools (file manager, screenshot and voice recorder) on Windows, macOS or Linux; there is nothing for CI to execute."
+platforms: [windows-11, macos, ubuntu-24.04-desktop]
+needs_root: false
+broken_start: false
+timeout_minutes: 30

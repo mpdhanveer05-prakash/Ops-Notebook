@@ -1,0 +1,18 @@
+# systemd unit for brewbase-mini v2 (course C01, lesson L18). install.sh copies it to /etc/systemd/system/.
+[Unit]
+Description=brewbase-mini v2 coffee-shop menu and orders service (C01 course lab)
+After=network.target
+# Start only once the service's own data disk is mounted.
+RequiresMountsFor=/var/lib/brewbase-mini
+
+[Service]
+User=brewbase
+Group=brewbase
+EnvironmentFile=/etc/brewbase-mini/brewbase.env
+ExecStart=/usr/bin/python3 -u /opt/brewbase-mini/brewbase_mini_v2.py
+# If it crashes or refuses to start, try again every 3 seconds.
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

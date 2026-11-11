@@ -1,0 +1,9 @@
+id: C01-LAB02
+lesson: C01-L02
+title: Inventory your own computer's hardware
+automation: partial
+reason: "Windows and macOS learners use graphical tools (Task Manager, System Information, About This Mac, Activity Monitor) that cannot run in CI. The Linux-host path is scripted: solution.sh collects the inventory with lscpu, lsblk, nproc, df and /proc, applies the sizing rules, and check.sh verifies the result against the machine it runs on."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10

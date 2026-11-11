@@ -1,0 +1,9 @@
+id: C01-LAB06
+lesson: C01-L06
+title: Three sick VMs
+automation: manual
+reason: "Needs a hypervisor and the learner's own course VM (c01-ubuntu with its clean-install snapshot); CI runners have neither. setup/solution/check/cleanup.sh drive VirtualBox through VBoxManage on the learner's host, hyperv-lab06.ps1 does the same for Hyper-V, and UTM uses the written checklist in README.md. The scripts' logic was exercised only against a VBoxManage stand-in, not a real hypervisor."
+platforms: [windows-11, macos, ubuntu-24.04-desktop]
+needs_root: false   # VirtualBox needs no admin rights; the Hyper-V script must run in an administrator PowerShell
+broken_start: true
+timeout_minutes: 105

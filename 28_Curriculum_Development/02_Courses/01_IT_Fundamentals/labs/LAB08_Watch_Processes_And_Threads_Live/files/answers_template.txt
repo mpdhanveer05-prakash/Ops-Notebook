@@ -1,0 +1,13 @@
+# C01-LAB08 answers. Write each value straight after the = sign, with no spaces, then save.
+# PID of the python3 process running c01lab08_ticket_printer.py
+printer_pid=
+# PID of its parent process
+printer_ppid=
+# Number of threads in the printer process
+printer_threads=
+# First letter of the printer's state in the STAT column of ps (one letter)
+printer_state=
+# How many child processes did c01lab08_cpu_burner.py start when you ran it?
+burner_children=
+# Which signal finally ended the printer? (a name such as TERM, or a number)
+stop_signal=

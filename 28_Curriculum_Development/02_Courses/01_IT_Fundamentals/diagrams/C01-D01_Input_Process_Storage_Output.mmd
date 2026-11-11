@@ -1,0 +1,12 @@
+%% C01-D01 Input-process-storage-output cycle
+%% Used in: C01-L01. Alt text: A flow diagram. Input devices feed the CPU; the CPU exchanges instructions and data with memory; memory exchanges data with storage; the CPU sends results to output devices.
+flowchart LR
+    IN["Input<br/>keyboard, camera,<br/>microphone, network"] --> CPU
+    subgraph Computer
+      CPU["Processing (CPU)<br/>fetch → decode → execute"]
+      MEM["Memory (RAM)<br/>instructions + data<br/>being used now"]
+      STO["Storage (SSD/HDD)<br/>files kept when<br/>power is off"]
+      CPU <--> MEM
+      MEM <--> STO
+    end
+    CPU --> OUT["Output<br/>screen, speaker,<br/>network, printer"]

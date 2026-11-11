@@ -1,0 +1,9 @@
+id: C01-LAB05
+lesson: C01-L05
+title: Build the course VM
+automation: manual
+reason: "Installs a hypervisor and an Ubuntu 24.04 desktop through graphical installers and firmware settings on the learner's own Windows, macOS or Linux host; CI runners cannot change firmware or run a nested desktop VM installation. Validated by a person following README.md."
+platforms: [windows-11, macos, ubuntu-24.04-desktop]
+needs_root: true   # installing a hypervisor needs administrator rights on the host
+broken_start: false
+timeout_minutes: 150

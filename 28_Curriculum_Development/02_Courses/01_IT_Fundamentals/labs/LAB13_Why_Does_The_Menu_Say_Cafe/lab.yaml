@@ -1,0 +1,11 @@
+id: C01-LAB13
+lesson: C01-L13
+title: Why does the menu say "CafÃ©"?
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 10
+# Uses only tools present on a default Ubuntu 24.04 install: bash, coreutils, sed, grep, awk, iconv (libc-bin), python3.
+# Work directory: ~/c01-lab13 (created by setup.sh, removed by cleanup.sh).

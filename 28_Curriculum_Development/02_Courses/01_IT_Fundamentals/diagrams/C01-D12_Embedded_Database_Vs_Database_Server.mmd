@@ -1,0 +1,27 @@
+%% C01-D12 Embedded database vs database server
+%% Used in: C01-L15. Alt text: Two side-by-side pictures. On the left, one application process contains the SQLite library and reads and writes a single brewbase.db file directly, with no network. On the right, several clients on different machines (psql, orders-api, a reporting tool) connect over TCP to port 5432 on a PostgreSQL server, which checks each login and starts a backend process per connection before reading and writing its own data directory.
+flowchart LR
+    subgraph EMB["Embedded database (C01-L14)"]
+      direction TB
+      APP1["One application process<br/>(sqlite3 shell or brewbase-mini v2)"]
+      LIB["SQLite library<br/>inside the process"]
+      FILE[("brewbase.db<br/>one file on the same disk")]
+      APP1 --> LIB
+      LIB -- "file reads and writes" --> FILE
+    end
+    subgraph SRV["Database server (C01-L15)"]
+      direction TB
+      C1["psql in the VM"]
+      C2["orders-api<br/>on another machine"]
+      C3["reporting tool<br/>on a laptop"]
+      PM["PostgreSQL server<br/>listening on port 5432"]
+      AUTH{"pg_hba.conf rules +<br/>user and password"}
+      BE["one backend process<br/>per connection"]
+      DATA[("data directory<br/>/var/lib/postgresql/16/main")]
+      C1 -- "TCP 127.0.0.1:5432" --> PM
+      C2 -- "TCP host:5432" --> PM
+      C3 -- "TCP host:5432" --> PM
+      PM --> AUTH
+      AUTH -- "accepted" --> BE
+      BE -- "reads and writes" --> DATA
+    end

@@ -1,0 +1,3 @@
+# Scripts and data must keep LF line endings so they run unchanged on Linux.
+*.sh text eol=lf
+files/* text eol=lf

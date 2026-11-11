@@ -1,0 +1,23 @@
+%% C01-D07 From program file to running process with threads
+%% Used in: C01-L08. Alt text: A flow diagram. A program file on disk is started by a user or another process; the kernel creates a process with a PID and a parent, loads the code into the process's private memory and starts its threads; the scheduler gives ready threads turns on the CPU cores, and a thread returns to the scheduler when its time slice ends or it has to wait.
+flowchart LR
+    FILE["Program file on disk<br/>/usr/bin/python3<br/>instructions only, not running"]
+    START["Something starts it<br/>a click, a command,<br/>a service manager"]
+    KERNEL["Kernel creates a process<br/>new PID 3312<br/>parent PID 3310"]
+    subgraph PROC["Process PID 3312: one running instance"]
+      direction TB
+      MEM["Private memory<br/>code · data · heap<br/>open files"]
+      T1["Thread 1 (main)<br/>own stack + registers"]
+      T2["Thread 2<br/>own stack + registers"]
+      T3["Thread 3<br/>own stack + registers"]
+    end
+    SCHED["Scheduler<br/>chooses which ready thread<br/>runs next, for a time slice"]
+    CPU["CPU cores<br/>core 0 · core 1"]
+    FILE --> START
+    START -->|"1. start request"| KERNEL
+    KERNEL -->|"2. load code, create first thread"| PROC
+    T1 -->|"3. ready to run"| SCHED
+    T2 -->|"3. ready to run"| SCHED
+    T3 -->|"3. ready to run"| SCHED
+    SCHED -->|"4. context switch onto a core"| CPU
+    CPU -.->|"5. slice used up, or thread must wait"| SCHED

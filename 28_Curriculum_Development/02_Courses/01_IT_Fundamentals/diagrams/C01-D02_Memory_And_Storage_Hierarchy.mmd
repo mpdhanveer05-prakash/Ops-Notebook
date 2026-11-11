@@ -1,0 +1,20 @@
+%% C01-D02 Memory and storage hierarchy
+%% Used in: C01-L02. Alt text: A vertical stack of seven levels, from CPU registers at the top through cache, RAM, NVMe SSD, SATA SSD and hard disk to network storage at the bottom. The top three levels lose their contents when power is off; the lower four keep it. Each step down is larger and cheaper per byte but slower, with typical access times growing from under a nanosecond to tens or hundreds of milliseconds.
+flowchart TB
+    subgraph VOL["Volatile: contents lost when power goes off"]
+      REG["1 Registers<br/>inside each CPU core<br/>bytes to a few KB · under 1 ns"]
+      CACHE["2 CPU cache: L1, L2, L3<br/>KB to tens of MB · about 1-20 ns"]
+      RAM["3 RAM (main memory)<br/>GB · about 100 ns"]
+    end
+    subgraph PER["Persistent: contents kept when power goes off"]
+      NVME["4 NVMe SSD<br/>hundreds of GB to several TB · roughly 20-100 µs"]
+      SATA["5 SATA SSD<br/>hundreds of GB to several TB · roughly 100 µs"]
+      HDD["6 Hard disk drive (HDD)<br/>several TB · roughly 5-15 ms"]
+      NET["7 Network storage and other computers<br/>almost unlimited · 0.1-1 ms in a data centre,<br/>up to 100+ ms across the world"]
+    end
+    REG -->|"each step down: bigger, cheaper per byte, slower"| CACHE
+    CACHE --> RAM
+    RAM -->|"power boundary"| NVME
+    NVME --> SATA
+    SATA --> HDD
+    HDD --> NET

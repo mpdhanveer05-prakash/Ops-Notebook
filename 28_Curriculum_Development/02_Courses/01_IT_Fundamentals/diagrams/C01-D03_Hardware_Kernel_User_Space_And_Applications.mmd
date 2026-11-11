@@ -1,0 +1,37 @@
+%% C01-D03 Hardware, kernel, user space and applications
+%% Used in: C01-L03. Alt text: A layered diagram. Applications and system services in user space sit on top; they reach the kernel only through the system call interface. The kernel contains the process scheduler, memory manager, filesystems, network stack, security checks and device drivers, and it is the only layer that talks directly to the hardware: CPU, RAM, storage and network cards.
+flowchart TB
+    subgraph US["User space: unprivileged, one protected area per process"]
+      APPS["Applications<br/>browser, editor, brewbase-mini"]
+      SVC["System services<br/>login manager, updater, SSH server"]
+      LIB["System libraries<br/>C library, Windows API DLLs"]
+      APPS --> LIB
+      SVC --> LIB
+    end
+    SYSCALL{{"System call interface<br/>the only door into the kernel"}}
+    subgraph KS["Kernel space: privileged, full access to the hardware"]
+      SCHED["Process scheduler"]
+      MEMM["Memory manager<br/>virtual memory, paging"]
+      FS["Filesystems"]
+      NETS["Network stack"]
+      SEC["Security checks<br/>users, permissions"]
+      DRV["Device drivers"]
+    end
+    subgraph HW["Hardware"]
+      CPU["CPU"]
+      RAM["RAM"]
+      DISK["Storage"]
+      NIC["Network card"]
+    end
+    LIB --> SYSCALL
+    SYSCALL --> SEC
+    SEC --> SCHED
+    SEC --> MEMM
+    SEC --> FS
+    SEC --> NETS
+    FS --> DRV
+    NETS --> DRV
+    SCHED --> CPU
+    MEMM --> RAM
+    DRV --> DISK
+    DRV --> NIC

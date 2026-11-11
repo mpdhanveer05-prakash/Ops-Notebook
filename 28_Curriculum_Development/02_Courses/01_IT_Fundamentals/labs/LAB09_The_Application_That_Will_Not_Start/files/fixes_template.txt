@@ -1,0 +1,5 @@
+# C01-LAB09: after each app name, write one sentence: what caused the failure and what you changed.
+menu-board:
+stock-report:
+open-shop:
+price-list:

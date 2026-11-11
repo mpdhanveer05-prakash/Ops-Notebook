@@ -1,0 +1,19 @@
+%% C01-D05 The course lab - host, hypervisor and Ubuntu guest
+%% Used in: C01-L05. Alt text: A topology diagram. The learner's computer (the host) has physical hardware and a hypervisor. The hypervisor gives the VM c01-ubuntu virtual CPUs, memory, a virtual disk and a virtual network card, and stores the VM as files on the host disk. Ubuntu 24.04 runs on the virtual hardware, and its network traffic leaves through the host's network card using NAT.
+flowchart TB
+    subgraph HOSTBOX["Your computer = the host (Windows 11, macOS or Linux)"]
+      HW["Physical hardware<br/>CPU with VT-x, AMD-V or Apple virtualisation<br/>RAM, SSD, network card"]
+      HV["Hypervisor<br/>VirtualBox, Hyper-V or UTM"]
+      FILES["Files on the host disk<br/>virtual disk (.vdi, .vhdx or .qcow2)<br/>VM settings, snapshot clean-install"]
+      subgraph GUEST["VM c01-ubuntu = the guest"]
+        VHW["Virtual hardware<br/>2 vCPUs, 3-4 GB RAM,<br/>25-30 GB virtual disk, virtual NIC"]
+        OS["Ubuntu 24.04 LTS Desktop<br/>user learner, hostname c01-ubuntu"]
+      end
+    end
+    NET["Home network and internet"]
+    HW --> HV
+    HV --> VHW
+    VHW --> OS
+    HV --- FILES
+    VHW -- "NAT: guest traffic leaves<br/>through the host" --> HW
+    HW --> NET

@@ -1,0 +1,25 @@
+%% C01-D08 Journey of a web request through tiers
+%% Used in: C01-L10. Alt text: A sequence diagram with six participants: customer, browser, DNS resolver, web server, orders API and database. The browser asks the resolver for the shop's address, connects to the web server, receives the HTML page and its files, then requests the menu as JSON; the web server forwards that request to the orders API, which queries the database and returns the menu to the browser through the web server.
+sequenceDiagram
+    autonumber
+    actor U as Customer
+    participant B as Browser (client)
+    participant R as DNS resolver
+    participant W as Web server (presentation tier)
+    participant A as Orders API (application tier)
+    participant D as Database (data tier)
+    U->>B: Types shop.brewbase.example/order
+    B->>R: What is the address of shop.brewbase.example?
+    R-->>B: 203.0.113.10 (cached for the TTL)
+    B->>W: Connect to 203.0.113.10 port 443, set up TLS
+    B->>W: GET /order
+    W-->>B: 200 HTML document
+    B->>W: GET style.css, app.js, logo.svg (parallel requests)
+    W-->>B: 200 or 304 for each file
+    B->>W: GET /api/menu (started by app.js)
+    W->>A: Forward GET /api/menu
+    A->>D: SELECT the available menu items
+    D-->>A: Rows
+    A-->>W: 200 JSON menu
+    W-->>B: 200 JSON menu
+    B-->>U: Page shows today's menu

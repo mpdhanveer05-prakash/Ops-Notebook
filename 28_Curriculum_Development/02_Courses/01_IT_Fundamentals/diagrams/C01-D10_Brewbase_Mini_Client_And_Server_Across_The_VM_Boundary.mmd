@@ -1,0 +1,23 @@
+%% C01-D10 brewbase-mini client and server across the VM boundary
+%% Used in: C01-L12. Alt text: The host computer's browser requests 127.0.0.1:8080; the hypervisor's port-forwarding rule passes the connection through the virtual network to the Ubuntu VM's network card, where brewbase-mini listens on all addresses at port 8080. Inside the VM, the client script reaches the same server through the loopback address. With Hyper-V, UTM or a host-only network, the browser uses the VM's own IP address instead of a forwarding rule. Orders are kept only in the server's memory.
+flowchart LR
+    subgraph HOST["Host computer: Windows, macOS or Linux"]
+      BR["Web browser<br/>http://127.0.0.1:8080/menu"]
+      FWD["Hypervisor NAT port forwarding<br/>rule: host 127.0.0.1:8080<br/>to guest port 8080"]
+      BR -->|"1 connect to host port 8080"| FWD
+    end
+
+    subgraph VM["Ubuntu 24.04 VM"]
+      NIC["Virtual network card<br/>for example 10.0.2.15"]
+      LO["Loopback 127.0.0.1<br/>reachable only inside the VM"]
+      SRV["brewbase-mini (python3)<br/>LISTEN 0.0.0.0:8080<br/>ROUTE /healthz /menu /orders /hours<br/>RESPOND status + headers + JSON"]
+      MEM[("ORDERS list<br/>in memory only")]
+      CLI["brewbase_client.py or curl<br/>in a second terminal"]
+      NIC -->|"3 delivered to the listening socket"| SRV
+      CLI -->|"a request to 127.0.0.1:8080"| LO
+      LO -->|"b same listening socket"| SRV
+      SRV --- MEM
+    end
+
+    FWD -->|"2 through the virtual network"| NIC
+    BR -.->|"Hyper-V, UTM or host-only: browse the VM's own IP"| NIC

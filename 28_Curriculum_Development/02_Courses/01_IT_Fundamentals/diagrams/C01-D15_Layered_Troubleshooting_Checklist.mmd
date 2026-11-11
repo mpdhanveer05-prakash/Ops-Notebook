@@ -1,0 +1,26 @@
+%% C01-D15 Layered troubleshooting checklist
+%% Used in: C01-L18. Alt text: A top-to-bottom flow. Start by reproducing the symptom from the user's side, then ask one question per layer in order: virtual hardware and network, operating system, process, port, application, data. A "no" at any layer leads to collecting evidence, changing one thing at that layer and re-testing from the user's side; when every layer answers "yes" and the user's request works, write the incident note.
+flowchart TD
+    S["Symptom, reproduced from the user's side<br/>'the menu page does not load'"] --> L1
+    L1{"1 Virtual hardware and network<br/>VM running? adapter connected?<br/>guest has an address?"}
+    L1 -->|yes| L2
+    L2{"2 Operating system<br/>disk space? memory? CPU?<br/>data disk mounted?"}
+    L2 -->|yes| L3
+    L3{"3 Process<br/>service active?<br/>enabled at boot?"}
+    L3 -->|yes| L4
+    L4{"4 Port<br/>listening on the expected<br/>address and port?"}
+    L4 -->|yes| L5
+    L5{"5 Application<br/>health endpoint 200?<br/>errors in its log?"}
+    L5 -->|yes| L6
+    L6{"6 Data<br/>database file present,<br/>readable and writable?"}
+    L6 -->|yes| V
+    L1 -->|no| F
+    L2 -->|no| F
+    L3 -->|no| F
+    L4 -->|no| F
+    L5 -->|no| F
+    L6 -->|no| F
+    F["Collect evidence, then change ONE thing<br/>at the failing layer"] --> R["Re-test from the user's side"]
+    R -->|still failing| L1
+    V["Verify as the user: the menu loads<br/>from the host browser"] --> N["Write the incident note:<br/>symptom, timeline, cause, fix, prevention"]
+    R -->|works| V

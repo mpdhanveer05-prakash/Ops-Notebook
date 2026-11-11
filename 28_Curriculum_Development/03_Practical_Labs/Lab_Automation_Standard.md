@@ -33,7 +33,7 @@ timeout_minutes: 10
 ```
 
 - `full`: setup → solution → check runs unattended.
-- `partial`: some steps automated (e.g. the Linux part of a lab that also uses a Windows GUI); `reason` explains the rest.
+- `partial`: some steps automated (e.g. the Linux part of a lab that also uses a Windows GUI); `reason` explains the rest. CI runs the scripted part (setup → solution → check → cleanup) whenever `solution.sh` exists.
 - `manual`: cannot run in CI (hypervisor installs, GUI-only steps, cloud accounts). Validated by a person following `README.md`; the run is recorded in `10_Content_Quality_Reviews/Review_Log.md`.
 
 ## 3. The validation sequence (what CI runs)

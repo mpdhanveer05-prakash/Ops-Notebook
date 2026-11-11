@@ -1,0 +1,25 @@
+%% C01-D06 Windows drive letters vs the Linux directory tree
+%% Used in: C01-L07. Alt text: On Windows, each volume gets its own drive letter and its own tree, so C: holds Windows and Users and a USB stick appears separately as E:. On Linux there is one tree starting at /, and every filesystem, including the EFI partition and a USB stick, is attached (mounted) at a directory inside it.
+flowchart LR
+    subgraph WIN["Windows: one tree per volume"]
+      direction TB
+      C["C:\ (NTFS, SSD partition 3)"] --> CW["Windows"]
+      C --> CU["Users"]
+      CU --> CUL["learner"]
+      CUL --> CUD["Documents\notes.txt"]
+      C --> CP["Program Files"]
+      E["E:\ (exFAT, USB stick)"] --> EP["photos"]
+    end
+    subgraph LIN["Linux: one tree, filesystems mounted into it"]
+      direction TB
+      R["/ (ext4, root partition)"] --> RH["home"]
+      RH --> RHL["learner"]
+      RHL --> RHD["Documents/notes.txt"]
+      R --> RE["etc"]
+      R --> RB["boot"]
+      RB --> RBE["efi (vfat, EFI partition mounted here)"]
+      R --> RM["media"]
+      RM --> RML["learner"]
+      RML --> RMU["USBSTICK (exFAT, mounted here)"]
+      RMU --> RMP["photos"]
+    end

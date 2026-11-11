@@ -15,6 +15,7 @@
 | D6 | **Validator hardening:** every topic/objective must be plain text (a `key: value` inside a list item silently became a mapping); YAML dates are serialised safely. | `build_curriculum.py` |
 | D7 | **C22 made two brief items explicit:** Google's published SRE practices (C22-L01) and monitoring philosophy, including the four golden signals (C22-L06). | `22_SRE/syllabus.yaml` |
 | D8 | **Browser practice (project owner's decision):** in-browser labs and a real Linux terminal, only where free and serverless (no servers, accounts, payment or management). 148 lessons tagged with a `browser:` field (59 complete in the browser, 89 practice companions) using seven runtimes: v86 Linux terminal, two networked v86 machines, Pyodide, sql.js, checkers, six simulation engines, drills. WebVM/CheerpX, relays/proxies and hosted sandboxes are out. | `Browser_Practice_Strategy.md`, `_tools/browser_map.py`, syllabuses, `03_Practical_Labs/Browser_Practice_Catalogue.md` |
+| D9 | **Ubuntu baseline stays 24.04 LTS** (supported to 2029) although Ubuntu 26.04 LTS shipped in April 2026: the foundation courses and CI runners stay on one stable release. Review a move to 26.04 once the shared core (C01-C06, C09, C16) is published; lessons may mention 26.04 where relevant. C01 names the course VM `c01-ubuntu` with snapshot `clean-install`. | Principles §5.2, C01 lessons |
 
 ## Ownership confirmations (answers to authors' boundary questions)
 

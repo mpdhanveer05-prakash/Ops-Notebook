@@ -1,0 +1,9 @@
+id: C01-LAB09
+lesson: C01-L09
+title: The application that will not start
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 10

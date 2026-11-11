@@ -1,0 +1,11 @@
+id: C01-LAB15
+lesson: C01-L15
+title: Connect to a real database server
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # installs PostgreSQL with apt, starts/stops it with systemctl, runs psql as the postgres user
+broken_start: true        # setup.sh ends by running break.sh: server stopped + brewbase password changed
+timeout_minutes: 15
+# Needs systemd (a VM or a full CI runner, not a plain container).
+# Work directory: ~/c01-lab15 (created by setup.sh, removed by cleanup.sh). The lab-only password is brewbase-lab.

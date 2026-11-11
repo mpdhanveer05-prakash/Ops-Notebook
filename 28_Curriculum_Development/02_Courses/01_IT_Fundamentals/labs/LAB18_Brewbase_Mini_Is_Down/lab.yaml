@@ -1,0 +1,11 @@
+id: C01-LAB18
+lesson: C01-L18
+title: Brewbase-mini is down
+automation: full          # CI applies four faults (disk, stopped, port, db); solution and check cover all five.
+                          # Not automated (manual, in README): the 'network' fault (never applied when CI=true,
+                          # it would cut the runner off), the host-browser check and the incident note.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # installs a systemd service, a user and a loop-mounted data disk
+broken_start: true
+timeout_minutes: 10

@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Brewbase price list (C01-LAB09, written for this course).
+
+Reads data/prices.csv. The path is relative, so it is looked up from the
+current working directory of the process, not from where this file lives.
+"""
+import csv
+
+with open("data/prices.csv", newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+for row in rows:
+    print(f"  {row['item']:<12} {float(row['price']):5.2f}")
+print(f"OK price-list: loaded {len(rows)} prices from data/prices.csv")

@@ -1,0 +1,17 @@
+%% C01-D11 Brewbase menu_items and orders tables with keys
+%% Used in: C01-L14. Alt text: An entity-relationship diagram of two tables. menu_items has the primary key item_id plus name, category, price_cents and available; orders has the primary key order_id, a foreign key item_id pointing to menu_items, a quantity and a timestamp. One menu item can appear in zero or many orders; each order refers to exactly one menu item.
+erDiagram
+    menu_items ||--o{ orders : "is ordered in"
+    menu_items {
+        INTEGER item_id PK "unique number of the item"
+        TEXT name "NOT NULL, UNIQUE"
+        TEXT category "NOT NULL: coffee, tea, food, other"
+        INTEGER price_cents "NOT NULL, CHECK above 0"
+        TEXT available "NOT NULL, CHECK yes or no"
+    }
+    orders {
+        INTEGER order_id PK "unique number of the order"
+        INTEGER item_id FK "must match a menu_items.item_id"
+        INTEGER quantity "NOT NULL, CHECK above 0"
+        TEXT ordered_at "NOT NULL, YYYY-MM-DD hh:mm:ss"
+    }

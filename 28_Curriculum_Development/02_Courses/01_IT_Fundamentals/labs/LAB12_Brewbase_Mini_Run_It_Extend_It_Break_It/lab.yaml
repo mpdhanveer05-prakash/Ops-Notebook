@@ -1,0 +1,10 @@
+id: C01-LAB12
+lesson: C01-L12
+title: brewbase-mini - run it, extend it, break it
+automation: full          # guest side: setup injects the three faults, solution adds /hours and fixes them, check verifies.
+                          # Not automated (manual, in README): the host-browser check and the optional VirtualBox forwarding fault (D6).
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 10

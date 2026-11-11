@@ -1,4 +1,4 @@
-# Execute every automatable lab (lab.yaml: automation: full) on a clean Ubuntu 24.04 runner.
+# Execute every automatable lab (lab.yaml: automation: full, or partial with scripts) on a clean Ubuntu 24.04 runner.
 # See 28_Curriculum_Development/03_Practical_Labs/Lab_Automation_Standard.md.
 # Runs when lab files change, and on demand. Results are uploaded as JSON reports; content is never edited by CI.
 name: Validate labs
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: find
         run: |
-          labs=$(grep -l '^automation:[[:space:]]*full' 28_Curriculum_Development/02_Courses/*/labs/*/lab.yaml 2>/dev/null \
+          labs=$(grep -lE '^automation:[[:space:]]*(full|partial)' 28_Curriculum_Development/02_Courses/*/labs/*/lab.yaml 2>/dev/null \
             | xargs -r -n1 dirname | grep -F -- "${{ github.event.inputs.filter }}" | jq -R . | jq -cs .)
           echo "labs=${labs:-[]}" >> "$GITHUB_OUTPUT"
           echo "Found: $labs"

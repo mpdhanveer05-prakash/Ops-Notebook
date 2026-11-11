@@ -1,0 +1,9 @@
+id: C01-LAB10
+lesson: C01-L10
+title: Watch a web page load
+automation: manual
+reason: "Uses the browser's developer tools on the learner's own host (and Firefox in the VM) to observe live page loads; the observations depend on the sites chosen and there is nothing for CI to execute."
+platforms: [windows-11, macos, ubuntu-24.04-desktop]
+needs_root: false
+broken_start: false
+timeout_minutes: 40

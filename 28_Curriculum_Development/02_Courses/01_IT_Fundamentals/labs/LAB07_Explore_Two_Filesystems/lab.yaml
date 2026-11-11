@@ -1,0 +1,9 @@
+id: C01-LAB07
+lesson: C01-L07
+title: Explore two filesystems
+automation: full          # the Ubuntu half (scavenger hunt in ~/c01-lab07) runs unattended
+reason: "The host half of the lab (Windows File Explorer/PowerShell or macOS Finder/Terminal) is self-checked against the README list; setup/solution/check/cleanup cover the Ubuntu half."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10

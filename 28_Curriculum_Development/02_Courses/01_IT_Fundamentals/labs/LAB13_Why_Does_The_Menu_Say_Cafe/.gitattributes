@@ -1,0 +1,5 @@
+# The sample files are deliberately broken (Windows-1252 + CRLF, CR-only line endings).
+# Stop Git from "fixing" their line endings on commit or checkout, or the lab loses its faults.
+files/* -text
+# Scripts must keep LF line endings so they run in Bash on every platform.
+*.sh text eol=lf

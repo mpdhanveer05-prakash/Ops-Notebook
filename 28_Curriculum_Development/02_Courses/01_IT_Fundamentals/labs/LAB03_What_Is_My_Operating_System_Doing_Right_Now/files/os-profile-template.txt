@@ -1,0 +1,15 @@
+# C01-LAB03 operating system profile
+# Fill in every value after the colon. Keep the key names exactly as they are.
+# Dates: YYYY-MM-DD for last_update, YYYY-MM for support_end. supported: yes or no.
+
+os_name:
+os_version:
+kernel_release:
+architecture:
+process_count:
+users_logged_in:
+network_driver:
+storage_driver:
+last_update:
+support_end:
+supported:

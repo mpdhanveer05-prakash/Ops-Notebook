@@ -1,0 +1,9 @@
+id: C01-LAB08
+lesson: C01-L08
+title: Watch processes and threads live
+automation: partial
+reason: "The Linux part (find the hung printer's PID, parent, thread count and state; run the CPU burner and memory filler; end the hung process) is automated by setup/solution/check/cleanup. Watching graphs in System Monitor, Task Manager or Activity Monitor and counting a browser's processes and threads on the host are GUI steps a person must do."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
