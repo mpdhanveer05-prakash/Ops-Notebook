@@ -51,6 +51,10 @@ python 28_Curriculum_Development/_tools/check_lessons.py --course C01
 
 It verifies front matter against the syllabus, the 14 sections, diagram blocks and sources, exercise files and lab packaging. Fix every error. Also bash-syntax-check scripts: `bash -n script.sh`.
 
+## 5a. Writing large files (for AI authors)
+
+Never write more than about 12 KB (~1,800 words) in a single tool call. Create a lesson with its front matter and sections 1-4, then append the remaining sections in further chunks. Very long single writes have stalled authoring agents (2026-11-12) and lost all their work.
+
 ## 6. Report
 
 When done, report per lesson: words, lab automation level, what you verified by running it (and how), what you could not verify, and any syllabus problems found.

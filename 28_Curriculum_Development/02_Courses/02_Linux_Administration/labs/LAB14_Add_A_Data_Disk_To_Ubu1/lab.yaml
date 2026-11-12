@@ -1,0 +1,11 @@
+id: C02-LAB14
+lesson: C02-L14
+title: Add a data disk to ubu1
+automation: partial
+reason: >-
+  Attaching a virtual disk in the hypervisor and rebooting the VM cannot run on a CI runner. CI (and learners who want a
+  rehearsal) use a 1 GiB loop-device disk instead; the partitioning, XFS, fstab-by-UUID, mount and move steps are the same.
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # partitions a disk, creates a filesystem, edits /etc/fstab
+broken_start: false
+timeout_minutes: 10

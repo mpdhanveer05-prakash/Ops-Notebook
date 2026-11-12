@@ -1,0 +1,11 @@
+id: C02-LAB22
+lesson: C02-L22
+title: Which resource is the bottleneck?
+automation: full          # CI runs the four stress-ng workloads (30 s each) and classifies them from sar data.
+                          # The memory workload runs inside a systemd scope with MemoryMax=128M, so it cannot
+                          # exhaust the runner's memory; setup.sh adds a 1 GiB swap file only if none exists.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # installs packages, enables sysstat timers, may add swap, uses systemd-run --scope
+broken_start: false
+timeout_minutes: 15

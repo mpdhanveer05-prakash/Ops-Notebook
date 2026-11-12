@@ -1,0 +1,13 @@
+id: C02-LAB12
+lesson: C02-L12
+title: Answer questions from the logs
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # installs systemd-journal-remote and logrotate, changes journald settings, writes /var/log/brewbase
+broken_start: false
+timeout_minutes: 10
+# Needs systemd (a VM or a full CI runner). The synthetic events come from files/make_events.py (fixed data, two
+# boots on 2026-11-09/10) and are imported with systemd-journal-remote into /var/lib/c02-lab12/brewbase-day.journal.
+# check.sh stores only SHA-256 hashes of the eight answers (regenerate with: python3 files/make_events.py --answers).
+# answers.txt is created in the lab folder.

@@ -1,0 +1,13 @@
+id: C02-LAB04
+lesson: C02-L04
+title: Map the filesystem of two distributions
+automation: full
+reason: ""
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Work folder: ~/c02-lab04 with map-<hostname>.txt (one per host) and differences.md (not checked).
+# check.sh validates each of the 12 items against the live system (path, type with links not followed, owner).
+# Items that cannot exist on the machine (no /boot kernel in a container, no text system log, / not on a
+# device file) print SKIP instead of failing.

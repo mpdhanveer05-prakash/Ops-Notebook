@@ -1,0 +1,12 @@
+id: C02-LAB09
+lesson: C02-L09
+title: Install, audit and roll back software
+automation: full          # setup -> solution -> check -> cleanup on both platforms; scripts detect apt or dnf
+reason: ""
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # installs packages, adds a repository and key, changes automatic-update settings
+broken_start: false
+timeout_minutes: 15
+# Needs internet access to the distribution mirrors and to pkgs.k8s.io (Kubernetes v1.36 stream; constants in
+# files/lab09-common.sh). In a rockylinux:9 container systemd is not running: the solution only enables the
+# dnf-automatic timer (symlink) there; on rocky1 it is also started. answers.txt is created in the lab folder.

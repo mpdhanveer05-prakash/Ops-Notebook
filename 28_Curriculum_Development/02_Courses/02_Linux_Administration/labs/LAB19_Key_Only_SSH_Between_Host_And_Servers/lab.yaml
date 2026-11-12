@@ -1,0 +1,14 @@
+id: C02-LAB19
+lesson: C02-L19
+title: Key-only SSH between host and servers
+automation: partial
+reason: >-
+  Creating keys on the learner's own host (Windows, macOS or Linux), copying them to ubu1 and rocky1 and hardening the
+  VMs' real sshd cannot run in CI, and changing a runner's own sshd could cut it off. CI runs the same configuration
+  against a second, lab-only sshd on 127.0.0.1:2222 (own host key and config in /etc/c02-lab19): keys, authorized_keys
+  permissions, a client config with aliases and ProxyJump, the hardening drop-in validated with sshd -t, and proof that
+  password and root logins are refused, ops keys accepted and a non-ops key refused. check.sh also checks a real VM.
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # creates accounts and runs a second sshd as a transient unit
+broken_start: false
+timeout_minutes: 10

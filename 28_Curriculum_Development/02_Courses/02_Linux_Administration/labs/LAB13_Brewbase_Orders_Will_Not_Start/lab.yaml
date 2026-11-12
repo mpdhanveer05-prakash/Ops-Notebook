@@ -1,0 +1,10 @@
+id: C02-LAB13
+lesson: C02-L13
+title: brewbase-orders will not start
+automation: full          # CI applies all six faults at once (LAB13_FAULT=all); solution.sh diagnoses and fixes
+                          # any combination. Learners get one random fault per round. Not automated: the incident note.
+reason: ""
+platforms: [ubuntu-24.04] # the same scripts run on Rocky Linux 9 (systemd 252); CI covers Ubuntu only
+needs_root: true          # installs a systemd service, a system user and files under /opt, /etc and /var/log
+broken_start: true
+timeout_minutes: 10

@@ -1,0 +1,11 @@
+id: C02-LAB02
+lesson: C02-L02
+title: Build ubu1 and rocky1, then rebuild ubu1 from code
+automation: partial
+reason: "Installing ubu1 and rocky1 from ISOs, creating the hypervisor's NAT and host-only networks, taking snapshots, deleting ubu1 and booting the installer with the seed ISO happen in a hypervisor GUI or PowerShell on the learner's host, which CI cannot do. CI runs the in-guest part: setup (work folder and templates), solution (baseline packages, filled cloud-init files, seed.iso built with cloud-localds) and check (OS, packages, schema-valid files, cidata ISO); the VM-only checks (hostname, host-only address, peer ping, admin user, SSH, --rebuilt markers) print SKIP off the lab VMs and are validated by a person following README.md."
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # solution installs packages; check re-runs itself with sudo to read account status
+broken_start: false
+timeout_minutes: 15
+# Work folder: ~/c02-lab02 (created by setup.sh with a .c02-lab02 marker, removed by cleanup.sh).
+# Packages installed by solution.sh are the course baseline and are deliberately not removed by cleanup.sh.

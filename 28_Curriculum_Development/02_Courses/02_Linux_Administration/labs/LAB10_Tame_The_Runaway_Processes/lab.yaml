@@ -1,0 +1,11 @@
+id: C02-LAB10
+lesson: C02-L10
+title: Tame the runaway processes
+automation: full          # the solution starts the export with nohup instead of Ctrl+Z/bg/disown (no terminal in CI)
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Work directory: ~/c02-lab10 (created by setup.sh, removed by cleanup.sh). Needs python3, procps (ps, pgrep, renice).
+# The CPU hog uses one CPU until cleanup.sh runs.

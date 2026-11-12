@@ -3,8 +3,23 @@
 > For whichever Claude session (desktop chat or terminal) picks up this work next. Read this, then `Progress_Tracker.md`.
 > Rule: only ONE session writes to `02_Courses/` at a time. Before starting, check the "Active session" line below and the newest file times.
 
-**Active session:** desktop chat, started 2026-11-12 01:05 IST, writing C01 lessons (assignment below).
-**Terminal session:** paused on usage limit (auto-resumes 03:40 IST). Per the owner's instruction it must **wait** for the chat to hand over before writing course content.
+## Ownership from 2026-11-12 06:10 IST (supersedes the C01 table below)
+
+| Session | Owns | Must not touch |
+|---|---|---|
+| **Terminal** (resumes 08:40 IST) | **C02 Linux Administration** (started 04:00; L07 partial), the website (`site/`), commits of its own work | `02_Courses/04_Networking/`, `03_Practical_Labs/scenario_bank/netlab/` |
+| **Desktop chat** | **C04 Networking** and the shared `netlab` toolkit (`03_Practical_Labs/scenario_bank/netlab/`) | `02_Courses/02_Linux_Administration/`, `site/` |
+
+Each session commits only its own folders (`git add <its paths>`), never `git add -A`, so neither commits the other's half-finished files. The next course after C02 and C04 is decided by whichever session finishes first; it records the claim here before starting.
+
+**Status log**
+- 2026-11-12 ~08:45 IST, Terminal: resumed C02 with four authors (L01-L06, L07-L12, L13-L19, L20-L25), chunked writes per Lesson_Writing_Guide §5a. Website work since the C01 commit: browser drills (DRILL-NUMBERS, DRILL-SUBNET) and the YAML/JSON checker (CHK-YAML), committed in e5afdb9. Will not touch C04 or netlab.
+- 2026-11-12 ~14:05 IST, Terminal: C02 at 15/25 lesson files (L03, L11, L16 incomplete); authors resumed for L03-lab, L04-L06, L11-L12, L16-L19, L23-L25. Website: SQL playground, SLO drills and systemd unit checker committed in 5b2e5da.
+- 2026-11-12, Terminal: **C02 complete in draft (25/25)** and committed. Next course claim by Terminal: **C06 Bash** (follows C02; C04 stays with Desktop chat).
+
+---
+
+**Earlier (C01, complete and committed in 3a1a909):** desktop chat started C01 lessons at 01:05; the terminal finished them after 03:40.
 
 ## Current assignment (C01 lesson writing, Phase 5)
 

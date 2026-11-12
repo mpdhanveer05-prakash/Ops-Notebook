@@ -1,0 +1,12 @@
+id: C02-LAB15
+lesson: C02-L15
+title: The log volume is nearly full
+automation: partial
+reason: >-
+  Attaching virtual disks needs a hypervisor and claiming ubuntu-vg needs an Ubuntu Server install with the default
+  LVM layout; neither exists on a CI runner. CI runs the rehearsal mode: two 1 GiB loop-device disks for vg_data, the
+  95% fill, both online grows with the writer running, and skips the ubuntu-vg step.
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # creates PVs, a VG and an LV, mounts /var/log/brewbase, edits /etc/fstab
+broken_start: false
+timeout_minutes: 10

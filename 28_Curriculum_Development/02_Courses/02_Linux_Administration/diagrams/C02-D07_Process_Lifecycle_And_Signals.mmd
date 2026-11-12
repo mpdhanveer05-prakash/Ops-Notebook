@@ -1,0 +1,17 @@
+%% C02-D07 Process lifecycle and signals
+%% Used in: C02-L10. Alt text: A state diagram. A process is created by fork and exec, moves between running, runnable, sleeping and uninterruptible-sleep states as the scheduler and I/O dictate, can be stopped by SIGSTOP or Ctrl+Z and resumed by SIGCONT, and ends by exiting or by a fatal signal such as SIGTERM or SIGKILL, becoming a zombie until its parent collects its exit status.
+stateDiagram-v2
+    [*] --> Runnable: fork() + exec() by the parent
+    Runnable --> Running: scheduler picks it (R)
+    Running --> Runnable: time slice used up (R)
+    Running --> Sleeping: waits for input, timer, lock (S)
+    Sleeping --> Runnable: event arrives, or a signal is delivered
+    Running --> DiskWait: waits for disk or NFS I/O (D)
+    DiskWait --> Runnable: I/O completes (signals wait until then)
+    Running --> Stopped: SIGSTOP or SIGTSTP (Ctrl+Z) (T)
+    Sleeping --> Stopped: SIGSTOP or SIGTSTP (T)
+    Stopped --> Runnable: SIGCONT (fg, bg, kill -CONT)
+    Running --> Zombie: exit(), or a fatal signal - SIGTERM, SIGINT, SIGHUP unless handled, SIGKILL always (Z)
+    Sleeping --> Zombie: SIGKILL, or an unhandled fatal signal
+    Stopped --> Zombie: SIGKILL
+    Zombie --> [*]: parent calls wait() and collects the exit status (or PID 1 does, if the parent died)

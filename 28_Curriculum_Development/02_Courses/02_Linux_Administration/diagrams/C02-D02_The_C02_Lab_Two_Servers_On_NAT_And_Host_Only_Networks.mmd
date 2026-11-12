@@ -1,0 +1,36 @@
+%% C02-D02 The C02 lab - two servers on NAT and host-only networks
+%% Used in: C02-L02. Alt text: A topology diagram. The host runs a hypervisor. ubu1 and rocky1 each have two network adapters: adapter 1 connects to its own NAT network, which the hypervisor routes to the internet through the host's network card; adapter 2 connects to a shared host-only switch on 192.168.56.0/24 together with the host's own interface 192.168.56.1. ubu1 is .11 and rocky1 is .12. The host also stores the lab inventory, the autoinstall file, the seed ISO and the SSH key.
+flowchart TB
+    NET(["Internet<br/>Ubuntu and Rocky mirrors"])
+    subgraph HOST["Your computer (host): Windows 11, macOS or Linux"]
+      HNIC["Physical network card"]
+      HV["Hypervisor: VirtualBox, Hyper-V or UTM"]
+      HOSTIP["Host-only interface 192.168.56.1<br/>ssh learner@192.168.56.11 / .12"]
+      INV["lab-inventory.md, ubu1-autoinstall.yaml,<br/>seed.iso, SSH key ~/.ssh/c02_lab"]
+      subgraph NAT1["NAT for ubu1"]
+        N1["10.0.2.0/24 via DHCP"]
+      end
+      subgraph NAT2["NAT for rocky1"]
+        N2["10.0.2.0/24 via DHCP"]
+      end
+      subgraph HO["Host-only network 192.168.56.0/24 (no gateway, no internet)"]
+        SW(("virtual switch"))
+      end
+      subgraph U["ubu1: Ubuntu Server 24.04 LTS"]
+        U1["enp0s3 (NAT) 10.0.2.15"]
+        U2["enp0s8 (host-only) 192.168.56.11"]
+      end
+      subgraph R["rocky1: Rocky Linux 9 minimal"]
+        R1["enp0s3 (NAT) 10.0.2.15"]
+        R2["enp0s8 (host-only) 192.168.56.12"]
+      end
+    end
+    U1 --- N1
+    R1 --- N2
+    N1 --> HV
+    N2 --> HV
+    HV --> HNIC --> NET
+    U2 --- SW
+    R2 --- SW
+    HOSTIP --- SW
+    INV -.-> HOSTIP

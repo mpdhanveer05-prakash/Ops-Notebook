@@ -1,0 +1,9 @@
+# /etc/netplan/60-hostonly.yaml on ubu1: static address on the host-only interface (C02-LAB18).
+# No gateway and no nameservers here: the default route and DNS stay on the NAT interface (DHCP).
+network:
+  version: 2
+  ethernets:
+    enp0s8:
+      dhcp4: false
+      addresses:
+        - 192.168.56.11/24

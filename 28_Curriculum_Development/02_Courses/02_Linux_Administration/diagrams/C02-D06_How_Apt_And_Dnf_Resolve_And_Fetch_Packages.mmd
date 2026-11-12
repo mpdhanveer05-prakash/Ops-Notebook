@@ -1,0 +1,22 @@
+%% C02-D06 How apt and dnf resolve and fetch packages
+%% Used in: C02-L09. Alt text: A flow from an administrator's install command through the package manager. It reads the repository definitions, downloads signed metadata and verifies it with the repository's key, resolves dependencies into a transaction, downloads and checks the packages, hands them to dpkg or rpm to unpack and run scripts, and records the result in the package database and history.
+flowchart TD
+    CMD["Administrator<br/>sudo apt install nginx<br/>sudo dnf install nginx"]
+    DEFS["1. Repository definitions<br/>Ubuntu: /etc/apt/sources.list.d/*.sources<br/>Rocky: /etc/yum.repos.d/*.repo"]
+    META["2. Download metadata<br/>Ubuntu: InRelease + Packages lists (apt update)<br/>Rocky: repomd.xml + primary data (dnf makecache)"]
+    KEYS["Repository keys<br/>Ubuntu: Signed-By keyring in /usr/share/keyrings or /etc/apt/keyrings<br/>Rocky: gpgkey= imported into the rpm database"]
+    VERIFY{"3. Signature valid<br/>for this repository's key?"}
+    RESOLVE["4. Resolve dependencies<br/>pick candidate versions (priorities, holds, versionlock)<br/>build a transaction: install / upgrade / remove"]
+    SHOW["5. Show the plan and ask<br/>(-y answers yes)"]
+    FETCH["6. Download packages<br/>.deb into /var/cache/apt/archives<br/>.rpm into /var/cache/dnf"]
+    CHECK{"7. Checksums match the signed metadata?<br/>(dnf: package signature too, gpgcheck=1)"}
+    LOW["8. Low-level tool unpacks and configures<br/>dpkg (Ubuntu) / rpm (Rocky)<br/>runs maintainer scripts, starts services if packaged so"]
+    DB["9. Record<br/>/var/lib/dpkg/status, /var/log/apt/history.log<br/>rpm database, dnf history"]
+    STOP["Stop with an error<br/>NO_PUBKEY / GPG check FAILED /<br/>Hash Sum mismatch"]
+    CMD --> DEFS --> META
+    KEYS -.-> VERIFY
+    META --> VERIFY
+    VERIFY -->|"no"| STOP
+    VERIFY -->|"yes"| RESOLVE --> SHOW --> FETCH --> CHECK
+    CHECK -->|"no"| STOP
+    CHECK -->|"yes"| LOW --> DB

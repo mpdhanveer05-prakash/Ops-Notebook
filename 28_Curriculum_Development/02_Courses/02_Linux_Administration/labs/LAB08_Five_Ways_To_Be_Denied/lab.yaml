@@ -1,0 +1,14 @@
+id: C02-LAB08
+lesson: C02-L08
+title: Five ways to be denied
+automation: partial
+reason: >-
+  Faults 1, 2, 3 and 5 (traversal, stale group, service log directory, immutable file) are applied, fixed and checked
+  by the scripts on Ubuntu 24.04 and run in CI. Fault 4 (web page with a wrong SELinux label) is applied only on a
+  Rocky Linux 9 VM with SELinux enforcing (rocky1); a rockylinux:9 container has neither SELinux nor systemd, so that
+  part is validated by a person on rocky1 following README.md. The incident notes are reviewed by a person.
+platforms: [ubuntu-24.04]
+needs_root: true          # creates users, a group, two systemd units and files under /srv, /etc and /var/log; uses chattr
+broken_start: true        # check.sh fails after setup.sh and passes after solution.sh
+timeout_minutes: 10
+# Needs systemd (a VM or a full CI runner, not a plain container). Scripts are distro-aware (apt/dnf, SELinux detection).

@@ -1,0 +1,24 @@
+#cloud-config
+# C02-LAB02: ubu1 as plain cloud-init user-data, for Multipass (multipass launch --cloud-init)
+# or any cloud that accepts user-data. Replace the two placeholders written in capitals first.
+hostname: ubu1
+users:
+  - default                        # keep the image's default user: 'multipass shell' logs in with it
+  - name: learner
+    gecos: C02 lab administrator
+    groups: [sudo]
+    shell: /bin/bash
+    lock_passwd: false
+    passwd: REPLACE_WITH_PASSWORD_HASH
+    ssh_authorized_keys:
+      - REPLACE_WITH_PUBLIC_KEY
+package_update: true
+package_upgrade: true
+packages:
+  - tree
+  - bash-completion
+  - vim
+  - jq
+  - tldr
+runcmd:
+  - [sh, -c, 'echo "ubu1 built by cloud-init on $(date -u +%Y-%m-%dT%H:%M:%SZ)" > /etc/c02-lab02-cloud-init']

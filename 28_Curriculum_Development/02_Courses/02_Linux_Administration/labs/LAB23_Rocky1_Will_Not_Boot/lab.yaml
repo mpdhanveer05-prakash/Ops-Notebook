@@ -1,0 +1,15 @@
+id: C02-LAB23
+lesson: C02-L23
+title: rocky1 will not boot
+automation: partial
+reason: >-
+  CI runs Part A, an offline repair rehearsal: rocky1's root filesystem is a 16 MB ext4 image built by setup.sh
+  with the same faults (fstab entry for a missing disk without nofail, default.target pointing at a misspelt unit,
+  admin removed from wheel); the learner mounts it with a loop device and repairs it as from rescue media or the
+  rd.break chroot. Nothing touches the runner's bootloader, fstab or default target. Part B breaks the real
+  rocky1 (files/break_rocky1.sh), needs reboots, the hypervisor console and GRUB editing, and is manual
+  (validated with files/check_rocky1.sh on rocky1).
+platforms: [ubuntu-24.04]
+needs_root: true          # mount -o loop
+broken_start: true
+timeout_minutes: 10

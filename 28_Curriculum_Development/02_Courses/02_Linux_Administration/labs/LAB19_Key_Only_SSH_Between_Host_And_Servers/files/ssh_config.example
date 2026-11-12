@@ -1,0 +1,11 @@
+# ~/.ssh/config on your host (Windows: C:\Users\<you>\.ssh\config). C02-LAB19 example: adjust User and IdentityFile.
+Host ubu1
+    HostName 192.168.56.11
+    User asha
+    IdentityFile ~/.ssh/id_ed25519_c02
+
+Host rocky1
+    HostName 192.168.56.12
+    User asha
+    IdentityFile ~/.ssh/id_ed25519_c02
+    ProxyJump ubu1

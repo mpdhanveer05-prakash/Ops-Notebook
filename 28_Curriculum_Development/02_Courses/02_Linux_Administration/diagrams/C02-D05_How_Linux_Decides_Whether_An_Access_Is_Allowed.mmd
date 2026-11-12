@@ -1,0 +1,40 @@
+%% C02-D05 How Linux decides whether an access is allowed
+%% Used in: C02-L07, C02-L08. Alt text: A decision flow. A process asks to open a path; the kernel first needs execute permission on every directory along the path, then refuses writes on read-only mounts or immutable files, then applies the classic owner, named-user ACL, group and other checks in that order, using only the first class that matches, and finally asks the security module (SELinux or AppArmor), which can still deny an access the file permissions allowed.
+flowchart TD
+    REQ["Process asks for an access<br/>open /srv/brewbase-shared/menu.txt for writing<br/>credentials: UID, GID, supplementary groups"]
+    WALK{"1. Path walk<br/>x (search) on every directory<br/>/ → srv → brewbase-shared?"}
+    MOUNT{"2. Filesystem and attributes<br/>read-only or noexec mount?<br/>immutable or append-only file?"}
+    ROOT{"3. Is the process root<br/>(capability CAP_DAC_OVERRIDE)?"}
+    OWNER{"4. Is the process UID<br/>the file's owner?"}
+    NAMED{"5. Is there an ACL entry<br/>user:UID?"}
+    GROUP{"6. Does any of the process's groups<br/>match the owning group or<br/>an ACL group entry?"}
+    USEOWN["Use the owner bits (rwx)"]
+    USENAMED["Use that entry, limited by the mask"]
+    USEGROUP["Use the group or ACL group entries,<br/>limited by the mask"]
+    USEOTHER["Use the other bits"]
+    BITS{"Do the chosen bits include<br/>the requested r / w / x?"}
+    MAC{"7. Security module<br/>SELinux (Rocky) or AppArmor (Ubuntu)<br/>allows this type or profile?"}
+    OK["Access allowed"]
+    DENY["Denied: EACCES<br/>Permission denied"]
+    DENYP["Denied: EROFS or EPERM<br/>Read-only file system /<br/>Operation not permitted"]
+    REQ --> WALK
+    WALK -->|"missing x on a directory"| DENY
+    WALK -->|"all directories searchable"| MOUNT
+    MOUNT -->|"write to ro mount, or<br/>change to an immutable file"| DENYP
+    MOUNT -->|"no restriction"| ROOT
+    ROOT -->|"yes: skip 4-6<br/>(execute still needs one x bit)"| MAC
+    ROOT -->|"no"| OWNER
+    OWNER -->|"yes"| USEOWN
+    OWNER -->|"no"| NAMED
+    NAMED -->|"yes"| USENAMED
+    NAMED -->|"no"| GROUP
+    GROUP -->|"yes"| USEGROUP
+    GROUP -->|"no"| USEOTHER
+    USEOWN --> BITS
+    USENAMED --> BITS
+    USEGROUP --> BITS
+    USEOTHER --> BITS
+    BITS -->|"no"| DENY
+    BITS -->|"yes"| MAC
+    MAC -->|"denied by policy"| DENY
+    MAC -->|"allowed"| OK

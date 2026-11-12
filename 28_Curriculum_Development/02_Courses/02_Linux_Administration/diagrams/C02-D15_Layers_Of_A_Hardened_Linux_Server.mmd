@@ -1,0 +1,14 @@
+%% C02-D15 Layers of a hardened Linux server
+%% Used in: C02-L21. Alt text: A request from the network has to pass five nested layers to reach Brewbase data: the host firewall, the minimal set of listening services, SSH authentication with brute-force protection, least-privilege accounts and sudo, and mandatory access control around each service. Patching and auditing sit alongside all layers, reducing weaknesses and recording what happened.
+flowchart LR
+    NET(["Network<br/>host-only 192.168.56.0/24<br/>and everything else"]) --> L1
+    subgraph SERVER["ubu1 / rocky1"]
+        direction LR
+        L1["1 Host firewall<br/>ufw / firewalld<br/>default deny; allow 22 and 3000<br/>from the host-only network only"] --> L2
+        L2["2 Minimal surface<br/>only sshd and brewbase-orders listen<br/>unused services removed (ss -tulpn)"] --> L3
+        L3["3 Strong access<br/>SSH keys only, no root login<br/>fail2ban bans repeated failures"] --> L4
+        L4["4 Least privilege<br/>named accounts, ops group<br/>limited sudo, password policy"] --> L5
+        L5["5 Confinement<br/>AppArmor / SELinux enforcing<br/>service runs as brewbase"] --> DATA[("Brewbase data<br/>and configuration")]
+    end
+    P["Patching<br/>unattended-upgrades / dnf-automatic<br/>needrestart / needs-restarting"] -. "removes known weaknesses<br/>in every layer" .-> SERVER
+    A["Auditing<br/>last, lastb, journalctl _COMM=sudo<br/>auth.log / secure, Lynis"] -. "records and checks<br/>every layer" .-> SERVER

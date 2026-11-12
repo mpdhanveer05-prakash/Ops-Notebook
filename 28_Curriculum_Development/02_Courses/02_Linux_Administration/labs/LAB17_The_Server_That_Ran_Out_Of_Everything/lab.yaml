@@ -1,0 +1,12 @@
+id: C02-LAB17
+lesson: C02-L17
+title: The server that ran out of everything
+automation: full          # In CI (CI=true) setup.sh puts /var/log/brewbase on its own 1 GiB loop filesystem instead of
+                          # filling the runner's root filesystem, and check.sh requires 60 s of stable service instead
+                          # of 10 minutes. Everything else (deleted-but-open file, inode exhaustion, repeated cgroup
+                          # OOM kills, the fixes and the prevention) runs as on ubu1. Not automated: the incident note.
+reason: ""
+platforms: [ubuntu-24.04] # the same scripts run on Rocky Linux 9; CI covers Ubuntu only
+needs_root: true          # installs services, mounts loop filesystems, fills a filesystem, reads other users' open files
+broken_start: true
+timeout_minutes: 15

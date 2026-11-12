@@ -1,0 +1,15 @@
+id: C02-LAB20
+lesson: C02-L20
+title: Locked out of rocky1
+automation: partial
+reason: >-
+  CI runs Part A, a rehearsal on one Ubuntu machine: a second, practice sshd ("rocky1-lab" on 127.0.0.20:2222) is
+  broken with the same four kinds of fault (wrong /etc/hosts entry, firewall drop, sshd drop-in typo plus restart,
+  group-writable home) using an nftables table of its own, so the runner's real SSH server and firewall policy are
+  never touched. Part B, the real lockout of rocky1 from ubu1 with firewalld and recovery through the hypervisor
+  console, needs two VMs and a console and is manual (files/break_rocky1.sh, files/break_ubu1.sh,
+  files/check_from_ubu1.sh).
+platforms: [ubuntu-24.04]   # Part A is Ubuntu-only; Part B targets Rocky Linux 9 and is run by hand
+needs_root: true            # creates a user, a systemd unit, an /etc/hosts entry and an nftables table
+broken_start: true
+timeout_minutes: 10

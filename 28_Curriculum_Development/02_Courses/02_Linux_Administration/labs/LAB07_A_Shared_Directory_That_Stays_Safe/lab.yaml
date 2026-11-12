@@ -1,0 +1,11 @@
+id: C02-LAB07
+lesson: C02-L07
+title: A shared directory that stays safe
+automation: full
+reason: ""
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # creates users and a group, builds /srv/brewbase-shared; scripts re-run themselves with sudo
+broken_start: false
+timeout_minutes: 10
+# Users asha, ravi (group ops), meera (auditor) and tom (outsider) are created only if missing and
+# removed by cleanup.sh only if setup.sh created them (recorded in /var/lib/c02-lab07/created).

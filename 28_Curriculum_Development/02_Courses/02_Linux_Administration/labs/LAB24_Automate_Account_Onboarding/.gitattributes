@@ -1,0 +1,4 @@
+# Scripts must keep LF line endings so they run in Bash on every platform.
+*.sh text eol=lf
+# Test data must keep its exact bytes (one file has Windows line endings on purpose).
+files/*.csv -text

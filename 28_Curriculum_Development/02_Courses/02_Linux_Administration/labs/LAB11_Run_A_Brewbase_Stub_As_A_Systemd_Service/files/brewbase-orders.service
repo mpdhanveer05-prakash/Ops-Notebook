@@ -1,0 +1,29 @@
+# /etc/systemd/system/brewbase-orders.service - reference unit for C02-LAB11
+[Unit]
+Description=Brewbase orders API (C02 course stub)
+Documentation=file:/opt/brewbase/orders_api.py
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=brewbase
+Group=brewbase
+WorkingDirectory=/opt/brewbase
+EnvironmentFile=/etc/brewbase/orders.env
+Environment=ORDERS_PORT=8000
+ExecStart=/usr/bin/python3 /opt/brewbase/orders_api.py
+Restart=on-failure
+RestartSec=2
+MemoryMax=256M
+CPUQuota=50%
+TasksMax=64
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

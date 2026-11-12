@@ -1,0 +1,22 @@
+%% C02-D08 systemd unit states and transitions
+%% Used in: C02-L11. Alt text: A state diagram of a systemd service. An inactive unit becomes activating when started, active when its process is running, reloading during a reload, deactivating when stopped and then inactive again; a crash or failed start makes it failed, from which Restart= can bring it back through auto-restart until the start limit is hit. Enabled or disabled is a separate setting that only decides whether boot starts it.
+stateDiagram-v2
+    [*] --> inactive: unit file loaded (daemon-reload)
+    inactive --> activating: systemctl start, or boot if enabled
+    activating --> active: main process running (Type=simple/exec) or READY (Type=notify)
+    activating --> failed: ExecStart error, exit != 0, timeout
+    active --> reloading: systemctl reload (ExecReload=)
+    reloading --> active: reload done
+    active --> deactivating: systemctl stop (SIGTERM, then SIGKILL after TimeoutStopSec)
+    deactivating --> inactive: all processes gone
+    active --> failed: main process crashes, is killed or exits != 0
+    failed --> autorestart: Restart=on-failure or always
+    autorestart --> activating: after RestartSec
+    autorestart --> failed: start-limit-hit (StartLimitBurst in StartLimitIntervalSec)
+    failed --> inactive: systemctl reset-failed
+    failed --> activating: systemctl start / restart
+    note right of inactive
+        Enabled or disabled is separate:
+        it only decides whether boot
+        (WantedBy= target) starts the unit.
+    end note

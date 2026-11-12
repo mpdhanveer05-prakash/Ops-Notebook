@@ -1,0 +1,3 @@
+# Scripts must keep LF line endings so they run in Bash on every platform.
+*.sh text eol=lf
+files/* text eol=lf

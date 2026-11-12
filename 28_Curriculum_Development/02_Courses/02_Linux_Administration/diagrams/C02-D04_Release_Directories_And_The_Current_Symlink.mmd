@@ -1,0 +1,19 @@
+%% C02-D04 Release directories and the current symlink
+%% Used in: C02-L05. Alt text: A flow diagram of /srv/brewbase-web. The web server reads through the symbolic link current. Before the switch, current points to release 20261105. Step 1 creates current.new pointing to release 20261112-2; step 2 renames current.new over current in one atomic operation; step 3 later archives old releases into archive/old-releases.tar.gz and removes them. A shared directory holds files kept across releases.
+flowchart LR
+    WEB["Web server or app<br/>always reads<br/>/srv/brewbase-web/current/..."]
+    subgraph SRV["/srv/brewbase-web"]
+      CUR["current<br/>(symbolic link)"]
+      NEW["current.new<br/>(temporary link)"]
+      subgraph REL["releases/"]
+        R1["20261105/<br/>public/ config/ VERSION"]
+        R2["20261112-2/<br/>public/ config/ VERSION"]
+      end
+      SH["shared/<br/>files kept across releases"]
+      AR["archive/<br/>old-releases.tar.gz"]
+    end
+    WEB --> CUR
+    CUR -->|"before: points to"| R1
+    NEW -->|"1. ln -s releases/20261112-2 current.new"| R2
+    NEW -.->|"2. mv -T current.new current<br/>(one atomic rename)"| CUR
+    R1 -.->|"3. later: tar -czf, verify, rm -r"| AR

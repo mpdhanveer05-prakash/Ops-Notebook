@@ -1,0 +1,13 @@
+id: C02-LAB18
+lesson: C02-L18
+title: Give the lab a stable network
+automation: partial
+reason: >-
+  Changing real interfaces with netplan try and nmcli, editing the VMs' /etc/hosts and rebooting would cut a CI runner
+  off. CI runs the simulation instead: two network namespaces joined by a veth pair (both ends named enp0s8), static
+  addresses, per-namespace hosts files, the orders stub moved to the host-only address, a health check by name, and
+  ubu1's netplan file validated with netplan generate --root-dir. The VM steps are manual; check.sh checks them on each VM.
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # creates network namespaces and a veth pair, runs a transient unit inside a namespace
+broken_start: false
+timeout_minutes: 10

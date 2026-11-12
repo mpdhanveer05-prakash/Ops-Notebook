@@ -1,0 +1,24 @@
+%% C02-D12 Where Linux network configuration lives (netplan, NetworkManager, resolved)
+%% Used in: C02-L18. Alt text: On Ubuntu Server, YAML files in /etc/netplan are rendered by netplan into systemd-networkd configuration, which configures the kernel's interfaces, addresses and routes, while systemd-resolved answers name lookups through the stub address 127.0.0.53 listed in /etc/resolv.conf. On Rocky Linux, NetworkManager reads keyfiles in /etc/NetworkManager/system-connections, managed with nmcli, configures the kernel and writes /etc/resolv.conf directly. On both, ip and ss read the kernel's live state and /etc/hosts is consulted before DNS.
+flowchart LR
+    subgraph UBU["Ubuntu Server 24.04 (ubu1)"]
+        NP["/etc/netplan/*.yaml<br/>edited by you; netplan try / apply"]
+        ND["systemd-networkd<br/>(renderer)"]
+        RS["systemd-resolved<br/>stub 127.0.0.53<br/>resolvectl status"]
+        NP -- "netplan generate" --> ND
+    end
+    subgraph ROCKY["Rocky Linux 9 (rocky1)"]
+        NMC["nmcli connection add / modify / up"]
+        KF["/etc/NetworkManager/system-connections/<br/>*.nmconnection keyfiles"]
+        NM["NetworkManager"]
+        NMC --> KF --> NM
+    end
+    K["Linux kernel: links, addresses, routes, neighbours<br/>read live with: ip link / ip addr / ip route / ip neigh / ss"]
+    ND --> K
+    NM --> K
+    RC["/etc/resolv.conf"]
+    H["/etc/hosts<br/>(checked first, via nsswitch.conf)"]
+    RS -. "symlink to stub-resolv.conf" .-> RC
+    NM -. "writes nameservers" .-> RC
+    APP["Programs: getent, curl, ping"] --> H
+    APP --> RC

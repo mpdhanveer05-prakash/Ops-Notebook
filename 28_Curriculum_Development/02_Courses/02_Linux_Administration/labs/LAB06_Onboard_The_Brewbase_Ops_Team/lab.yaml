@@ -1,0 +1,12 @@
+id: C02-LAB06
+lesson: C02-L06
+title: Onboard the Brewbase ops team
+automation: full
+reason: ""
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # creates users, groups and a sudoers drop-in; every script re-runs itself with sudo
+broken_start: false
+timeout_minutes: 10
+# Accounts asha, ravi (ops), lena, tom (dev) and brewbase (system). Names that existed before setup.sh are
+# recorded in /var/lib/c02-lab06/preexisting and never removed; cleanup.sh removes only what was created.
+# Logins are tested with runuser (no password needed as root) and 'su brewbase' (must be refused by nologin).

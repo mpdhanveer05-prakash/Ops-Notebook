@@ -11,7 +11,7 @@
 | 2 | Reference website analysis | **Done** (draft) | `00_Research_Analysis/Reference_Website_Analysis.md` |
 | 3 | Master curriculum design | **Done** (draft) | `00_Research_Analysis/Curriculum_Design_Principles.md`, `01_Master_Curriculum/*` |
 | 4 | Course syllabuses (28) | **Done** (draft; all pass validation) | `02_Courses/*/syllabus.yaml` + README, overview, prerequisites, generated syllabus, objectives, further reading |
-| 5 | Original theory content (lessons) | **In progress**: C01 complete (18 lessons, draft) | `02_Courses/*/lessons/` |
+| 5 | Original theory content (lessons) | **In progress**: C01 and C02 complete (43 lessons, draft); C04 by the other session | `02_Courses/*/lessons/` |
 | 6 | Practical labs | Designed in syllabuses (603) plus browser practice for 148 lessons; not written | `02_Courses/*/labs/`, `03_Practical_Labs/` (incl. `Browser_Practice_Catalogue.md`) |
 | 7 | Projects (P01-P24) | Index only | `04_Projects/README.md` |
 | 8 | Career roadmaps (7) | Stage mapping only | `01_Master_Curriculum/Learning_Progression.md`; `07_Career_Roadmaps/` empty |
@@ -38,7 +38,7 @@
 | Course | Syllabus | Lessons written | Labs written | Diagrams | Skill validations | Notes |
 |---|---|---|---|---|---|---|
 | C01 IT Fundamentals | draft | **18/18 (draft)** | 15/15 written (full 8, manual 4, partial 3) | 15 | designed | Pilot course complete in draft; Linux labs await CI run; brewbase-mini v1/v2 in labs/_shared |
-| C02 Linux Administration | draft | 0/25 | 0/24 | 0 | designed | Needs scenario bank |
+| C02 Linux Administration | draft | **25/25 (draft)** | 24/24 written (full 13, partial 11) | 16 | designed | Complete in draft; scripts pass bash -n/shellcheck; Linux runs await CI |
 | C03 Windows Server | draft | 0/21 | 0/19 | 0 | designed | Evaluation VMs only |
 | C04 Networking | draft | 0/25 | 0/24 | 0 | designed | Needs netlab scripts |
 | C05 Python | draft | 0/22 | 0/22 | 0 | designed | Needs Python mocks and log datasets |

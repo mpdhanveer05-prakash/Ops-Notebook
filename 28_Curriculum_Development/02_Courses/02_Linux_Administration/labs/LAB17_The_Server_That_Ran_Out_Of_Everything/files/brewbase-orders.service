@@ -1,0 +1,24 @@
+# brewbase-orders.service - C02 course stub of the Brewbase orders API (installed by a C02 lab script)
+[Unit]
+Description=Brewbase orders API (C02 course stub)
+Documentation=file:/opt/brewbase/orders_api.py
+After=network.target
+# At most 5 starts in 60 seconds; the 6th is refused with result 'start-limit-hit'.
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=brewbase
+Group=brewbase
+EnvironmentFile=/etc/brewbase/orders.env
+ExecStart=/usr/bin/python3 /opt/brewbase/orders_api.py
+Restart=on-failure
+RestartSec=2
+MemoryMax=256M
+MemorySwapMax=0
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

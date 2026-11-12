@@ -1,0 +1,11 @@
+id: C02-LAB11
+lesson: C02-L11
+title: Run a Brewbase stub as a systemd service
+automation: full          # the reboot test is manual (README step 9); check.sh verifies enablement instead
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # creates the brewbase account, installs a unit in /etc/systemd/system, uses systemctl
+broken_start: false
+timeout_minutes: 10
+# Needs systemd running (a VM or a full CI runner, not a plain container). files/orders_api.py is the same stub
+# as labs/LAB13_Brewbase_Orders_Will_Not_Start/files/orders_api.py; keep the two copies identical.

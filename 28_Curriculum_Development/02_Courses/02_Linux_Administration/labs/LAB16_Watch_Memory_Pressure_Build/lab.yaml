@@ -1,0 +1,13 @@
+id: C02-LAB16
+lesson: C02-L16
+title: Watch memory pressure build
+automation: partial
+reason: >-
+  The run WITHOUT a memory limit deliberately exhausts the whole machine's RAM and swap so the global OOM killer acts;
+  that is safe on a 2 GB lab VM but not on a shared CI runner, so solution.sh skips it when CI=true. CI runs the swap
+  file, the swappiness setting and the run inside a systemd MemoryMax limit (a cgroup OOM kill), which check.sh verifies.
+  Watching free/vmstat and writing the report are done by the learner.
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # creates a swap file, writes /etc/sysctl.d, runs transient systemd units, reads the kernel log
+broken_start: false
+timeout_minutes: 10

@@ -1,0 +1,44 @@
+#cloud-config
+# C02-LAB02: rebuild ubu1 unattended with the Ubuntu Server 24.04 installer (autoinstall).
+# Replace the four placeholders written in capitals before building the seed ISO (lab README, Part F).
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us                     # your keyboard layout, for example gb or de
+  network:
+    version: 2
+    ethernets:
+      REPLACE_NAT_NIC:             # the NAT adapter, for example enp0s3 (VirtualBox) or eth0 (Hyper-V)
+        dhcp4: true
+      REPLACE_HOSTONLY_NIC:        # the host-only adapter, for example enp0s8 (VirtualBox) or eth1 (Hyper-V)
+        dhcp4: false
+        addresses: [192.168.56.11/24]
+  storage:
+    layout:
+      name: lvm                    # the same LVM layout as the interactive installer's default
+  ssh:
+    install-server: true
+    allow-pw: true                 # password logins stay possible until C02-L19 hardens SSH
+  packages:
+    - tree
+    - bash-completion
+    - vim
+    - jq
+    - tldr
+  late-commands:
+    - 'echo "ubu1 autoinstalled on $(date -u +%Y-%m-%dT%H:%M:%SZ)" > /target/etc/c02-lab02-autoinstalled'
+  user-data:                       # ordinary cloud-init user-data, applied at the first boot
+    hostname: ubu1
+    users:
+      - name: learner
+        gecos: C02 lab administrator
+        groups: [sudo]
+        shell: /bin/bash
+        lock_passwd: false
+        passwd: REPLACE_WITH_PASSWORD_HASH
+        ssh_authorized_keys:
+          - REPLACE_WITH_PUBLIC_KEY
+    runcmd:
+      - [sh, -c, 'echo "ubu1 built by cloud-init on $(date -u +%Y-%m-%dT%H:%M:%SZ)" > /etc/c02-lab02-cloud-init']
+  shutdown: poweroff               # power off when done, so the VM does not boot the installer again

@@ -1,0 +1,13 @@
+id: C02-LAB03
+lesson: C02-L03
+title: Shell orientation challenge
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Work folder: ~/c02-lab03 (created by setup.sh with a .c02-lab03 marker, removed by cleanup.sh).
+# check.sh passes with at least 13 of 15 answers correct; answers about the system are computed live.
+# The garbled-terminal step (cat do-not-cat-me.txt, then reset) is interactive and is done by the learner;
+# solution.sh reads the file with cat -v, which does not garble the terminal.

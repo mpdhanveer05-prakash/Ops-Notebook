@@ -1,0 +1,25 @@
+%% C02-D14 Is it the network, the firewall or the service?
+%% Used in: C02-L20. Alt text: A decision flow that starts from the last line of a failed ssh command and sends each error message to the layer it points at: name resolution, address and route, firewall, listening service, host key or authentication, each with the commands that confirm it, ending with a verified login and an incident note.
+flowchart TD
+    S["ssh rocky1 fails<br/>read the LAST line of the error"] --> E{"Which message?"}
+    E -->|"Could not resolve hostname"| N["NAME<br/>getent hosts rocky1<br/>/etc/hosts, resolvectl query"]
+    E -->|"No route to host"| R["ADDRESS / ROUTE<br/>ip route get ADDR, ping ADDR<br/>(on Rocky also: firewalld REJECT)"]
+    E -->|"Connection timed out"| T["PACKETS DROPPED<br/>host down or wrong address,<br/>or a firewall DROP rule"]
+    E -->|"Connection refused"| C["HOST UP, NOTHING LISTENS<br/>sshd stopped or failed,<br/>wrong port"]
+    E -->|"Host key verification failed"| H["HOST KEY<br/>rebuilt server or wrong host:<br/>verify fingerprint, ssh-keygen -R"]
+    E -->|"Permission denied (publickey)"| A["AUTHENTICATION<br/>wrong user or key, AllowGroups,<br/>~/.ssh modes, SELinux label"]
+    E -->|"Connection closed / reset<br/>before login"| K["SERVER DROPPED THE SESSION<br/>broken config behind ssh.socket,<br/>MaxStartups, fail2ban"]
+    N --> FIX
+    R --> CON
+    T --> CON
+    C --> CON
+    K --> CON
+    H --> FIX
+    A --> LOG["Server journal says why:<br/>journalctl -u ssh (Ubuntu)<br/>journalctl -u sshd (Rocky)"]
+    LOG --> FIX
+    CON{"Can you still log in<br/>another way?"} -->|"yes: second session"| SRV["On the server: ss -tlnp, systemctl status,<br/>sshd -t, ufw status / firewall-cmd --list-all"]
+    CON -->|"no"| CONS["Hypervisor console<br/>(last resort, always there)"]
+    CONS --> SRV
+    SRV --> FIX["Change ONE thing, test with ssh -v"]
+    FIX -->|"new message"| E
+    FIX -->|"logged in"| V["Verify key-only login by name,<br/>write the incident note"]

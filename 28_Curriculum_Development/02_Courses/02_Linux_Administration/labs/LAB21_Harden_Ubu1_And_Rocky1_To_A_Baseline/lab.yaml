@@ -1,0 +1,14 @@
+id: C02-LAB21
+lesson: C02-L21
+title: Harden ubu1 and rocky1 to a baseline
+automation: partial
+reason: >-
+  CI runs setup, solution, check and cleanup on Ubuntu 24.04 but never enables ufw on the runner (the rules are added
+  and verified, the "firewall active" item is reported as SKIP) and does not apply system upgrades ("patched" and
+  "listeners" items SKIP). The Rocky half (firewalld zones, SELinux, dnf-automatic, fail2ban from EPEL) needs a full
+  Rocky Linux 9 VM with systemd and firewalld, which a rockylinux:9 container cannot provide; the same scripts run on
+  rocky1 by hand. The learner's explanation of the Lynis findings is reviewed by a person.
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 20

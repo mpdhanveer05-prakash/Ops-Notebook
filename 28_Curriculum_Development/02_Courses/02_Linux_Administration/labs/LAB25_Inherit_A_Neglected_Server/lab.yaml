@@ -1,0 +1,13 @@
+id: C02-LAB25
+lesson: C02-L25
+title: Inherit a neglected server
+automation: partial
+reason: >-
+  CI applies and fixes only the two faults that are safe on a runner (the failed nightly-report unit and the
+  unknown legacy-debug listener) and checks the runbook; the clock skew, the pending kernel reboot and the hostname
+  change need a Rocky Linux 9 VM that can be rebooted and whose clock may be wrong, so those checks print SKIP in CI
+  and are validated by hand on the VM.
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true
+timeout_minutes: 10

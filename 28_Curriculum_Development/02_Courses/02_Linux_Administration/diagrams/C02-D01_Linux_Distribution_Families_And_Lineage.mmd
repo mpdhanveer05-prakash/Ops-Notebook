@@ -1,0 +1,30 @@
+%% C02-D01 Linux distribution families and lineage
+%% Used in: C02-L01. Alt text: A lineage diagram. The Linux kernel and the GNU userland feed four families. Debian leads to Ubuntu (ubu1). Fedora leads to CentOS Stream, which leads to RHEL; Rocky Linux (rocky1) is rebuilt from RHEL and AlmaLinux from CentOS Stream; Amazon Linux 2023 comes from Fedora; retired CentOS Linux sits alone. SUSE and Alpine are separate families; Android uses only the kernel.
+flowchart LR
+    K["Linux kernel<br/>kernel.org, GPLv2"]
+    G["GNU userland<br/>bash, coreutils, glibc"]
+    subgraph DEB["Debian family: .deb + apt"]
+      DEBIAN["Debian<br/>stable every ~2 years"] --> UBU["Ubuntu<br/>LTS every 2 years<br/>24.04 LTS = ubu1"]
+    end
+    subgraph RH["Red Hat family: .rpm + dnf"]
+      FED["Fedora<br/>fast-moving"] --> STREAM["CentOS Stream<br/>RHEL development branch"]
+      STREAM --> RHEL["RHEL<br/>commercial, 10-year life"]
+      RHEL -.->|"rebuilt as compatible"| ROCKY["Rocky Linux<br/>9 = rocky1"]
+      STREAM -.->|"built from, ABI-compatible"| ALMA["AlmaLinux"]
+      FED --> AL["Amazon Linux 2023<br/>AWS only"]
+      OLD["CentOS Linux 7 / 8<br/>retired 2021-2024"]
+    end
+    subgraph SUSEF["SUSE family: .rpm + zypper"]
+      SLES["SLES and openSUSE"]
+    end
+    subgraph SMALL["Minimal: .apk + apk"]
+      ALP["Alpine<br/>musl + BusyBox"]
+    end
+    K --> DEB
+    K --> RH
+    K --> SUSEF
+    K --> SMALL
+    G --> DEB
+    G --> RH
+    G --> SUSEF
+    K --> AND["Android<br/>Linux kernel, Google userland"]

@@ -1,0 +1,12 @@
+id: C02-LAB05
+lesson: C02-L05
+title: Repair a broken release directory
+automation: full
+reason: ""
+platforms: [ubuntu-24.04, rockylinux-9]
+needs_root: true          # the tree lives in /srv (root-owned); setup, solution and cleanup re-run themselves with sudo
+broken_start: true        # setup injects four faults; check.sh fails after setup and passes after solution
+timeout_minutes: 10
+# Faults: dangling "current" symlink; live config overwritten by an older one (good copy hidden in
+# shared/.backup with a recent mtime); a file named "-rf" in shared/tmp; 2 x 1 GiB stray archives in .cache/.
+# C02_LAB05_STRAY_MB (default 1024) sets the size of each stray archive; fallocate is used, so creation is instant.

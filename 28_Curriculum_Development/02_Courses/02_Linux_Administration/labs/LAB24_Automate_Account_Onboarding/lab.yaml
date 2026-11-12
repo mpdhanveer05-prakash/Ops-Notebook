@@ -1,0 +1,10 @@
+id: C02-LAB24
+lesson: C02-L24
+title: Automate account onboarding
+automation: full          # CI: solution.sh installs the reference script; check.sh runs it three times as root
+                          # (test CSV, same CSV again, malformed CSV) and runs ShellCheck on it.
+reason: ""
+platforms: [ubuntu-24.04, rockylinux-9]   # rockylinux:9 container: runs as root, ShellCheck from EPEL
+needs_root: true          # creates and removes lab24* test accounts and groups
+broken_start: false
+timeout_minutes: 10

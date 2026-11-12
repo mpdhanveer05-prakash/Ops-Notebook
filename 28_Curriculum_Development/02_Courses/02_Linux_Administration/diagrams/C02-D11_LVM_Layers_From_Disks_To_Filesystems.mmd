@@ -1,0 +1,28 @@
+%% C02-D11 LVM layers from disks to filesystems
+%% Used in: C02-L15. Alt text: Two disks, sdc and sdd, each become an LVM physical volume divided into 4 MiB extents. Both physical volumes are pooled in the volume group vg_data. The logical volume lv_logs is built from extents taken from either disk, holds an ext4 filesystem and is mounted at /var/log/brewbase; unallocated extents in the group are free space that lvextend can add to the volume while it stays mounted.
+flowchart BT
+    subgraph DISKS["Block devices"]
+        SDC["/dev/sdc (5 GB)"]
+        SDD["/dev/sdd (5 GB, added later)"]
+    end
+    subgraph PVS["Physical volumes (pvs)"]
+        PV1["PV /dev/sdc<br/>1279 extents x 4 MiB"]
+        PV2["PV /dev/sdd<br/>1279 extents x 4 MiB"]
+    end
+    subgraph VG["Volume group vg_data (vgs): one pool of extents"]
+        USED["allocated extents"]
+        FREE["free extents"]
+    end
+    subgraph LVS["Logical volumes (lvs)"]
+        LV["lv_logs<br/>/dev/vg_data/lv_logs"]
+    end
+    FS["ext4 filesystem<br/>mounted at /var/log/brewbase"]
+    SDC -- pvcreate --> PV1
+    SDD -- "pvcreate + vgextend" --> PV2
+    PV1 --> USED
+    PV2 --> USED
+    PV1 --> FREE
+    PV2 --> FREE
+    USED --> LV
+    FREE -. "lvextend -r takes free extents" .-> LV
+    LV -- "mkfs.ext4, mount" --> FS

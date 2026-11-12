@@ -1,0 +1,24 @@
+%% C02-D10 Disk, partition, filesystem and mount point
+%% Used in: C02-L14. Alt text: A new virtual disk sdb carries a GPT partition table with one partition sdb1; sdb1 holds an XFS filesystem identified by a UUID; an fstab line naming that UUID tells the system to attach the filesystem at the directory /srv/brewbase-data in the single Linux directory tree, next to the root filesystem that lives on the first disk.
+flowchart LR
+    subgraph HW["Block devices (lsblk)"]
+        SDA["/dev/sda<br/>first disk"]
+        SDB["/dev/sdb<br/>new 5 GB disk"]
+    end
+    subgraph PT["Partition table: GPT"]
+        SDB1["/dev/sdb1<br/>partition, 1 MiB to end"]
+    end
+    subgraph FS["Filesystem (blkid)"]
+        XFS["XFS, label brewbase-data<br/>UUID=3f2c...e9"]
+    end
+    subgraph TREE["One directory tree (findmnt)"]
+        ROOT["/  (root filesystem on sda)"]
+        SRV["/srv"]
+        DATA["/srv/brewbase-data<br/>mount point"]
+        ROOT --> SRV --> DATA
+    end
+    FSTAB["/etc/fstab<br/>UUID=3f2c...e9 /srv/brewbase-data xfs defaults,nofail 0 0"]
+    SDA -. "holds" .-> ROOT
+    SDB --> SDB1 --> XFS
+    XFS -- "mount" --> DATA
+    FSTAB -. "at every boot" .-> DATA

@@ -1,0 +1,43 @@
+%% C02-D03 The Linux filesystem hierarchy with purposes
+%% Used in: C02-L04. Alt text: A tree diagram. The root directory branches into four groups: configuration (/etc); installed software (/usr with /usr/local, /opt, /boot, and the symlinks /bin, /sbin, /lib and /lib64 pointing into /usr); changing data (/var, /srv, /home and /root, /tmp); and virtual filesystems made by the kernel (/proc, /sys, /dev, /run). /mnt and /media are mount points for other filesystems.
+flowchart TB
+    ROOT["/ (root of the single tree)"]
+    subgraph CFG["Configuration"]
+      ETC["/etc<br/>host configuration, text files"]
+    end
+    subgraph SW["Installed software (static)"]
+      USR["/usr<br/>bin, sbin, lib, share"]
+      LOCAL["/usr/local<br/>admin-installed tools"]
+      OPT["/opt<br/>self-contained add-ons"]
+      BOOT["/boot<br/>kernel, initramfs, GRUB"]
+      LINKS["/bin /sbin /lib /lib64<br/>symlinks into /usr"]
+    end
+    subgraph DATA["Data that changes (variable)"]
+      VAR["/var<br/>log, lib, cache, spool"]
+      SRV["/srv<br/>data this server serves"]
+      HOME["/home and /root<br/>users' files"]
+      TMP["/tmp<br/>scratch, may be cleaned"]
+    end
+    subgraph VIRT["Virtual: made by the kernel, not on disk"]
+      PROC["/proc<br/>processes, kernel state"]
+      SYS["/sys<br/>devices, drivers"]
+      DEV["/dev<br/>device files"]
+      RUN["/run<br/>runtime state, tmpfs"]
+    end
+    MNT["/mnt and /media<br/>mount points for other filesystems"]
+    ROOT --> ETC
+    ROOT --> USR
+    USR --> LOCAL
+    ROOT --> OPT
+    ROOT --> BOOT
+    ROOT -.-> LINKS
+    LINKS -.-> USR
+    ROOT --> VAR
+    ROOT --> SRV
+    ROOT --> HOME
+    ROOT --> TMP
+    ROOT --> PROC
+    ROOT --> SYS
+    ROOT --> DEV
+    ROOT --> RUN
+    ROOT --> MNT

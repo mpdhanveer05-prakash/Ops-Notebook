@@ -1,0 +1,17 @@
+%% C02-D09 Service troubleshooting routine
+%% Used in: C02-L13. Alt text: A flow for a failing systemd service. Reproduce the symptom, then read systemctl status; a unit that does not load leads to systemd-analyze verify, otherwise the Result and exit status point to the journal. Read the configuration, reproduce the start by hand as the service user, check dependencies such as ports and other units, make one fix, reset the failed state, restart and verify as the client, then write the incident note.
+flowchart TD
+    A["Symptom reproduced<br/>curl /healthz fails"] --> B["1 Status<br/>systemctl status UNIT"]
+    B --> C{"Loaded: loaded?"}
+    C -->|"no: bad-setting / not-found"| V["systemd-analyze verify UNIT<br/>systemctl cat UNIT"]
+    V --> F
+    C -->|yes| D["2 Journal<br/>journalctl -u UNIT -b<br/>journalctl -xeu UNIT"]
+    D --> E["Read Result and status=<br/>exit-code · signal · timeout<br/>resources · oom-kill · start-limit-hit"]
+    E --> G["3 Configuration<br/>ExecStart, User, EnvironmentFile,<br/>drop-ins, file ownership"]
+    G --> H["4 Reproduce by hand<br/>as the service user,<br/>with the service's environment"]
+    H --> I["5 Dependencies<br/>ss -ltnp for ports,<br/>list-dependencies, other units"]
+    I --> F["6 Fix ONE cause<br/>daemon-reload if units changed"]
+    F --> R["reset-failed if start-limit-hit<br/>then restart once"]
+    R --> T{"7 Verify as the client<br/>health 200? status active?"}
+    T -->|no: new evidence| B
+    T -->|yes| N["Incident note<br/>symptom · evidence · cause · fix · prevention"]

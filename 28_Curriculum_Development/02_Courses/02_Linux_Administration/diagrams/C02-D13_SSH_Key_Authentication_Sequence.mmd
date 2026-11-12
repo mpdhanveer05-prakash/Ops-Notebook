@@ -1,0 +1,19 @@
+%% C02-D13 SSH key authentication sequence
+%% Used in: C02-L19. Alt text: The client connects to port 22, both sides agree on algorithms and a shared session key, and the server proves its identity with its host key, which the client checks against known_hosts. The user then offers a public key; the server finds it in authorized_keys and sends a challenge bound to the session, the client signs it with the private key (unlocked by ssh-agent), the server verifies the signature and checks sshd rules such as AllowGroups, and opens the session.
+sequenceDiagram
+    participant C as ssh client (your host)
+    participant A as ssh-agent
+    participant S as sshd (ubu1)
+    C->>S: TCP connect to port 22
+    S-->>C: version string, algorithm lists
+    C->>S: key exchange (both derive a shared session key)
+    S-->>C: host public key + signature over the exchange
+    Note over C: compare host key with ~/.ssh/known_hosts<br/>unknown: ask; changed: refuse (possible MITM)
+    C->>S: request user "asha", method publickey, public key
+    Note over S: is this key in ~asha/.ssh/authorized_keys?<br/>(owner and modes must be strict)
+    S-->>C: key acceptable, prove you hold the private key
+    C->>A: sign session data with private key
+    A-->>C: signature
+    C->>S: signature
+    Note over S: verify signature with the public key<br/>apply PermitRootLogin, AllowGroups, ...
+    S-->>C: authentication success, open session

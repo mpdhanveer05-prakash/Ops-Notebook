@@ -1,0 +1,25 @@
+%% C02-D16 Linux boot sequence from power-on to login
+%% Used in: C02-L23. Alt text: A sequence diagram of a Linux boot. Firmware (UEFI or BIOS) loads GRUB 2, GRUB loads the kernel and initramfs with a command line, the initramfs finds and mounts the real root filesystem and hands over to systemd, which mounts the filesystems in /etc/fstab and starts units until the default target is reached and a login prompt appears. Notes mark where rd.break, emergency mode and rescue mode stop the sequence.
+sequenceDiagram
+    autonumber
+    participant FW as Firmware (UEFI / BIOS)
+    participant GR as GRUB 2 (boot loader)
+    participant K as Linux kernel
+    participant IR as initramfs (early userspace)
+    participant SD as systemd (PID 1)
+    participant U as Login (getty / sshd)
+    FW->>FW: power-on self test, find boot device
+    FW->>GR: load GRUB (EFI system partition, or MBR on BIOS)
+    Note over GR: menu + kernel command line<br/>press e to edit (rd.break, systemd.unit=..., init=/bin/bash)
+    GR->>K: load vmlinuz + initramfs, pass command line (root=..., ro, ...)
+    K->>K: initialise CPUs, memory, drivers built in
+    K->>IR: unpack initramfs, run its init (systemd in the initramfs)
+    IR->>IR: load storage drivers, assemble LVM, find root=
+    Note over IR: rd.break stops here:<br/>real root mounted read-only at /sysroot
+    IR->>SD: mount real root, switch_root, exec /sbin/init (systemd)
+    SD->>SD: read units, mount /etc/fstab entries (local-fs.target)
+    Note over SD: missing fstab device without nofail:<br/>local-fs.target fails, systemd starts emergency.target
+    SD->>SD: sysinit.target, basic.target, services in parallel
+    SD->>U: reach default.target (multi-user.target on servers)
+    Note over SD: default.target unloadable:<br/>falls back to rescue.target
+    U-->>U: login prompt on console, SSH accepts connections
