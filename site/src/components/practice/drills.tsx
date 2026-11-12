@@ -148,9 +148,59 @@ const subnetGenerators: Generator[] = [
   },
 ]
 
+// ---------------------------------------------------------------- DRILL-SLO
+
+const round1 = (n: number) => Math.round(n * 10) / 10
+const accept = (n: number) => [...new Set([String(round1(n)), String(Math.round(n)), n.toFixed(1)])]
+const TARGETS = [99, 99.5, 99.9, 99.95, 99.99] as const
+const sloGenerators: Generator[] = [
+  () => {
+    const t = pick(TARGETS)
+    const days = pick([28, 30])
+    const minutes = (1 - t / 100) * days * 24 * 60
+    return {
+      prompt: `An SLO of ${t}% availability over ${days} days allows how many minutes of downtime? (one decimal place)`,
+      answers: accept(minutes),
+      explain: `Error budget = (1 − ${t / 100}) × ${days} days × 1,440 min/day = ${round1(minutes)} minutes.`,
+    }
+  },
+  () => {
+    const t = pick(TARGETS)
+    const requests = pick([1_000_000, 2_500_000, 10_000_000, 40_000_000])
+    const allowed = (1 - t / 100) * requests
+    return {
+      prompt: `orders-api will serve ${requests.toLocaleString("en")} requests this month. With a ${t}% success SLO, how many failed requests are allowed?`,
+      answers: accept(allowed),
+      explain: `Allowed failures = (1 − ${t / 100}) × ${requests.toLocaleString("en")} = ${Math.round(allowed).toLocaleString("en")}.`,
+    }
+  },
+  () => {
+    const t = pick([99, 99.5, 99.9] as const)
+    const budget = 100 - t
+    const errorRate = round1(budget * pick([1, 2, 5, 10, 14.4]))
+    const burn = errorRate / budget
+    return {
+      prompt: `The SLO is ${t}%. Over the last hour ${errorRate}% of requests failed. What is the burn rate?`,
+      answers: accept(burn),
+      explain: `Burn rate = observed error rate ÷ error budget = ${errorRate}% ÷ ${round1(budget)}% = ${round1(burn)}. At 1 the budget lasts exactly the SLO window.`,
+    }
+  },
+  () => {
+    const burn = pick([1, 2, 3, 6, 10, 14.4])
+    const days = 30
+    const left = days / burn
+    return {
+      prompt: `A 30-day error budget is burning at a constant rate of ${burn}. How many days until it is used up? (one decimal place)`,
+      answers: accept(left),
+      explain: `Days left = window ÷ burn rate = ${days} ÷ ${burn} = ${round1(left)} days.`,
+    }
+  },
+]
+
 export const DRILLS: Record<string, { title: string; generators: Generator[] }> = {
   "DRILL-NUMBERS": { title: "Binary, hex and units", generators: numberGenerators },
   "DRILL-SUBNET": { title: "IPv4 subnetting", generators: subnetGenerators },
+  "DRILL-SLO": { title: "SLO and error-budget", generators: sloGenerators },
 }
 
 export function Drill({ engine }: { engine: string }) {

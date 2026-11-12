@@ -20,6 +20,7 @@ import {
   courses,
   findLesson,
   labDir,
+  labSqlSeed,
   lessonFile,
   lessonHref,
   lessonSlug,
@@ -45,10 +46,16 @@ export async function generateMetadata({ params }: PageProps<"/courses/[course]/
   return r ? { title: `${r.lesson.id} ${r.lesson.title}`, description: r.lesson.objectives[0] } : {}
 }
 
-function BrowserBlock({ lesson }: { lesson: Lesson }) {
+function BrowserBlock({ c, lesson }: { c: Course; lesson: Lesson }) {
   const b = lesson.browser
   if (!b) return null
-  return <BrowserPractice runtime={b.runtime} mode={b.mode} engine={b.engine ?? undefined} summary={b.summary} />
+  let sqlSeed: string | undefined
+  if (b.runtime === "sql") {
+    // the nearest lab (this lesson's, then earlier ones) that ships CSV data with CREATE TABLE statements
+    const labs = lessonsOf(c).slice(0, lessonsOf(c).findIndex((l) => l.id === lesson.id) + 1).reverse().flatMap((l) => (l.lab ? [l.lab.id] : []))
+    for (const id of labs) if ((sqlSeed = labSqlSeed(c, id))) break
+  }
+  return <BrowserPractice runtime={b.runtime} mode={b.mode} engine={b.engine ?? undefined} summary={b.summary} sqlSeed={sqlSeed} />
 }
 
 function Planned({ c, lesson }: { c: Course; lesson: Lesson }) {
@@ -161,7 +168,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
           )}
         </header>
 
-        <BrowserBlock lesson={lesson} />
+        <BrowserBlock c={c} lesson={lesson} />
 
         {rendered ? (
           <>

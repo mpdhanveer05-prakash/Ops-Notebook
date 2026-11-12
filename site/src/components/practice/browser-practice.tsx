@@ -5,6 +5,8 @@ import * as React from "react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { DRILLS, Drill } from "@/components/practice/drills"
+import { SqlPlayground } from "@/components/practice/sql-playground"
+import { UnitChecker } from "@/components/practice/unit-checker"
 import { YamlChecker } from "@/components/practice/yaml-checker"
 
 const RUNTIME: Record<string, string> = {
@@ -18,10 +20,10 @@ const RUNTIME: Record<string, string> = {
 }
 
 /** Engines that are built. Everything else shows a "coming soon" note. */
-const AVAILABLE = new Set([...Object.keys(DRILLS), "CHK-YAML"])
+const AVAILABLE = new Set([...Object.keys(DRILLS), "CHK-YAML", "CHK-UNIT"])
 
-export function BrowserPractice({ runtime, mode, engine, summary }: { runtime: string; mode: string; engine?: string; summary: string }) {
-  const ready = engine !== undefined && AVAILABLE.has(engine)
+export function BrowserPractice({ runtime, mode, engine, summary, sqlSeed }: { runtime: string; mode: string; engine?: string; summary: string; sqlSeed?: string }) {
+  const ready = (engine !== undefined && AVAILABLE.has(engine)) || (runtime === "sql" && Boolean(sqlSeed))
   const title = `${mode === "full" ? "Do this lab in your browser" : "Practise in your browser"} · ${RUNTIME[runtime] ?? runtime}`
   if (!ready) {
     return (
@@ -40,7 +42,15 @@ export function BrowserPractice({ runtime, mode, engine, summary }: { runtime: s
       </IndexCardHeader>
       <IndexCardContent className="grid gap-3">
         <p className="prose-text text-sm text-ink-soft">{summary}. Runs entirely in your browser.</p>
-        {engine === "CHK-YAML" ? <YamlChecker /> : <Drill engine={engine!} />}
+        {runtime === "sql" && sqlSeed ? (
+          <SqlPlayground seed={sqlSeed} />
+        ) : engine === "CHK-YAML" ? (
+          <YamlChecker />
+        ) : engine === "CHK-UNIT" ? (
+          <UnitChecker />
+        ) : (
+          <Drill engine={engine!} />
+        )}
       </IndexCardContent>
     </IndexCard>
   )

@@ -206,3 +206,49 @@ export function totals() {
     hours: courses.reduce((s, c) => s + (c.syllabus.estimated_hours || 0), 0),
   }
 }
+
+// ---------------------------------------------------------------- SQL practice seed
+
+/** Parse one CSV line (RFC 4180 quoting) into fields. */
+function csvFields(line: string): string[] {
+  const out: string[] = []
+  let cur = "", quoted = false
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i]
+    if (quoted) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++ }
+      else if (ch === '"') quoted = false
+      else cur += ch
+    } else if (ch === '"') quoted = true
+    else if (ch === ",") { out.push(cur); cur = "" }
+    else cur += ch
+  }
+  out.push(cur)
+  return out
+}
+
+const sqlValue = (v: string) => (/^-?\d+(\.\d+)?$/.test(v) ? v : `'${v.replace(/'/g, "''")}'`)
+
+/**
+ * Build seed SQL for in-browser SQL practice from a lab folder: the CREATE TABLE statements in its
+ * solution.sh plus the CSV files it loads with `.import --csv --skip 1 <file> <table>`.
+ * Keeps the browser practice and the real lab on exactly the same data.
+ */
+export function labSqlSeed(c: Course, labId: string): string | undefined {
+  const dir = labDir(c, labId)
+  if (!dir) return undefined
+  const solution = path.join(dir, "solution.sh")
+  if (!fs.existsSync(solution)) return undefined
+  const script = fs.readFileSync(solution, "utf8").replace(/\r\n/g, "\n")
+  const creates = script.match(/CREATE TABLE[\s\S]*?\n\);/g) ?? []
+  const imports = [...script.matchAll(/^\.import --csv --skip 1 (\S+) (\S+)\s*$/gm)]
+  if (!creates.length || !imports.length) return undefined
+  const inserts: string[] = []
+  for (const [, file, table] of imports) {
+    const csv = path.join(dir, "files", file)
+    if (!fs.existsSync(csv)) continue
+    const lines = fs.readFileSync(csv, "utf8").replace(/\r\n/g, "\n").split("\n").filter(Boolean).slice(1)
+    for (const line of lines) inserts.push(`INSERT INTO ${table} VALUES (${csvFields(line).map(sqlValue).join(", ")});`)
+  }
+  return [...creates, ...inserts].join("\n")
+}
