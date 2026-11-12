@@ -1,0 +1,10 @@
+id: C06-LAB02
+lesson: C06-L02
+title: A filename-safe batch renamer
+automation: full          # CI: solution.sh installs the reference script; check.sh runs it on fresh fixtures
+                          # (dry run, real run, second run, collision) and runs ShellCheck.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5

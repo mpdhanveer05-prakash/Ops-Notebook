@@ -1,0 +1,20 @@
+printargs $name
+printargs "$name"
+printargs $empty
+printargs "$empty"
+printargs *.txt
+printargs "*.txt"
+printargs $pat
+printargs "$pat"
+printargs *.log
+printargs .*
+printargs $greeting
+printargs "$greeting"
+printargs "x"$name"y"
+printargs '$name' "\$name" \$name a\ b
+printargs $(printf '%s\n' "$name" "$empty")
+printargs $(( 2 + 3 ))0 "${#name}"
+printargs file{A,B}.conf
+printargs "$(echo "$greeting")"
+IFS=,; printargs $list
+printargs ${name// /_}

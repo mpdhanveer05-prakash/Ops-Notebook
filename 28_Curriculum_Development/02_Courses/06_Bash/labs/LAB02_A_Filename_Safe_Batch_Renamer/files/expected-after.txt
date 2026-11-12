@@ -1,0 +1,8 @@
+notes.txt
+receipt-2026-11-03-store-4.csv
+receipt-2026-11-04.csv
+receipt-2026-11-05.csv
+receipt-2026-11-06-copy.csv
+receipt-2026-11-07.csv
+receipt-2026-11-08.csv
+receipt-2026-11-09-final.csv

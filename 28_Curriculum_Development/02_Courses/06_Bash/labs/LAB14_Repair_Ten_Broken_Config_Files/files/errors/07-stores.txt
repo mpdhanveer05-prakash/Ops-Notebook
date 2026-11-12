@@ -1,0 +1,2 @@
+Loads without an error, but the checker reports:
+FAIL 07-stores.yaml: stores[0].country is False, expected the string 'NO'

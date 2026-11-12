@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# stats-report - nightly usage statistics (C06-LAB19 job 5, bbreport's user timer bb-stats.timer).
+set -euo pipefail
+out=/var/lib/bb-reports/stats.txt
+printf 'stats report %s: 5120 requests, p95 210 ms\n' "$(date +%F)" >"$out.tmp"
+mv "$out.tmp" "$out"
+echo "stats-report: wrote $out"

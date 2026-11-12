@@ -1,0 +1,10 @@
+id: C06-LAB12
+lesson: C06-L12
+title: Latency and revenue report
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # installs mawk/gawk when missing
+broken_start: false
+timeout_minutes: 10
+# check.sh runs report.sh twice, with awk pointing to mawk and then to gawk. Work directory: ~/c06-lab12.

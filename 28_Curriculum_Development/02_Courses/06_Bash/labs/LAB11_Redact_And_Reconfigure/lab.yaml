@@ -1,0 +1,10 @@
+id: C06-LAB11
+lesson: C06-L11
+title: Redact and reconfigure
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # only to install ShellCheck when missing
+broken_start: false
+timeout_minutes: 10
+# Needs python3 (configparser) for the checker. Work directory: ~/c06-lab11.

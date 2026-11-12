@@ -1,0 +1,10 @@
+id: C06-LAB14
+lesson: C06-L14
+title: Repair ten broken config files
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # installs jq, yamllint and python3-yaml when missing
+broken_start: true        # all ten files fail after setup.sh; check.sh passes after solution.sh
+timeout_minutes: 10
+# Work directory: ~/c06-lab14.

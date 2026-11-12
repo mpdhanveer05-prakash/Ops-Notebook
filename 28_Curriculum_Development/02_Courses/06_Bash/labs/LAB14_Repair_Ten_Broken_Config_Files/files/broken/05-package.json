@@ -1,0 +1,9 @@
+{
+  "name": "brewbase-web",
+  "version": "1.4.2",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "build": "vite build",
+  }
+}

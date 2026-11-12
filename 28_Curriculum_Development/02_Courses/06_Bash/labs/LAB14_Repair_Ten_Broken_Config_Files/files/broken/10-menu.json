@@ -1,0 +1,7 @@
+{
+  "items": [
+    {"id": 1, "name": "Espresso", "price_cents": 250}
+    {"id": 2, "name": "Flat white", "price_cents": 340}
+  ],
+  currency: "EUR"
+}

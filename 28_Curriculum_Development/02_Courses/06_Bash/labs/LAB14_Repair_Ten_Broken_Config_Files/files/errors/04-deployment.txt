@@ -1,0 +1,2 @@
+ScannerError: mapping values are not allowed here
+  in "04-deployment.yaml", line 13, column 16

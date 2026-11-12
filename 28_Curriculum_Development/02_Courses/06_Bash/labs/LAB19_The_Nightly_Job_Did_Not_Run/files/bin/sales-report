@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# sales-report - nightly sales total, printed to stdout; the cron line saves it (C06-LAB19 job 2, cron).
+set -euo pipefail
+printf 'sales report %s: total 4321.50 EUR from 1287 orders\n' "$(date +%F)"

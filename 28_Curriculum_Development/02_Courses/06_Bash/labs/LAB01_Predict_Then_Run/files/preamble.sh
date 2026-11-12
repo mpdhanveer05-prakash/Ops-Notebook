@@ -1,0 +1,5 @@
+name='Ada Lovelace'
+empty=''
+pat='*.txt'
+greeting='  hello   world  '
+list='a.txt,b.txt'

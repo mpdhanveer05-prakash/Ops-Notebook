@@ -42,7 +42,7 @@
 | C03 Windows Server | draft | 0/21 | 0/19 | 0 | designed | Evaluation VMs only |
 | C04 Networking | draft | 0/25 | 0/24 | 0 | designed | Needs netlab scripts |
 | C05 Python | draft | 0/22 | 0/22 | 0 | designed | Needs Python mocks and log datasets |
-| C06 Bash | draft | 0/22 | 0/22 | 0 | designed | |
+| C06 Bash | draft | **22/22 (draft)** | 22/22 written (full 22) | 8 | designed | Complete in draft; jq/yq/systemd/cron labs first run in CI; LAB16 GitHub Action major versions to confirm |
 | C07 PowerShell | draft | 0/20 | 0/20 | 0 | designed | |
 | C08 Go | draft | 0/15 | 0/15 | 0 | designed | |
 | C09 Git | draft | 0/15 | 0/15 | 0 | designed | Q4 (second accounts), R2 |

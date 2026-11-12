@@ -1,0 +1,11 @@
+id: C06-LAB08
+lesson: C06-L08
+title: A safe release-switch script
+automation: full          # CI: solution.sh installs the reference script; check.sh starts a local test server
+                          # (python3, 127.0.0.1:18089) and kills the script mid-run, runs two at once and makes
+                          # the download fail twice.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # uses ~/c06-lab08/srv/brewbase-web instead of /srv/brewbase-web
+broken_start: false
+timeout_minutes: 10

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# check-orders - health check for brewbase-orders (C06 reference version).
+# Exit codes: 0 healthy, 1 degraded, 2 down, 3 usage error. Prints one line.
+# Settings (environment): ORDERS_SERVICE (brewbase-orders), ORDERS_URL
+# (http://127.0.0.1:3000/healthz), ORDERS_TIMEOUT seconds (2).
+set -euo pipefail
+
+readonly CHECK_ORDERS_VERSION=1.2.0
+
+usage() {
+  echo "Usage: check-orders [-h|--help] [-V|--version]"
+  echo "Exit 0 healthy, 1 degraded, 2 down, 3 usage error."
+}
+
+main() {
+  case ${1:-} in
+    '') ;;
+    -h | --help)
+      usage
+      return 0
+      ;;
+    -V | --version)
+      echo "check-orders $CHECK_ORDERS_VERSION"
+      return 0
+      ;;
+    *)
+      echo "check-orders: unknown option '$1'" >&2
+      usage >&2
+      return 3
+      ;;
+  esac
+
+  local service=${ORDERS_SERVICE:-brewbase-orders}
+  local url=${ORDERS_URL:-http://127.0.0.1:3000/healthz}
+  local timeout=${ORDERS_TIMEOUT:-2}
+  local body rc=0
+
+  if ! systemctl is-active --quiet "$service"; then
+    echo "DOWN: $service is not active"
+    return 2
+  fi
+  body=$(curl -fsS --max-time "$timeout" "$url" 2>/dev/null) || rc=$?
+  if ((rc == 28)); then
+    echo "DEGRADED: $url did not answer within ${timeout}s"
+    return 1
+  elif ((rc != 0)); then
+    echo "DOWN: $url failed (curl exit $rc)"
+    return 2
+  fi
+  if [[ $body != *'"status": "ok"'* && $body != *'"status":"ok"'* ]]; then
+    echo "DEGRADED: $url answered without status ok"
+    return 1
+  fi
+  echo "OK: $service active, $url healthy"
+}
+
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
+  main "$@"
+fi

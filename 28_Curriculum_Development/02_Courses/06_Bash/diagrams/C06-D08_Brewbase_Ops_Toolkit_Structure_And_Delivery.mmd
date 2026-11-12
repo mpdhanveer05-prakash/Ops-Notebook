@@ -1,0 +1,27 @@
+%% C06-D08 brewbase-ops toolkit structure and delivery
+%% Used in: C06-L22. Alt text: The brewbase-ops Git repository holds bin, lib, etc, tests, systemd units, a Makefile, README, CHANGELOG and DEPENDENCIES. make lint and make test run on the developer's machine and in CI; a version tag marks a release. A fresh clone on a clean Ubuntu or Rocky machine runs make install, which copies the toolkit to PREFIX/lib/brewbase-ops and links the commands into PREFIX/bin; the scripts find lib and etc relative to themselves, check DEPENDENCIES with command -v, and the timers run the installed commands.
+flowchart LR
+    subgraph REPO["brewbase-ops Git repository"]
+      BIN["bin/<br/>bb-logs, check-orders,<br/>bb-nightly-summary, switch-release"]
+      LIB["lib/<br/>common.sh, config.sh"]
+      ETC["etc/ops.conf"]
+      TESTS["tests/*.bats<br/>pinned bats in test_helper/"]
+      UNITS["systemd/<br/>*.service, *.timer"]
+      META["Makefile, README,<br/>CHANGELOG, DEPENDENCIES"]
+    end
+    DEV["Developer machine<br/>make lint test"]
+    CI["CI (C11)<br/>make lint test"]
+    TAG["git tag v1.0.0<br/>(C09-L10)"]
+    subgraph CLEAN["Clean machine: Ubuntu 24.04 or Rocky 9"]
+      CLONE["git clone, checkout v1.0.0"]
+      INST["make install PREFIX=/usr/local"]
+      PREFIX["/usr/local/lib/brewbase-ops/{bin,lib,etc}<br/>links in /usr/local/bin"]
+      RUN["timers and people run<br/>bb-nightly-summary, check-orders"]
+    end
+    REPO --> DEV
+    REPO --> CI
+    CI -->|"green"| TAG
+    TAG --> CLONE
+    CLONE --> INST
+    INST --> PREFIX
+    PREFIX -->|"scripts find lib/ and etc/ relative to themselves;<br/>command -v checks DEPENDENCIES"| RUN

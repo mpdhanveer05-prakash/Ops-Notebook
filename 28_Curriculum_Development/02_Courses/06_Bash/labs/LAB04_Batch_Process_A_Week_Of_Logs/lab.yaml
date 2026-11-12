@@ -1,0 +1,10 @@
+id: C06-LAB04
+lesson: C06-L04
+title: Batch-process a week of logs
+automation: full          # CI: solution.sh installs the reference script; check.sh regenerates the logs and
+                          # compares the report byte for byte with files/expected-report.txt.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5

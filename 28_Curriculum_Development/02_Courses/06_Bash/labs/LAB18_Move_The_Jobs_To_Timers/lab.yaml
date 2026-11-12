@@ -1,0 +1,11 @@
+id: C06-LAB18
+lesson: C06-L18
+title: Move the jobs to timers
+automation: full          # the power-off is simulated by back-dating the timer's stamp file (README step 7)
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # writes units to /etc/systemd/system, creates the brewops account, enables linger
+broken_start: false
+timeout_minutes: 10
+# Needs systemd with a working user manager (a VM or a full CI runner, not a plain container).
+# files/brewbase-ops is the reference toolkit; keep it identical to LAB17's copy.

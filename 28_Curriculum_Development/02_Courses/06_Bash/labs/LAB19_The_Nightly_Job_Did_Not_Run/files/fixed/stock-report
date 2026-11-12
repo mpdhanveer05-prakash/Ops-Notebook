@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# stock-report - nightly stock levels for the items listed in the config (C06-LAB19 job 3, cron).
+# Fixed in C06-LAB19: finds its config relative to its own location.
+set -euo pipefail
+here=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)
+conf=${STOCK_CONF:-$here/../etc/stock.conf}
+if [[ ! -r $conf ]]; then
+  echo "stock-report: cannot read $conf" >&2
+  exit 1
+fi
+out=/var/lib/bb-reports/stock.txt
+{
+  echo "stock report $(date +%F)"
+  while IFS='=' read -r item level; do
+    [[ -z $item || $item == \#* ]] && continue
+    printf '%-12s %s\n' "$item" "$level"
+  done <"$conf"
+} >"$out.tmp"
+mv "$out.tmp" "$out"
+echo "stock-report: wrote $out"

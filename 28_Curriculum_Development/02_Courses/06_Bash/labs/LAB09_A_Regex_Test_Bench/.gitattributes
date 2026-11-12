@@ -1,0 +1,4 @@
+# Scripts must keep LF line endings so they run in Bash on every platform.
+*.sh text eol=lf
+# Sample files are compared byte for byte; keep them exactly as committed.
+files/** -text

@@ -1,0 +1,5 @@
+#!/bin/sh
+# printargs - show exactly which arguments a command received
+printf '%d:' "$#"
+for a in "$@"; do printf ' <%s>' "$a"; done
+printf '\n'

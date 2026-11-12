@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# switch-release VERSION - point the "current" symlink in the release directory at VERSION and record it.
+# Release directory from $BB_RELEASE_DIR (default /opt/brewbase/releases).
+set -euo pipefail
+PROG=switch-release
+here=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)
+# shellcheck source=SCRIPTDIR/../lib/common.sh
+source "$here/../lib/common.sh"
+
+version=${1:-}
+[[ -n $version ]] || die "usage: switch-release VERSION" 2
+dir=${BB_RELEASE_DIR:-/opt/brewbase/releases}
+[[ -d $dir/$version ]] || die "no release $version in $dir" 1
+
+ln -sfn "$version" "$dir/current.tmp"
+mv -T "$dir/current.tmp" "$dir/current"
+touch "$dir/state"
+grep -q '^current=' "$dir/state" || echo "current=" >>"$dir/state"
+sed -i '' "s/^current=.*/current=$version/" "$dir/state"
+echo "switch-release: current -> $version"

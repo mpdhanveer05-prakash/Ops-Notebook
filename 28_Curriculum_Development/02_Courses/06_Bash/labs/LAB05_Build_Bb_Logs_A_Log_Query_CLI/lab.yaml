@@ -1,0 +1,10 @@
+id: C06-LAB05
+lesson: C06-L05
+title: Build bb-logs, a log query CLI
+automation: full          # CI: solution.sh copies files/ref (bb-logs + lib/common.sh); check.sh runs 15 invocations
+                          # against freshly generated logs and checks stdout, stderr and exit codes.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5

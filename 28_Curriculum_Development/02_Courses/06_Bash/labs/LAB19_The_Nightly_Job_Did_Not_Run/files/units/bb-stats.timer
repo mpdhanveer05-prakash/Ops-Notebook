@@ -1,0 +1,9 @@
+[Unit]
+Description=Brewbase nightly usage statistics - lab test clock: every minute (C06-LAB19, user unit)
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

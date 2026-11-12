@@ -1,0 +1,6 @@
+version: "3.8"
+services:
+  orders:
+    image: brewbase/orders-api:1.4.2   # pinned by the release script
+    deploy:
+      replicas: 3

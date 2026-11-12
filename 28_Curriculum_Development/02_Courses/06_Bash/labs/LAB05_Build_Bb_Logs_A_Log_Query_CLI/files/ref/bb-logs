@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+#
+# bb-logs - query Brewbase log files by date, level and service.
+#
+# Usage: bb-logs [OPTIONS] DIR
+#   -s, --since DATE      only lines on or after DATE (YYYY-MM-DD)
+#   -l, --level LEVEL     only lines with this level: DEBUG, INFO, WARN or ERROR
+#   -n, --service NAME    only lines from this service
+#   -f, --format FORMAT   text (default) or csv
+#   -h, --help            show this help and exit
+#   -V, --version         show the version and exit
+# Reads DIR/*.log and DIR/*.log.gz in name order. Log line format:
+#   2026-11-02T08:15:03Z LEVEL service message...
+# Exit status: 0 matching lines printed, 1 no matching lines, 2 usage error, 3 cannot read DIR
+#
+readonly PROG=bb-logs
+readonly VERSION=1.0.0
+readonly EXIT_OK=0 EXIT_NOMATCH=1 EXIT_USAGE=2 EXIT_INPUT=3
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/common.sh
+source "$here/lib/common.sh"
+
+usage() {
+  cat >&2 <<EOF
+usage: $PROG [-s DATE] [-l LEVEL] [-n SERVICE] [-f text|csv] DIR
+       $PROG -h | -V
+EOF
+}
+
+# need_value OPTION VALUE: fail when an option has no value
+need_value() {
+  [[ -n ${2-} && $2 != -* ]] || { warn "option $1 needs a value"; usage; exit "$EXIT_USAGE"; }
+}
+
+# filter: read log lines on stdin, print the matching ones in the chosen format,
+# and leave the number of matches in the global variable matched
+filter() {
+  local ts level service message
+  matched=0
+  while IFS=' ' read -r ts level service message || [[ -n $ts ]]; do
+    [[ -z $ts ]] && continue
+    [[ -n $since && ${ts:0:10} < $since ]] && continue
+    [[ -n $want_level && $level != "$want_level" ]] && continue
+    [[ -n $want_service && $service != "$want_service" ]] && continue
+    if [[ $format == csv ]]; then
+      printf '%s,%s,%s,%s\n' "$ts" "$level" "$service" "$(csv_field "$message")"
+    else
+      printf '%s %s %s %s\n' "$ts" "$level" "$service" "$message"
+    fi
+    matched=$((matched + 1))
+  done
+}
+
+main() {
+  local since="" want_level="" want_service="" format=text dir=""
+  while (($#)); do
+    case $1 in
+      -s|--since)   need_value "$1" "${2-}"; since=$2; shift 2 ;;
+      -l|--level)   need_value "$1" "${2-}"; want_level=${2^^}; shift 2 ;;
+      -n|--service) need_value "$1" "${2-}"; want_service=$2; shift 2 ;;
+      -f|--format)  need_value "$1" "${2-}"; format=$2; shift 2 ;;
+      --since=*)    since=${1#*=}; shift ;;
+      --level=*)    want_level=${1#*=}; want_level=${want_level^^}; shift ;;
+      --service=*)  want_service=${1#*=}; shift ;;
+      --format=*)   format=${1#*=}; shift ;;
+      -h|--help)    usage; exit "$EXIT_OK" ;;
+      -V|--version) echo "$PROG $VERSION"; exit "$EXIT_OK" ;;
+      --)           shift; break ;;
+      -*)           warn "unknown option: $1"; usage; exit "$EXIT_USAGE" ;;
+      *)            break ;;
+    esac
+  done
+  (($# == 1)) || { warn "expected exactly one DIR argument, got $#"; usage; exit "$EXIT_USAGE"; }
+  dir=$1
+
+  if [[ -n $since && ! $since =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+    die "$EXIT_USAGE" "invalid --since '$since' (expected YYYY-MM-DD)"
+  fi
+  case $want_level in
+    ""|DEBUG|INFO|WARN|ERROR) ;;
+    *) die "$EXIT_USAGE" "invalid --level '$want_level' (DEBUG, INFO, WARN or ERROR)" ;;
+  esac
+  case $format in
+    text|csv) ;;
+    *) die "$EXIT_USAGE" "invalid --format '$format' (text or csv)" ;;
+  esac
+  [[ -d $dir && -r $dir ]] || die "$EXIT_INPUT" "cannot read directory: $dir"
+
+  shopt -s nullglob
+  local files=() f
+  for f in "$dir"/*.log "$dir"/*.log.gz; do files+=("$f"); done
+  ((${#files[@]})) || die "$EXIT_INPUT" "no *.log or *.log.gz files in $dir"
+  mapfile -t files < <(printf '%s\n' "${files[@]}" | LC_ALL=C sort)
+  log "reading ${#files[@]} file(s) from $dir"
+
+  [[ $format == csv ]] && echo "timestamp,level,service,message"
+  local matched=0
+  filter < <(for f in "${files[@]}"; do read_log "$f"; done)
+  log "$matched matching line(s)"
+  ((matched > 0)) || exit "$EXIT_NOMATCH"
+  exit "$EXIT_OK"
+}
+
+main "$@"

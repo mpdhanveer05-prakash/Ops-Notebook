@@ -1,0 +1,5 @@
+{
+  // feature flags for the menu page
+  'seasonal_menu': true,
+  "max_items": 40
+}

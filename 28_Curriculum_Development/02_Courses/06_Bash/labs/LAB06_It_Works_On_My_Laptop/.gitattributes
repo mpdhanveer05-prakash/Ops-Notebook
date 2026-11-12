@@ -1,0 +1,5 @@
+# Lab scripts must keep LF line endings so they run in Bash on every platform.
+*.sh text eol=lf
+files/bbctl text eol=lf
+# files/broken/disk-report.sh must keep its CRLF endings: that is the fault the lab is about.
+files/broken/disk-report.sh -text

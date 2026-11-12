@@ -1,0 +1,12 @@
+id: C06-LAB17
+lesson: C06-L17
+title: Schedule the health check
+automation: full          # solution.sh proves the jobs by running each cron line's command in cron's environment;
+                          # a learner on a VM also waits for real cron runs (README step 6)
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # writes /etc/cron.d, creates the brewbase account, starts a transient systemd unit
+broken_start: false
+timeout_minutes: 10
+# Needs systemd, journald and cron running (a VM or a full CI runner, not a plain container).
+# files/brewbase-ops is the reference toolkit; keep it identical to LAB18's copy.

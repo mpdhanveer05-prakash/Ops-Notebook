@@ -1,0 +1,10 @@
+id: C06-LAB19
+lesson: C06-L19
+title: The nightly job did not run
+automation: full          # five planted faults on Ubuntu; the rocky1 variant (crond) is a README stretch goal
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # writes /etc/cron.d and units, creates the bbreport account, enables linger
+broken_start: true        # check.sh fails after setup.sh (no reports) and passes after solution.sh
+timeout_minutes: 12       # check.sh waits up to 130 s for the next one-minute window
+# Needs systemd, a user manager (linger) and cron (a VM or a full CI runner, not a plain container).

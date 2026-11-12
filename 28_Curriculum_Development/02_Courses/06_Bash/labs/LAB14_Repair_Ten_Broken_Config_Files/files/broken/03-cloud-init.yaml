@@ -1,0 +1,7 @@
+#cloud-config
+hostname: ubu-web1
+users:
+  - name: deploy
+    groups: [sudo]
+   shell: /bin/bash
+package_update: true

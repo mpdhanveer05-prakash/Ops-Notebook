@@ -1,0 +1,6 @@
+# Commands brewbase-ops needs at run time, one per line. The clean-machine test makes only these
+# (plus a base set of coreutils, grep, sed, awk, make and git) available.
+bash
+curl
+systemctl
+jq

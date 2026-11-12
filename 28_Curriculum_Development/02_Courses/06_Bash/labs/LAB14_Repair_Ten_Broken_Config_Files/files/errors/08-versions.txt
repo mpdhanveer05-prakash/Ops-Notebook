@@ -1,0 +1,3 @@
+Loads without an error, but the checker reports:
+FAIL 08-versions.yaml: runtime.python is 3.1 (a float), expected the string '3.10'
+FAIL 08-versions.yaml: runtime.api_version is 1.1 (a float), expected the string '1.10'

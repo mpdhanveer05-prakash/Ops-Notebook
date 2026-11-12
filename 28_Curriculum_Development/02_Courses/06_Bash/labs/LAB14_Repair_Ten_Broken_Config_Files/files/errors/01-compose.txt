@@ -1,0 +1,3 @@
+ScannerError: while scanning for the next token
+found character '\t' that cannot start any token
+  in "01-compose.yaml", line 5, column 1

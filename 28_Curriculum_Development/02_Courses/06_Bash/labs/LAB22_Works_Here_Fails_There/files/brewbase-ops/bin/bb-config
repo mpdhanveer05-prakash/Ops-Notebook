@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# bb-config - print the effective brewbase-ops settings.
+set -euo pipefail
+PROG=bb-config
+here=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)
+# shellcheck source=SCRIPTDIR/../lib/common.sh
+source "$here/../lib/common.sh"
+# shellcheck source=SCRIPTDIR/../lib/config.sh
+source "$here/../lib/config.sh"
+
+load_config
+echo "config:      $BB_OPS_CONF"
+echo "log_dir:     ${BB_LOG_DIR:-unset}"
+echo "orders_url:  ${BB_ORDERS_URL:-unset}"
+echo "release_dir: ${BB_RELEASE_DIR:-unset}"

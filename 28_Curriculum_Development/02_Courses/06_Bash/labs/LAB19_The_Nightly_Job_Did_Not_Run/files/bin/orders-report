@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# orders-report - nightly order count for finance (C06-LAB19 job 1, cron).
+set -euo pipefail
+out=/var/lib/bb-reports/orders.txt
+n=$(bbcount --orders)
+printf 'orders report %s: %s orders\n' "$(date +%F)" "$n" >"$out.tmp"
+mv "$out.tmp" "$out"
+echo "orders-report: wrote $out"

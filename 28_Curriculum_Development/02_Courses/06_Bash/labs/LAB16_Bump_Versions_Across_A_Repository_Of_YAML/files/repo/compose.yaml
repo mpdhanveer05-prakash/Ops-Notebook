@@ -1,0 +1,16 @@
+# Brewbase local stack - used by developers and by the CI smoke test
+version: "3.8"
+services:
+  orders:
+    image: brewbase/orders-api:1.4.2
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: db
+      # informational only - not an image reference
+      RELEASE_NOTE: "brewbase/orders-api:1.4.2 is the last release before the menu rewrite"
+  menu:
+    image: brewbase/menu-api:2.0.1
+  db:
+    # database: keep at 16 until the migration in C13 is finished
+    image: postgres:16

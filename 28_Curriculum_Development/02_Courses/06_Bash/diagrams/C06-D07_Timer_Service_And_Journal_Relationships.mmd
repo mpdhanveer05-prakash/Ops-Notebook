@@ -1,0 +1,25 @@
+%% C06-D07 Timer, service and journal relationships
+%% Used in: C06-L18. Alt text: The timer unit bb-nightly.timer is enabled and pulled in by timers.target at boot. When its OnCalendar schedule elapses (or at start-up if Persistent=true finds a missed run in its stamp file), it starts bb-nightly.service, a oneshot unit with a memory limit that runs the script in its own cgroup. The script's stdout and stderr go to journald, tagged with the unit name; systemctl list-timers reads the timer's next and last trigger times, and journalctl -u reads the service's output.
+flowchart LR
+    subgraph BOOT["At boot"]
+      TT["timers.target"]
+    end
+    subgraph TIMER["bb-nightly.timer (enabled)"]
+      CAL["OnCalendar=*-*-* 02:30<br/>RandomizedDelaySec=15min<br/>Persistent=true"]
+      STAMP[("/var/lib/systemd/timers/<br/>stamp-bb-nightly.timer<br/>last trigger time")]
+    end
+    subgraph SERVICE["bb-nightly.service (not enabled)"]
+      ONE["Type=oneshot<br/>User=brewbase<br/>MemoryMax=128M, Nice=10"]
+      CG["cgroup: the running script<br/>bb-nightly-summary"]
+    end
+    J[("systemd-journald<br/>_SYSTEMD_UNIT=bb-nightly.service<br/>SYSLOG_IDENTIFIER=bb-nightly")]
+    LT["systemctl list-timers<br/>NEXT / LEFT / LAST / PASSED"]
+    JC["journalctl -u bb-nightly<br/>journalctl -t bb-nightly"]
+    TT -->|"1 WantedBy= pulls in"| CAL
+    CAL -->|"2 elapses, or missed run found in stamp"| ONE
+    CAL <-->|"reads at start, writes at trigger"| STAMP
+    ONE -->|"3 forks into"| CG
+    CG -->|"4 stdout and stderr"| J
+    ONE -->|"5 start, finish, exit status, resource use"| J
+    CAL -.->|"next and last trigger"| LT
+    J -.-> JC

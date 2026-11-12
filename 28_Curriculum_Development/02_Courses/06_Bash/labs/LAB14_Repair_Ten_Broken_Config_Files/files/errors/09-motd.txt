@@ -1,0 +1,2 @@
+Loads without an error, but the checker reports:
+FAIL 09-motd.yaml: motd is one line 'Welcome to Brewbase. Maintenance ...'; expected three lines, each ending in a newline

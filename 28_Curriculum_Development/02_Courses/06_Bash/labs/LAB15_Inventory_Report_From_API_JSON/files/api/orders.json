@@ -1,0 +1,642 @@
+[
+  {
+    "id": "BB-000100",
+    "status": "paid",
+    "total_cents": 340,
+    "created_at": "2026-11-11T08:00:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer0@example.com"
+    }
+  },
+  {
+    "id": "BB-000101",
+    "status": "paid",
+    "total_cents": 700,
+    "created_at": "2026-11-11T08:07:00Z",
+    "items": [
+      {
+        "sku": "FLAT",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer1@example.com"
+    }
+  },
+  {
+    "id": "BB-000102",
+    "status": "paid",
+    "total_cents": 350,
+    "created_at": "2026-11-11T08:14:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer2@example.com"
+    }
+  },
+  {
+    "id": "BB-000103",
+    "status": "paid",
+    "total_cents": 340,
+    "created_at": "2026-11-11T08:21:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer3@example.com"
+    }
+  },
+  {
+    "id": "BB-000104",
+    "status": "paid",
+    "total_cents": 350,
+    "created_at": "2026-11-11T08:28:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer4@example.com"
+    }
+  },
+  {
+    "id": "BB-000105",
+    "status": "refunded",
+    "total_cents": 580,
+    "created_at": "2026-11-11T08:35:00Z",
+    "items": [
+      {
+        "sku": "FLAT",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer5@example.com"
+    }
+  },
+  {
+    "id": "BB-000106",
+    "status": "paid",
+    "total_cents": 350,
+    "created_at": "2026-11-11T09:42:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer6@example.com"
+    }
+  },
+  {
+    "id": "BB-000107",
+    "status": "pending",
+    "total_cents": 790,
+    "created_at": "2026-11-11T09:49:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 2
+      },
+      {
+        "sku": "CROIS",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer7@example.com"
+    }
+  },
+  {
+    "id": "BB-000108",
+    "status": "paid",
+    "total_cents": 680,
+    "created_at": "2026-11-11T09:56:00Z",
+    "items": [
+      {
+        "sku": "FLAT",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer8@example.com"
+    }
+  },
+  {
+    "id": "BB-000109",
+    "status": "cancelled",
+    "total_cents": 500,
+    "created_at": "2026-11-11T09:03:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      },
+      {
+        "sku": "CROIS",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer9@example.com"
+    }
+  },
+  {
+    "id": "BB-000110",
+    "status": "paid",
+    "total_cents": 350,
+    "created_at": "2026-11-11T09:10:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer10@example.com"
+    }
+  },
+  {
+    "id": "BB-000111",
+    "status": "paid",
+    "total_cents": 690,
+    "created_at": "2026-11-11T09:17:00Z",
+    "items": [
+      {
+        "sku": "FLAT",
+        "qty": 1
+      },
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer11@example.com"
+    }
+  },
+  {
+    "id": "BB-000112",
+    "status": "paid",
+    "total_cents": 290,
+    "created_at": "2026-11-11T10:24:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer12@example.com"
+    }
+  },
+  {
+    "id": "BB-000113",
+    "status": "paid",
+    "total_cents": 290,
+    "created_at": "2026-11-11T10:31:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer13@example.com"
+    }
+  },
+  {
+    "id": "BB-000114",
+    "status": "paid",
+    "total_cents": 290,
+    "created_at": "2026-11-11T10:38:00Z",
+    "items": [
+      {
+        "sku": "CROIS",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer14@example.com"
+    }
+  },
+  {
+    "id": "BB-000115",
+    "status": "paid",
+    "total_cents": 250,
+    "created_at": "2026-11-11T10:45:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer15@example.com"
+    }
+  },
+  {
+    "id": "BB-000116",
+    "status": "paid",
+    "total_cents": 340,
+    "created_at": "2026-11-11T10:52:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer16@example.com"
+    }
+  },
+  {
+    "id": "BB-000117",
+    "status": "pending",
+    "total_cents": 830,
+    "created_at": "2026-11-11T10:59:00Z",
+    "items": [
+      {
+        "sku": "CROIS",
+        "qty": 1
+      },
+      {
+        "sku": "LATTE",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer17@example.com"
+    }
+  },
+  {
+    "id": "BB-000118",
+    "status": "paid",
+    "total_cents": 850,
+    "created_at": "2026-11-11T11:06:00Z",
+    "items": [
+      {
+        "sku": "CROIS",
+        "qty": 1
+      },
+      {
+        "sku": "CROIS",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer18@example.com"
+    }
+  },
+  {
+    "id": "BB-000119",
+    "status": "cancelled",
+    "total_cents": 290,
+    "created_at": "2026-11-11T11:13:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer19@example.com"
+    }
+  },
+  {
+    "id": "BB-000120",
+    "status": "paid",
+    "total_cents": 700,
+    "created_at": "2026-11-11T11:20:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer20@example.com"
+    }
+  },
+  {
+    "id": "BB-000121",
+    "status": "cancelled",
+    "total_cents": 500,
+    "created_at": "2026-11-11T11:27:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer21@example.com"
+    }
+  },
+  {
+    "id": "BB-000122",
+    "status": "paid",
+    "total_cents": 700,
+    "created_at": "2026-11-11T11:34:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer22@example.com"
+    }
+  },
+  {
+    "id": "BB-000123",
+    "status": "cancelled",
+    "total_cents": 350,
+    "created_at": "2026-11-11T11:41:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer23@example.com"
+    }
+  },
+  {
+    "id": "BB-000124",
+    "status": "paid",
+    "total_cents": 340,
+    "created_at": "2026-11-11T12:48:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer24@example.com"
+    }
+  },
+  {
+    "id": "BB-000125",
+    "status": "cancelled",
+    "total_cents": 250,
+    "created_at": "2026-11-11T12:55:00Z",
+    "items": [
+      {
+        "sku": "CROIS",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer25@example.com"
+    }
+  },
+  {
+    "id": "BB-000126",
+    "status": "cancelled",
+    "total_cents": 250,
+    "created_at": "2026-11-11T12:02:00Z",
+    "items": [
+      {
+        "sku": "FLAT",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer26@example.com"
+    }
+  },
+  {
+    "id": "BB-000127",
+    "status": "paid",
+    "total_cents": 1030,
+    "created_at": "2026-11-11T12:09:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 2
+      },
+      {
+        "sku": "CROIS",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer27@example.com"
+    }
+  },
+  {
+    "id": "BB-000128",
+    "status": "paid",
+    "total_cents": 290,
+    "created_at": "2026-11-11T12:16:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer28@example.com"
+    }
+  },
+  {
+    "id": "BB-000129",
+    "status": "cancelled",
+    "total_cents": 500,
+    "created_at": "2026-11-11T12:23:00Z",
+    "items": [
+      {
+        "sku": "CROIS",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer29@example.com"
+    }
+  },
+  {
+    "id": "BB-000130",
+    "status": "paid",
+    "total_cents": 340,
+    "created_at": "2026-11-11T13:30:00Z",
+    "items": [
+      {
+        "sku": "CROIS",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer30@example.com"
+    }
+  },
+  {
+    "id": "BB-000131",
+    "status": "cancelled",
+    "total_cents": 540,
+    "created_at": "2026-11-11T13:37:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      },
+      {
+        "sku": "CROIS",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer31@example.com"
+    }
+  },
+  {
+    "id": "BB-000132",
+    "status": "cancelled",
+    "total_cents": 290,
+    "created_at": "2026-11-11T13:44:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer32@example.com"
+    }
+  },
+  {
+    "id": "BB-000133",
+    "status": "paid",
+    "total_cents": 350,
+    "created_at": "2026-11-11T13:51:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer33@example.com"
+    }
+  },
+  {
+    "id": "BB-000134",
+    "status": "paid",
+    "total_cents": 340,
+    "created_at": "2026-11-11T13:58:00Z",
+    "items": [
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer34@example.com"
+    }
+  },
+  {
+    "id": "BB-000135",
+    "status": "paid",
+    "total_cents": 250,
+    "created_at": "2026-11-11T13:05:00Z",
+    "items": [
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer35@example.com"
+    }
+  },
+  {
+    "id": "BB-000136",
+    "status": "pending",
+    "total_cents": 600,
+    "created_at": "2026-11-11T14:12:00Z",
+    "items": [
+      {
+        "sku": "FLAT",
+        "qty": 1
+      },
+      {
+        "sku": "ESP",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer36@example.com"
+    }
+  },
+  {
+    "id": "BB-000137",
+    "status": "paid",
+    "total_cents": 680,
+    "created_at": "2026-11-11T14:19:00Z",
+    "items": [
+      {
+        "sku": "CROIS",
+        "qty": 2
+      }
+    ],
+    "customer": {
+      "email": "customer37@example.com"
+    }
+  },
+  {
+    "id": "BB-000138",
+    "status": "paid",
+    "total_cents": 870,
+    "created_at": "2026-11-11T14:26:00Z",
+    "items": [
+      {
+        "sku": "FLAT",
+        "qty": 2
+      },
+      {
+        "sku": "FLAT",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer38@example.com"
+    }
+  },
+  {
+    "id": "BB-000139",
+    "status": "pending",
+    "total_cents": 640,
+    "created_at": "2026-11-11T14:33:00Z",
+    "items": [
+      {
+        "sku": "FLAT",
+        "qty": 1
+      },
+      {
+        "sku": "LATTE",
+        "qty": 1
+      }
+    ],
+    "customer": {
+      "email": "customer39@example.com"
+    }
+  }
+]

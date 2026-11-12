@@ -1,0 +1,7 @@
+[Unit]
+Description=Brewbase nightly usage statistics (C06-LAB19, user unit)
+
+[Service]
+Type=oneshot
+ExecStart=/opt/bb-lab19/bin/stats-report
+SyslogIdentifier=bb-stats

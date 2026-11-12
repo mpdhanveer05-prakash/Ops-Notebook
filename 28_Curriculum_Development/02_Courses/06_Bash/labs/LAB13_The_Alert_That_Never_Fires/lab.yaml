@@ -1,0 +1,10 @@
+id: C06-LAB13
+lesson: C06-L13
+title: The alert that never fires
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # only to install gawk when missing
+broken_start: true        # check.sh fails after setup (no alerts) and passes after solution.sh
+timeout_minutes: 10
+# check.sh runs the monitor live against a growing log for about 30 seconds in total. Work directory: ~/c06-lab13.

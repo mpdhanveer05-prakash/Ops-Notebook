@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# bbcount - stand-in for Brewbase's order counter (C06-LAB19). Installed in /usr/local/bin.
+set -euo pipefail
+case ${1:-} in
+  --orders) echo 1287 ;;
+  *) echo "usage: bbcount --orders" >&2; exit 2 ;;
+esac

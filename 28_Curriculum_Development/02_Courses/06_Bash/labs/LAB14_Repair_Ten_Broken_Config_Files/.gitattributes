@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.py text eol=lf
+# The broken files are broken on purpose (TABs, trailing commas, comments in JSON). Never let Git or
+# an editor "fix" them; keep their bytes exactly as committed.
+files/broken/** -text
+files/errors/** -text

@@ -1,0 +1,10 @@
+id: C06-LAB01
+lesson: C06-L01
+title: Predict, then run
+automation: full          # CI: solution.sh writes the reference predictions; check.sh runs all 20 lines under bash
+                          # (and lines 16-20 under dash) in a sandbox and compares.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5

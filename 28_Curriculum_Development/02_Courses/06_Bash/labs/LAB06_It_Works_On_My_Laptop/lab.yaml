@@ -1,0 +1,10 @@
+id: C06-LAB06
+lesson: C06-L06
+title: It works on my laptop
+automation: full          # CI: setup.sh deploys four broken scripts; check.sh must FAIL; solution.sh fixes them and
+                          # adds the guards; check.sh must PASS under env -i and under sudo env -i.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # check.sh uses sudo (passwordless on CI runners) for the "under sudo" runs only
+broken_start: true
+timeout_minutes: 5

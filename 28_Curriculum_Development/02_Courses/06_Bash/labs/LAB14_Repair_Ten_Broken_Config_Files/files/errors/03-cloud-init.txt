@@ -1,0 +1,4 @@
+ParserError: while parsing a block collection
+  in "03-cloud-init.yaml", line 4, column 3
+expected <block end>, but found '<block mapping start>'
+  in "03-cloud-init.yaml", line 6, column 4

@@ -1,0 +1,4 @@
+# Scripts and lab files must keep LF line endings so they run unchanged on Linux.
+*.sh text eol=lf
+*.bats text eol=lf
+files/** text eol=lf

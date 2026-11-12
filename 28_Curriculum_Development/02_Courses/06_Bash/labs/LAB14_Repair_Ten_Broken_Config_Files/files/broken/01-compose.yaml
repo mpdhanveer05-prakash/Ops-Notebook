@@ -1,0 +1,7 @@
+services:
+  orders:
+    image: brewbase/orders-api:1.4.2
+    ports:
+	- "8080:8080"
+    environment:
+      LOG_LEVEL: info

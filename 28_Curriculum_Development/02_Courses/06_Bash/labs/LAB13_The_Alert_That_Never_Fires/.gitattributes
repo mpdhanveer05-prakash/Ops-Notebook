@@ -1,0 +1,3 @@
+*.sh text eol=lf
+# edge-sample.log deliberately mixes LF and CRLF lines; Git must not normalise it.
+files/*.log -text

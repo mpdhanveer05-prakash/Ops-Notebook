@@ -1,0 +1,9 @@
+2026-11-10T08:00:00.121Z INFO orders-api login ok user=ana.lopez@example.com ip=203.0.113.7
+2026-11-10T08:00:01.002Z INFO orders-api Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.dGVzdA-_x order=BB-938274
+2026-11-10T08:00:02.000Z WARN orders-api payment declined card=4111 1111 1111 1111 for OPS.Team+alerts@Example.CO.UK
+2026-11-10T08:00:03.000Z WARN orders-api card 5500-0000-0000-0004 and 4012888888881881 retried, token bearer=abc123==
+2026-11-10T08:00:04.000Z INFO orders-api version 1.2.3 latency_ms=1520 order=BB-500120 req=99dd251d
+2026-11-10T08:00:05.000Z INFO orders-api refund to first.last@sub.example.org and x_y@example.io ok
+2026-11-10T08:00:06.000Z INFO orders-api header authorization: BEARER Zm9vYmFy+/9= retry
+2026-11-10T08:00:07.000Z INFO orders-api ref 1234-5678 date 2026-11-10 order=BB-123456 ip=198.51.100.23
+2026-11-10T08:00:08.000Z INFO orders-api email not set (user@localhost) amount=4500

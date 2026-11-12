@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# bbctl - stand-in for the Brewbase control tool (C06-LAB06)
+case ${1:-} in
+  status) if [[ ${2:-} == --short ]]; then echo OK; else echo "menu sync: OK (last run 02:00)"; fi ;;
+  *) echo "usage: bbctl status [--short]" >&2; exit 2 ;;
+esac

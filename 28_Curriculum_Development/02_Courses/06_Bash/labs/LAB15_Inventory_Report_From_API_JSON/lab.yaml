@@ -1,0 +1,10 @@
+id: C06-LAB15
+lesson: C06-L15
+title: Inventory report from API JSON
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # jq and curl are preinstalled on the CI runner; on a VM setup.sh may use sudo to install jq
+broken_start: false
+timeout_minutes: 10
+# Uses ports 8065 (learner stub) and 8066 (checker stub) on 127.0.0.1. Work directory: ~/c06-lab15.

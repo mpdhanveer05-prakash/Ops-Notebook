@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# menu-report - nightly menu export (C06-LAB19 job 4, systemd timer bb-menu.timer).
+set -euo pipefail
+out=/var/lib/bb-reports/menu.txt
+printf 'menu report %s: 14 items, 3 specials\n' "$(date +%F)" >"$out.tmp"
+mv "$out.tmp" "$out"
+echo "menu-report: wrote $out"

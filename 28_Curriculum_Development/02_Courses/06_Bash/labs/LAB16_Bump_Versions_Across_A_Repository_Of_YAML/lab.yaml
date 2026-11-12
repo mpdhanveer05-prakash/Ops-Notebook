@@ -1,0 +1,11 @@
+id: C06-LAB16
+lesson: C06-L16
+title: Bump versions across a repository of YAML
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # installs yamllint/PyYAML and, if the runner has no mikefarah yq v4, yq into /usr/local/bin
+broken_start: false
+timeout_minutes: 10
+# Downloads yq v4.44.3 from the official GitHub release only when no yq v4 is present (verified against the
+# release checksums file). Work directory: ~/c06-lab16.

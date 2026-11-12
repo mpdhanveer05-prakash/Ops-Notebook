@@ -1,0 +1,6 @@
+get /api/menu
+GET api/menu
+FETCH /api/menu
+GET  /api/menu
+GET /api/menu HTTP/1.1
+GET

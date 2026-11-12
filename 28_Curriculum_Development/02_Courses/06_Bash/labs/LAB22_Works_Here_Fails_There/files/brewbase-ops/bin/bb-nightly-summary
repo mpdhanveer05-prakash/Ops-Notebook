@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# bb-nightly-summary - count one day's Brewbase log lines per service and level.
+# BB_SUMMARY_DATE=YYYY-MM-DD overrides "yesterday".
+set -euo pipefail
+
+here=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)
+day=${BB_SUMMARY_DATE:-$(date -d yesterday +%F)}
+
+"$here/bb-logs" --since "$day" --format csv "$@" |
+  awk -F, -v day="$day" '
+    NR == 1 { next }
+    substr($1, 1, 10) == day { n[$3 " " $2]++; svc[$3] = 1 }
+    END {
+      k = asorti(svc, names)
+      for (i = 1; i <= k; i++) {
+        s = names[i]
+        printf "%s %s ERROR=%d WARN=%d INFO=%d DEBUG=%d\n", day, s,
+          n[s " ERROR"], n[s " WARN"], n[s " INFO"], n[s " DEBUG"]
+      }
+    }'

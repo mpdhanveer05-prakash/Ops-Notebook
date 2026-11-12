@@ -1,0 +1,12 @@
+id: C06-LAB22
+lesson: C06-L22
+title: Works here, fails there
+automation: full          # the clean machines are simulated by files/cleanroom.sh (fresh clone, empty HOME,
+                          # PATH limited to a base set plus DEPENDENCIES, mawk as awk); the README's runs on a
+                          # fresh Ubuntu VM and on rocky1 are the manual equivalent
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # only to apt-get install make, git, curl, jq and mawk when missing
+broken_start: true        # check.sh fails after setup.sh (five planted portability faults), passes after solution.sh
+timeout_minutes: 10
+# cleanroom.sh clones pinned bats tags from github.com during make test (network needed).

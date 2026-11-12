@@ -1,0 +1,12 @@
+%% C06-D05 Anatomy of a text-processing pipeline
+%% Used in: C06-L10. Alt text: A left-to-right flow of five stages. 200,000 access-log lines enter grep, which selects 2,928 lines with a 5xx status; cut extracts the hour field; sort groups equal hours; uniq -c turns each group into one "count hour" line; sort -rn and head put the busiest hours first. Below the stages, the exit status of each stage feeds pipefail, which makes the whole pipeline report the status of the rightmost stage that failed.
+flowchart LR
+    IN["access.log<br/>200,000 lines"] --> G["grep -E '&quot; 5[0-9]{2} '<br/><b>select</b> rows<br/>2,928 lines"]
+    G --> C["cut -d: -f2<br/><b>project</b> one field<br/>13, 13, 04 ..."]
+    C --> S["sort<br/><b>group</b> equal values<br/>00 00 ... 23"]
+    S --> U["uniq -c<br/><b>count</b> each group<br/>639 13"]
+    U --> R["sort -rn | head -n 3<br/><b>rank</b> and trim"]
+    R --> OUT["639 13<br/>118 14<br/>112 04"]
+    G -. "exit 1 if no line matched" .-> PF{{"set -o pipefail:<br/>pipeline status = last non-zero stage"}}
+    C -. "exit 0" .-> PF
+    R -. "exit 0" .-> PF

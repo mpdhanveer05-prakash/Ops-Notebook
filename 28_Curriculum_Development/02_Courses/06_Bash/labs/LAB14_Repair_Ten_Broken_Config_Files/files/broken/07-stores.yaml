@@ -1,0 +1,7 @@
+stores:
+  - city: Oslo
+    country: NO
+    open: "07:00"
+  - city: Lisbon
+    country: PT
+    open: "07:30"

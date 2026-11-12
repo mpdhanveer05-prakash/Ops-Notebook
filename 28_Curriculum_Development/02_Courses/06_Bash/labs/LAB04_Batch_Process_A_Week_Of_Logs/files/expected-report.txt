@@ -1,0 +1,8 @@
+brewbase 2026-11-04 (rotated).log	3
+brewbase-2026-11-02.log	3
+brewbase-2026-11-03.log.gz	5
+brewbase-2026-11-05.log	3
+brewbase-2026-11-06.log.gz	6
+brewbase-2026-11-07 old.log	2
+brewbase-2026-11-08.log	4
+TOTAL	26

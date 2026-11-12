@@ -1,0 +1,10 @@
+id: C06-LAB03
+lesson: C06-L03
+title: A health-check script for brewbase-orders
+automation: full          # CI: setup.sh installs a test stub as the systemd unit c06-lab03-orders (port 13080);
+                          # check.sh switches it between ok, slow, error and stopped and checks exit codes and messages.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # installs and controls a systemd unit; needs systemd (a VM or a full CI runner, not a container)
+broken_start: false
+timeout_minutes: 10

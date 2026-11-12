@@ -1,0 +1,19 @@
+# C06-L18 Knowledge check: answers
+
+1. **b) `systemctl enable --now bb-nightly.timer`.** Enabling links the timer into `timers.target.wants/` so it is armed at every boot; `--now` also starts it immediately. (a) enables the service, which (with an `[Install]` section) runs it once at boot and never on schedule. (c) arms it until the next reboot only. (d) only re-reads unit files.
+
+2. Every 15 minutes: `*:0/15` (or `*:00,15,30,45`). 06:45 on weekdays: `Mon..Fri 06:45`. 23:00 on the 1st and 15th: `*-*-01,15 23:00`. 09:00 on the first Monday: `Mon *-*-01..07 09:00` (day of week and date must both match). Verify with `systemd-analyze calendar --iterations=5 'EXPRESSION'` and read the normalized form and the dates.
+
+3. `OnUnitActiveSec=5min` counts from when the service last **started**: with a 7-minute run, the next elapse comes while the job is still running; because the unit is already active, nothing new starts, and the job effectively runs back to back. `OnUnitInactiveSec=5min` counts from when the service last **finished**, so there are always 5 minutes between runs (start-to-start 12 minutes in this case). Neither can create two overlapping copies of the same unit.
+
+4. At boot the timer starts (it is wanted by `timers.target`), reads the stamp file, sees that the 02:30 elapse was missed, and schedules **one** catch-up run, delayed by a random 0-15 minutes. After three missed nights it still runs **once**: `Persistent=` records "a run was missed", not how many. The job must therefore process all data since its last success if completeness matters.
+
+5. Causes: the timer was enabled but never started (and the machine not rebooted since), or it is not enabled at all; for a user timer, the user manager is not running (no linger) so the timer was never loaded; or the schedule has no future elapse. Distinguish with `systemctl is-enabled bb-weekly.timer` and `systemctl status bb-weekly.timer` (for a user timer, with `--user` as that user), `loginctl show-user USER -p Linger`, and `systemd-analyze calendar` on the expression. `systemctl start bb-weekly.timer` then shows NEXT if the schedule is valid.
+
+6. `Type=oneshot` means "run to completion": the unit stays activating while the script runs, its exit status becomes the unit's result, and timers cannot start a second copy while it runs. With `Type=simple` the unit would be "started" as soon as it was forked. It has no `[Install]` section because it should never be enabled itself: the **timer** starts it. An `[Install]` section invites the "enabled the service instead of the timer" mistake.
+
+7. **Lingering.** Without it, the user's service manager (`user@UID.service`) runs only between their first login and last logout, so the timer exists only during the day. Fix: `sudo loginctl enable-linger USER`. Check: `loginctl show-user USER -p Linger` prints `Linger=yes`, `/var/lib/systemd/linger/USER` exists, and after logging out `systemctl status user@UID.service` is still active and `systemctl --user list-timers` (as the user) shows the next run.
+
+8. `MemoryMax=256M` (hard limit; the job is OOM-killed inside its cgroup), `Nice=10` or higher (and optionally `CPUQuota=50%` or `CPUWeight=` lower than the API's; `IOSchedulingClass=idle` for disk), and `TimeoutStartSec=30min` (for a oneshot service this is the maximum run time; systemd kills it and records `timeout`).
+
+9. Examples. **Keep in cron:** a personal one-liner in your own crontab (simple, no root needed); a job that must also run on a non-systemd host such as an Alpine container or a BSD box (portability). **Move to timers:** the nightly summary or a backup (must not be missed: `Persistent=true`, history in the journal); a heavy cleanup job (needs `MemoryMax=` and `Nice=` so it cannot harm the service); a job run on many hosts against a shared server (`RandomizedDelaySec=`). Any well-argued pair is acceptable.

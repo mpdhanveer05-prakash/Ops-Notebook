@@ -1,0 +1,10 @@
+id: C06-LAB09
+lesson: C06-L09
+title: A regex test bench
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # only to install ShellCheck when it is missing (CI runners have passwordless sudo)
+broken_start: false
+timeout_minutes: 10
+# Work directory: ~/c06-lab09 (created by setup.sh, removed by cleanup.sh).

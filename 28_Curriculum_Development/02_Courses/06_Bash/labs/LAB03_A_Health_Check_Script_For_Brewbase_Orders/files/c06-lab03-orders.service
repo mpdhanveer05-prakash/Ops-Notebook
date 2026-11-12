@@ -1,0 +1,11 @@
+# /etc/systemd/system/c06-lab03-orders.service - test stub for C06-LAB03 (installed by setup.sh)
+[Unit]
+Description=C06-LAB03 orders health-check stub
+
+[Service]
+Type=simple
+Environment=STUB_PORT=13080
+Environment=STUB_MODE_FILE=/var/lib/c06-lab03/mode
+ExecStart=/usr/bin/python3 /usr/local/lib/c06-lab03/orders_stub.py
+DynamicUser=yes
+Restart=no

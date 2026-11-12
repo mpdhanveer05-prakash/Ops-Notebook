@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# .git/hooks/pre-commit - refuse commits whose staged shell scripts fail ShellCheck or shfmt (C06-LAB20).
+# Install: cp pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+set -euo pipefail
+
+mapfile -t files < <(git diff --cached --name-only --diff-filter=ACMR -- '*.sh')
+((${#files[@]})) || exit 0
+
+status=0
+if ! shellcheck -x "${files[@]}"; then
+  echo "pre-commit: ShellCheck found problems (fix them, or justify a '# shellcheck disable=' line)" >&2
+  status=1
+fi
+if ! shfmt -i 2 -ci -d "${files[@]}"; then
+  echo "pre-commit: formatting differs; run: shfmt -i 2 -ci -w ${files[*]}" >&2
+  status=1
+fi
+exit "$status"

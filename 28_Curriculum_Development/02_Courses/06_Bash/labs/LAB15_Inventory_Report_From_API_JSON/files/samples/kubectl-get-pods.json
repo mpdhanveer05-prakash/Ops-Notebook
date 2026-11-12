@@ -1,0 +1,54 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "metadata": {
+        "name": "orders-api-7d9f-abcde",
+        "namespace": "brewbase",
+        "labels": {
+          "app": "orders-api"
+        }
+      },
+      "status": {
+        "phase": "Running"
+      }
+    },
+    {
+      "metadata": {
+        "name": "orders-api-7d9f-fghij",
+        "namespace": "brewbase",
+        "labels": {
+          "app": "orders-api"
+        }
+      },
+      "status": {
+        "phase": "Pending"
+      }
+    },
+    {
+      "metadata": {
+        "name": "menu-api-55c4-klmno",
+        "namespace": "brewbase",
+        "labels": {
+          "app": "menu-api"
+        }
+      },
+      "status": {
+        "phase": "Running"
+      }
+    },
+    {
+      "metadata": {
+        "name": "migrate-db-x7k2p",
+        "namespace": "brewbase",
+        "labels": {
+          "job": "migrate"
+        }
+      },
+      "status": {
+        "phase": "Failed"
+      }
+    }
+  ]
+}

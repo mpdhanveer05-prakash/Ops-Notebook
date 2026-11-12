@@ -1,0 +1,19 @@
+%% C06-D06 The same data in JSON and YAML
+%% Used in: C06-L14. Alt text: A concept diagram. On the left, a JSON document for one menu item; on the right, the same item in YAML. Both point to one data tree in the middle: an object with the keys id (number 3), name (string), price_cents (number), available (boolean), allergens (an array with one string), supplier (null) and sizes (an array of two objects with name and ml). Labels show that JSON marks structure with braces, brackets, quotes and commas, while YAML marks it with indentation, "key: value" and "- " for list items.
+flowchart LR
+    J["<b>JSON</b><br/>{<br/>&nbsp;&quot;id&quot;: 3,<br/>&nbsp;&quot;name&quot;: &quot;Flat white&quot;,<br/>&nbsp;&quot;price_cents&quot;: 340,<br/>&nbsp;&quot;available&quot;: true,<br/>&nbsp;&quot;allergens&quot;: [&quot;milk&quot;],<br/>&nbsp;&quot;supplier&quot;: null,<br/>&nbsp;&quot;sizes&quot;: [{...}, {...}]<br/>}<br/><i>braces, brackets, quotes, commas</i>"]
+    T(("one data tree"))
+    subgraph TREE[" "]
+      O["object (mapping)"] --> K1["id: number 3"]
+      O --> K2["name: string"]
+      O --> K3["price_cents: number 340"]
+      O --> K4["available: boolean true"]
+      O --> K5["allergens: array (sequence)"] --> A1["string milk"]
+      O --> K6["supplier: null"]
+      O --> K7["sizes: array"] --> S1["object: name small, ml 180"]
+      K7 --> S2["object: name large, ml 300"]
+    end
+    Y["<b>YAML</b><br/>id: 3<br/>name: Flat white<br/>price_cents: 340<br/>available: true<br/>allergens:<br/>&nbsp;&nbsp;- milk<br/>supplier: null<br/>sizes:<br/>&nbsp;&nbsp;- name: small<br/>&nbsp;&nbsp;&nbsp;&nbsp;ml: 180<br/>&nbsp;&nbsp;- name: large ...<br/><i>indentation, key: value, - items</i>"]
+    J -- "json.load / jq" --> T
+    Y -- "yaml.safe_load / yq" --> T
+    T --- O

@@ -1,0 +1,10 @@
+[Unit]
+Description=Brewbase nightly log summary
+
+[Service]
+Type=oneshot
+User=brewbase
+ExecStart=/usr/local/bin/bb-nightly-summary
+SyslogIdentifier=bb-nightly
+MemoryMax=128M
+Nice=10

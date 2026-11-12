@@ -1,0 +1,30 @@
+%% C06-D04 Atomic release switch with traps and locks
+%% Used in: C06-L08. Alt text: A sequence diagram. The operator runs switch-release.sh. The script takes an exclusive flock on the lock file or exits 3 if another run holds it, creates a temporary directory with mktemp next to releases and sets an EXIT trap. It downloads the archive from the release server with retries and backoff, extracts it into the temporary directory, writes config.env from a here-document, moves the finished release into releases with mv, creates a new symlink in the temporary directory and renames it over current with mv -T. The web server sees either the old or the new release at every moment. On exit, normal or interrupted, the trap removes the temporary directory and the lock is released.
+sequenceDiagram
+    actor Op as Operator or deploy job
+    participant S as switch-release.sh
+    participant L as .switch.lock (flock)
+    participant T as tmp dir (mktemp -d)
+    participant R as release server
+    participant FS as releases/ and current
+    participant W as web server
+    Op->>S: switch-release.sh 1.1.0
+    S->>L: exec 9>lock; flock --nonblock 9
+    alt lock held by another run
+        L-->>S: busy
+        S-->>Op: exit 3 "another switch is running"
+    else lock acquired
+        S->>T: mktemp -d beside releases/; trap cleanup EXIT
+        loop up to BB_RETRIES attempts
+            S->>R: curl --fail --max-time T
+            R-->>S: 503 (retry after backoff 2^n + jitter) or 200 archive
+        end
+        S->>T: tar -xzf; check index.html; config.env from here-doc
+        S->>FS: mv tmp/release releases/1.1.0
+        S->>T: ln -s releases/1.1.0 tmp/current
+        S->>FS: mv -T tmp/current current (atomic rename)
+        W->>FS: every request resolves current: old OR new, never half
+        S->>T: EXIT trap: rm -rf tmp dir (also on error, INT, TERM)
+        S->>L: fd 9 closed on exit: lock released
+        S-->>Op: exit 0 "switched current to releases/1.1.0"
+    end

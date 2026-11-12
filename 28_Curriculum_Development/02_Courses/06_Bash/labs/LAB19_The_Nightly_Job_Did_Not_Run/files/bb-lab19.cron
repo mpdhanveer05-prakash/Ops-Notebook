@@ -1,0 +1,5 @@
+# Brewbase nightly reports (C06-LAB19). The lab's test clock runs the "nightly" window every minute.
+# m h dom mon dow user     command
+* * * * * bbreport /opt/bb-lab19/bin/orders-report
+* * * * * bbreport /opt/bb-lab19/bin/sales-report > /var/lib/bb-reports/sales-$(date +%F).txt
+* * * * * bbreport /opt/bb-lab19/bin/stock-report

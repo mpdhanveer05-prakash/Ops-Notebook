@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# bb-report-json - the nightly summary as JSON, for the dashboard.
+set -euo pipefail
+
+here=$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")" && pwd)
+
+"$here/bb-nightly-summary" "$@" |
+  jq -R -s -c '
+    split("\n") | map(select(length > 0) | split(" ")) |
+    map({date: .[0], service: .[1]} + (.[2:] | map(split("=") | {(.[0]): (.[1] | tonumber)}) | add))'

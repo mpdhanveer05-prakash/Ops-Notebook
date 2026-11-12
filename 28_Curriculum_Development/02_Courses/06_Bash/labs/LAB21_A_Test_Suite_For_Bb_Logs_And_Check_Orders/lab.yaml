@@ -1,0 +1,11 @@
+id: C06-LAB21
+lesson: C06-L21
+title: A test suite for bb-logs and check-orders
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # git and bash only; no system changes
+broken_start: false
+timeout_minutes: 10
+# setup.sh clones pinned tags from github.com/bats-core (network needed). The reference suite has 29 tests;
+# files/mutate.sh runs the suite five times (one planted bug each) and needs 4 of 5 caught.

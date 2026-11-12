@@ -1,0 +1,11 @@
+[Unit]
+Description=Brewbase nightly menu export (C06-LAB19)
+
+[Service]
+Type=oneshot
+User=bbreport
+ExecStart=/opt/bb-lab19/bin/menu-report
+SyslogIdentifier=bb-menu
+
+[Install]
+WantedBy=multi-user.target

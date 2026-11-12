@@ -1,0 +1,17 @@
+%% C06-D01 Bash expansion pipeline from input line to argv
+%% Used in: C06-L01. Alt text: A top-to-bottom flowchart. An input line is tokenised, parsed and brace-expanded; then tilde, parameter, command and arithmetic expansions run. Only unquoted expansion results are word-split on IFS; words with unquoted glob characters are pathname-expanded; quotes are removed; redirections are set up; the command name is looked up as alias, keyword, function, builtin or PATH file, and the argument list is handed to it.
+flowchart TD
+    A["Input line<br/>rm $dir/*.tmp 2>/dev/null"] --> B["1 Tokenise<br/>operators and words;<br/>quoted blanks stay inside a word"]
+    B --> C["2 Parse<br/>keywords, simple and compound commands;<br/>aliases (interactive shells only)"]
+    C --> D["3 Brace expansion<br/>file{A,B} becomes fileA fileB"]
+    D --> E["4 Tilde, parameter, command substitution,<br/>arithmetic - one pass, left to right"]
+    E --> F{"Result came from an<br/>UNQUOTED expansion?"}
+    F -->|"yes"| G["5 Word splitting on IFS<br/>empty result = no word"]
+    F -->|"no: quoted or literal"| H
+    G --> H{"Unquoted * ? or [<br/>in the word?"}
+    H -->|"yes"| I["6 Pathname expansion<br/>sorted matches; no match keeps the pattern<br/>(nullglob / failglob change this)"]
+    H -->|"no"| J
+    I --> J["7 Quote removal"]
+    J --> K["8 Redirections performed<br/>2>/dev/null attached to the command"]
+    K --> L["9 Look up the first word<br/>alias, keyword, function, builtin, PATH (hash)"]
+    L --> M["argv handed to the builtin<br/>or to a new program via execve()"]

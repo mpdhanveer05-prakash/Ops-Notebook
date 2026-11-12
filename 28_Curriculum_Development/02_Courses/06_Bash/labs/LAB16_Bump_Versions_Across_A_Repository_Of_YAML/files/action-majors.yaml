@@ -1,0 +1,6 @@
+# Target major version for each GitHub action we use (DEP-38: older majors run on retired Node versions).
+# Update this file when a new major is released; bump.sh reads it and never hard-codes versions.
+actions/checkout: v5
+actions/setup-node: v5
+actions/setup-python: v6
+actions/upload-artifact: v5

@@ -1,0 +1,11 @@
+id: C06-LAB20
+lesson: C06-L20
+title: Bring a legacy script to zero warnings
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # only to apt-get install shellcheck and shfmt when they are missing
+broken_start: false
+timeout_minutes: 10
+# The legacy script is 145 lines with 38 ShellCheck findings (ShellCheck 0.11.0; 0.9.0 from Ubuntu 24.04
+# apt reports the same codes). Work happens in $C06_LAB20_DIR (default ~/c06-lab20), a Git repository.

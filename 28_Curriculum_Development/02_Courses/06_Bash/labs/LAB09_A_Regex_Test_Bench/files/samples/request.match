@@ -1,0 +1,5 @@
+GET /
+GET /api/menu
+POST /api/orders
+DELETE /api/orders/4211
+PUT /api/inventory?sku=latte&qty=3

@@ -1,0 +1,20 @@
+%% C06-D03 Where set -e does and does not stop a script
+%% Used in: C06-L07. Alt text: A decision flowchart for a failing command under set -e. If the command is tested by if, while, until, a && or || list or !, or runs inside a function called from such a test, the script continues. If it is a non-last pipeline stage, it continues unless pipefail is set. If it is inside a command substitution, earlier commands are ignored unless inherit_errexit is set; a substitution used inside an argument or with local, export or declare is masked. Otherwise the script exits with the command's status.
+flowchart TD
+    A["A command returns non-zero<br/>while set -e is on"] --> B{"Is its status being tested?<br/>if / elif / while / until condition,<br/>not-last part of && or ||, or after !"}
+    B -->|"yes"| K["Script CONTINUES<br/>(you must handle the result)"]
+    B -->|"no"| C{"Inside a function that was<br/>called from such a test?"}
+    C -->|"yes"| K2["Script CONTINUES<br/>set -e is off for the whole call"]
+    C -->|"no"| D{"A pipeline stage<br/>other than the last?"}
+    D -->|"yes"| E{"set -o pipefail?"}
+    E -->|"no"| K3["Script CONTINUES<br/>only the last status counts"]
+    E -->|"yes"| X
+    D -->|"no"| F{"Inside $( )?"}
+    F -->|"yes, not the last command<br/>in the substitution"| G{"shopt -s inherit_errexit?"}
+    G -->|"no"| K4["Substitution CONTINUES"]
+    G -->|"yes"| H
+    F -->|"yes, the substitution's status"| H{"How is $( ) used?"}
+    H -->|"plain assignment v=$(cmd)"| X
+    H -->|"local / export / declare v=$(cmd)"| K5["MASKED: status of local (SC2155)"]
+    H -->|"inside an argument: echo $(cmd)"| K6["MASKED: status of echo"]
+    F -->|"no"| X["Script EXITS<br/>with the command's status"]

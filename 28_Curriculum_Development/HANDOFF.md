@@ -16,7 +16,9 @@ Each session commits only its own folders (`git add <its paths>`), never `git ad
 - 2026-11-12 ~08:45 IST, Terminal: resumed C02 with four authors (L01-L06, L07-L12, L13-L19, L20-L25), chunked writes per Lesson_Writing_Guide §5a. Website work since the C01 commit: browser drills (DRILL-NUMBERS, DRILL-SUBNET) and the YAML/JSON checker (CHK-YAML), committed in e5afdb9. Will not touch C04 or netlab.
 - 2026-11-12 ~14:05 IST, Terminal: C02 at 15/25 lesson files (L03, L11, L16 incomplete); authors resumed for L03-lab, L04-L06, L11-L12, L16-L19, L23-L25. Website: SQL playground, SLO drills and systemd unit checker committed in 5b2e5da.
 - 2026-11-12, Terminal: **C02 complete in draft (25/25)** and committed. Next course claim by Terminal: **C06 Bash** (follows C02; C04 stays with Desktop chat).
+- 2026-11-12 ~16:10 IST, **Desktop Code session** (a third session; it wrote the site and browser-practice commits e5afdb9/5b2e5da): claims **C09 Git and Version Control** (next unclaimed course in the agreed order). It writes only `02_Courses/09_Git/`, commits only that folder, and from now on leaves `site/`, C02, C04 and C06 to their owners.
 
+- 2026-11-12 night, Terminal: **C06 complete in draft (22/22)** and committed. Terminal's next claim: none yet (check this log before claiming).
 ---
 
 **Earlier (C01, complete and committed in 3a1a909):** desktop chat started C01 lessons at 01:05; the terminal finished them after 03:40.

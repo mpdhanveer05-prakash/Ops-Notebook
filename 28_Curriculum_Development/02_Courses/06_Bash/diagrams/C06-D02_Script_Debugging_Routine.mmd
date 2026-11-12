@@ -1,0 +1,20 @@
+%% C06-D02 Script debugging routine
+%% Used in: C06-L06. Alt text: A flowchart of the debugging routine. Reproduce the failure exactly as the failing context runs it, then read the first error message. Quick checks for interpreter, line endings, execute bit and syntax lead to their fixes. Otherwise trace with bash -x and a PS4 with line numbers, lint with ShellCheck, compare the environment with env -i, and bisect the script until the failing line is found. Fix the cause, add a guard so it cannot return, and re-run in the failing context.
+flowchart TD
+    A["Report: script fails there<br/>(cron, sudo, CI, container, another host)"] --> B["1 Reproduce exactly<br/>same user, same command, same directory,<br/>env -i or sudo; save the full error text"]
+    B --> C{"First error message<br/>says what?"}
+    C -->|"bad interpreter / bash\r /<br/>$'\r': command not found"| D["Line endings: cat -A, file<br/>fix: dos2unix or sed 's/\r$//'<br/>guard: .gitattributes eol=lf"]
+    C -->|"Syntax error / [[: not found /<br/>Bad substitution"| E["Wrong shell: sh script.sh or #!/bin/sh<br/>fix: bash shebang, run ./script<br/>guard: BASH_VERSION check"]
+    C -->|"Permission denied (126)"| F["Execute bit or noexec mount<br/>ls -l, findmnt -o OPTIONS<br/>fix: chmod +x or bash script"]
+    C -->|"command not found (127)"| G["PATH, alias or function from .bashrc<br/>type -a, compare PATH<br/>fix: full path or set PATH in script<br/>guard: command -v check"]
+    C -->|"no error, wrong result"| H["2 Trace: bash -x with<br/>PS4='+ ${LINENO}:${FUNCNAME[0]:-main}: '"]
+    H --> I["3 Lint: bash -n, shellcheck"]
+    I --> J["4 Compare environments:<br/>env, locale, HOME, PWD, user;<br/>env -i PATH=/usr/bin:/bin ./script"]
+    J --> K["5 Bisect: exit or set -x around halves<br/>until one line is left"]
+    D --> L["Fix the cause, not the symptom"]
+    E --> L
+    F --> L
+    G --> L
+    K --> L
+    L --> M["Add a guard or test so it cannot return"]
+    M --> N["Re-run in the failing context<br/>(sudo, env -i, cron, CI)"]

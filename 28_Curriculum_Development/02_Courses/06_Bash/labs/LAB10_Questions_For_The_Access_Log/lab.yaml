@@ -1,0 +1,10 @@
+id: C06-LAB10
+lesson: C06-L10
+title: Questions for the access log
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Needs python3 (generator and reference answers). Work directory: ~/c06-lab10.

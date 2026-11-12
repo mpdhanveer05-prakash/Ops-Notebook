@@ -1,0 +1,9 @@
+[Unit]
+Description=Brewbase nightly menu export - lab test clock: every minute (C06-LAB19)
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

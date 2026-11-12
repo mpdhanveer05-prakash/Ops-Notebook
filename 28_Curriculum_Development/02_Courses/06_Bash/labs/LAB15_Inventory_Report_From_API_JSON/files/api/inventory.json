@@ -1,0 +1,76 @@
+{
+  "store": "lisbon-1",
+  "generated_at": "2026-11-12T06:00:00Z",
+  "items": [
+    {
+      "sku": "BEAN-ETH",
+      "name": "Ethiopia beans 1kg",
+      "stock": 4,
+      "reorder_level": 10,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "BEAN-COL",
+      "name": "Colombia beans 1kg",
+      "stock": 22,
+      "reorder_level": 10,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "BEAN-DEC",
+      "name": "Decaf beans 1kg",
+      "stock": 3,
+      "reorder_level": 5,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "MILK-OAT",
+      "name": "Oat milk 1l",
+      "stock": 48,
+      "reorder_level": 24,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "MILK-WHL",
+      "name": "Whole milk 1l",
+      "stock": 12,
+      "reorder_level": 30,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "CUP-12",
+      "name": "Paper cups 12oz (50)",
+      "stock": 9,
+      "reorder_level": 8,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "CUP-08",
+      "name": "Paper cups 8oz (50)",
+      "stock": 2,
+      "reorder_level": 8,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "SYR-VAN",
+      "name": "Vanilla syrup 1l",
+      "stock": 6,
+      "reorder_level": 4,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "LID-12",
+      "name": "Lids 12oz (50)",
+      "stock": 8,
+      "reorder_level": 8,
+      "supplier": "brewbase-supply"
+    },
+    {
+      "sku": "CROIS",
+      "name": "Croissants (frozen, 24)",
+      "stock": 1,
+      "reorder_level": 3,
+      "supplier": null
+    }
+  ]
+}

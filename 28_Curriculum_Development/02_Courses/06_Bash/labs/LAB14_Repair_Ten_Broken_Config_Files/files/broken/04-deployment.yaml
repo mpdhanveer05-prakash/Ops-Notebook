@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+      - name: orders-api
+        image: brewbase/orders-api:1.4.2
+      - name: log-shipper
+          image: brewbase/shipper:2.0

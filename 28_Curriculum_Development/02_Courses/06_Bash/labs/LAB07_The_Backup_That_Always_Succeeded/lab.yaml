@@ -1,0 +1,10 @@
+id: C06-LAB07
+lesson: C06-L07
+title: The backup that always succeeded
+automation: full          # CI: setup.sh installs the faulty backup.sh; check.sh (which injects four failures) must FAIL;
+                          # solution.sh installs the fixed script; check.sh must PASS.
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 5

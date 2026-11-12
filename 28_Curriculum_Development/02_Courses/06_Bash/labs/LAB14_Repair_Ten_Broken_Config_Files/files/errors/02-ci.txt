@@ -1,0 +1,2 @@
+Loads without an error, but the checker reports:
+FAIL 02-ci.yml: top-level key 'on' is missing (PyYAML, a YAML 1.1 loader, read it as the boolean true)
