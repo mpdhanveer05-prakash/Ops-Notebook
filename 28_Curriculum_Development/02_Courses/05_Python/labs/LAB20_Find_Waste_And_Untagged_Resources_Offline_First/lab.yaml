@@ -1,0 +1,12 @@
+id: C05-LAB20
+lesson: C05-L20
+title: Find waste and untagged resources (offline first)
+automation: full          # a local moto server stands in for AWS; fake credentials; the optional read-only stretch against a real account is manual
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# setup.sh needs network access once (pip install of pinned boto3, moto, pytest from PyPI). Set PYTHON=python on
+# systems where the interpreter is not called python3. check.sh needs curl. Nothing in the lab calls AWS: every
+# command runs with AWS_ENDPOINT_URL pointing at 127.0.0.1 and fake credentials ("testing").

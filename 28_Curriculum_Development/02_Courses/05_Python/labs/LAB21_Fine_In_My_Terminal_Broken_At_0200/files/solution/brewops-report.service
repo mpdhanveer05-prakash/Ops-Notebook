@@ -1,0 +1,14 @@
+[Unit]
+Description=Brewbase nightly report
+
+[Service]
+Type=oneshot
+User=brewops
+WorkingDirectory=/opt/brewops
+EnvironmentFile=/etc/brewops/report.env
+ExecStart=/opt/brewops/venv/bin/python /opt/brewops/bin/nightly_report.py
+StateDirectory=brewops
+RuntimeDirectory=brewops
+TimeoutStartSec=120
+MemoryMax=256M
+Nice=10

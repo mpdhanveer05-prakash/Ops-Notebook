@@ -1,0 +1,10 @@
+id: C05-LAB01
+lesson: C05-L01
+title: Set up a Python toolchain and write a host report script
+automation: full          # CI: setup creates ~/c05-lab01, solution writes hostinfo.py, check compares it with hostname/uname/whoami
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Work directory: ~/c05-lab01 (created by setup.sh, removed by cleanup.sh).

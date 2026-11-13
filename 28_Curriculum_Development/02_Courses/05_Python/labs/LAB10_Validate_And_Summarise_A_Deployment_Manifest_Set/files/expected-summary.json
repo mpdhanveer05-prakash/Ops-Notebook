@@ -1,0 +1,121 @@
+{
+  "errors": [
+    {
+      "document": 0,
+      "file": "compose.yaml",
+      "message": "'image' is a required property",
+      "path": "services.worker"
+    },
+    {
+      "document": 0,
+      "file": "k8s/inventory-api.yaml",
+      "message": "'2' is not of type 'integer'",
+      "path": "spec.replicas"
+    },
+    {
+      "document": 0,
+      "file": "k8s/orders-api.yaml",
+      "message": "3000 is not of type 'string'",
+      "path": "spec.template.spec.containers[0].env[1].value"
+    },
+    {
+      "document": 0,
+      "file": "k8s/orders-api.yaml",
+      "message": "70000 is greater than the maximum of 65535",
+      "path": "spec.template.spec.containers[0].ports[0].containerPort"
+    }
+  ],
+  "latest_tagged": [
+    "compose/orders-api",
+    "k8s/payments/payments"
+  ],
+  "services": {
+    "compose/orders-api": {
+      "env": [
+        "DATABASE_URL",
+        "FEATURE_LOYALTY",
+        "LOG_LEVEL"
+      ],
+      "file": "compose.yaml",
+      "image": "ghcr.io/brewbase/orders-api",
+      "ports": [
+        3000
+      ],
+      "tag": "latest"
+    },
+    "compose/postgres": {
+      "env": [
+        "POSTGRES_PASSWORD_FILE"
+      ],
+      "file": "compose.yaml",
+      "image": "postgres",
+      "ports": [],
+      "tag": "16.4"
+    },
+    "compose/rabbitmq": {
+      "env": [],
+      "file": "compose.yaml",
+      "image": "rabbitmq",
+      "ports": [
+        5672,
+        15672
+      ],
+      "tag": "3.13-management"
+    },
+    "compose/web": {
+      "env": [
+        "ORDERS_API_URL"
+      ],
+      "file": "compose.yaml",
+      "image": "ghcr.io/brewbase/web",
+      "ports": [
+        80
+      ],
+      "tag": "1.4.2"
+    },
+    "compose/worker": {
+      "env": [
+        "RABBITMQ_URL"
+      ],
+      "file": "compose.yaml",
+      "image": null,
+      "ports": [],
+      "tag": null
+    },
+    "k8s/inventory-api/inventory-api": {
+      "env": [
+        "DB_HOST"
+      ],
+      "file": "k8s/inventory-api.yaml",
+      "image": "ghcr.io/brewbase/inventory-api",
+      "ports": [
+        8000
+      ],
+      "tag": "3.1.0"
+    },
+    "k8s/orders-api/orders-api": {
+      "env": [
+        "LOG_LEVEL",
+        "PORT"
+      ],
+      "file": "k8s/orders-api.yaml",
+      "image": "registry.brewbase.internal:5000/brewbase/orders-api",
+      "ports": [
+        70000
+      ],
+      "tag": "2.7.0"
+    },
+    "k8s/payments/payments": {
+      "env": [
+        "CURRENCY",
+        "PROVIDER_URL"
+      ],
+      "file": "k8s/payments.yaml",
+      "image": "ghcr.io/brewbase/payments",
+      "ports": [
+        5000
+      ],
+      "tag": "latest"
+    }
+  }
+}

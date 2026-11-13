@@ -1,0 +1,8 @@
+Q1 dev=14 prod=21 staging=5
+Q2 cache-prod-01,menu-prod-02,orders-prod-04,orders-prod-05,worker-prod-02
+Q3 cache,monitoring
+Q4 rocky-9:11,ubuntu-22.04:11,ubuntu-24.04:9
+Q5 cache-dev-01,db-dev-02
+Q6 cache=2 db=2 menu-api=2 monitoring=2 orders-api=6 web=5 worker=2
+Q7 unmonitored=menu-prod-01,orders-prod-02,orders-prod-06 unknown=db-stag-02,web-prod-09
+Q8 cache:cache-prod-01(2026-06-11) db:db-prod-01(2026-05-25) menu-api:menu-prod-01(2026-05-09) monitoring:monitoring-prod-02(2026-06-24) orders-api:orders-prod-01(2026-07-03) web:web-prod-01(2026-06-28) worker:worker-prod-02(2026-06-24)

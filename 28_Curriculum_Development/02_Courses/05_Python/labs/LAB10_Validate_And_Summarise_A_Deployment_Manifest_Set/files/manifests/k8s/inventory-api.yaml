@@ -1,0 +1,31 @@
+# Deployment and Service in one file (two YAML documents)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-api
+spec:
+  replicas: "2"
+  selector:
+    matchLabels: {app: inventory-api}
+  template:
+    metadata:
+      labels: {app: inventory-api}
+    spec:
+      containers:
+        - name: inventory-api
+          image: ghcr.io/brewbase/inventory-api:3.1.0
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DB_HOST
+              value: postgres
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory-api
+spec:
+  selector: {app: inventory-api}
+  ports:
+    - port: 80
+      targetPort: 8000

@@ -1,0 +1,12 @@
+id: C05-LAB17
+lesson: C05-L17
+title: Works on my machine
+automation: full          # the "fresh VM or container" is simulated by a fresh git clone into an empty directory
+                          # with a PATH that has no project virtual environment; the README's run on a fresh VM is
+                          # the manual equivalent
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true        # check.sh fails after setup.sh (shadowing file, wrong interpreter, no lock, no hooks)
+timeout_minutes: 15
+# Needs network access to PyPI (uv sync) and git. Set PYTHON=python where the interpreter is not called python3.

@@ -1,0 +1,11 @@
+server_name: brewbase.example
+country: DE
+api_version: "2.4"
+log_level: warning
+db_pool_size: 40
+keepalive: 64
+proxy_read_timeout: 60
+upstream_servers:
+  - {host: 10.30.0.11, port: 3000, weight: 2}
+  - {host: 10.30.0.12, port: 3000, weight: 2}
+  - {host: 10.30.0.13, port: 3000, weight: 1}

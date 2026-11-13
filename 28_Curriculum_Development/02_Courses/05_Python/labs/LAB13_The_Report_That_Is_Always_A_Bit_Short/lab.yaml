@@ -1,0 +1,11 @@
+id: C05-LAB13
+lesson: C05-L13
+title: The report that is always a bit short
+automation: full          # CI: setup installs the buggy report (check must FAIL); solution installs the fix (check must PASS)
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # setup.sh uses sudo only if python3-venv is missing
+broken_start: true
+timeout_minutes: 10
+# Work directory ~/c05-lab13 (virtual environment with requests 2.32.3). Local mock only; no secrets, no paid services.
+# The mock listens on 127.0.0.1:8130 for the learner; check.sh starts fresh mocks on 8131.

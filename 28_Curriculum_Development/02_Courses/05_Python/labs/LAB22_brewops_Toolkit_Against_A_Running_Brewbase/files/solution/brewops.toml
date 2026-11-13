@@ -1,0 +1,24 @@
+# brewops configuration. Secrets never go here: set BREWOPS_TOKEN and BREWOPS_WEBHOOK_URL in the environment.
+# Environment variables override this file: BREWOPS_API_URL, BREWOPS_TOKEN, BREWOPS_WEBHOOK_URL, BREWOPS_STATE.
+api_url = "http://127.0.0.1:18080"
+state_file = "brewops-state.json"
+stuck_minutes = 30
+max_error_rate = 1.0
+repeat_minutes = 60
+timeout_seconds = 2.0
+
+[[services]]
+name = "orders-api"
+url = "http://127.0.0.1:18080/healthz"
+
+[[services]]
+name = "orders-api-ready"
+url = "http://127.0.0.1:18080/readyz"
+
+[[services]]
+name = "kitchen-worker"
+url = "http://127.0.0.1:18081/healthz"
+
+[[services]]
+name = "storefront"
+url = "http://127.0.0.1:18082/healthz"

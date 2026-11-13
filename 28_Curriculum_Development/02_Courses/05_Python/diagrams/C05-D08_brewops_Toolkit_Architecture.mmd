@@ -1,0 +1,20 @@
+%% C05-D08 brewops toolkit architecture
+%% Used in: C05-L22. Alt text: The brewops command line reads configuration from a TOML file and environment variables, then calls four modules: health checks that probe Brewbase services, a log report that reads an access log, a stuck-order detector that calls the orders API, and a notifier that deduplicates failures through a state file and posts to a chat webhook; every check returns the same Result, and the exit code is 0, 1 or 2.
+flowchart TD
+    OPS["On-call engineer or systemd timer<br/>brewops run"] --> CLI["cli.py<br/>arguments, wiring, exit codes 0 / 1 / 2"]
+    CFG["brewops.toml<br/>services, thresholds"] --> CONF["config.py<br/>file, then BREWOPS_* environment"]
+    ENV["Environment<br/>BREWOPS_TOKEN, BREWOPS_WEBHOOK_URL"] --> CONF
+    CONF --> CLI
+    CLI --> CHK["checks.py<br/>parallel HTTP probes"]
+    CLI --> LOGS["logs.py<br/>5xx rate, malformed lines"]
+    CLI --> STUCK["stuck.py<br/>PENDING orders older than N minutes"]
+    CHK -->|"GET /healthz, /readyz"| SVC["Brewbase services<br/>orders-api, worker, storefront"]
+    STUCK -->|"GET /orders?status=PENDING&page=N"| SVC
+    LOGS -->|"reads"| LOGFILE["NGINX access log"]
+    CHK --> RES["Result(name, ok, detail)"]
+    LOGS --> RES
+    STUCK --> RES
+    RES --> NOTE["notifier.py<br/>deduplicate, retry, send"]
+    NOTE <-->|"alerts already sent"| STATE["state file<br/>JSON"]
+    NOTE -->|"POST text"| HOOK["Chat webhook"]
+    RES --> CLI

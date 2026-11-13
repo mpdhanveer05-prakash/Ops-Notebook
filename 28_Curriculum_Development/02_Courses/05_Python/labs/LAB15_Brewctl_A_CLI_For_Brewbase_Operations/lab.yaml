@@ -1,0 +1,11 @@
+id: C05-LAB15
+lesson: C05-L15
+title: brewctl, a CLI for Brewbase operations
+automation: full          # a mock orders-api (standard library) stands in for Brewbase; no account, no secrets
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# setup.sh needs network access once (pip install of hatchling, requests, typer from PyPI). Set PYTHON=python on
+# systems where the interpreter is not called python3. check.sh needs curl.

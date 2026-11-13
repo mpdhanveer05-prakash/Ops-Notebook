@@ -1,0 +1,10 @@
+id: C05-LAB11
+lesson: C05-L11
+title: The config generator that broke staging
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # setup.sh uses sudo only if python3-venv is missing
+broken_start: true        # check.sh fails after setup.sh (staging renders wrongly) and passes after solution.sh
+timeout_minutes: 10
+# Work directory: ~/c05-lab11 with a virtual environment (PyYAML 6.0.2, Jinja2 3.1.6). nginx_check.py stands in for `nginx -t`.

@@ -19,6 +19,7 @@ Each session commits only its own folders (`git add <its paths>`), never `git ad
 - 2026-11-12 ~16:10 IST, **Desktop Code session** (a third session; it wrote the site and browser-practice commits e5afdb9/5b2e5da): claims **C09 Git and Version Control** (next unclaimed course in the agreed order). It writes only `02_Courses/09_Git/`, commits only that folder, and from now on leaves `site/`, C02, C04 and C06 to their owners.
 
 - 2026-11-12 night, Terminal: **C06 complete in draft (22/22)** and committed. Terminal's next claim: none yet (check this log before claiming).
+- 2026-11-12 night, Terminal: claims **C05 Python** (next unclaimed in order). Writes only `02_Courses/05_Python/` and `site/`.
 ---
 
 **Earlier (C01, complete and committed in 3a1a909):** desktop chat started C01 lessons at 01:05; the terminal finished them after 03:40.
@@ -45,3 +46,4 @@ How to see what is really finished: `python 28_Curriculum_Development/_tools/che
 2. Then: C01 course-level review (consistency between lessons, brewbase-mini reuse), update `Progress_Tracker.md`, and commit.
 3. Next course in order: C02 (see Progress_Tracker "Next steps").
 4. Update the "Active session" line when you start, and again when you stop.
+- 2026-11-13, Terminal: **C05 complete in draft (22/22)**, committed. Not validated on Ubuntu 24.04; LAB21 (systemd) untested. Terminal's next claim: none yet.

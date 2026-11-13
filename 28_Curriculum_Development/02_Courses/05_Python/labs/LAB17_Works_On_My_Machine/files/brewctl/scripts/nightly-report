@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Nightly log report for Brewbase. Usage: scripts/nightly-report /var/log/nginx/access.log
+set -euo pipefail
+exec python3 -m brewctl.cli --output json logs report "$1"

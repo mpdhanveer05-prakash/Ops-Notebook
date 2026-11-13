@@ -1,0 +1,10 @@
+id: C05-LAB10
+lesson: C05-L10
+title: Validate and summarise a deployment manifest set
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # setup.sh uses sudo only if python3-venv is missing (it is present on the CI runner)
+broken_start: false
+timeout_minutes: 10
+# Work directory: ~/c05-lab10 with a virtual environment in ~/c05-lab10/.venv (PyYAML 6.0.2, jsonschema 4.23.0 from PyPI).

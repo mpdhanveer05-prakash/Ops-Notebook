@@ -1,0 +1,10 @@
+id: C05-LAB06
+lesson: C05-L06
+title: Log archiver for Brewbase services
+automation: full          # CI: check.sh runs archive_logs.py in a fresh sandbox: dry-run, first run, second run (idempotence)
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Work directory: ~/c05-lab06 (created by setup.sh, removed by cleanup.sh).

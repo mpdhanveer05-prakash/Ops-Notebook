@@ -1,0 +1,15 @@
+%% C05-D02 Choosing a data structure for operations data
+%% Used in: C05-L04. Alt text: A decision flow starting from "what do I need to store": an ordered collection you will change is a list; a fixed record of a few positions is a tuple or namedtuple; lookups by a name or key lead to a dict; only membership and set arithmetic such as "which hosts are missing" lead to a set; counting leads to Counter and grouping leads to defaultdict(list).
+flowchart TD
+    Q["What do I need to store?"] --> ORD{"Do I look items up by a name or key<br/>(host name, port, status code)?"}
+    ORD -->|"yes"| VAL{"Do I store a value for each key?"}
+    VAL -->|"yes: host -> details"| DICT["dict<br/>by_name = {h['name']: h for h in hosts}"]
+    VAL -->|"no: only 'is it in there?'"| SET["set<br/>fast membership, no duplicates,<br/>union / difference / intersection"]
+    ORD -->|"no"| SEQ{"Does order or duplication matter,<br/>or will I sort and loop it?"}
+    SEQ -->|"yes, and it changes"| LIST["list<br/>append, sort, slice"]
+    SEQ -->|"yes, but it is a fixed record<br/>(host, port) that never changes"| TUP["tuple or namedtuple<br/>can be a dict key or set member"]
+    SEQ -->|"no: I only need unique items"| SET
+    DICT --> EXT{"Counting or grouping?"}
+    EXT -->|"count occurrences"| CNT["collections.Counter"]
+    EXT -->|"collect items per key"| DD["collections.defaultdict(list)"]
+    EXT -->|"no"| PLAIN["plain dict, .get(key, default)"]

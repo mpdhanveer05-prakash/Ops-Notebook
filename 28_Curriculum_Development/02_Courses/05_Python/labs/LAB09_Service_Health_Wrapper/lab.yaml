@@ -1,0 +1,10 @@
+id: C05-LAB09
+lesson: C05-L09
+title: Service health wrapper
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # setup.sh/cleanup.sh install and remove two demo systemd units with sudo; check.sh stops/starts one
+broken_start: false
+timeout_minutes: 10
+# Work directory: ~/c05-lab09. Demo units: c05-demo-web.service (port 8091 on 127.0.0.1) and c05-demo-flaky.service.

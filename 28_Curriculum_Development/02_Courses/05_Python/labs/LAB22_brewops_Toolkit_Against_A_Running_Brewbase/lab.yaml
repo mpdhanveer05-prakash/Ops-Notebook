@@ -1,0 +1,12 @@
+id: C05-LAB22
+lesson: C05-L22
+title: brewops toolkit against a running Brewbase
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false   # a build lab, not a fault scenario; check.sh still fails until the stubs are implemented (CI runs setup, solution, check)
+timeout_minutes: 20
+# setup.sh needs network access once (pip install of pinned packages). The acceptance suite and the wheel check run offline.
+# The default path uses the single-file mock (files/mock_brewbase.py). Running real Brewbase with Compose is an optional stretch.
+# Set PYTHON=python on systems where the interpreter is not called python3.

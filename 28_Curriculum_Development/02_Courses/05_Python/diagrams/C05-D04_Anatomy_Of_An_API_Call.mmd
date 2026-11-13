@@ -1,0 +1,25 @@
+%% C05-D04 Anatomy of an API call (client, session, TLS, server, retry decision)
+%% Used in: C05-L12. Alt text: A Python script asks a requests Session to GET orders; the session reuses or opens a TCP and TLS connection to the server, sends the request with an Authorization header and a timeout, and the server answers with a status code and JSON body; the client then decides whether to return the data, raise an error, or retry after a wait, and a timeout or connection error goes straight to the retry decision.
+sequenceDiagram
+    autonumber
+    participant S as Your script
+    participant C as requests Session
+    participant N as Network (TCP + TLS)
+    participant A as orders-api server
+    S->>C: get("/orders", params, timeout=(3.05, 10))
+    C->>N: reuse pooled connection or open one (connect timeout applies)
+    N->>A: TCP handshake, TLS handshake (certificate verified)
+    C->>A: GET /orders?status=PENDING + Authorization: Bearer ... + Accept: application/json
+    alt server answers within the read timeout
+        A-->>C: status line, headers, JSON body
+        alt 2xx
+            C-->>S: Response, then response.json() gives the data
+        else 4xx (our mistake: 400, 401, 404, 409, 422)
+            C-->>S: raise_for_status raises HTTPError, mapped to NotFound, Conflict, ...: fix the request, do not retry
+        else 429 or 5xx (their capacity or fault)
+            C-->>S: retry decision: wait (Retry-After or backoff) and try again, or give up (L13)
+        end
+    else no bytes within the read timeout, or connection refused
+        N--xC: Timeout or ConnectionError
+        C-->>S: retry decision (safe only for idempotent requests) or raise Unavailable
+    end

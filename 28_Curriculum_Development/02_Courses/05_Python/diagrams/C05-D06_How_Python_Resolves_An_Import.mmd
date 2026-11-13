@@ -1,0 +1,24 @@
+%% C05-D06 How Python resolves an import (sys.path and environments)
+%% Used in: C05-L17. Alt text: A command starts an interpreter chosen by the shell's PATH or by an explicit path; the interpreter checks for pyvenv.cfg to decide whether it is in a virtual environment, builds sys.path from the script's directory or current directory, PYTHONPATH, the standard library and the environment's site-packages, and then searches those entries in order for the module, so a local file can shadow a library and a missing entry gives ModuleNotFoundError.
+flowchart TD
+    CMD["You type: python3 tool.py / python -m pytest / brewctl"] --> WHICH{"Which interpreter?"}
+    WHICH -->|"bare name"| PATHS["Shell searches PATH left to right<br/>(activate puts .venv/bin first)"]
+    WHICH -->|"absolute path or shebang"| ABS["That exact file, e.g. /srv/brewctl/.venv/bin/python"]
+    PATHS --> START["Interpreter starts"]
+    ABS --> START
+    START --> CFG{"pyvenv.cfg next to it<br/>or one level up?"}
+    CFG -->|"yes"| VENV["sys.prefix = the venv<br/>sys.base_prefix = base install<br/>site-packages = venv's own"]
+    CFG -->|"no"| SYS["sys.prefix = base install<br/>site-packages = system or user"]
+    VENV --> BUILD["Build sys.path in order"]
+    SYS --> BUILD
+    BUILD --> P0["1. script's directory (python tool.py)<br/>or current directory (python -m, -c, REPL)"]
+    P0 --> P1["2. PYTHONPATH entries"]
+    P1 --> P2["3. standard library (zip, lib, lib-dynload)"]
+    P2 --> P3["4. site-packages (+ .pth files: editable installs)"]
+    P3 --> IMP["import requests"]
+    IMP --> CACHE{"Already in sys.modules?"}
+    CACHE -->|"yes"| USE["Reuse that module object"]
+    CACHE -->|"no"| SEARCH["Search sys.path entries in order;<br/>first match wins"]
+    SEARCH -->|"./requests.py found in entry 1"| SHADOW["Local file shadows the library<br/>AttributeError: module 'requests' has no attribute ..."]
+    SEARCH -->|"found in site-packages"| OK["The installed package is used"]
+    SEARCH -->|"not found anywhere"| MNF["ModuleNotFoundError:<br/>wrong interpreter or not installed in this environment"]

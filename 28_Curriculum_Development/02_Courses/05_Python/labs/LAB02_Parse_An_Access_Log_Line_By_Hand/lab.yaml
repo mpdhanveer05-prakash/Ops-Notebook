@@ -1,0 +1,10 @@
+id: C05-LAB02
+lesson: C05-L02
+title: Parse an access-log line by hand
+automation: full          # CI: setup copies the sample lines, solution writes parse_line.py, check compares its output exactly
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Work directory: ~/c05-lab02 (created by setup.sh, removed by cleanup.sh).

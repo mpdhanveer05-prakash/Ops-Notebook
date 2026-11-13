@@ -1,0 +1,9 @@
+[Unit]
+Description=Brewbase nightly report
+
+[Service]
+Type=oneshot
+User=brewops
+ExecStart=/usr/bin/python3 /opt/brewops/bin/nightly_report.py
+StateDirectory=brewops
+RuntimeDirectory=brewops

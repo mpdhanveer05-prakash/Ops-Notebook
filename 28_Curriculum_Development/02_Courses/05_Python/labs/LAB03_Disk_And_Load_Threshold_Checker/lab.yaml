@@ -1,0 +1,10 @@
+id: C05-LAB03
+lesson: C05-L03
+title: Disk and load threshold checker
+automation: full          # CI: solution writes check_host.py; check.sh fakes values through FAKE_DISK/FAKE_LOAD and checks six cases
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Work directory: ~/c05-lab03 (created by setup.sh, removed by cleanup.sh).

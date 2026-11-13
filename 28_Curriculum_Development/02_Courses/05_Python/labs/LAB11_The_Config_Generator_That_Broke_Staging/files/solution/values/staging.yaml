@@ -1,0 +1,10 @@
+# Staging runs the Norway pilot with the next API version.
+# Quote values that YAML 1.1 would otherwise turn into booleans ("NO") or floats ("1.10").
+server_name: staging.brewbase.local
+country: "NO"
+api_version: "1.10"
+db_pool_size: 20
+proxy_read_timeout: 30
+upstream_servers:
+  - {host: 10.20.0.11, port: 3000}
+  - {host: 10.20.0.12, port: 3000}

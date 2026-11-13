@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "brewctl"
+version = "1.0.0"
+description = "Command-line operations tool for Brewbase"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Brewbase operations team" }]
+dependencies = ["requests>=2.32,<3"]
+
+[project.scripts]
+brewctl = "brewctl.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brewctl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

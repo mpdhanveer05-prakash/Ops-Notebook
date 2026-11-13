@@ -1,0 +1,11 @@
+id: C05-LAB19
+lesson: C05-L19
+title: Parallel health checker
+automation: full          # a mock fleet of 200 endpoints (standard library) replaces real hosts; no account, no secrets
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# setup.sh needs network access once (pip install httpx from PyPI). Set PYTHON=python on systems where the
+# interpreter is not called python3. check.sh needs curl and takes about 40 seconds (the sequential run alone is ~15 s).

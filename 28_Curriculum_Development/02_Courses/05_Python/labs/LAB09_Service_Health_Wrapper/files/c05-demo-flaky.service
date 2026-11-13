@@ -1,0 +1,9 @@
+[Unit]
+Description=C05-LAB09 demo unit that fails every time it starts
+StartLimitIntervalSec=0
+
+[Service]
+User=@USER@
+ExecStart=/bin/false
+Restart=on-failure
+RestartSec=3

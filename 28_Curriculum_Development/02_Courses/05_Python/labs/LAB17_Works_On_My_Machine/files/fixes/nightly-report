@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Nightly log report for Brewbase. Usage: scripts/nightly-report /var/log/nginx/access.log
+# Uses the project's own virtual environment, never whatever "python3" is first on PATH.
+set -euo pipefail
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+py=$root/.venv/bin/python
+[[ -x $py ]] || py=$root/.venv/Scripts/python.exe   # Windows layout
+exec "$py" -m brewctl.cli --output json logs report "$1"

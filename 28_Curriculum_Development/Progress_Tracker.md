@@ -41,7 +41,7 @@
 | C02 Linux Administration | draft | **25/25 (draft)** | 24/24 written (full 13, partial 11) | 16 | designed | Complete in draft; scripts pass bash -n/shellcheck; Linux runs await CI |
 | C03 Windows Server | draft | 0/21 | 0/19 | 0 | designed | Evaluation VMs only |
 | C04 Networking | draft | 0/25 | 0/24 | 0 | designed | Needs netlab scripts |
-| C05 Python | draft | 0/22 | 0/22 | 0 | designed | Needs Python mocks and log datasets |
+| C05 Python | draft | 22/22 | 22/22 | 0 | drafted | Labs run on Windows Git Bash only; Linux, systemd (LAB21) and cloud parts unvalidated |
 | C06 Bash | draft | **22/22 (draft)** | 22/22 written (full 22) | 8 | designed | Complete in draft; jq/yq/systemd/cron labs first run in CI; LAB16 GitHub Action major versions to confirm |
 | C07 PowerShell | draft | 0/20 | 0/20 | 0 | designed | |
 | C08 Go | draft | 0/15 | 0/15 | 0 | designed | |

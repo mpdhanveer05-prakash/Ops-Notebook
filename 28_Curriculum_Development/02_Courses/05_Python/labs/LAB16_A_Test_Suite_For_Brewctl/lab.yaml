@@ -1,0 +1,11 @@
+id: C05-LAB16
+lesson: C05-L16
+title: A test suite for brewctl
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# setup.sh needs network access once (pip install of pinned packages from PyPI); the tests themselves run with sockets disabled.
+# Set PYTHON=python on systems where the interpreter is not called python3.

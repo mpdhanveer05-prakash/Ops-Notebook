@@ -1,0 +1,10 @@
+id: C05-LAB04
+lesson: C05-L04
+title: Query a server inventory
+automation: full          # CI: solution writes answers.py; check compares its output with expected.txt and with a hidden, extended inventory
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Work directory: ~/c05-lab04 (created by setup.sh, removed by cleanup.sh).

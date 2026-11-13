@@ -1,0 +1,23 @@
+%% C05-D05 Webhook delivery and signature verification
+%% Used in: C05-L14. Alt text: An event happens in GitHub; GitHub signs the raw JSON body with the shared secret and POSTs it with signature and delivery-ID headers to the Brewbase receiver; the receiver recomputes the HMAC over the raw bytes, rejects a mismatch with 401, rejects a repeated delivery ID with 409, otherwise queues the event and answers 202 immediately, and a worker later posts a message to the chat webhook; if the receiver is slow or fails, the sender redelivers the same delivery ID.
+sequenceDiagram
+    autonumber
+    participant G as Sender (GitHub)
+    participant R as Receiver (Flask)
+    participant Q as Queue and worker
+    participant C as Chat incoming webhook
+    Note over G,R: both sides hold the same secret, stored outside the code
+    G->>G: event happens; body = JSON; sig = HMAC-SHA256(secret, raw body)
+    G->>R: POST /webhook + X-Hub-Signature-256: sha256=sig + X-GitHub-Delivery: id + X-GitHub-Event
+    R->>R: recompute HMAC over the raw bytes; hmac.compare_digest
+    alt signature does not match
+        R-->>G: 401 (nothing is queued)
+    else delivery id already seen
+        R-->>G: 409 duplicate (nothing is queued)
+    else valid and new
+        R->>Q: remember the id, put the event on the queue
+        R-->>G: 202 Accepted within a second
+        Q->>C: POST {"text": "workflow Deploy brewbase on main: failure"} (timeout, retry on 5xx)
+        C-->>Q: 200
+    end
+    Note over G,R: no answer in time, or a 5xx: the sender retries the SAME delivery id later

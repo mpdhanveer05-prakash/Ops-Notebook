@@ -1,0 +1,5 @@
+# Pinned for C05-LAB20 (checked on PyPI 2026-11-13). Fake credentials only: nothing here talks to a real account.
+boto3==1.44.2
+moto[server]==5.2.5
+pytest==9.2.0
+pytest-socket==0.8.1

@@ -1,0 +1,7 @@
+# Values shared by every environment. Environment files override these keys.
+upstream_name: orders_api
+listen_port: 80
+keepalive: 16
+log_level: info
+db_pool_size: 10
+nordic_countries: ["DK", "FI", "IS", "NO", "SE"]

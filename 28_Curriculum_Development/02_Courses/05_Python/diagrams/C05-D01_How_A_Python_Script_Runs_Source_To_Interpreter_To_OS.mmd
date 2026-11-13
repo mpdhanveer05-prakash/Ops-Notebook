@@ -1,0 +1,15 @@
+%% C05-D01 How a Python script runs (source to interpreter to OS)
+%% Used in: C05-L01. Alt text: Running ./hostinfo.py: the shell asks the kernel to execute the file, the kernel reads the shebang and starts /usr/bin/env, env finds python3 on PATH, the interpreter compiles the source to bytecode and runs it, and every file, network or clock access goes through system calls to the kernel before output and an exit status return to the shell.
+flowchart LR
+    U["You type ./hostinfo.py"] --> SH["Shell (bash)"]
+    SH -->|"execve(./hostinfo.py)"| K1["Kernel reads first line:<br/>#!/usr/bin/env python3"]
+    K1 -->|"starts /usr/bin/env python3 ./hostinfo.py"| ENV["env searches PATH<br/>for python3"]
+    ENV -->|"first match, e.g. /usr/bin/python3"| PY["CPython interpreter"]
+    subgraph INTERP["Inside the interpreter"]
+        PY --> C["Compile source to bytecode<br/>(syntax errors stop here)"]
+        C --> VM["Bytecode loop runs statements<br/>(runtime errors raise exceptions)"]
+        VM --> LIB["Standard library modules<br/>socket, platform, getpass"]
+    end
+    LIB -->|"system calls: uname, open, write"| K2["Kernel"]
+    K2 --> OUT["stdout text and exit status 0 / 1"]
+    OUT --> SH

@@ -1,0 +1,5 @@
+203.0.113.7 - - [10/Nov/2026:08:15:02 +0000] "GET /api/menu HTTP/1.1" 200 1843 "-" "curl/8.5.0" 0.012
+198.51.100.23 - - [10/Nov/2026:08:15:03 +0000] "POST /api/orders HTTP/1.1" 201 512 "https://brewbase.example.com/menu" "BrewbaseMobile/3.2 (iOS 18.1)" 0.164
+203.0.113.150 - - [10/Nov/2026:08:15:05 +0000] "GET /static/app.js HTTP/1.1" 304 0 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/132.0" 0.002
+198.51.100.4 - - [10/Nov/2026:08:15:09 +0000] "GET /api/inventory?store=7 HTTP/1.1" 502 24871 "-" "Mozilla/5.0 (Linux; Android 14) Chrome/130.0 Mobile" 1.207
+203.0.113.99 - - [10/Nov/2026:08:15:11 +0000] "DELETE /api/orders/BB-004211 HTTP/1.1" 404 - "-" "Go-http-client/1.1" 0.008

@@ -1,0 +1,7 @@
+server_name: dev.brewbase.local
+country: SE
+api_version: "2.4"
+log_level: debug
+proxy_read_timeout: 30
+upstream_servers:
+  - {host: 127.0.0.1, port: 3000}

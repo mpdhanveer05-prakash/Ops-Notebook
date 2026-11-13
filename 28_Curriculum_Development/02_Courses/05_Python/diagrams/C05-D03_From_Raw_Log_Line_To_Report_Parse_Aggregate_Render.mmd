@@ -1,0 +1,11 @@
+%% C05-D03 From raw log line to report (parse, aggregate, render)
+%% Used in: C05-L07. Alt text: A log file is read one line at a time; each line goes to a parser that either returns a dictionary of fields or None; None lines are counted as malformed and skipped; valid records update counters (top IPs, status codes, 5xx paths, requests and errors per minute); when the file ends the counters are turned into a report with top-N lists and an error rate, and the malformed count is printed beside it.
+flowchart LR
+    F["Log file<br/>access.log / orders-api.jsonl"] -->|"for line in f<br/>(one line in memory)"| L["raw line (str)"]
+    L --> P{"parse(line)<br/>re.fullmatch or json.loads"}
+    P -->|"matches: dict of fields<br/>{ip, time, path, status ...}"| V["validate and convert<br/>int(status), parse time,<br/>normalise path /orders/42 -> /orders/{id}"]
+    P -->|"no match / bad JSON: None"| M["malformed += 1<br/>(keep a sample, never crash)"]
+    V --> A["aggregate<br/>Counter: ips, statuses, 5xx paths<br/>per-minute requests and errors"]
+    M --> A
+    A -->|"end of file"| R["render report<br/>top-N lists, error rate = errors / requests,<br/>worst minute, malformed count"]
+    R --> O["stdout summary<br/>and JSON file"]

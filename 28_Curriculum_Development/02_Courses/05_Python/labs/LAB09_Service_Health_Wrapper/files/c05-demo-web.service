@@ -1,0 +1,11 @@
+[Unit]
+Description=C05-LAB09 demo web server (python3 -m http.server on 127.0.0.1:8091)
+
+[Service]
+User=@USER@
+WorkingDirectory=/tmp
+ExecStart=/usr/bin/python3 -m http.server 8091 --bind 127.0.0.1
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

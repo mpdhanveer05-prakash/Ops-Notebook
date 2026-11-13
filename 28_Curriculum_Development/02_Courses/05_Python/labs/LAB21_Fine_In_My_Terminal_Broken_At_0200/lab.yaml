@@ -1,0 +1,10 @@
+id: C05-LAB21
+lesson: C05-L21
+title: Fine in my terminal, broken at 02:00
+automation: partial
+reason: "Needs a real systemd (a VM or bare-metal Ubuntu 24.04 with root); CI containers usually have no systemd as PID 1. The Python logic (lock, dry-run, atomic write) can run anywhere, but the full setup, solution, check sequence is validated by a person on a VM."
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true   # check.sh fails after setup.sh (wrong interpreter, relative path, no environment, unreadable secret, timer not enabled)
+timeout_minutes: 45
+# Offline: the job uses the standard library only. The venv needs python3-venv (sudo apt install python3-venv if missing).

@@ -1,0 +1,9 @@
+# Tools for C05-LAB22, pinned (checked on PyPI 2026-11-13).
+requests==2.34.2
+pytest==9.2.0
+responses==0.26.3
+hatchling==1.33.0
+editables==0.6
+ruff==0.17.4
+mypy==2.4.1
+types-requests==2.33.0.20261030

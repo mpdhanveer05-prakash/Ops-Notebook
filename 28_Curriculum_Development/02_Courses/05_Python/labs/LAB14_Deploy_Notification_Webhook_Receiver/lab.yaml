@@ -1,0 +1,12 @@
+id: C05-LAB14
+lesson: C05-L14
+title: Deploy-notification webhook receiver
+automation: full          # CI: solution installs receiver.py; check.sh sends signed/tampered/repeated deliveries to it
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # setup.sh uses sudo only if python3-venv is missing
+broken_start: false
+timeout_minutes: 10
+# Work directory ~/c05-lab14 (virtual environment with Flask 3.1.x and requests 2.32.3). Local only: the "chat" is a
+# local sink on 127.0.0.1:8142, the shared secret is a made-up lab value, nothing is exposed to the internet.
+# check.sh uses its own ports 8143 (sink) and 8144 (receiver).

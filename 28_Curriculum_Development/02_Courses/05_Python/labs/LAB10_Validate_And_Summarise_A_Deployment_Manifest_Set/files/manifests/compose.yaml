@@ -1,0 +1,29 @@
+# Brewbase local stack (C05-LAB10 sample; trimmed)
+services:
+  web:
+    image: ghcr.io/brewbase/web:1.4.2
+    ports:
+      - "8080:80"
+    environment:
+      ORDERS_API_URL: http://orders-api:3000
+  orders-api:
+    image: ghcr.io/brewbase/orders-api:latest
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://orders@postgres:5432/orders
+      LOG_LEVEL: info
+      FEATURE_LOYALTY: "true"
+  worker:
+    build: ./worker
+    environment:
+      - RABBITMQ_URL=amqp://rabbitmq:5672
+  postgres:
+    image: postgres:16.4
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"

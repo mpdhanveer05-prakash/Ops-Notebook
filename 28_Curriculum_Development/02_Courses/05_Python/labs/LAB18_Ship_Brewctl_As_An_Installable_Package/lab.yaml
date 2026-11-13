@@ -1,0 +1,12 @@
+id: C05-LAB18
+lesson: C05-L18
+title: Ship brewctl as an installable package
+automation: full          # the "fresh machine" is simulated by installing the wheel with pipx into an empty PIPX_HOME
+                          # and running brewctl from a directory with no source tree; the stretch (local package
+                          # index container) is manual
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs network access to PyPI (build, pipx and requests are downloaded) and git.

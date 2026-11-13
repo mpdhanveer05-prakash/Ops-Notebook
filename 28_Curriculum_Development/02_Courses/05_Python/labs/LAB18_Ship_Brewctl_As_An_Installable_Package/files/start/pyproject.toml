@@ -1,0 +1,10 @@
+[project]
+name = "brewctl"
+version = "0.5.0"
+description = "Command-line operations tool for Brewbase"
+requires-python = ">=3.12"
+dependencies = ["requests>=2.32,<3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

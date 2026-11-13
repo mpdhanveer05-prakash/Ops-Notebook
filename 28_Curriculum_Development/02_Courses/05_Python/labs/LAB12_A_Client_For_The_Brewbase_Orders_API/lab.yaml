@@ -1,0 +1,11 @@
+id: C05-LAB12
+lesson: C05-L12
+title: A client for the Brewbase orders API
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # setup.sh uses sudo only if python3-venv is missing
+broken_start: false
+timeout_minutes: 10
+# Work directory ~/c05-lab12 (virtual environment with requests 2.32.3 and httpx 0.28.1).
+# The mock listens on 127.0.0.1:8070 for the learner; check.sh starts a fresh one on 8071.

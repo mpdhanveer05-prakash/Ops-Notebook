@@ -1,0 +1,10 @@
+id: C05-LAB07
+lesson: C05-L07
+title: Traffic and error report from real-looking logs
+automation: full          # CI: setup generates the two logs and verifies their checksums; check compares report values with published checksums
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Work directory: ~/c05-lab07 (created by setup.sh, removed by cleanup.sh).

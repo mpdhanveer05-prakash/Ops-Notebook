@@ -1,0 +1,5 @@
+# Scripts must keep LF line endings so they run in Bash on every platform.
+*.sh text eol=lf
+*.py text eol=lf
+# Sample data is compared byte for byte; keep it exactly as committed.
+files/** -text

@@ -1,0 +1,4 @@
+# Default thresholds shipped inside the brewctl package (package data).
+[logs]
+warn_error_rate_pct = 1.0
+crit_error_rate_pct = 5.0
