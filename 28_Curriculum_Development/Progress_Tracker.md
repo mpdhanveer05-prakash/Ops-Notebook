@@ -52,7 +52,7 @@
 | C13 Terraform & IaC | draft | 0/19 | 0/19 | 0 | designed | |
 | C14 Ansible | draft | 0/16 | 0/15 | 0 | designed | |
 | C15 Kubernetes | draft | 0/37 | 0/37 | 0 | designed | R1 object store |
-| C16 Cloud Fundamentals | draft | 0/27 | 0/26 | 0 | designed | |
+| C16 Cloud Fundamentals | draft | 27/27 | 27/27 | 0 | drafted | No real cloud or Linux validation; provider facts hedged, namespace/nftables labs never run |
 | C17 AWS | draft | 0/32 | 0/32 | 0 | designed | Free-tier rules re-check (R5) |
 | C18 Azure | draft | 0/28 | 0/28 | 0 | designed | Q3 (India free offer) |
 | C19 Google Cloud | draft | 0/24 | 0/24 | 0 | designed | |

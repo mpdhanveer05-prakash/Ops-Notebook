@@ -1,0 +1,23 @@
+%% C16-D09 Hub-and-spoke with peering and private endpoints
+%% Used in: C16-L10. Alt text: A hub network holds shared services and a transit router; the production and staging spoke networks each connect to the hub but not to each other, because peering is not transitive. The office connects to the hub over a VPN. Inside the production spoke, a private endpoint gives the app subnet a private address for the managed object store, so that traffic never uses the internet.
+flowchart LR
+    OFFICE["Office 192.168.0.0/16"]
+    subgraph HUB["Hub network 10.60.0.0/20 (shared services, transit routing)"]
+        TGW["Transit router or hub gateway"]
+        SHARED["Shared services: DNS resolver, logging"]
+    end
+    subgraph PROD["Spoke: production 10.30.0.0/16"]
+        PAPP["App subnet 10.30.16.0/22"]
+        PEP["Private endpoint 10.30.40.5"]
+    end
+    subgraph STAGE["Spoke: staging 10.20.0.0/16"]
+        SAPP["App subnet 10.20.16.0/22"]
+    end
+    STORE[("Managed object store (provider service)")]
+    OFFICE <-->|"site-to-site VPN"| TGW
+    TGW <-->|"peering or attachment"| PROD
+    TGW <-->|"peering or attachment"| STAGE
+    TGW --- SHARED
+    PROD -. "no direct path: not transitive, blocked by design" .- STAGE
+    PAPP --> PEP
+    PEP ==>|"provider private network"| STORE

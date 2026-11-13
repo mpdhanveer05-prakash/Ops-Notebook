@@ -1,0 +1,16 @@
+rank,risk_id,action,effort
+1,R05,Dump to object storage in another location and run the first restore test,1 day
+2,R01,Restrict SSH; one key per person; MFA for all cloud users,0.5 day
+3,R02,Move secrets to the secret store and rotate them,1 day
+4,R08,Add uptime check and three alerts to the on-call mailbox,0.5 day
+5,R04,Write RTO/RPO and a rebuild script; decide on the second zone,2 days
+6,R03,Bind internal ports to localhost,0.25 day
+7,R13,Create budget with two alerts and required tags,0.5 day
+8,R07,Script the deploy with a rollback step,1 day
+9,R06,Log rotation and disk alert,0.25 day
+10,R10,Enable unattended security updates,0.25 day
+11,R09,Capture the VM setup as scripts (Terraform later),2 days
+12,R11,Load test and container memory limits,1 day
+13,R15,Measure utilisation and record region choice,0.5 day
+14,R14,Snapshot retention and right-sizing review,0.25 day
+15,R12,Cache headers on static files,0.25 day

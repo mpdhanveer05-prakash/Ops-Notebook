@@ -1,0 +1,11 @@
+id: C16-LAB03
+lesson: C16-L03
+title: Choose a home region for Brewbase from measurements
+automation: partial
+reason: "Measuring and file checks are scripted (setup, measure, solution, check, cleanup). Service availability, prices and the decision come from public provider pages and judgement, so they cannot be automated or checked for truth. measure.sh needs internet access."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# No cloud account or credentials. solution.sh marks service and price facts "unverified" (it does not browse).
+# Set LAB_DIR to use another folder (name must end in c16-lab03), MY_LOCATION and SAMPLES for measure.sh.

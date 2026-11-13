@@ -1,0 +1,21 @@
+{
+  "provider": "Examplecloud (INVENTED prices for practice only; not any real provider)",
+  "currency": "USD",
+  "unit_prices": {
+    "vm_small_hour":      {"unit": "hour",     "usd": 0.05},
+    "block_gb_month":     {"unit": "GB-month", "usd": 0.08},
+    "snapshot_gb_month":  {"unit": "GB-month", "usd": 0.05},
+    "object_gb_month":    {"unit": "GB-month", "usd": 0.02},
+    "egress_gb":          {"unit": "GB",       "usd": 0.09},
+    "cross_zone_gb":      {"unit": "GB",       "usd": 0.01},
+    "public_ip_hour":     {"unit": "hour",     "usd": 0.005},
+    "lb_hour":            {"unit": "hour",     "usd": 0.025},
+    "lb_gb":              {"unit": "GB",       "usd": 0.008},
+    "nat_hour":           {"unit": "hour",     "usd": 0.045},
+    "nat_gb":             {"unit": "GB",       "usd": 0.045},
+    "db_small_hour":      {"unit": "hour",     "usd": 0.12},
+    "db_storage_gb_month":{"unit": "GB-month", "usd": 0.115},
+    "log_ingest_gb":      {"unit": "GB",       "usd": 0.50},
+    "log_store_gb_month": {"unit": "GB-month", "usd": 0.03}
+  }
+}

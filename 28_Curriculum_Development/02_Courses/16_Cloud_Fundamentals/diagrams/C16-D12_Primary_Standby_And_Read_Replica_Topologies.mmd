@@ -1,0 +1,19 @@
+%% C16-D12 Primary standby and read replica topologies
+%% Used in: C16-L14. Alt text: A database primary in zone A receives writes from orders-api. It sends changes synchronously to a standby in zone B, which is used only for failover and so protects against losing committed orders, and asynchronously to a read replica that serves reporting reads and may lag behind. On failure the standby is promoted and the connection endpoint moves to it.
+flowchart TB
+    API["orders-api<br/>writes and reads"]
+    REP["Reporting queries<br/>(managers' sales view)"]
+    subgraph ZA["Availability zone A"]
+        P[("Primary<br/>accepts writes")]
+    end
+    subgraph ZB["Availability zone B"]
+        S[("Standby<br/>no client reads<br/>promoted on failure")]
+    end
+    subgraph ZC["Zone B or C, or another region"]
+        R[("Read replica<br/>read only, may lag")]
+    end
+    API -->|"writes via the endpoint name"| P
+    P ==>|"synchronous: commit waits for standby<br/>RPO close to zero, adds latency"| S
+    P -.->|"asynchronous: does not wait<br/>RPO greater than zero"| R
+    REP -->|"reads"| R
+    S -.->|"promotion: the endpoint name now points here"| API

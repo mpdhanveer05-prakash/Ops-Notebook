@@ -1,0 +1,11 @@
+id: C16-LAB21
+lesson: C16-L21
+title: Lose a zone, keep taking orders
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Deviation from the syllabus tier (local-containers): the two "zones" are groups of local processes started by files/minicloud.py,
+# not two Compose projects, so the lab needs only Python 3.9+. Failure of a zone is modelled by killing the processes of that zone.

@@ -1,0 +1,15 @@
+{
+  "assumption_note": "Component availabilities are EXERCISE ASSUMPTIONS, not provider SLAs. Replace them with the figures from the provider's current SLA pages and from your own measurements.",
+  "components": [
+    {"name": "dns", "availability": 0.99999, "copies": 1},
+    {"name": "load_balancer", "availability": 0.9999, "copies": 1},
+    {"name": "app_vm (one per zone, either can serve)", "availability": 0.995, "copies": 2},
+    {"name": "managed_db_with_standby", "availability": 0.9995, "copies": 1},
+    {"name": "nat_gateway (one per zone)", "availability": 0.999, "copies": 2},
+    {"name": "object_storage", "availability": 0.9999, "copies": 1}
+  ],
+  "composite": 0.9992641354758405,
+  "downtime_minutes_per_month": 32.230866158187155,
+  "target": 0.999,
+  "meets_target": true
+}

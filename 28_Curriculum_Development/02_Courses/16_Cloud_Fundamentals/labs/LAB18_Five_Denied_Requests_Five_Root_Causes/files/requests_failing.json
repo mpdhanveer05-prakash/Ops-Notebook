@@ -1,0 +1,12 @@
+[
+ {"id": 1, "principal": "role/worker", "action": "queue:Receive", "resource": "queue/order-processing",
+  "context": {"region": "eu-west-1", "source_ip": "10.0.2.15"}},
+ {"id": 2, "principal": "role/orders-api", "action": "db:Write", "resource": "db/orders",
+  "context": {"region": "eu-west-1", "source_ip": "10.0.1.8"}},
+ {"id": 3, "principal": "role/backup-job", "action": "storage:PutObject", "resource": "bucket/brewbase-backups/2026-11-12.dump",
+  "context": {"region": "us-east-1", "source_ip": "10.0.3.4"}},
+ {"id": 4, "principal": "role/orders-api", "action": "queue:Send", "resource": "queue/order-processing",
+  "context": {"region": "eu-west-1", "source_ip": "10.1.4.9"}},
+ {"id": 5, "principal": "role/ci-deploy", "action": "deploy:Update", "resource": "env/prod",
+  "context": {"region": "eu-west-1", "source_ip": "10.20.0.15", "mfa": false}}
+]

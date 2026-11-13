@@ -1,0 +1,9 @@
+id: C16-LAB24
+lesson: C16-L24
+title: Price two Brewbase architectures in three calculators
+automation: manual
+reason: "The lab is done in the public pricing calculators of three providers in a web browser (interactive pages, no API, estimates change as providers update prices). It needs no account, secrets or cost. Only the optional estimate.py arithmetic helper is scriptable, and it contains no real prices."
+platforms: []
+needs_root: false
+broken_start: false
+timeout_minutes: 120

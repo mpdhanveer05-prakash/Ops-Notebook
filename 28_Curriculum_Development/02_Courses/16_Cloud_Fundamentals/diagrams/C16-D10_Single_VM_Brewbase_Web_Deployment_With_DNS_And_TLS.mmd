@@ -1,0 +1,25 @@
+%% C16-D10 Single-VM Brewbase web deployment with DNS and TLS
+%% Used in: C16-L12. Alt text: A browser resolves brewbase.example.com through public DNS to the VM public IP, connects through a cloud firewall that allows ports 80 and 443 from anywhere and port 22 only from the administrator address, and reaches NGINX on one VM. NGINX serves the static Brewbase build and holds a certificate issued by an ACME certificate authority, which validates domain control over port 80 and is renewed by a timer.
+flowchart LR
+    B["Browser"]
+    DNS["Public DNS: A record brewbase.example.com to the VM public IP"]
+    CA["ACME certificate authority"]
+    ADM["Administrator (one IP address)"]
+    subgraph CLOUD["Cloud account, one region, resources tagged lab=c16-lab12"]
+        FW["Cloud firewall: 80 and 443 from anywhere, 22 from admin IP only"]
+        subgraph VM["VM (Ubuntu 24.04, cloud-init from LAB05)"]
+            NGINX["NGINX: serves /var/www/brewbase, redirects 80 to 443"]
+            CERT["certbot and its renewal timer, certificate in /etc/letsencrypt"]
+            DISK["Boot disk"]
+        end
+        IP["Public IPv4 address (billed while allocated)"]
+    end
+    B -->|"1 resolve name"| DNS
+    DNS -->|"2 returns IP"| B
+    B -->|"3 HTTPS"| IP
+    IP --> FW --> NGINX
+    ADM -->|"SSH"| FW
+    CERT -->|"4 order certificate"| CA
+    CA -->|"5 HTTP-01 challenge to port 80"| FW
+    CERT --> NGINX
+    NGINX --- DISK

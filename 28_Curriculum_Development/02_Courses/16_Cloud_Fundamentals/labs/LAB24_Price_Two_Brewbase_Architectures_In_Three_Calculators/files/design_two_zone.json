@@ -1,0 +1,20 @@
+{
+  "name": "Brewbase two-zone (2 app VMs, load balancer, managed DB with standby, NAT)",
+  "items": [
+    {"name": "App VMs x2",              "price": "vm_small_hour",    "quantity": 2},
+    {"name": "Disks 2 x 30 GB",         "price": "block_gb_month",   "quantity": 60},
+    {"name": "Snapshots 30 GB stored",  "price": "snapshot_gb_month","quantity": 30},
+    {"name": "Load balancer (fixed)",   "price": "lb_hour",          "quantity": 1},
+    {"name": "Load balancer data 100 GB","price": "lb_gb",           "quantity": 100},
+    {"name": "Public IPv4 x2 (LB nodes)","price": "public_ip_hour",  "quantity": 2},
+    {"name": "NAT gateway x2 (one per zone)", "price": "nat_hour",   "quantity": 2},
+    {"name": "NAT data processed 60 GB","price": "nat_gb",           "quantity": 60},
+    {"name": "Managed DB small x2 (primary + standby)", "price": "db_small_hour", "quantity": 2},
+    {"name": "DB storage 50 GB",        "price": "db_storage_gb_month","quantity": 50},
+    {"name": "Internet egress 100 GB",  "price": "egress_gb",        "quantity": 100},
+    {"name": "Cross-zone traffic 200 GB","price": "cross_zone_gb",   "quantity": 200},
+    {"name": "Object storage 50 GB (backups)", "price": "object_gb_month", "quantity": 50},
+    {"name": "Log ingestion 40 GB",     "price": "log_ingest_gb",    "quantity": 40},
+    {"name": "Log storage 40 GB",       "price": "log_store_gb_month","quantity": 40}
+  ]
+}

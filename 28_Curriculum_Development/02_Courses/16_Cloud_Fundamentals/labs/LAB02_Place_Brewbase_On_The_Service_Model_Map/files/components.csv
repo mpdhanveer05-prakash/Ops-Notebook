@@ -1,0 +1,8 @@
+component,technology,state,notes
+web,React static build served by NGINX,stateless,serves static files
+orders-api,Node.js HTTP API,stateless,writes orders to postgres and publishes order.placed
+inventory-api,.NET minimal API,stateless,reserves stock in postgres
+worker,Python process,stateless,consumes order.placed from the queue
+postgres,PostgreSQL,stateful,orders and inventory databases
+cache,Valkey (Redis-compatible),stateful-disposable,menu cache and rate-limit counters
+queue,RabbitMQ,stateful,orders exchange and order-processing queue

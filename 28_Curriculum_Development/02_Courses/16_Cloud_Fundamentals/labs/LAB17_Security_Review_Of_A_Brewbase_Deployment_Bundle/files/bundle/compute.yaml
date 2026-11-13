@@ -1,0 +1,12 @@
+# VM and container host settings for Brewbase prod.
+instances:
+  - name: orders-api-1
+    image: ubuntu-24.04
+    metadata_service:
+      version: v1-and-v2        # v1 accepts a plain GET with no session token
+      token_required: false
+    identity: role/orders-api
+  - name: bastion
+    image: ubuntu-24.04
+    metadata_service: {version: v2-only, token_required: true}
+    ssh: {password_login: false, key_login: true}

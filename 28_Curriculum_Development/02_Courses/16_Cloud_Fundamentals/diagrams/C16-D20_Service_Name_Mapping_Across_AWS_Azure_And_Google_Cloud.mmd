@@ -1,0 +1,42 @@
+%% C16-D20 Service name mapping across AWS Azure and Google Cloud
+%% Used in: C16-L27. Alt text: A table-like graph that maps six Brewbase building blocks, virtual machines, private network, managed PostgreSQL, object storage, identity and monitoring, from a vendor-neutral name in the first column to the corresponding service in AWS, Azure and Google Cloud in the next three columns, with a note that names change and must be verified in the current documentation.
+flowchart LR
+    subgraph N["Neutral building block"]
+        N1["Virtual machine"]
+        N2["Private network"]
+        N3["Managed PostgreSQL"]
+        N4["Object storage"]
+        N5["Identity"]
+        N6["Monitoring"]
+    end
+    subgraph A["AWS"]
+        A1["EC2"]
+        A2["VPC"]
+        A3["RDS for PostgreSQL"]
+        A4["S3"]
+        A5["IAM"]
+        A6["CloudWatch"]
+    end
+    subgraph Z["Azure"]
+        Z1["Virtual Machines"]
+        Z2["Virtual Network"]
+        Z3["Database for PostgreSQL"]
+        Z4["Blob Storage"]
+        Z5["Microsoft Entra ID + RBAC"]
+        Z6["Azure Monitor"]
+    end
+    subgraph G["Google Cloud"]
+        G1["Compute Engine"]
+        G2["VPC network"]
+        G3["Cloud SQL for PostgreSQL"]
+        G4["Cloud Storage"]
+        G5["Cloud IAM"]
+        G6["Cloud Monitoring"]
+    end
+    N1 ~~~ A1 ~~~ Z1 ~~~ G1
+    N2 ~~~ A2 ~~~ Z2 ~~~ G2
+    N3 ~~~ A3 ~~~ Z3 ~~~ G3
+    N4 ~~~ A4 ~~~ Z4 ~~~ G4
+    N5 ~~~ A5 ~~~ Z5 ~~~ G5
+    N6 ~~~ A6 ~~~ Z6 ~~~ G6
+    NOTE["Names change: verify in current provider documentation"] -.-> N

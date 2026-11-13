@@ -1,0 +1,11 @@
+id: C16-LAB27
+lesson: C16-L27
+title: The Brewbase cloud architecture package
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Offline and free. The check recomputes CIDR containment/overlap, availability maths, RTO/RPO consistency and cost arithmetic and verifies structure; design quality is judged by the course rubric (C16-SV1) and a human reviewer.
+# Set PYTHON=python where the interpreter is not called python3.

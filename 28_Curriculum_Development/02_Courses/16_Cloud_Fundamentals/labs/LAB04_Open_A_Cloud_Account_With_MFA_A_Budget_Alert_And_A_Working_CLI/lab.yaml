@@ -1,0 +1,11 @@
+id: C16-LAB04
+lesson: C16-L04
+title: Open a cloud account with MFA, a budget alert and a working CLI
+automation: manual
+reason: "Needs a real cloud account (sign-up, payment-card or student verification, MFA enrolment in a browser, budget created in the provider console). These cannot be automated or run in CI without a paid or personal account and secrets. The scripts only create an evidence template and validate the evidence file offline. No later required lab depends on an account."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# setup.sh/solution.sh/check.sh/cleanup.sh handle only the local evidence file. solution.sh writes a SAMPLE-WALKTHROUGH (fake IDs).
+# Validated by a person following README.md; record the run in the review log.

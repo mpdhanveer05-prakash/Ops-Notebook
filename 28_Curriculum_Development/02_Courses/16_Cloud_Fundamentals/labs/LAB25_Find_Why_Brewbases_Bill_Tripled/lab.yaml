@@ -1,0 +1,11 @@
+id: C16-LAB25
+lesson: C16-L25
+title: Find why Brewbase's bill tripled
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 30
+# Offline: the billing export is synthetic and generated locally with the Python standard library (no cloud account, no network).
+# Set PYTHON=python on systems where the interpreter is not called python3. DuckDB is optional for the learner (pip install duckdb) and not used by the scripts.

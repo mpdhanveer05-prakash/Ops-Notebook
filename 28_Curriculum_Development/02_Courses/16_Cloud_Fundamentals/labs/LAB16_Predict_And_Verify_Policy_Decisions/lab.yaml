@@ -1,0 +1,11 @@
+id: C16-LAB16
+lesson: C16-L16
+title: Predict and verify policy decisions
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Pure Python 3 standard library; no network, no account. Set PYTHON=python on systems where the interpreter is not called python3.
+# Developed and run on Windows Git Bash with CPython 3.13; not yet run on Ubuntu 24.04.

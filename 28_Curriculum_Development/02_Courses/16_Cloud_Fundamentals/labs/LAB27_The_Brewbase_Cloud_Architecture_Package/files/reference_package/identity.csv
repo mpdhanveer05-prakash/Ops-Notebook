@@ -1,0 +1,10 @@
+principal,type,role,permissions,mfa
+platform-engineers,human,operator,"create and change VMs, network and databases in prod; read secret metadata; no billing changes",yes
+developers,human,deployer,"deploy images to prod via the pipeline; read application logs and metrics; no database access",yes
+finance-viewer,human,billing-reader,"read cost reports and budgets only",yes
+break-glass-owner,human,break-glass,"full control; credentials sealed offline; every use alerts the owner and the on-call mailbox",yes
+orders-api,workload,app-runtime,"read secret orders-db-password; read and write the orders schema; publish to the orders exchange",n/a
+inventory-api,workload,app-runtime,"read secret inventory-db-password; read and write the inventory schema",n/a
+worker,workload,app-runtime,"consume the order-processing queue; call inventory-api; update order status",n/a
+backup-job,workload,backup-writer,"read database backups; write objects to the backup bucket only; no delete",n/a
+pipeline,workload,release,"push images to the registry; update the deployment; no access to secrets or data",n/a

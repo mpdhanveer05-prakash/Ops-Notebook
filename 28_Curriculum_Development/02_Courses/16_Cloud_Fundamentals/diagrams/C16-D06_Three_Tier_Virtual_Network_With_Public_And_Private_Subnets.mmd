@@ -1,0 +1,23 @@
+%% C16-D06 Three-tier virtual network with public and private subnets
+%% Used in: C16-L08. Alt text: A virtual network 10.30.0.0/16 holds a public subnet with web, a private subnet with orders-api and a private data subnet with PostgreSQL; an internet gateway connects only the public route table to the internet, a NAT gateway in the public subnet gives the private subnets outbound-only access, and the data subnet has no route to the internet at all.
+flowchart TB
+    NET(["Internet"])
+    IGW["Internet gateway"]
+    subgraph VPC["Virtual network 10.30.0.0/16 (local route: 10.30.0.0/16 stays inside)"]
+        subgraph PUB["Public subnet 10.30.0.0/24 - route table: 0.0.0.0/0 to internet gateway"]
+            WEB["web (public IP)"]
+            NAT["NAT gateway (public IP)"]
+        end
+        subgraph APP["Private app subnet 10.30.16.0/22 - route table: 0.0.0.0/0 to NAT"]
+            API["orders-api (no public IP)"]
+        end
+        subgraph DATA["Private data subnet 10.30.32.0/24 - route table: local route only"]
+            DB[("PostgreSQL (no route to the internet)")]
+        end
+    end
+    NET <--> IGW
+    IGW <--> WEB
+    WEB --> API
+    API --> DB
+    API -->|"outbound only"| NAT
+    NAT --> IGW

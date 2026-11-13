@@ -1,0 +1,19 @@
+%% C16-D07 Packet path from private subnet through NAT
+%% Used in: C16-L08. Alt text: A request from orders-api at 10.30.16.10 to an external service at 203.0.113.50 follows the private route table to the NAT gateway, which rewrites the source address to its own public address and records the mapping, sends it through the internet gateway to the service, and translates the reply back to the private address using the stored mapping.
+sequenceDiagram
+    autonumber
+    participant A as orders-api 10.30.16.10 (private subnet)
+    participant R as Private route table
+    participant N as NAT gateway (private 10.30.0.5, public 198.51.100.7)
+    participant G as Internet gateway
+    participant S as External service 203.0.113.50
+    A->>R: Packet src 10.30.16.10:41022 dst 203.0.113.50:443
+    R->>N: Longest match is 0.0.0.0/0, next hop NAT gateway
+    N->>N: Rewrite src to 198.51.100.7:50001, store mapping 10.30.16.10:41022 <-> 198.51.100.7:50001
+    N->>G: Packet src 198.51.100.7:50001 dst 203.0.113.50:443
+    G->>S: Forwarded to the internet
+    S-->>G: Reply src 203.0.113.50:443 dst 198.51.100.7:50001
+    G-->>N: Delivered to the NAT public address
+    N->>N: Look up mapping, rewrite dst to 10.30.16.10:41022
+    N-->>A: Reply src 203.0.113.50:443 dst 10.30.16.10:41022
+    Note over S,N: An unsolicited packet to 198.51.100.7:50001 with no mapping is dropped, so the private host is not reachable from outside

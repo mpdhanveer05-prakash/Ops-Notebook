@@ -1,0 +1,10 @@
+id: C16-LAB06
+lesson: C16-L06
+title: Same API, two runtimes, one decision record
+automation: partial
+reason: "The container half needs Docker, which many machines and CI images lack, and the decision record is a written judgement that a script can only check for structure. The process measurement, the ADR structure check and the scripts run anywhere with bash and Python 3; measure_container.sh runs the Docker half when Docker is installed."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# The Docker commands (measure_container.sh, Dockerfile) were not executed by the authors (no Docker on the authoring machine).

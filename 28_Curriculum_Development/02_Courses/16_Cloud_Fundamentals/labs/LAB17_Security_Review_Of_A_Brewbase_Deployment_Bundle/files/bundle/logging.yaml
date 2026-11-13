@@ -1,0 +1,7 @@
+# Observability and audit configuration.
+audit_logging:
+  control_plane_audit_trail: disabled   # nobody noticed; the trail costs a little storage
+  data_plane_object_access_logs: disabled
+application_logs:
+  destination: bucket/brewbase-logs
+  retention_days: 30

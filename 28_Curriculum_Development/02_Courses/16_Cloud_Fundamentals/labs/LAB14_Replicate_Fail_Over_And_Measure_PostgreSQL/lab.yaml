@@ -1,0 +1,11 @@
+id: C16-LAB14
+lesson: C16-L14
+title: Replicate, fail over and measure PostgreSQL
+automation: partial
+reason: "The real exercise runs PostgreSQL primary and replica containers with Docker Compose, which needs Docker and was not available on the authoring machine, so that path was NOT executed. The scripts around it (setup, writer, measurement, check) are syntax-checked only. The offline simulation path (files/replsim.py, solution.sh, check.sh) is fully scripted and was run. The failover itself (killing the primary, promoting the replica) is a manual learner action by design."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20
+# VERIFIED 2026-11-13 (Windows 11, Git Bash, CPython 3.13): replsim.py output, solution.sh, check.sh (fails before solution, passes after), bash -n on all scripts, YAML parse of docker-compose.yml.
+# NOT VERIFIED: docker-compose.yml, primary-init.sh, replica-entrypoint.sh, writer.sh, measure.sh against real PostgreSQL containers. Expect to debug them once on a machine with Docker.

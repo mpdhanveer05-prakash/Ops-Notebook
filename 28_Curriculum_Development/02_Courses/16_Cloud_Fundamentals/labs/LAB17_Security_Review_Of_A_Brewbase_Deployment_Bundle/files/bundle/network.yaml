@@ -1,0 +1,13 @@
+# Brewbase "prod" network rules (provider-neutral). Direction is inbound unless stated.
+network:
+  name: brewbase-prod
+  subnets:
+    public:  {cidr: 10.30.0.0/24, hosts: [load-balancer, bastion]}
+    private: {cidr: 10.30.1.0/24, hosts: [orders-api, inventory-api, worker]}
+    data:    {cidr: 10.30.2.0/24, hosts: [postgres, cache]}
+  firewall_rules:
+    - {name: lb-web,        from: 0.0.0.0/0,    to: load-balancer, port: 443,  protocol: tcp}
+    - {name: bastion-ssh,   from: 0.0.0.0/0,    to: bastion,       port: 22,   protocol: tcp}
+    - {name: api-from-lb,   from: 10.30.0.0/24, to: orders-api,    port: 3000, protocol: tcp}
+    - {name: db-from-any,   from: 0.0.0.0/0,    to: postgres,      port: 5432, protocol: tcp}
+    - {name: cache-internal, from: 10.30.1.0/24, to: cache,        port: 6379, protocol: tcp}

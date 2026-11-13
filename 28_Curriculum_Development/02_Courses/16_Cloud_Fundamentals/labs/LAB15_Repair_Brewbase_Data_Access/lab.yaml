@@ -1,0 +1,13 @@
+id: C16-LAB15
+lesson: C16-L15
+title: Repair Brewbase data access
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 15
+# Offline design: the database and the object store are small Python stand-ins (files/minidb.py, files/minis3.py) that reproduce three real
+# failure classes (TLS required, tiny connection pool, bucket policy denying writes). They are NOT PostgreSQL or S3 and their error text is modelled on the real wording.
+# This replaces the Compose environment named in the syllabus so that the lab needs no Docker, no images and no network.
+# VERIFIED 2026-11-13 on Windows 11 (Git Bash, CPython 3.13, OpenSSL 3.5): see the lesson report. NOT verified: an Ubuntu 24.04 run.

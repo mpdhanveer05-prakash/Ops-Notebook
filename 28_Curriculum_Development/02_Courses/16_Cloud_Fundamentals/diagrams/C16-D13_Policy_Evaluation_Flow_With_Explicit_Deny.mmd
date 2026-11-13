@@ -1,0 +1,10 @@
+%% C16-D13 Policy evaluation flow with explicit deny
+%% Used in: C16-L16. Alt text: A flowchart of one access decision. The request is checked first against every matching Deny statement from guardrails, identity policies and resource policies; any match ends in Deny. If no Deny matches, the guardrails must allow the action when they act as an allow-list; otherwise the result is Deny. Then an Allow in the identity policy or the resource policy, with its conditions true, ends in Allow; if neither exists the default is Deny.
+flowchart TD
+    R["Request<br/>principal, action, resource, context"] --> D{"Any matching Deny?<br/>guardrail, identity or resource policy<br/>(conditions true)"}
+    D -->|"yes"| X1["DENY<br/>explicit deny wins"]
+    D -->|"no"| G{"Do guardrails act as<br/>an allow-list?"}
+    G -->|"yes, and nothing matches"| X2["DENY<br/>outside the guardrail ceiling"]
+    G -->|"no, or one matches"| A{"Allow in the identity policy<br/>OR in the resource policy,<br/>with conditions true?"}
+    A -->|"yes"| OK["ALLOW"]
+    A -->|"no"| X3["DENY<br/>implicit default deny"]

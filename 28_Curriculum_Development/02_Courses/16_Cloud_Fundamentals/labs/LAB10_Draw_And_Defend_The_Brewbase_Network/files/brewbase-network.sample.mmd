@@ -1,0 +1,51 @@
+%% C16-LAB10 sample answer: Brewbase production network (illustrative design, not a provider template)
+flowchart TB
+    CUST(["Customers on the internet"])
+    DNSPUB["Public DNS zone: shop.brewbase.example, A/AAAA to the load balancer"]
+    IGW["Internet gateway"]
+    subgraph VPC["Brewbase prod VPC 10.30.0.0/16"]
+        DNSPRIV["Private DNS zone: db.prod.internal, visible only inside the VPC"]
+        LB["Public load balancer (layer 7, TLS ends here, health checks to web)"]
+        NAT["NAT gateway (one per zone in real life)"]
+        EP["Private endpoint for the object store"]
+        subgraph ZA["Zone a"]
+            subgraph PUBA["Public subnet a 10.30.0.0/24"]
+                WEBA["web a"]
+            end
+            subgraph APPA["Private app subnet a 10.30.16.0/22"]
+                APIA["orders-api a"]
+            end
+            subgraph DATAA["Private data subnet a 10.30.32.0/24"]
+                DBA[("PostgreSQL primary")]
+            end
+        end
+        subgraph ZB["Zone b"]
+            subgraph PUBB["Public subnet b 10.30.1.0/24"]
+                WEBB["web b"]
+            end
+            subgraph APPB["Private app subnet b 10.30.20.0/22"]
+                APIB["orders-api b"]
+            end
+            subgraph DATAB["Private data subnet b 10.30.33.0/24"]
+                DBB[("PostgreSQL standby")]
+            end
+        end
+    end
+    STORE[("Object store: receipts and menu images")]
+    CUST --> DNSPUB
+    CUST --> LB
+    LB --> WEBA
+    LB --> WEBB
+    WEBA --> APIA
+    WEBB --> APIB
+    APIA --> DBA
+    APIB --> DBA
+    DBA -. replication .-> DBB
+    APIA --> EP
+    APIB --> EP
+    EP --> STORE
+    APIA --> DNSPRIV
+    APIA --> NAT
+    APIB --> NAT
+    NAT --> IGW
+    IGW --> CUST

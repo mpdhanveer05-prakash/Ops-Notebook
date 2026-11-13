@@ -1,0 +1,37 @@
+%% C16-D19 Brewbase target architecture vendor-neutral
+%% Used in: C16-L27. Alt text: Customers reach Brewbase through DNS and an HTTP load balancer in public subnets spread over two availability zones; application VMs in private app subnets in each zone run web, orders-api, inventory-api and worker; a managed PostgreSQL primary in one zone replicates to a standby in the other zone; a queue and cache serve the workers; NAT gateways give private machines outbound access; backups go to object storage in a second region; monitoring, logging, identity and secrets, and cost budgets surround the whole design.
+flowchart TB
+    U((Customers)) --> DNS["DNS"]
+    DNS --> LB["HTTP load balancer<br/>(public subnets, 2 zones)"]
+    subgraph REGION["Primary region, network 10.20.0.0/16"]
+        subgraph ZA["Zone A"]
+            APPA["App VM A<br/>web, orders-api,<br/>inventory-api, worker"]
+            DBA[("PostgreSQL primary")]
+            NATA["NAT gateway A"]
+        end
+        subgraph ZB["Zone B"]
+            APPB["App VM B<br/>web, orders-api,<br/>inventory-api, worker"]
+            DBB[("PostgreSQL standby")]
+            NATB["NAT gateway B"]
+        end
+        LB --> APPA
+        LB --> APPB
+        APPA --> DBA
+        APPB --> DBA
+        DBA -. "sync replication" .-> DBB
+        APPA --> Q[["Queue and cache<br/>(managed or in app tier)"]]
+        APPB --> Q
+        APPA --> NATA
+        APPB --> NATB
+    end
+    DBA -- "hourly backup" --> OBJ[("Object storage<br/>second region<br/>(DR copy)")]
+    subgraph CROSS["Cross-cutting services"]
+        MON["Monitoring, logs<br/>and alerts"]
+        IAM["Identity, roles<br/>and secret store"]
+        COST["Budgets, tags<br/>and anomaly alerts"]
+    end
+    APPA -.-> MON
+    APPB -.-> MON
+    IAM -.-> APPA
+    IAM -.-> APPB
+    COST -.-> REGION

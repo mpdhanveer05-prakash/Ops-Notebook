@@ -1,0 +1,14 @@
+[
+ {"id": 1, "principal": "role/worker", "action": "queue:Receive", "resource": "queue/order-processing", "context": {}},
+ {"id": 2, "principal": "role/worker", "action": "queue:Send", "resource": "queue/order-processing", "context": {}},
+ {"id": 3, "principal": "role/orders-api", "action": "queue:Send", "resource": "queue/order-processing", "context": {}},
+ {"id": 4, "principal": "user/dev-asha", "action": "db:Delete", "resource": "db/orders", "context": {"source_ip": "10.1.2.3"}},
+ {"id": 5, "principal": "user/dev-asha", "action": "db:Read", "resource": "db/orders", "context": {"source_ip": "203.0.113.9"}},
+ {"id": 6, "principal": "user/dev-asha", "action": "db:Read", "resource": "db/orders", "context": {"source_ip": "10.1.2.3"}},
+ {"id": 7, "principal": "role/ci-deploy", "action": "image:Push", "resource": "image/orders-api", "context": {}},
+ {"id": 8, "principal": "user/dev-asha", "action": "deploy:Update", "resource": "env/prod", "context": {"mfa": false}},
+ {"id": 9, "principal": "user/dev-asha", "action": "deploy:Update", "resource": "env/prod", "context": {"mfa": true}},
+ {"id": 10, "principal": "role/backup-job", "action": "storage:PutObject", "resource": "bucket/brewbase-backups/2026-11-12.dump", "context": {}},
+ {"id": 11, "principal": "role/backup-job", "action": "storage:DeleteObject", "resource": "bucket/brewbase-backups/2026-01-01.dump", "context": {}},
+ {"id": 12, "principal": "role/web-frontend", "action": "storage:GetObject", "resource": "bucket/brewbase-menu-images/latte.png", "context": {}}
+]

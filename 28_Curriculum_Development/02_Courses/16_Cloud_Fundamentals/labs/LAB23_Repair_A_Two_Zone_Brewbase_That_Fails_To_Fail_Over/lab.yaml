@@ -1,0 +1,12 @@
+id: C16-LAB23
+lesson: C16-L23
+title: Repair a two-zone Brewbase that fails to fail over
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 10
+# Deviation from the syllabus tier (local-containers): the two zones are local processes started by files/minicloud.py (same toolkit as C16-LAB21),
+# so the lab needs only Python 3.9+. The syllabus symptom says "ten minutes"; here the timings are scaled down so the drill takes 40 seconds.
+# Zone A fails "grey": its processes keep running but requests fail, and its database replica is lost.

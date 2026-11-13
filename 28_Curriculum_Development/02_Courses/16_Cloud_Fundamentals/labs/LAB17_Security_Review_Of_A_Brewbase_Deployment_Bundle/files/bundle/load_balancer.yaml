@@ -1,0 +1,6 @@
+# Public entry point for Brewbase web and orders-api.
+listeners:
+  - {port: 80,  protocol: http,  redirect_to_https: false, forwards_to: orders-api}
+  - {port: 443, protocol: https, certificate: brewbase.example, min_tls_version: "1.2", forwards_to: orders-api}
+backend:
+  protocol: http                 # traffic from the load balancer to orders-api inside the private subnet

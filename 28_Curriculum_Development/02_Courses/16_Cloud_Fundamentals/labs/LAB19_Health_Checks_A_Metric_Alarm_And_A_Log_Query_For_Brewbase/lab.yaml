@@ -1,0 +1,11 @@
+id: C16-LAB19
+lesson: C16-L19
+title: Health checks, a metric alarm and a log query for Brewbase
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Deviation from the syllabus tier (local-containers): this lab runs standard-library Python stand-ins (files/minicloud.py)
+# instead of the Brewbase Compose stack and Prometheus, so it needs only Python 3.9+. See README "Environment and cost".

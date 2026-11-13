@@ -1,0 +1,11 @@
+id: C16-LAB12
+lesson: C16-L12
+title: Deploy, secure and delete Brewbase web on a real cloud VM
+automation: manual
+reason: "Needs a real cloud account (AWS, Azure or Google Cloud), a payment method or trial credit, and a DNS name; the project never automates labs with real credentials. files/check_site.sh is a helper the learner runs by hand against the deployed site."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 150
+# Cost: USD 0 within free-tier or trial-credit limits if deleted the same day. If forgotten: roughly USD 3-10 per month for a small VM plus a public IPv4 address (verify current pricing).
+# Not executed by the authors: no cloud account was available. Provider CLI commands are from memory of the documented syntax and must be checked against current CLI help (aws ec2 help, az vm create --help, gcloud compute instances create --help).

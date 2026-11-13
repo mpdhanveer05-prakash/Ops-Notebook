@@ -1,0 +1,12 @@
+id: C16-LAB08
+lesson: C16-L08
+title: Build a miniature VPC with network namespaces
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 15
+# setup.sh may run apt-get once (nftables, curl, iproute2, python3) when they are missing.
+# AUTHORING NOTE: the scripts were syntax-checked (bash -n) and the CIDR checker was run, but the namespace parts were written on a
+# Windows machine without Linux network namespaces and have NOT been executed. Treat them as unvalidated until run on Ubuntu 24.04.

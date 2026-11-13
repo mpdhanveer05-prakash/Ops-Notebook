@@ -1,0 +1,18 @@
+# Identities and permissions for Brewbase prod.
+roles:
+  - name: orders-api
+    attached_to: orders-api hosts
+    policy:
+      - {effect: Allow, actions: ["*"], resources: ["*"]}      # "so we stop getting AccessDenied during releases"
+  - name: worker
+    attached_to: worker hosts
+    policy:
+      - {effect: Allow, actions: [queue:Receive, queue:Delete], resources: [queue/order-processing]}
+      - {effect: Allow, actions: [db:Read, db:Write], resources: [db/orders]}
+service_accounts:
+  - name: ci-deploy
+    credential: long-lived access key
+    created: 2022-03-14
+    last_rotated: never
+    policy:
+      - {effect: Allow, actions: [image:Push, deploy:Update], resources: [image/orders-api, env/prod]}

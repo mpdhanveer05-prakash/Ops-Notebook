@@ -1,0 +1,15 @@
+# Object storage buckets for Brewbase prod.
+buckets:
+  - name: brewbase-menu-images
+    access: public-read          # served to customers through the web front end
+    encryption_at_rest: provider-managed
+    versioning: true
+  - name: brewbase-backups
+    access: public-read          # "so the DR team can download without logging in"
+    encryption_at_rest: none
+    versioning: false
+    contents: nightly PostgreSQL dumps containing customer names and order history
+  - name: brewbase-logs
+    access: private
+    encryption_at_rest: provider-managed
+    versioning: false

@@ -1,0 +1,15 @@
+%% C16-D18 Well-architected review loop
+%% Used in: C16-L26. Alt text: A loop with six steps: describe the workload and its goals, ask the review questions pillar by pillar, record risks with severity and owner in a risk register, rank an improvement backlog, decide the important changes and write architecture decision records, then implement and measure; a trigger such as a release, an incident or a time interval sends the team back to describe the workload again, and a note says high-severity risks must be fixed or accepted explicitly.
+flowchart TD
+    A["1. Describe the workload<br/>goals, traffic, RTO/RPO, budget"] --> B["2. Ask the review questions<br/>one pillar at a time:<br/>operations, security, reliability,<br/>performance, cost, sustainability"]
+    B --> C["3. Record risks<br/>pillar, impact, likelihood,<br/>severity, owner"]
+    C --> D["4. Rank the improvement backlog<br/>High first, effort noted"]
+    D --> E{"Is the fix a trade-off<br/>between pillars?"}
+    E -->|"yes"| F["5. Write an ADR<br/>context, decision, consequences,<br/>rejected alternatives"]
+    E -->|"no"| G["5. Add to sprint<br/>as a normal task"]
+    F --> H["6. Implement and measure<br/>alerts, tests, cost, restore drill"]
+    G --> H
+    H --> I["Trigger for next review:<br/>release, incident, growth,<br/>or a fixed interval"]
+    I --> A
+    C -.-> R["High risk: fix it<br/>or accept it explicitly,<br/>in writing, with an owner and a date"]
+    R -.-> D

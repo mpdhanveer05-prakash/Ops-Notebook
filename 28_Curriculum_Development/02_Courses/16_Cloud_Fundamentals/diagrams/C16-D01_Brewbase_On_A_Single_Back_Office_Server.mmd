@@ -1,0 +1,16 @@
+%% C16-D01 Brewbase on a single back-office server
+%% Used in: C16-L01. Alt text: Customers and baristas in shops reach one back-office server over a single broadband line; that server hosts web, orders-api, inventory-api, worker, postgres, cache and queue, and its only backup is a USB drive copy that is taken home.
+flowchart LR
+    C["Customers (app)"] --> LINE
+    B["Baristas (order board)"] --> LINE
+    LINE["Single business broadband line<br/>(one router)"] --> SRV
+    subgraph SRV["One tower server, 8 years old, RAID 1"]
+        WEB["web (NGINX)"] --> OAPI["orders-api"]
+        OAPI --> PG[("postgres")]
+        OAPI --> Q["queue"]
+        Q --> WK["worker"]
+        WK --> IAPI["inventory-api"]
+        IAPI --> PG
+        OAPI --> CA["cache"]
+    end
+    SRV -.->|"nightly copy, never restored"| USB[("USB drive (taken home)")]

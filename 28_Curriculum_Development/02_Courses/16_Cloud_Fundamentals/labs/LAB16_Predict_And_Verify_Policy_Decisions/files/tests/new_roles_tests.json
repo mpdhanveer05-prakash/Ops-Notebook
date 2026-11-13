@@ -1,0 +1,16 @@
+[
+ {"name": "reporting reads orders", "expect": "Allow", "request": {"principal": "role/reporting", "action": "db:Read", "resource": "db/orders", "context": {}}},
+ {"name": "reporting reads report files", "expect": "Allow", "request": {"principal": "role/reporting", "action": "storage:GetObject", "resource": "bucket/brewbase-reports/2026-11.csv", "context": {}}},
+ {"name": "reporting cannot write orders", "expect": "Deny", "request": {"principal": "role/reporting", "action": "db:Write", "resource": "db/orders", "context": {}}},
+ {"name": "reporting cannot read inventory db", "expect": "Deny", "request": {"principal": "role/reporting", "action": "db:Read", "resource": "db/inventory", "context": {}}},
+ {"name": "reporting cannot upload reports", "expect": "Deny", "request": {"principal": "role/reporting", "action": "storage:PutObject", "resource": "bucket/brewbase-reports/x.csv", "context": {}}},
+ {"name": "inventory-api reads inventory", "expect": "Allow", "request": {"principal": "role/inventory-api", "action": "db:Read", "resource": "db/inventory", "context": {}}},
+ {"name": "inventory-api writes inventory", "expect": "Allow", "request": {"principal": "role/inventory-api", "action": "db:Write", "resource": "db/inventory", "context": {}}},
+ {"name": "inventory-api reads its secret", "expect": "Allow", "request": {"principal": "role/inventory-api", "action": "secret:Read", "resource": "secret/inventory-db", "context": {}}},
+ {"name": "inventory-api cannot read orders db", "expect": "Deny", "request": {"principal": "role/inventory-api", "action": "db:Read", "resource": "db/orders", "context": {}}},
+ {"name": "inventory-api cannot read orders secret", "expect": "Deny", "request": {"principal": "role/inventory-api", "action": "secret:Read", "resource": "secret/orders-db", "context": {}}},
+ {"name": "log-shipper uploads logs", "expect": "Allow", "request": {"principal": "role/log-shipper", "action": "storage:PutObject", "resource": "bucket/brewbase-logs/2026/11/12/api.log", "context": {}}},
+ {"name": "log-shipper cannot read logs", "expect": "Deny", "request": {"principal": "role/log-shipper", "action": "storage:GetObject", "resource": "bucket/brewbase-logs/2026/11/12/api.log", "context": {}}},
+ {"name": "log-shipper cannot write backups", "expect": "Deny", "request": {"principal": "role/log-shipper", "action": "storage:PutObject", "resource": "bucket/brewbase-backups/evil.dump", "context": {}}},
+ {"name": "log-shipper cannot delete anything", "expect": "Deny", "request": {"principal": "role/log-shipper", "action": "storage:DeleteObject", "resource": "bucket/brewbase-logs/2026/11/12/api.log", "context": {}}}
+]

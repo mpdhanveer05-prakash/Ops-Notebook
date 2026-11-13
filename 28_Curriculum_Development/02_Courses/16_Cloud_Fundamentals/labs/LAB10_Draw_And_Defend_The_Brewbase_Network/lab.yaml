@@ -1,0 +1,11 @@
+id: C16-LAB10
+lesson: C16-L10
+title: Draw and defend the Brewbase network
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Needs only bash and Python 3. The checker enforces drawing conventions; it cannot judge whether the design is good (a person reviews the explanation).
+# The sample diagram was parsed by the checker but was not rendered with a Mermaid renderer by the authors.

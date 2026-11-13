@@ -1,0 +1,19 @@
+%% C16-D14 Envelope encryption with a key management service
+%% Used in: C16-L17. Alt text: A sequence diagram. The application asks the key management service for a data key; the service returns the data key in plaintext and the same key wrapped by a master key that never leaves the service. The application encrypts the backup with the plaintext data key, stores the ciphertext and the wrapped key together, and discards the plaintext key. To decrypt, the application sends the wrapped key to the service, which unwraps it only if the caller is authorised and the call is written to the audit log.
+sequenceDiagram
+    participant App as Backup job
+    participant KMS as Key management service<br/>(master key stays inside)
+    participant Store as Object storage
+    participant Audit as Audit log
+    App->>KMS: 1. GenerateDataKey(master key id)
+    KMS->>Audit: record call and caller
+    KMS-->>App: 2. data key (plaintext) + data key wrapped by master key
+    App->>App: 3. encrypt backup.dump with the plaintext data key
+    App->>Store: 4. store backup.dump.enc + wrapped data key
+    App->>App: 5. erase the plaintext data key from memory
+    Note over App,Store: Later, to restore
+    App->>Store: 6. read backup.dump.enc + wrapped data key
+    App->>KMS: 7. Decrypt(wrapped data key)
+    KMS->>Audit: record call and caller
+    KMS-->>App: 8. plaintext data key (only if the policy allows)
+    App->>App: 9. decrypt backup.dump.enc, then erase the key

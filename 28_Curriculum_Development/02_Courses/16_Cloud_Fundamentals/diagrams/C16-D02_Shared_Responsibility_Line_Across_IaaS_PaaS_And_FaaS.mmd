@@ -1,0 +1,26 @@
+%% C16-D02 Shared-responsibility line across IaaS PaaS and FaaS
+%% Used in: C16-L02. Alt text: Three columns for IaaS, PaaS and FaaS list the layers from facilities up to data and identity; the provider-managed share grows from facilities, hardware and hypervisor under IaaS, to include the operating system and runtime under PaaS, to include scaling under FaaS, while data, identity and configuration stay with the customer in all three.
+flowchart TB
+    subgraph IAAS["IaaS (virtual machine)"]
+        direction TB
+        I1["Data and access policy"]:::cust
+        I2["Application and configuration"]:::cust
+        I3["Runtime"]:::cust
+        I4["Operating system patches"]:::cust
+        I5["Hypervisor, hardware, facilities"]:::prov
+    end
+    subgraph PAAS["PaaS (managed database or app platform)"]
+        direction TB
+        P1["Data and access policy"]:::cust
+        P2["Application and configuration"]:::cust
+        P3["Runtime and OS patches"]:::prov
+        P4["Hypervisor, hardware, facilities"]:::prov
+    end
+    subgraph FAAS["FaaS (functions)"]
+        direction TB
+        F1["Data and access policy"]:::cust
+        F2["Function code and permissions"]:::cust
+        F3["Runtime, scaling, OS, hardware, facilities"]:::prov
+    end
+    classDef cust fill:#fde68a,stroke:#92400e,color:#1c1917
+    classDef prov fill:#bfdbfe,stroke:#1e3a8a,color:#1c1917

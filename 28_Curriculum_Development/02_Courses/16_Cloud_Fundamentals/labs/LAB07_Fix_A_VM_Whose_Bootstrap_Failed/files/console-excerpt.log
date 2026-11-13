@@ -1,0 +1,18 @@
+# ILLUSTRATIVE excerpt written by the course authors for LAB07; it was NOT captured from a real VM.
+# Exact wording differs between cloud-init versions and providers.
+[    4.912331] cloud-init[612]: Cloud-init v. 24.x running 'init-local' at Fri, 13 Nov 2026 09:02:03 +0000. Up 4.80 seconds.
+[    8.120044] cloud-init[701]: Cloud-init v. 24.x running 'init' at Fri, 13 Nov 2026 09:02:07 +0000. Up 8.11 seconds.
+[    8.131210] cloud-init[701]: ci-info: +++++++++++++++++++Net device info++++++++++++++++++++
+[    8.131580] cloud-init[701]: ci-info: | Device |  Up  |   Address   |      Mask     | Scope  |
+[    8.131902] cloud-init[701]: ci-info: | enp0s3 | True | 10.77.0.23  | 255.255.255.0 | global |
+[   11.482210] cloud-init[701]: 2026-11-13 09:02:11,481 - util.py[WARNING]: Failed loading yaml blob. Invalid format at line 23 column 4: "while parsing a block collection
+[   11.482395] cloud-init[701]:   in "<unicode string>", line 15, column 3:
+[   11.482510] cloud-init[701]:         - path: /var/www/brewbase/index.html
+[   11.482690] cloud-init[701]:         ^
+[   11.482720] cloud-init[701]: expected <block end>, but found '<block mapping start>'
+[   11.482810] cloud-init[701]:   in "<unicode string>", line 23, column 4:
+[   11.482902] cloud-init[701]:            content: |"
+[   14.003211] cloud-init[880]: Cloud-init v. 24.x running 'modules:final' at Fri, 13 Nov 2026 09:02:13 +0000. Up 14.00 seconds.
+[   14.220904] cloud-init[880]: Cloud-init v. 24.x finished at Fri, 13 Nov 2026 09:02:14 +0000. Datasource DataSourceNoCloud.  Up 14.21 seconds
+[   14.700120] Ubuntu 24.04 LTS brewbase-web ttyS0
+brewbase-web login:

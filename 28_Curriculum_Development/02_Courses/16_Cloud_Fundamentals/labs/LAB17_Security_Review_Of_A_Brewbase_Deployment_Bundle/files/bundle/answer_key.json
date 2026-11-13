@@ -1,0 +1,12 @@
+{
+ "open-admin-port": "network.yaml",
+ "open-db-port": "network.yaml",
+ "public-bucket": "storage.yaml",
+ "unencrypted-backup": "storage.yaml",
+ "over-privileged-role": "iam.yaml",
+ "stale-access-key": "iam.yaml",
+ "metadata-v1": "compute.yaml",
+ "leaked-secret": "app.env",
+ "logging-disabled": "logging.yaml",
+ "no-tls": "load_balancer.yaml"
+}

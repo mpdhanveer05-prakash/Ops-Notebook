@@ -1,0 +1,20 @@
+%% C16-D04 Cloud VM first boot with cloud-init
+%% Used in: C16-L05. Alt text: After the API call, the platform starts the VM; cloud-init reads instance data and user-data from the metadata source, then its init, config and final stages create the user, write files, install nginx and run the commands, and finally report status done; a customer request is only answered after the service is started.
+sequenceDiagram
+    autonumber
+    participant U as Engineer
+    participant P as Cloud platform API
+    participant V as VM (Ubuntu 24.04 image)
+    participant C as cloud-init
+    participant M as Metadata source
+    U->>P: Launch VM: image, size, network, user-data file
+    P->>V: Attach boot disk and network, start the VM
+    V->>C: Kernel and systemd start cloud-init
+    C->>M: Read instance data and user-data
+    M-->>C: Hostname, SSH keys, the cloud-config user-data file
+    C->>C: init stage: network up, users and SSH keys applied, ordinary write_files entries written
+    C->>C: config stage: runcmd script prepared, other configuration modules
+    C->>C: final stage: packages installed, deferred write_files written, runcmd commands run
+    C-->>V: status: done (files in /var/log/cloud-init*.log)
+    U->>V: curl http://VM/ from outside the VM
+    V-->>U: Brewbase page (only if nginx listens on a non-loopback address and port 80 is open)

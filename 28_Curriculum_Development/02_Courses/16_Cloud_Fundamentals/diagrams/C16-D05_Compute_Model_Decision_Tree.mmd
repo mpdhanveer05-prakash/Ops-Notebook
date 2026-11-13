@@ -1,0 +1,17 @@
+%% C16-D05 Compute model decision tree
+%% Used in: C16-L06. Alt text: A decision tree starts with a component and asks whether it holds state, whether it runs for short event-driven bursts, whether it needs a custom operating system or kernel settings, and whether the team already runs many services; the answers lead to a managed service, a function, a virtual machine, a managed container service or managed Kubernetes.
+flowchart TD
+    START(["Component to place"]) --> Q1{"Does it hold state that must survive replacement, for example a database?"}
+    Q1 -->|"yes"| MS["Managed service (managed database, cache or queue)"]
+    Q1 -->|"no"| Q2{"Short, event-driven work, under the time limit, tolerant of a cold start?"}
+    Q2 -->|"yes"| FN["Function (per-request billing, scale to zero)"]
+    Q2 -->|"no"| Q3{"Needs a custom OS, kernel settings, special drivers or a licensed appliance?"}
+    Q3 -->|"yes"| VM["Virtual machine (full control, you patch it)"]
+    Q3 -->|"no"| Q4{"Many services, many teams, and staff who can run a cluster?"}
+    Q4 -->|"yes"| K8S["Managed Kubernetes (rich scheduling, high operational burden)"]
+    Q4 -->|"no"| CS["Managed container service (container as the unit, scale by copies)"]
+    MS -.-> NOTE["Revisit when cost or limits no longer fit"]
+    FN -.-> NOTE
+    VM -.-> NOTE
+    K8S -.-> NOTE
+    CS -.-> NOTE

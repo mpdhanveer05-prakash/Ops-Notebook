@@ -1,0 +1,17 @@
+item,provider,region,quantity,unit,unit_price,monthly
+App VMs x2,Examplecloud (invented prices),examplecloud-region-1,1460,hour,0.05,73.00
+Disks 2 x 30 GB,Examplecloud (invented prices),examplecloud-region-1,60,GB-month,0.08,4.80
+Snapshots 30 GB stored,Examplecloud (invented prices),examplecloud-region-1,30,GB-month,0.05,1.50
+Load balancer (fixed),Examplecloud (invented prices),examplecloud-region-1,730,hour,0.025,18.25
+Load balancer data 100 GB,Examplecloud (invented prices),examplecloud-region-1,100,GB,0.008,0.80
+Public IPv4 x2 (LB nodes),Examplecloud (invented prices),examplecloud-region-1,1460,hour,0.005,7.30
+NAT gateway x2 (one per zone),Examplecloud (invented prices),examplecloud-region-1,1460,hour,0.045,65.70
+NAT data processed 60 GB,Examplecloud (invented prices),examplecloud-region-1,60,GB,0.045,2.70
+Managed DB small x2 (primary + standby),Examplecloud (invented prices),examplecloud-region-1,1460,hour,0.12,175.20
+DB storage 50 GB,Examplecloud (invented prices),examplecloud-region-1,50,GB-month,0.115,5.75
+Internet egress 100 GB,Examplecloud (invented prices),examplecloud-region-1,100,GB,0.09,9.00
+Cross-zone traffic 200 GB,Examplecloud (invented prices),examplecloud-region-1,200,GB,0.01,2.00
+Object storage 50 GB (backups),Examplecloud (invented prices),examplecloud-region-1,50,GB-month,0.02,1.00
+Log ingestion 40 GB,Examplecloud (invented prices),examplecloud-region-1,40,GB,0.5,20.00
+Log storage 40 GB,Examplecloud (invented prices),examplecloud-region-1,40,GB-month,0.03,1.20
+total,Examplecloud (invented prices),examplecloud-region-1,,,,388.2

@@ -1,0 +1,11 @@
+id: C16-LAB02
+lesson: C16-L02
+title: Place Brewbase on the service-model map
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Offline, no account. check.sh validates the matrix as data; the recommendation quality is judged by a person with files/rubric.md.
+# Set LAB_DIR to use a folder other than ~/c16-lab02 (its name must end in c16-lab02 for cleanup.sh).

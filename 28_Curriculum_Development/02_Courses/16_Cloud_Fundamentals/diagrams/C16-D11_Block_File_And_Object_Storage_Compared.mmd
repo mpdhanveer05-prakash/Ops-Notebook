@@ -1,0 +1,22 @@
+%% C16-D11 Block file and object storage compared
+%% Used in: C16-L13. Alt text: Three storage types shown side by side with the Brewbase data each one holds. Block storage is a disk attached to one VM and holds PostgreSQL files; file storage is a shared network folder mounted by several VMs; object storage is a bucket of whole objects reached over HTTP and holds menu images, logs and backups.
+flowchart LR
+    subgraph BLK["Block storage (volume)"]
+        B1["Looks like a raw disk to one VM<br/>read and write small pieces<br/>lowest latency, billed by size and IOPS"]
+        B2["Brewbase: PostgreSQL data files,<br/>VM boot disk"]
+        B1 --> B2
+    end
+    subgraph FIL["File storage (NFS or SMB share)"]
+        F1["Folders and files shared by many VMs<br/>POSIX or Windows permissions<br/>billed by size or throughput"]
+        F2["Brewbase: shared upload folder<br/>for legacy tools, only if needed"]
+        F1 --> F2
+    end
+    subgraph OBJ["Object storage (bucket)"]
+        O1["Whole objects with a key and metadata<br/>reached over HTTPS and the S3 API<br/>replace, do not edit; cheapest per GB"]
+        O2["Brewbase: menu images, log archives,<br/>database backups, static site files"]
+        O1 --> O2
+    end
+    VM1["VM A"] -->|"attached to one VM<br/>(one zone)"| BLK
+    VM1 -->|"mount over the network"| FIL
+    VM2["VM B"] -->|"mount over the network"| FIL
+    APP["Any client or service"] -->|"HTTPS: PUT, GET, DELETE"| OBJ

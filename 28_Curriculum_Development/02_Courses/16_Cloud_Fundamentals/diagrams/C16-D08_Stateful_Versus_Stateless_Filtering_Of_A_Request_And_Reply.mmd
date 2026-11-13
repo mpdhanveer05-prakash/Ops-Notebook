@@ -1,0 +1,22 @@
+%% C16-D08 Stateful versus stateless filtering of a request and reply
+%% Used in: C16-L09. Alt text: A request from web (client port 41022) to orders-api port 3000 passes a stateless subnet ACL on the way in because a rule allows port 3000, and a stateful security group on orders-api. The reply from port 3000 back to port 41022 is allowed automatically by the stateful group, but the stateless ACL accepts it only if a separate rule allows the ephemeral port range.
+sequenceDiagram
+    autonumber
+    participant W as web 10.30.0.10 (client port 41022)
+    participant N as Stateless subnet ACL (each direction judged alone)
+    participant G as Stateful security group on orders-api
+    participant A as orders-api 10.30.16.10:3000
+    W->>N: SYN to 10.30.16.10:3000
+    N->>N: Inbound rule: allow tcp 3000 from 10.30.0.0/24 (match)
+    N->>G: SYN passes
+    G->>G: Rule: allow tcp 3000 from the web group; remember this connection
+    G->>A: SYN delivered
+    A-->>G: SYN-ACK from port 3000 to port 41022
+    G->>G: Remembered connection, reply allowed with no outbound rule
+    G-->>N: SYN-ACK leaves the instance
+    N->>N: Outbound rule needed: tcp ports 1024-65535 to 10.30.0.0/24
+    alt rule for the ephemeral range exists
+        N-->>W: SYN-ACK delivered, connection opens
+    else rule missing
+        N--xW: Reply silently dropped, the client sees a timeout
+    end

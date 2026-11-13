@@ -1,0 +1,42 @@
+{
+  "guardrails": [
+    {"sid": "G-ALLOW-ALL-SERVICES", "effect": "Allow", "actions": ["*"], "resources": ["*"]},
+    {"sid": "G-NO-DB-DELETE", "effect": "Deny", "actions": ["db:Delete*", "db:Drop*"], "resources": ["db/*"],
+     "unless": {"principal_tag.break-glass": "true"}}
+  ],
+  "identity_policies": {
+    "role/worker": [
+      {"sid": "worker-queue", "effect": "Allow", "actions": ["queue:Receive", "queue:Delete"], "resources": ["queue/order-processing"]},
+      {"sid": "worker-status", "effect": "Allow", "actions": ["db:Read", "db:Write"], "resources": ["db/orders"]}
+    ],
+    "role/orders-api": [
+      {"sid": "api-queue-send", "effect": "Allow", "actions": ["queue:Send"], "resources": ["queue/order-processing"]},
+      {"sid": "api-db", "effect": "Allow", "actions": ["db:Read", "db:Write"], "resources": ["db/orders"]}
+    ],
+    "user/dev-asha": [
+      {"sid": "dev-read-from-vpn", "effect": "Allow", "actions": ["db:Read"], "resources": ["db/*"],
+       "condition": {"source_ip_in": ["10.0.0.0/8"]}},
+      {"sid": "dev-deploy-staging", "effect": "Allow", "actions": ["deploy:Update"], "resources": ["env/staging"]},
+      {"sid": "dev-deploy-prod-mfa", "effect": "Allow", "actions": ["deploy:Update"], "resources": ["env/prod"],
+       "condition": {"mfa": true}},
+      {"sid": "dev-delete-db", "effect": "Allow", "actions": ["db:Delete*"], "resources": ["db/*"]}
+    ],
+    "role/ci-deploy": [
+      {"sid": "ci-push", "effect": "Allow", "actions": ["image:Push", "image:Pull"], "resources": ["image/orders-api", "image/web"]},
+      {"sid": "ci-staging", "effect": "Allow", "actions": ["deploy:Update"], "resources": ["env/staging"]}
+    ],
+    "role/backup-job": [
+      {"sid": "backup-bucket-all", "effect": "Allow", "actions": ["storage:*"], "resources": ["bucket/brewbase-backups", "bucket/brewbase-backups/*"]}
+    ]
+  },
+  "resource_policies": {
+    "bucket/brewbase-backups": [
+      {"sid": "backups-immutable", "effect": "Deny", "principals": ["*"], "actions": ["storage:DeleteObject*"],
+       "resources": ["bucket/brewbase-backups/*"]}
+    ],
+    "bucket/brewbase-menu-images": [
+      {"sid": "web-reads-images", "effect": "Allow", "principals": ["role/web-frontend"], "actions": ["storage:GetObject"],
+       "resources": ["bucket/brewbase-menu-images/*"]}
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+#cloud-config
+# Brewbase web tier, first-boot configuration (C16-LAB07, fixed version).
+users:
+  - name: brewops
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICAc0GJPZdMP3GVYFIFBk6B3iG8kAYXyrSdK74Wj1+ea wrong-key-from-an-old-laptop
+package_update: true
+packages:
+  - nginx
+write_files:
+  - path: /var/www/brewbase/index.html
+    permissions: "0644"
+    content: |
+      <!doctype html>
+      <html><head><title>Brewbase</title></head>
+      <body><h1>Brewbase</h1><p>Menu coming soon. Served from the LAB07 VM.</p></body></html>
+  - path: /etc/nginx/conf.d/brewbase.conf
+    defer: true
+   content: |
+      server {
+          listen 127.0.0.1:80 default_server;
+          server_name _;
+          root /var/www/brewbase;
+          index index.html;
+      }
+runcmd:
+  - [rm, -f, /etc/nginx/sites-enabled/default]
+  - [systemctl, enable, --now, nginx]
+  - [systemctl, restart, nginx]

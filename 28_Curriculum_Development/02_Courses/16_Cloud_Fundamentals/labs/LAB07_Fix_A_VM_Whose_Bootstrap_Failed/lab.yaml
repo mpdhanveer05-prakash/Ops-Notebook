@@ -1,0 +1,10 @@
+id: C16-LAB07
+lesson: C16-L07
+title: Fix a VM whose bootstrap failed
+automation: partial
+reason: "The final step launches a real local VM (Multipass or an Ubuntu 24.04 VM) from the user-data file, which CI cannot do. Everything else (broken-start generation, the offline user-data validator, the incident-note check) is scripted and runs on any machine with bash, python3 and PyYAML. Set LIVE=1 and VM_IP to add a curl check against a running VM."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 5
+# The sample console/cloud-init logs in files/ are illustrative, written by the course authors; they were not captured from a real VM.

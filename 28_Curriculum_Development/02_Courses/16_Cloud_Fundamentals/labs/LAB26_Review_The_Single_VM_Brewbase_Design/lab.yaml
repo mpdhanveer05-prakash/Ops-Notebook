@@ -1,0 +1,11 @@
+id: C16-LAB26
+lesson: C16-L26
+title: Review the single-VM Brewbase design
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Offline and free. The check validates structure and consistency (pillar coverage, counts, ADR headings, backlog order), not the quality of the reasoning.
+# Set PYTHON=python where the interpreter is not called python3.

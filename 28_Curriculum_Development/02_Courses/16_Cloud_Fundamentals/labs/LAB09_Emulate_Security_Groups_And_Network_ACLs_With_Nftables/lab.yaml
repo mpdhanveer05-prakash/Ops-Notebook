@@ -1,0 +1,12 @@
+id: C16-LAB09
+lesson: C16-L09
+title: Emulate security groups and network ACLs with nftables
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 15
+# Starts from the LAB08 network (rebuilt by setup.sh) with a stateless rule set that lacks the reply rule; the learner finds and fixes it.
+# AUTHORING NOTE: the scripts were syntax-checked with bash -n only. The namespace and nftables parts were written on a machine
+# without Linux network namespaces and have NOT been executed. Unvalidated until run on Ubuntu 24.04.

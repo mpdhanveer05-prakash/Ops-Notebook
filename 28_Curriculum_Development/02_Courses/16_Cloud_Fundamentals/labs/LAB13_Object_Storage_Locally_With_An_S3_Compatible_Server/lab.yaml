@@ -1,0 +1,14 @@
+id: C16-LAB13
+lesson: C16-L13
+title: Object storage locally with an S3-compatible server
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30
+# Design choice: the S3 API is provided by moto (a maintained Python mock of AWS services, pip package moto[server]) behind a 60-line gateway that
+# adds presigned-URL expiry, which moto does not enforce. No container, account or secret is needed. This is a mock of the S3 API, not a storage system:
+# it demonstrates API behaviour (versioning, lifecycle rules, presigned URLs) and not durability, replication or performance.
+# VERIFIED on 2026-11-13 (Windows 11, Git Bash, CPython 3.13, moto 5.2.5, boto3 1.44.2): setup.sh, check.sh (fails before solve), solution.sh, check.sh (all PASS), cleanup.sh.
+# NOT verified: Ubuntu 24.04 run, the AWS CLI commands in README.md (the AWS CLI was not installed), any real S3-compatible server.

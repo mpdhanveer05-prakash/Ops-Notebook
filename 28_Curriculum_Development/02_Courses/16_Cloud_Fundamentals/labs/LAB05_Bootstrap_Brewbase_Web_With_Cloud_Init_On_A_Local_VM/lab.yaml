@@ -1,0 +1,10 @@
+id: C16-LAB05
+lesson: C16-L05
+title: Bootstrap Brewbase web with cloud-init on a local VM
+automation: partial
+reason: "Launching a real VM (Multipass or an Ubuntu 24.04 VM with a NoCloud seed) needs a hypervisor, which CI runners cannot provide. Everything else is scripted and runs on any machine with bash, python3, PyYAML, curl and ssh-keygen: key creation, the user-data validator, the mock metadata token exercise and the notes check. Set LIVE=1 VM_IP=ADDRESS to add a curl check against a running VM."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# The live VM step was not executed by the authors (no Multipass on the authoring machine).

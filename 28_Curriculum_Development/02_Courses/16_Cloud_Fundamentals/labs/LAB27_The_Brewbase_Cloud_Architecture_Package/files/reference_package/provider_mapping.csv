@@ -1,0 +1,18 @@
+building_block,aws,azure,gcp
+Virtual machines (compute),Amazon EC2,Azure Virtual Machines,Compute Engine
+Virtual network and subnets,Amazon VPC,Azure Virtual Network,VPC network
+Load balancer (HTTP),Elastic Load Balancing (Application Load Balancer),Azure Application Gateway or Azure Load Balancer,Cloud Load Balancing
+NAT for private subnets,NAT gateway,Azure NAT Gateway,Cloud NAT
+Managed PostgreSQL database,Amazon RDS for PostgreSQL,Azure Database for PostgreSQL,Cloud SQL for PostgreSQL
+Object storage,Amazon S3,Azure Blob Storage,Cloud Storage
+Identity and access management,AWS IAM,Microsoft Entra ID and Azure RBAC,Cloud IAM
+Secrets,AWS Secrets Manager,Azure Key Vault,Secret Manager
+Container image registry,Amazon ECR,Azure Container Registry,Artifact Registry
+DNS,Amazon Route 53,Azure DNS,Cloud DNS
+Metrics and monitoring,Amazon CloudWatch,Azure Monitor,Cloud Monitoring
+Logging,Amazon CloudWatch Logs,Azure Monitor Logs (Log Analytics),Cloud Logging
+Cost management and budgets,AWS Budgets and Cost Explorer,Microsoft Cost Management,Cloud Billing budgets and reports
+Event functions (serverless),AWS Lambda,Azure Functions,Cloud Run functions
+Managed Kubernetes,Amazon EKS,Azure Kubernetes Service (AKS),Google Kubernetes Engine (GKE)
+Message queue (RabbitMQ equivalent),Amazon MQ for RabbitMQ or Amazon SQS,Azure Service Bus,Pub/Sub
+In-memory cache (Valkey/Redis),Amazon ElastiCache,Azure Cache for Redis (verify current offering),Memorystore

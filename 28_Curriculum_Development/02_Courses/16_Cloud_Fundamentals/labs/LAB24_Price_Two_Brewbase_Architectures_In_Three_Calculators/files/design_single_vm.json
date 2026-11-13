@@ -1,0 +1,13 @@
+{
+  "name": "Brewbase single VM (all components on one VM, Compose)",
+  "items": [
+    {"name": "VM 2 vCPU / 8 GB",        "price": "vm_small_hour",    "quantity": 1,   "cost_driver": "compute"},
+    {"name": "Boot+data disk 60 GB",    "price": "block_gb_month",   "quantity": 60},
+    {"name": "Snapshots 30 GB stored",  "price": "snapshot_gb_month","quantity": 30},
+    {"name": "Public IPv4 address",     "price": "public_ip_hour",   "quantity": 1},
+    {"name": "Internet egress 100 GB",  "price": "egress_gb",        "quantity": 100},
+    {"name": "Object storage 50 GB (backups)", "price": "object_gb_month", "quantity": 50},
+    {"name": "Log ingestion 10 GB",     "price": "log_ingest_gb",    "quantity": 10},
+    {"name": "Log storage 10 GB",       "price": "log_store_gb_month","quantity": 10}
+  ]
+}

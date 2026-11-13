@@ -1,0 +1,8 @@
+%% C16-D17 DR strategies on the RTO RPO and cost axes
+%% Used in: C16-L22. Alt text: Four disaster recovery strategies ordered from cheapest and slowest to most expensive and fastest: backup and restore with recovery in hours and loss up to the backup interval, pilot light with the database running and the rest switched off, warm standby with a scaled-down running copy, and multi-site active-active with full capacity in both sites; arrows show cost rising and RTO and RPO falling, and a note says the figures are illustrative and depend on the design.
+flowchart LR
+    A["Backup and restore<br/>RTO: hours<br/>RPO: backup interval<br/>Cost: lowest<br/>Only backups exist"] --> B["Pilot light<br/>RTO: tens of minutes to hours<br/>RPO: minutes<br/>Cost: low<br/>Data copy runs, rest is off"]
+    B --> C["Warm standby<br/>RTO: minutes<br/>RPO: seconds to minutes<br/>Cost: medium<br/>Scaled-down copy runs"]
+    C --> D["Multi-site active-active<br/>RTO: near zero<br/>RPO: near zero<br/>Cost: highest<br/>Full capacity in both sites"]
+    N["Cost rises left to right;<br/>RTO and RPO fall.<br/>Figures are illustrative and depend on the design."] -.-> A
+    N -.-> D

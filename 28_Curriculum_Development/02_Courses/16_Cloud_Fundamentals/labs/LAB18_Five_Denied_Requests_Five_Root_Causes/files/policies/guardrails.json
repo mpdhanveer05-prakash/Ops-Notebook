@@ -1,0 +1,9 @@
+{
+  "guardrails": [
+    {"sid": "G-ALLOW-ALL-SERVICES", "effect": "Allow", "actions": ["*"], "resources": ["*"]},
+    {"sid": "G-NO-DB-DELETE", "effect": "Deny", "actions": ["db:Delete*", "db:Drop*"], "resources": ["db/*"],
+     "unless": {"principal_tag.break-glass": "true"}},
+    {"sid": "G-EU-ONLY", "effect": "Deny", "actions": ["*"], "resources": ["*"],
+     "unless": {"region": ["eu-west-1", "eu-central-1"]}}
+  ]
+}

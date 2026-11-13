@@ -1,0 +1,24 @@
+%% C16-D03 Region availability zone and edge hierarchy
+%% Used in: C16-L03. Alt text: A provider contains several regions; each region contains several availability zones, each made of one or more data centres; many edge locations sit outside the regions near users and cache content and answer DNS, passing dynamic requests back to a region.
+flowchart TB
+    U["Customer in a city"] --> E["Edge location (PoP)<br/>cache, DNS, firewall"]
+    E -->|"cache hit: static files"| U
+    E -->|"cache miss and dynamic requests"| LB
+    subgraph PROV["Cloud provider"]
+        subgraph R1["Region: for example Mumbai"]
+            LB["Regional load balancer"]
+            subgraph Z1["Zone 1 (separate power, cooling, network)"]
+                DC1["Data centre(s)<br/>orders-api, database primary"]
+            end
+            subgraph Z2["Zone 2"]
+                DC2["Data centre(s)<br/>orders-api, database standby"]
+            end
+            LB --> DC1
+            LB --> DC2
+            DC1 <-->|"low-latency link"| DC2
+        end
+        subgraph R2["Region: for example Hyderabad"]
+            Z3["Zones with their own data centres<br/>(backup copy)"]
+        end
+    end
+    DC1 -.->|"backups copied across regions"| Z3

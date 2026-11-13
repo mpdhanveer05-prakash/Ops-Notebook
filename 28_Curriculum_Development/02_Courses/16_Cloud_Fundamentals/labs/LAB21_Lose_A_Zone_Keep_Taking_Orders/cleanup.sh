@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# C16-LAB21 cleanup: stop every process the lab started and remove the working directory.
+set -euo pipefail
+here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+base=${C16_LAB21_DIR:-$HOME/c16-lab21}
+source "$here/files/common.sh"
+if [[ -d $base ]]; then
+  mc stack down --dir "$(winpath "$base")" || true
+  sleep 1
+  rm -rf "$base"
+fi
+echo "removed $base"

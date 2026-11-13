@@ -1,0 +1,28 @@
+#cloud-config
+# Brewbase web tier: STARTER (C16-LAB05). Replace every TODO so that the validator passes.
+# @PUBKEY@ is replaced by setup.sh with the public key from id_lab.pub.
+users:
+  - name: brewops
+    groups: [sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    # TODO 1: lock password login for this user (one line)
+    ssh_authorized_keys:
+      - @PUBKEY@
+package_update: true
+# TODO 2: install the nginx package (a packages: list)
+write_files:
+  - path: /var/www/brewbase/index.html
+    permissions: "0644"
+    content: |
+      <!doctype html>
+      <html><head><title>Brewbase</title></head>
+      <body><h1>Brewbase</h1><p>Menu coming soon. Bootstrapped by cloud-init.</p></body></html>
+  # TODO 3: add a second entry that writes /etc/nginx/conf.d/brewbase.conf:
+  #   a server block that listens on port 80 (IPv4 and IPv6), root /var/www/brewbase.
+  #   Quote the permissions value. Use defer: true so it is written after the nginx package.
+runcmd:
+  # TODO 4: remove /etc/nginx/sites-enabled/default (so it does not answer first)
+  # TODO 5: allow 80/tcp in ufw, THEN enable ufw (--force avoids the question)
+  # TODO 6: enable and start nginx with systemctl, then restart it
+  - [echo, "bootstrap finished"]

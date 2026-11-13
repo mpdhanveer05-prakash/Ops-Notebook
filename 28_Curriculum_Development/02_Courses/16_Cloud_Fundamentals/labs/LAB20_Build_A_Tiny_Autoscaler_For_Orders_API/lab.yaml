@@ -1,0 +1,11 @@
+id: C16-LAB20
+lesson: C16-L20
+title: Build a tiny autoscaler for orders-api
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Deviation from the syllabus tier (local-containers): replicas are local processes started by files/minicloud.py, not Compose
+# containers, so the lab needs only Python 3.9+. The control loop the learner writes is identical in structure to a Compose one.

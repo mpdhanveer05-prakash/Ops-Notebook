@@ -1,0 +1,13 @@
+id: C16-LAB22
+lesson: C16-L22
+title: Timed backup and restore against RTO and RPO targets
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Deviation from the syllabus tier (local-containers): PostgreSQL, WAL archiving and the S3-compatible store are modelled by files/drlab.py
+# (SQLite database, JSON-lines change log shipped to a folder). It teaches the logic of base backup + log shipping + point-in-time restore
+# and the RTO/RPO arithmetic; it does not teach PostgreSQL commands, and its speeds are not PostgreSQL speeds. The lesson shows the
+# PostgreSQL equivalents as illustrations that were not executed here.

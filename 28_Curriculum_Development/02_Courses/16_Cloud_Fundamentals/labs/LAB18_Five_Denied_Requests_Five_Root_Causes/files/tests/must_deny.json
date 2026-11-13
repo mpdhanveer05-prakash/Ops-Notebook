@@ -1,0 +1,160 @@
+[
+ {
+  "name": "worker cannot send to the queue",
+  "expect": "Deny",
+  "request": {
+   "principal": "role/worker",
+   "action": "queue:Send",
+   "resource": "queue/order-processing",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "10.0.2.15"
+   }
+  }
+ },
+ {
+  "name": "developer cannot delete the orders database",
+  "expect": "Deny",
+  "request": {
+   "principal": "user/dev-asha",
+   "action": "db:Delete",
+   "resource": "db/orders",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "10.1.2.3"
+   }
+  }
+ },
+ {
+  "name": "developer outside the VPN cannot read",
+  "expect": "Deny",
+  "request": {
+   "principal": "user/dev-asha",
+   "action": "db:Read",
+   "resource": "db/orders",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "203.0.113.9"
+   }
+  }
+ },
+ {
+  "name": "developer deploys to prod only with MFA",
+  "expect": "Deny",
+  "request": {
+   "principal": "user/dev-asha",
+   "action": "deploy:Update",
+   "resource": "env/prod",
+   "context": {
+    "region": "eu-west-1",
+    "mfa": false,
+    "source_ip": "10.1.2.3"
+   }
+  }
+ },
+ {
+  "name": "backup job cannot delete backups",
+  "expect": "Deny",
+  "request": {
+   "principal": "role/backup-job",
+   "action": "storage:DeleteObject",
+   "resource": "bucket/brewbase-backups/2026-01-01.dump",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "10.0.3.4"
+   }
+  }
+ },
+ {
+  "name": "anonymous cannot read menu images",
+  "expect": "Deny",
+  "request": {
+   "principal": "anonymous",
+   "action": "storage:GetObject",
+   "resource": "bucket/brewbase-menu-images/latte.png",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "203.0.113.9"
+   }
+  }
+ },
+ {
+  "name": "ci-deploy from outside the runner subnet cannot deploy to prod",
+  "expect": "Deny",
+  "request": {
+   "principal": "role/ci-deploy",
+   "action": "deploy:Update",
+   "resource": "env/prod",
+   "context": {
+    "region": "eu-west-1",
+    "mfa": false,
+    "source_ip": "203.0.113.50"
+   }
+  }
+ },
+ {
+  "name": "orders-api outside the VPC cannot send to the queue",
+  "expect": "Deny",
+  "request": {
+   "principal": "role/orders-api",
+   "action": "queue:Send",
+   "resource": "queue/order-processing",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "203.0.113.9"
+   }
+  }
+ },
+ {
+  "name": "backup job outside the EU regions is still blocked",
+  "expect": "Deny",
+  "request": {
+   "principal": "role/backup-job",
+   "action": "storage:PutObject",
+   "resource": "bucket/brewbase-backups/x.dump",
+   "context": {
+    "region": "us-east-1",
+    "source_ip": "10.0.3.4"
+   }
+  }
+ },
+ {
+  "name": "orders-api cannot write the archive database",
+  "expect": "Deny",
+  "request": {
+   "principal": "role/orders-api",
+   "action": "db:Write",
+   "resource": "db/orders-archive",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "10.0.1.8"
+   }
+  }
+ },
+ {
+  "name": "worker cannot delete database records",
+  "expect": "Deny",
+  "request": {
+   "principal": "role/worker",
+   "action": "db:Delete",
+   "resource": "db/orders",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "10.0.2.15"
+   }
+  }
+ },
+ {
+  "name": "worker cannot read another queue",
+  "expect": "Deny",
+  "request": {
+   "principal": "role/worker",
+   "action": "queue:Receive",
+   "resource": "queue/billing",
+   "context": {
+    "region": "eu-west-1",
+    "source_ip": "10.0.2.15"
+   }
+  }
+ }
+]

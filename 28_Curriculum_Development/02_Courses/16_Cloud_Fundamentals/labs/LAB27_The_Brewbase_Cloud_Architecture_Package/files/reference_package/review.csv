@@ -1,0 +1,11 @@
+id,pillar,finding,severity,owner,action
+W01,operational-excellence,"Infrastructure is defined as code and reviewed, but the first deployment was by hand","Medium",platform-engineer,"Rebuild the environment from code once to prove it"
+W02,operational-excellence,"Alerts exist but runbooks are drafts","Medium",platform-engineer,"Finish and rehearse the three most likely runbooks"
+W03,security,"Database and secrets are in private subnets and a secret store; the break-glass account is sealed","Low",security-lead,"Test the break-glass alert quarterly"
+W04,security,"All outbound internet traffic passes through NAT gateways, so egress cannot be filtered by name","Medium",platform-engineer,"Evaluate an egress allow-list once the workloads are stable"
+W05,reliability,"Region loss recovery is backup-and-restore with a 4 hour RTO; restore not yet rehearsed","High",engineering-manager,"Run the first restore drill within 30 days"
+W06,reliability,"Managed database standby covers zone loss but not accidental data deletion","Medium",platform-engineer,"Enable point-in-time recovery and test it"
+W07,performance-efficiency,"Sizing is from estimates, not a load test","Medium",tech-lead,"Load test at 3x current peak before the next shop joins"
+W08,cost-optimization,"Fixed meters (database standby, NAT, load balancer) are the bulk of the bill","Medium",engineering-manager,"Review after three months of data; consider one NAT for non-prod and commitments for steady load"
+W09,cost-optimization,"Budget and tags exist from day one; untagged spend not yet reported","Low",platform-engineer,"Add the weekly untagged-spend report"
+W10,sustainability,"Two always-on application VMs sized for peak; night load is low","Low",tech-lead,"Measure utilisation; test a smaller size or scheduled scale-down"

@@ -1,0 +1,21 @@
+%% C16-D16 Brewbase across two availability zones
+%% Used in: C16-L21. Alt text: Customers reach a single load balancer that health-checks and spreads traffic over an orders-api instance in zone A and one in zone B; both talk to the PostgreSQL primary in zone A, which replicates to a replica in zone B; when zone A fails the load balancer stops sending traffic to it, the replica in zone B is promoted and orders-api in zone B continues to serve, with a note that orders written but not yet replicated are the data at risk.
+flowchart TB
+    C((Customers)) --> LB["Load balancer<br/>probes /readyz every 0.5 s<br/>3 failures = out of rotation"]
+    subgraph ZA["Zone A"]
+        APIA["orders-api A"]
+        DBA[("PostgreSQL primary")]
+    end
+    subgraph ZB["Zone B"]
+        APIB["orders-api B"]
+        DBB[("PostgreSQL replica")]
+    end
+    LB -->|"health-checked"| APIA
+    LB -->|"health-checked"| APIB
+    APIA --> DBA
+    APIB --> DBA
+    DBA -. "asynchronous replication<br/>(lag = data at risk)" .-> DBB
+    FAIL{{"Zone A fails"}} -.-> ZA
+    FAIL --> P["1. LB removes A<br/>2. Promote replica<br/>3. Point orders-api at it"]
+    P --> DBB
+    P --> APIB

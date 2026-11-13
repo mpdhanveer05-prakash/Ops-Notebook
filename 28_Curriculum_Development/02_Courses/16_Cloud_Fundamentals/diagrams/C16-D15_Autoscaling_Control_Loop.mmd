@@ -1,0 +1,12 @@
+%% C16-D15 Autoscaling control loop
+%% Used in: C16-L20. Alt text: A control loop. A metric such as latency or CPU is read from the running replicas; the policy compares it to a target and computes a desired replica count; the count is clamped between minimum and maximum capacity; a cooldown check decides whether the change may happen yet; the scaler then adds or removes replicas; new replicas pass a warm-up before they count as ready, and the metric is read again, closing the loop.
+flowchart TD
+    M["1. Read the metric<br/>latency, CPU, queue depth"] --> P["2. Policy compares metric<br/>with the target"]
+    P --> C["3. Desired count<br/>clamped to min and max"]
+    C --> K{"4. Cooldown over<br/>since the last change?"}
+    K -->|"no"| W["Do nothing, wait one interval"]
+    K -->|"yes, count differs"| S["5. Add or remove replicas"]
+    K -->|"yes, count same"| W
+    S --> U["6. Warm-up<br/>new replicas not counted<br/>until they are ready"]
+    U --> M
+    W --> M

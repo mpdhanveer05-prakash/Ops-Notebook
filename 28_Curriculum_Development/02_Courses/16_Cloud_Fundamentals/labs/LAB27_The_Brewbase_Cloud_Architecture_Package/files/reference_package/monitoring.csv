@@ -1,0 +1,9 @@
+signal,type,threshold,severity,notify,runbook
+Order availability (synthetic order every minute),alert,fails 3 checks in 5 minutes,critical,on-call-mailbox,runbook/orders-down.md
+HTTP 5xx error rate on orders-api,alert,above 2 percent for 5 minutes,high,on-call-mailbox,runbook/error-rate.md
+p95 latency of POST /orders,alert,above 800 ms for 10 minutes,medium,platform-channel,runbook/latency.md
+Disk usage on VMs and database storage,alert,above 80 percent,medium,platform-channel,runbook/disk.md
+Backup age (latest successful backup),alert,older than 90 minutes,high,on-call-mailbox,runbook/backup-stale.md
+Daily cost anomaly and budget 80 percent actual,alert,anomaly or 80 percent of monthly estimate,medium,engineering-manager,runbook/cost-spike.md
+Queue depth of order-processing,alert,above 500 messages for 10 minutes,high,on-call-mailbox,runbook/queue-backlog.md
+Brewbase service overview (traffic, errors, latency, saturation),dashboard,n/a,n/a,all-engineers,n/a

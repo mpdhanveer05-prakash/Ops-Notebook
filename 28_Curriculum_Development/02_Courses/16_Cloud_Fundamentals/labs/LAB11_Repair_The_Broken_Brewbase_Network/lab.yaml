@@ -1,0 +1,12 @@
+id: C16-LAB11
+lesson: C16-L11
+title: Repair the broken Brewbase network
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true
+timeout_minutes: 20
+# Reuses netlab.sh and rules.sh from LAB08/LAB09 (copied into files/). The database and orders-api are small Python stand-ins, not PostgreSQL.
+# AUTHORING NOTE: scripts were syntax-checked with bash -n and the Python stand-ins were run on loopback on Windows. The namespace and
+# nftables parts were written on a machine without Linux network namespaces and have NOT been executed. Unvalidated until run on Ubuntu 24.04.
