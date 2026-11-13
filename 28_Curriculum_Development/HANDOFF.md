@@ -47,3 +47,4 @@ How to see what is really finished: `python 28_Curriculum_Development/_tools/che
 3. Next course in order: C02 (see Progress_Tracker "Next steps").
 4. Update the "Active session" line when you start, and again when you stop.
 - 2026-11-13, Terminal: **C05 complete in draft (22/22)**, committed. Not validated on Ubuntu 24.04; LAB21 (systemd) untested. Terminal's next claim: none yet.
+- 2026-11-13, Terminal: claims **C16 Cloud Fundamentals** (next unclaimed in order). Writes only `02_Courses/16_Cloud_Fundamentals/`.
