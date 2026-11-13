@@ -46,7 +46,7 @@
 | C07 PowerShell | draft | 0/20 | 0/20 | 0 | designed | |
 | C08 Go | draft | 0/15 | 0/15 | 0 | designed | |
 | C09 Git | draft | 0/15 | 0/15 | 0 | designed | Q4 (second accounts), R2 |
-| C10 DevOps Fundamentals | draft | 0/12 | 0/9 | 0 | designed | Needs DORA dataset; R3 DORA definitions |
+| C10 DevOps Fundamentals | draft | 12/12 | 9/9 | 0 | drafted | Labs run on Windows Git Bash only; research citations written from memory, unchecked |
 | C11 CI/CD | draft | 0/29 | 0/29 | 0 | designed | Q4 (runners); all 10 brief practicals mapped |
 | C12 Docker | draft | 0/20 | 0/20 | 0 | designed | |
 | C13 Terraform & IaC | draft | 0/19 | 0/19 | 0 | designed | |

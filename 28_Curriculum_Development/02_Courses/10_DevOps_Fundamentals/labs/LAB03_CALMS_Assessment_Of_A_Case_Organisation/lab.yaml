@@ -1,0 +1,12 @@
+id: C10-LAB03
+lesson: C10-L03
+title: CALMS assessment of a case organisation
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Offline, no account. check.sh validates structure and evidence (quotations must exist in the case file); the quality of
+# the judgement itself is scored by a person with the rubric in the README.
+# Set LAB_DIR to use a folder other than ~/c10-lab03 (its name must end in c10-lab03 for cleanup.sh).

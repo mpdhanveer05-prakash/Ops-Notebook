@@ -1,0 +1,10 @@
+id: C10-LAB12
+lesson: C10-L12
+title: Ship a Brewbase menu change end to end
+automation: partial
+reason: "Part B (the real exercise) needs a free GitHub account, a public repository, GitHub Actions and GitHub Pages, which cannot be automated without credentials. Part A, a local rehearsal with the same repository content, a local stand-in for the pipeline and synthetic timestamps, is scripted and checked here. The workflow file was not executed on GitHub when this lab was written."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Needs git and Python 3.12+ (standard library only). Set PYTHON=python where the interpreter is not called python3.

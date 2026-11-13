@@ -1,0 +1,4 @@
+ticket,opened,from_team,to_team,accepted,closed,summary
+CHG-4411,2026-10-29T10:00,Ordering,CAB,2026-10-29T16:30,2026-10-30T23:41,Release orders-api 2.14 with migration v1 (v2 later attached without re-approval)
+INC-9021,2026-10-30T21:45,Ordering,DBA,2026-10-30T22:30,2026-10-31T00:00,Inspect locks on the orders table
+INC-9022,2026-10-30T22:50,DBA,CAB,2026-10-30T23:05,2026-10-30T23:12,Emergency change to end a production session

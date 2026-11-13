@@ -1,0 +1,21 @@
+%% C10-D08 Where each DORA metric's data comes from
+%% Used in: C10-L09. Alt text: Three source systems feed the five DORA metrics: version control gives the commit time for change lead time, the CI/CD system gives deployment events for deployment frequency and the other metrics, and the incident system gives start and resolution times for failed deployment recovery time, change fail rate and rework rate; joins on commit id and deployment id connect them.
+flowchart LR
+    subgraph SRC["Source systems"]
+        VCS["Version control<br/>commit id, authored time"]
+        CICD["CI/CD system<br/>deployment id, environment,<br/>time, commit ids"]
+        INC["Incident system<br/>incident id, start, resolved,<br/>caused-by deployment, fix deployment"]
+    end
+    VCS -- "join on commit id" --> J1(["commit to deployment"])
+    CICD --> J1
+    CICD -- "join on deployment id" --> J2(["deployment to incident"])
+    INC --> J2
+    J1 --> LT["Change lead time<br/>(hours, median)"]
+    CICD --> DF["Deployment frequency<br/>(per week)"]
+    J2 --> CFR["Change fail rate<br/>(percent of deployments)"]
+    J2 --> FDRT["Failed deployment recovery time<br/>(minutes, median)"]
+    J2 --> RW["Rework rate<br/>(percent of deployments)"]
+    classDef thr fill:#e8f1ff,stroke:#2b5fa5,color:#102a4c
+    classDef ins fill:#fff0e0,stroke:#b5651d,color:#4a2a08
+    class LT,DF,FDRT thr
+    class CFR,RW ins

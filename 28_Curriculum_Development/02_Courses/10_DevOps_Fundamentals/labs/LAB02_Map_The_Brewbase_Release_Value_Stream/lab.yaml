@@ -1,0 +1,11 @@
+id: C10-LAB02
+lesson: C10-L02
+title: Map the Brewbase release value stream
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Offline, no account. check.sh recomputes the figures from steps.csv with Python 3 (stdlib only) and compares within 5 percent.
+# Set LAB_DIR to use a folder other than ~/c10-lab02 (its name must end in c10-lab02 for cleanup.sh).

@@ -1,0 +1,19 @@
+# C10-L06 Continuous integration, delivery and deployment: knowledge check answers
+
+1. **b) In continuous delivery a person or process decides when to release; in continuous deployment every passing change is released automatically.** (a) Both run tests; (c) neither is specific to mobile apps; (d) both need automated integration.
+
+2. **No, not really.** CI is a practice: everyone merges small changes into a shared mainline frequently (at least daily as a common guideline) and each merge is built and tested automatically, with broken builds fixed first. A server running tests on every push to feature branches is the tooling, but if integration happens every two weeks, the team gets late, large and confusing integration, the very problem CI addresses. They have an automated build, not continuous integration. Fix: short-lived branches merged within a day, flags for unfinished work.
+
+3. **b) What was tested in staging is not byte-for-byte what is deployed to production.** Each rebuild can differ (dependency versions, timestamps, tool versions), so the test result does not apply to the production artifact. Build once, promote the same artifact, verify by checksum or digest, and keep configuration outside the artifact.
+
+4. **Deployment** puts a version into an environment where it runs (technical). **Release** makes a feature available to users (business). With a feature flag the team merges and deploys the code on Monday with the flag off; the code is in production but users do not see it; on Thursday someone turns the flag on (and can turn it off in seconds if something goes wrong). **A cost** (any one): every flag adds a code path that must be tested in both states; old flags that are not removed become clutter and a source of bugs; flag configuration must be managed and audited.
+
+5. **Semantic merge conflict.** Each pull request was tested against an older main and passed alone; Git merged them without a textual conflict because they touched different places; but one changed an assumption (for example the unit of prices) that the other relied on, so the combination fails and nobody tested the combination. **Defences** (any two): require branches to be up to date before merging; a merge queue that tests each pull request on top of the queue; small, frequent, short-lived pull requests with a fast pipeline.
+
+6. **At 10:05:** stop merging; decide revert or forward fix (revert if the cause is not obvious); get main green; only then resume. Leaving it red is costly because nobody can tell whether a new failure is theirs or the old one, more merges pile on top and make the cause harder to find (the first bad commit is buried), and people learn that red does not matter.
+
+7. **Two problems:** `actions/upload-artifact@v3` no longer works (v3 was shut down in early 2025; use v4 or newer), and `ubuntu-20.04` is a retired runner image (use `ubuntu-24.04` or `ubuntu-latest`). Both are listed as DEP-51. Fix: update the action major version and the runner label, then re-run.
+
+8. **A useful gate is** (any two): fast enough to run on every change; reliable (not flaky); informative (the failure points to a place); placed early if cheap. **A gate that makes things worse:** a flaky test suite that people rerun until green (it teaches the team to ignore red), or a one-hour test run in the commit stage (people stop running it, and integration becomes infrequent).
+
+9. **Example answer** (the id will match your run): bisect reports the merge commit of pull request #2 (tag `broken-main`). It is a merge commit because neither PR alone was bad: PR 1 changed prices to cents and passed; PR 2 added an item priced in dollars and passed against the old format. The failure exists only in the combination, which is why no single pull request or author is to blame, and why the process (checks on an outdated base) needs to change.

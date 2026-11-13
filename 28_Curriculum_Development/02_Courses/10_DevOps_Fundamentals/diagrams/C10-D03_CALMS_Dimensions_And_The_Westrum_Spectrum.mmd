@@ -1,0 +1,22 @@
+%% C10-D03 CALMS dimensions and the Westrum spectrum
+%% Used in: C10-L03. Alt text: Left, the five CALMS dimensions (Culture, Automation, Lean, Measurement, Sharing) each with one observable sign. Right, the Westrum spectrum from pathological through bureaucratic to generative, with how each treats information, responsibility and failure.
+flowchart LR
+    subgraph CALMS["CALMS: five things to look for"]
+        direction TB
+        C1["Culture: shared goals, trust, shared ownership"]
+        C2["Automation: build, test, deploy and infrastructure by script"]
+        C3["Lean: small batches, limited work in progress, flow"]
+        C4["Measurement: lead time, failure rate, recovery time, user outcomes"]
+        C5["Sharing: documentation, open incident reviews, cross-team help"]
+    end
+    subgraph WESTRUM["Westrum: how information flows"]
+        direction LR
+        W1["Pathological<br/>power-oriented<br/>messengers punished<br/>failure: scapegoating"] --> W2["Bureaucratic<br/>rule-oriented<br/>messengers neglected<br/>failure: justice, who broke the rule"] --> W3["Generative<br/>performance-oriented<br/>messengers trained<br/>failure: inquiry, what let it happen"]
+    end
+    CALMS --- WESTRUM
+    classDef bad fill:#fecaca,stroke:#991b1b,color:#1c1917
+    classDef mid fill:#fde68a,stroke:#92400e,color:#1c1917
+    classDef good fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class W1 bad
+    class W2 mid
+    class W3 good

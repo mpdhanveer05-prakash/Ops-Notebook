@@ -1,0 +1,15 @@
+%% C10-D06 CI vs continuous delivery vs continuous deployment
+%% Used in: C10-L06. Alt text: One pipeline runs left to right: commit to trunk, build and unit tests, package the artifact once, deploy to staging with acceptance tests, then a release decision, then production. Continuous integration covers the first two stages, continuous delivery covers everything up to a releasable artifact with a manual release decision, and continuous deployment removes the manual decision so every passing change reaches production.
+flowchart LR
+    A["Commit to trunk<br/>(small, frequent)"] --> B["Build and fast tests<br/>(red build stops the line)"]
+    B --> C["Package artifact once<br/>(versioned, immutable)"]
+    C --> D["Deploy to staging<br/>acceptance and smoke tests"]
+    D --> E{"Release decision"}
+    E -->|"Continuous delivery:<br/>a person pushes the button"| F["Production"]
+    E -->|"Continuous deployment:<br/>automatic when gates pass"| F
+    F --> G["Monitor and learn"]
+    G -.->|"feedback"| A
+    classDef ci fill:#dbeafe,stroke:#1d4ed8,color:#111
+    classDef cd fill:#dcfce7,stroke:#15803d,color:#111
+    class A,B ci
+    class C,D cd

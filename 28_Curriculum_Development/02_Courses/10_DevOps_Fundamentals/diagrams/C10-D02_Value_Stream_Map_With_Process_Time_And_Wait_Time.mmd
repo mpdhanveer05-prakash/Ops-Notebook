@@ -1,0 +1,19 @@
+%% C10-D02 Value stream map with process time and wait time
+%% Used in: C10-L02. Alt text: A left-to-right value stream map of the Brewbase release stream with process boxes for each step and queue triangles between them; the totals at the end show 46 hours of process time inside 532 hours of lead time, and the change advisory board step is highlighted as the constraint.
+flowchart LR
+    A["1 Write request (Product)<br/>P 3 h, %C/A 90"] --> Q1(["wait 70 h"])
+    Q1 --> B["2 Prioritise (Product)<br/>P 1 h, %C/A 95"]
+    B --> Q2(["wait 48 h"])
+    Q2 --> C["3 Build the change (Dev)<br/>P 14 h, %C/A 85"]
+    C --> Q3(["wait 20 h"])
+    Q3 --> D["4 to 7 Review, merge, QA, fix<br/>P 20 h, wait 144 h in total"]
+    D --> Q4(["wait 120 h"])
+    Q4 --> E["8 CAB approval (Ops)<br/>P 1 h, %C/A 95"]
+    E --> Q5(["wait 48 h"])
+    Q5 --> F["9 to 11 Book, deploy, verify (Ops)<br/>P 7 h, wait 36 h in total"]
+    F --> G["Customer has the change"]
+    G --> T["Totals: lead time 532 h, process time 46 h, flow efficiency 8.6%"]
+    classDef constraint fill:#fecaca,stroke:#991b1b,color:#1c1917
+    classDef wait fill:#e5e7eb,stroke:#4b5563,color:#1c1917
+    class E constraint
+    class Q1,Q2,Q3,Q4,Q5 wait

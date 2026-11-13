@@ -1,0 +1,16 @@
+%% C10-D09 One change end to end (backlog to production to learning)
+%% Used in: C10-L12. Alt text: A change moves from backlog item to branch and pull request, through CI checks and review into main, to a tagged release, a deployment and a smoke check; a failed smoke check leads to a revert through the same pipeline and recovery, and a blameless note creates a follow-up backlog item, closing the loop.
+flowchart LR
+    B["Backlog item<br/>acceptance criteria"] --> BR["Branch and<br/>small commits"]
+    BR --> PR["Pull request<br/>review + CI checks"]
+    PR -->|"checks green,<br/>branch protection"| M["Merge to main"]
+    M --> T["Release tag<br/>and artifact"]
+    T --> D["Deploy to<br/>environment"]
+    D --> S{"Smoke check<br/>and monitoring"}
+    S -->|"healthy"| L["Learn: measure lead time,<br/>update backlog"]
+    S -->|"signal: failing"| R["Revert commit<br/>through the same pipeline"]
+    R --> T
+    R --> N["Blameless note"]
+    N --> F["Follow-up backlog item<br/>(for example: a missing test)"]
+    L --> B
+    F --> B

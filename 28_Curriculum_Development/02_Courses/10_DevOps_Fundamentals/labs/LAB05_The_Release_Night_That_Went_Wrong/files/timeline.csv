@@ -1,0 +1,22 @@
+id,time,team,role,kind,event
+T01,2026-10-29T10:00,Ordering,developer,change,Raises change request CHG-4411 for orders-api 2.14 with database migration script v1 (adds the pickup_slot column to orders)
+T02,2026-10-29T16:30,CAB,change manager,decision,Change advisory board approves CHG-4411 for the Friday 20:00 window; attendees were the change manager and the operations manager; the DBA team invite went to a manager on leave
+T03,2026-10-30T14:20,Ordering,developer,change,Edits the migration to v2 which also backfills pickup_slot on every existing order in one transaction; uploads v2 to the ticket attachments; the approval is not revisited
+T04,2026-10-30T15:00,QA,tester,decision,Signs off release candidate rc2 on staging; tested migration v1; the staging orders table holds 40000 rows
+T05,2026-10-30T17:45,Ordering,developer,comms,Posts in #releases: "small tweak to the migration script, same change"; the release engineer does not read this channel
+T06,2026-10-30T20:00,Ops,release engineer,action,Opens the release window and starts the 23-step manual runbook
+T07,2026-10-30T20:35,Ops,release engineer,action,Runbook step 14 runs the newest migration attached to the ticket (v2) against production; the production orders table holds 4200000 rows
+T08,2026-10-30T20:36,Ops,system,customer,Checkout writes begin to time out because the migration holds a lock on the orders table (customer impact begins)
+T09,2026-10-30T20:52,Ops,monitoring,alert,Alert "orders-api p95 latency above 2 s" fires; it is routed to an operations mailbox that nobody is watching
+T10,2026-10-30T21:05,Support,support agent,customer,First customer complaint: card payment spins and fails; posted in #support
+T11,2026-10-30T21:12,Support,support agent,comms,Phones the operations duty phone; the release engineer answers "release in progress, expect some slowness"
+T12,2026-10-30T21:30,Ordering,developer,comms,Sees the #support thread and asks in #releases what is running; Ops answers "migration, still running"
+T13,2026-10-30T21:45,Ordering,team lead,handoff,Developers have no production database access; raises INC-9021 in the DBA team queue asking for a lock inspection
+T14,2026-10-30T21:50,DBA,duty phone,handoff,The DBA queue is staffed in business hours only; the best-effort on-call phone is called and rings out
+T15,2026-10-30T22:30,DBA,DBA,action,DBA answers the phone and says they never saw CHG-4411; inspects production and finds one long transaction holding the lock
+T16,2026-10-30T22:50,DBA,DBA,handoff,Needs an emergency change to end the session because Ops owns production changes; requests approval (INC-9022)
+T17,2026-10-30T23:05,CAB,change manager,decision,Emergency change approved by phone
+T18,2026-10-30T23:12,DBA,DBA,action,Ends the migration session; the database starts rolling the transaction back
+T19,2026-10-30T23:32,DBA,DBA,recovery,Rollback finishes and the lock is released; orders-api accepts writes again
+T20,2026-10-30T23:41,Support,support agent,recovery,Support confirms the first successful card payment (customer impact ends)
+T21,2026-10-31T00:10,Management,managers,comms,Each of four teams emails leadership saying another team caused the outage

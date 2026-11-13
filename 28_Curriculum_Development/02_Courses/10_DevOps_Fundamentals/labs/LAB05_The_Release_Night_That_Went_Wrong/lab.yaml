@@ -1,0 +1,11 @@
+id: C10-LAB05
+lesson: C10-L05
+title: The release night that went wrong
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 10
+# Python 3.8+ standard library only. check.sh is a mechanical check (structure, evidence, blameless wording);
+# whether the causes are the right ones needs the rubric review in the README.

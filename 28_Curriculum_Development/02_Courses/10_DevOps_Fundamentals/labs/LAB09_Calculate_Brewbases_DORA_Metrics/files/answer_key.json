@@ -1,0 +1,43 @@
+{
+  "tolerance": {
+    "deploys_per_week": {
+      "abs": 0.3
+    },
+    "lead_time_median_hours": {
+      "rel": 0.05
+    },
+    "change_fail_rate_pct": {
+      "abs": 1.0
+    },
+    "recovery_time_median_min": {
+      "rel": 0.05
+    },
+    "rework_rate_pct": {
+      "abs": 1.0
+    }
+  },
+  "services": {
+    "inventory-api": {
+      "deploys_per_week": 5.2,
+      "lead_time_median_hours": 81.9,
+      "change_fail_rate_pct": 23.9,
+      "recovery_time_median_min": 298.0,
+      "rework_rate_pct": 17.9
+    },
+    "orders-api": {
+      "deploys_per_week": 10.0,
+      "lead_time_median_hours": 28.2,
+      "change_fail_rate_pct": 8.5,
+      "recovery_time_median_min": 53.0,
+      "rework_rate_pct": 4.7
+    },
+    "web": {
+      "deploys_per_week": 2.0,
+      "lead_time_median_hours": 242.2,
+      "change_fail_rate_pct": 7.7,
+      "recovery_time_median_min": 160.0,
+      "rework_rate_pct": 7.7
+    }
+  },
+  "rising_instability": "inventory-api"
+}

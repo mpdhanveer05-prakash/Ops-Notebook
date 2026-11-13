@@ -1,0 +1,17 @@
+%% C10-D05 Team types and interaction modes
+%% Used in: C10-L05. Alt text: Three stream-aligned Brewbase teams (ordering, inventory, storefront) are served by a platform team, which they use as a service. An enabling team facilitates the inventory team for a limited time, ordering and storefront collaborate for a limited time, and a complicated-subsystem team (fraud scoring) provides its component as a service.
+flowchart TB
+    subgraph streams["Stream-aligned teams (own a flow of value end to end)"]
+        S1["Ordering team<br/>orders-api"]
+        S2["Inventory team<br/>inventory-api and worker"]
+        S3["Storefront team<br/>web and barista board"]
+    end
+    EN["Enabling team<br/>(testing and release coaching)"]
+    CS["Complicated-subsystem team<br/>(fraud scoring engine)"]
+    PL["Platform team<br/>(pipelines, environments, observability, golden paths)"]
+    PL -->|"X-as-a-Service"| S1
+    PL -->|"X-as-a-Service"| S2
+    PL -->|"X-as-a-Service"| S3
+    CS -->|"X-as-a-Service"| S1
+    EN -.->|"Facilitating (time-boxed)"| S2
+    S1 <-->|"Collaboration (time-boxed)"| S3

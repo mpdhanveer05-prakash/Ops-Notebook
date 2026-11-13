@@ -1,0 +1,53 @@
+{
+  "tolerance": {
+    "deploys_per_week": {
+      "abs": 0.5
+    },
+    "lead_time_median_hours": {
+      "rel": 0.05
+    },
+    "change_fail_rate_pct": {
+      "abs": 1.0
+    },
+    "recovery_time_median_min": {
+      "rel": 0.05
+    },
+    "flow_time_median_days": {
+      "rel": 0.05
+    },
+    "flow_wip_avg": {
+      "abs": 0.3
+    },
+    "throughput_per_week": {
+      "abs": 0.3
+    },
+    "flow_efficiency_pct": {
+      "abs": 1.0
+    }
+  },
+  "metrics": {
+    "deploys_per_week": 9.8,
+    "lead_time_median_hours": 67.7,
+    "change_fail_rate_pct": 14.3,
+    "recovery_time_median_min": 228,
+    "flow_time_median_days": 9.8,
+    "flow_wip_avg": 7.6,
+    "throughput_per_week": 5.5,
+    "flow_efficiency_pct": 26.2
+  },
+  "defects": {
+    "pod_restarts_counted_as_deployments": [
+      "pod",
+      "restart",
+      "autoscal"
+    ],
+    "lead_time_from_merge": [
+      "merge",
+      "first commit"
+    ],
+    "hotfixes_not_linked_to_incidents": [
+      "hotfix",
+      "link"
+    ]
+  }
+}

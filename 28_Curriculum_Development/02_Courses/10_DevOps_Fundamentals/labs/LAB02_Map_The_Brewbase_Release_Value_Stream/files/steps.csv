@@ -1,0 +1,12 @@
+step,name,team,started,finished,hands_on_minutes,pct_complete_accurate
+1,Write and refine the request,Product,2026-03-02 09:00,2026-03-02 12:00,180,90
+2,Prioritise in the weekly backlog meeting,Product,2026-03-05 10:00,2026-03-05 11:00,60,95
+3,Design and implement the change,Dev,2026-03-07 11:00,2026-03-08 01:00,840,85
+4,Code review,Dev,2026-03-08 21:00,2026-03-08 22:00,60,90
+5,Merge to the release branch and build,Dev,2026-03-10 04:00,2026-03-10 05:00,60,95
+6,Manual regression test,QA,2026-03-13 23:00,2026-03-14 11:00,720,80
+7,Fix defects found by QA,Dev,2026-03-15 11:00,2026-03-15 17:00,360,90
+8,Change advisory board approval,Ops,2026-03-20 17:00,2026-03-20 18:00,60,95
+9,Book the release window,Ops,2026-03-22 18:00,2026-03-22 19:00,60,98
+10,Deploy in the release window,Ops,2026-03-23 19:00,2026-03-23 23:00,240,85
+11,Post-release verification,Ops,2026-03-24 11:00,2026-03-24 13:00,120,100

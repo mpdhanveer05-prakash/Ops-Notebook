@@ -1,0 +1,11 @@
+%% C10-D07 From runbook to code (manual, scripted, declarative, reconciled)
+%% Used in: C10-L07. Alt text: Four steps on a ladder of automation: a manual runbook followed by a person, a script that a person runs, a declarative description of the desired state that a tool applies, and a reconciled state where a controller continuously compares Git with reality and corrects drift. Each step lowers the chance of drift and raises the need for review and tests.
+flowchart LR
+    M["1. Manual runbook<br/>a person follows steps<br/>drift likely, no record"]
+    S["2. Scripted<br/>a person runs a script<br/>repeatable, still run by hand"]
+    D["3. Declarative<br/>desired state in files in Git<br/>a tool plans and applies"]
+    R["4. Reconciled<br/>a controller keeps comparing<br/>Git with reality and corrects drift"]
+    M -->|"automate the most frequent,<br/>painful, risky steps first"| S
+    S -->|"describe the end state,<br/>not the steps"| D
+    D -->|"pull and reconcile<br/>continuously (GitOps)"| R
+    R -.->|"incident or drift found:<br/>fix the code, not the server"| D

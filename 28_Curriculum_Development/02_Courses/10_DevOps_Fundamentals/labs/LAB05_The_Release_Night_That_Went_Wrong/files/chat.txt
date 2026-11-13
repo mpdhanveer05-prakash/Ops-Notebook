@@ -1,0 +1,15 @@
+[Fri 17:45] #releases  dev-priya: small tweak to the migration script, same change. new file is on the ticket
+[Fri 17:52] #releases  (no reply)
+[Fri 20:10] #ops-room  tomasz: window open, working through the runbook. 23 steps, will take a while
+[Fri 21:05] #support   amara: card payments failing for several stores, anyone seen this?
+[Fri 21:12] #support   amara: phoned ops, they say release in progress. is checkout supposed to be down during a release?
+[Fri 21:30] #releases  dev-priya: what exactly is running on prod right now?
+[Fri 21:31] #releases  tomasz: step 14 migration, still going. runbook says it can take a while
+[Fri 21:33] #releases  dev-priya: runbook is from last year, it never had a backfill in it
+[Fri 21:45] #eng-leads marcus: we cannot see prod. I am raising a ticket to the DBA queue
+[Fri 22:31] #db-oncall ines: I never saw CHG-4411. nobody told us a migration was going out tonight
+[Fri 22:52] #db-oncall ines: need an emergency change before I touch a prod session. ops own prod changes
+[Sat 00:12] #eng-leads marcus: the outage was ops running an unapproved script
+[Sat 00:14] #eng-leads lena: the outage was dev changing a script after CAB approval
+[Sat 00:20] #eng-leads jonas: we tested what we were given. staging data comes from ops
+[Sat 00:25] #eng-leads ines: we were not even invited

@@ -1,0 +1,19 @@
+%% C10-D01 Siloed delivery vs DevOps delivery (hand-offs and feedback loops)
+%% Used in: C10-L01. Alt text: Two flows compared. In siloed delivery a change passes through five separate teams by ticket, with each hand-off adding a wait and the only feedback arriving weeks later as an incident ticket. In DevOps delivery one team owns the change, an automated pipeline carries it to production, and monitoring feeds back to the same team within minutes.
+flowchart TB
+    subgraph SILO["Siloed delivery: five hand-offs, one slow feedback loop"]
+        direction LR
+        S1["Development: builds the feature"] -->|"ticket and zip file"| S2["Test team: queue, manual tests"]
+        S2 -->|"sign-off form"| S3["Change advisory board: weekly meeting"]
+        S3 -->|"approved change request"| S4["Operations: release weekend"]
+        S4 --> S5["Customers"]
+        S5 -.->|"complaint, then incident ticket, weeks later"| S1
+    end
+    subgraph DEVOPS["DevOps delivery: one owning team, automated flow, fast feedback"]
+        direction LR
+        D1["Product team: code, tests, runbook"] -->|"small change, merged daily"| D2["Automated pipeline: build, test, scan"]
+        D2 -->|"deploy on demand"| D3["Production"]
+        D3 --> D4["Monitoring and user signals"]
+        D4 -.->|"alert or metric, minutes later"| D1
+        D2 -.->|"failed test, minutes later"| D1
+    end

@@ -1,0 +1,15 @@
+# Brewbase engineering org chart, Friday 2026-10-30 (fictional)
+structure: functional
+teams:
+  - {name: Ordering, kind: development, owns: "orders-api code", people: [priya, marcus]}
+  - {name: Storefront, kind: development, owns: "web code", people: []}
+  - {name: QA, kind: testing, owns: "staging tests", people: [jonas]}
+  - {name: Ops, kind: operations, owns: "production, release runbook, monitoring", people: [tomasz, lena]}
+  - {name: DBA, kind: database, owns: "production databases", hours: "business hours; best-effort on-call", people: [ines]}
+  - {name: CAB, kind: governance, owns: "change approval", cadence: "Thursday 16:00"}
+  - {name: Support, kind: support, owns: "customer contact", people: [amara]}
+rules:
+  - "Only Ops may change production."
+  - "Developers have no production access."
+  - "The release runbook is maintained by Ops and was last edited a year ago."
+  - "Alerts go to an Ops mailbox. Development teams have no dashboards."

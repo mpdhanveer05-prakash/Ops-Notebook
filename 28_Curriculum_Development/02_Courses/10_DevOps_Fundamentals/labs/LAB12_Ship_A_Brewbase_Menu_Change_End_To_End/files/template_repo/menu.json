@@ -1,0 +1,8 @@
+{
+  "items": [
+    {"id": "flat-white", "name": "Flat White", "price": 3.80},
+    {"id": "espresso", "name": "Espresso", "price": 2.60},
+    {"id": "cold-brew", "name": "Cold Brew", "price": 4.20},
+    {"id": "croissant", "name": "Butter Croissant", "price": 3.10}
+  ]
+}

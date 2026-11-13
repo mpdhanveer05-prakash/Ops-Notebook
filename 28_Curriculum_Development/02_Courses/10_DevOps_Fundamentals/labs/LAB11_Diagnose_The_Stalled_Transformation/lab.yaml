@@ -1,0 +1,10 @@
+id: C10-LAB11
+lesson: C10-L11
+title: Diagnose the stalled transformation
+automation: partial
+reason: "The quality of the diagnosis and of the analysis of a public case study needs rubric review by a person. The scripts check structure only: at least four anti-patterns each citing dossier evidence IDs, a 90-day plan with dated phases and numeric targets, and the five case-study headings."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 5
+# Python is not needed. check.sh fails after setup.sh because the learner documents do not exist yet.

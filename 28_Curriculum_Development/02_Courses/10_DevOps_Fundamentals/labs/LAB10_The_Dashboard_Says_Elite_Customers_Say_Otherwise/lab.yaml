@@ -1,0 +1,11 @@
+id: C10-LAB10
+lesson: C10-L10
+title: The dashboard says elite, customers say otherwise
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 10
+# Python 3.12+ standard library only; no network. Set PYTHON=python where the interpreter is not called python3.
+# After setup.sh, out/corrected.json holds the dashboard's (wrong) numbers, so check.sh fails until they are corrected.

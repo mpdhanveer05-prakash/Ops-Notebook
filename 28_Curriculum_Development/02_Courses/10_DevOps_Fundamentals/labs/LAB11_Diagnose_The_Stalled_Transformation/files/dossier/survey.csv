@@ -1,0 +1,10 @@
+id,statement,agree_pct,respondents
+S1,"I can release my team's change to production without waiting on another team",21,184
+S2,"When something breaks, we focus on fixing the system rather than finding who to blame",34,184
+S3,"I have a runbook and dashboards that let me handle my service's incidents on my own",29,184
+S4,"The new CI/CD platform has made my work faster",38,184
+S5,"I understand why the change approval board asks the questions it asks",17,184
+S6,"I would be comfortable telling my manager about a mistake I made",41,184
+S7,"Our team's deployment numbers are used to compare us with other teams",77,184
+S8,"I know who to call about a failing pipeline stage that is not my own",26,184
+S9,"Our team has time set aside to improve our own tooling and process",12,184

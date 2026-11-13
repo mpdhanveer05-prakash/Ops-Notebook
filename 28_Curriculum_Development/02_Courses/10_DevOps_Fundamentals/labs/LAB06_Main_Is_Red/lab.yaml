@@ -1,0 +1,10 @@
+id: C10-LAB06
+lesson: C10-L06
+title: Main is red
+automation: partial
+reason: "The scripts build and check a local git repository that reproduces the red main (offline, no account). The GitHub parts of the lab (push the repository to a public GitHub repository, watch the Actions run, set branch protection) need a free GitHub account and the GitHub web interface, so they are manual and were not run."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 10
+# Needs git 2.28+ (git init -b) and Python 3.8+ (standard library only). Set PYTHON=python where python3 is not available.

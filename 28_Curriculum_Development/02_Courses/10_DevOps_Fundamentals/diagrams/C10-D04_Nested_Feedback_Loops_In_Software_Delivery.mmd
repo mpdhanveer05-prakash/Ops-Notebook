@@ -1,0 +1,14 @@
+%% C10-D04 Nested feedback loops in software delivery
+%% Used in: C10-L04. Alt text: Concentric feedback loops from the innermost (an editor and compiler, seconds) through unit tests, code review and the pipeline (minutes to hours), deployment health checks and monitoring (minutes), up to user feedback (days) and retrospectives (weeks). The inner loops are fast and cheap; the outer loops answer bigger questions more slowly.
+flowchart TB
+    subgraph L6["Retrospective loop: are we improving how we work? (weeks)"]
+        subgraph L5["User feedback loop: did customers get value? (days to weeks)"]
+            subgraph L4["Production loop: is it healthy for real traffic? (minutes)"]
+                subgraph L3["Pipeline and review loop: does it work with everyone else's changes? (minutes to hours)"]
+                    subgraph L2["Test loop: does the code do what we meant? (seconds to minutes)"]
+                        L1["Editor and compiler: is it valid? (seconds)"]
+                    end
+                end
+            end
+        end
+    end
