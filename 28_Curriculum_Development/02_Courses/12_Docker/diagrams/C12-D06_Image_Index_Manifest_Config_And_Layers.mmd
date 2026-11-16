@@ -1,0 +1,15 @@
+%% C12-D06 Image index manifest config and layers
+%% Used in: C12-L05. Alt text: A tag points to an image index. The index lists one manifest per platform, such as linux/amd64 and linux/arm64. Each manifest points to one config blob and an ordered list of layer blobs. Different images can point at the same layer blob, so that layer is stored once.
+flowchart TB
+    T["Tag: nginx:1.27 (mutable pointer)"] --> I["Image index (manifest list)"]
+    I -->|"platform linux/amd64"| MA["Manifest amd64 (digest sha256:...)"]
+    I -->|"platform linux/arm64"| MB["Manifest arm64 (digest sha256:...)"]
+    MA --> CA["Config blob: env, cmd, diff_ids, history"]
+    MA --> LA1["Layer 1 (tar+gzip)"]
+    MA --> LA2["Layer 2 (tar+gzip)"]
+    MB --> CB["Config blob"]
+    MB --> LB1["Layer 1"]
+    X["Another image, same base"] --> LA1
+    D["Reference by digest: repo@sha256:... (immutable)"] -.-> MA
+    classDef shared fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class LA1 shared

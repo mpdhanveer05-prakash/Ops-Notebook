@@ -1,0 +1,20 @@
+%% C12-D04 From docker run to a running process
+%% Used in: C12-L03. Alt text: A sequence diagram of one docker run command. The CLI calls the dockerd API over a Unix socket, dockerd asks containerd to create and start a container, containerd starts a shim, the shim calls runc, runc sets up namespaces and cgroups and starts the application process, then runc exits and the shim stays as the parent.
+sequenceDiagram
+    participant CLI as docker CLI
+    participant D as dockerd
+    participant C as containerd
+    participant S as containerd-shim-runc-v2
+    participant R as runc
+    participant P as Application process
+    CLI->>D: POST /containers/create then /start (docker.sock)
+    D->>D: prepare image, network, volumes, config
+    D->>C: create task for container (gRPC)
+    C->>S: start shim for this container
+    S->>R: runc create with OCI bundle (config.json)
+    R->>P: set up namespaces, cgroups, rootfs; exec entrypoint
+    R-->>S: exit (container keeps running)
+    S-->>C: task started, pid
+    C-->>D: running
+    D-->>CLI: container ID
+    Note over S,P: shim stays as parent, holds stdio, reports exit code

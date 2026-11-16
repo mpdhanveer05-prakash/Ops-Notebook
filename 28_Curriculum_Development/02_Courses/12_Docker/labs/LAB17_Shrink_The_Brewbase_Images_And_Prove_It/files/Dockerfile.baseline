@@ -1,0 +1,6 @@
+# Baseline: the full Debian-based Node image, everything copied. This is the "before" in the results table.
+FROM node:22
+WORKDIR /app
+COPY . .
+EXPOSE 3000
+CMD ["node", "server.js"]

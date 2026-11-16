@@ -1,0 +1,13 @@
+id: C12-LAB17
+lesson: C12-L17
+title: Shrink orders-api and inventory-api and prove it
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false          # the user must be able to run docker
+broken_start: false
+timeout_minutes: 30
+# Uses a dependency-free Node stand-in for orders-api. The .NET inventory-api path is a manual stretch goal
+# (its SDK image is large) described in README.md. Public images only: node:22, node:22-slim, node:22-alpine,
+# gcr.io/distroless/nodejs22-debian12. Trivy is optional: without it the CVE columns read n/a.
+# STATUS: written and syntax-checked; NOT yet run against a container engine.

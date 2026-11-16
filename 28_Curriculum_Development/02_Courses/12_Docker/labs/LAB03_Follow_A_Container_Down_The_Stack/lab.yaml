@@ -1,0 +1,11 @@
+id: C12-LAB03
+lesson: C12-L03
+title: Follow a container down the stack
+automation: partial
+reason: "Part B needs a live Docker Engine, containerd and runc with sudo (ctr and runc are root-only) and pulls images from Docker Hub; it was syntax-checked but not run by the author. Part A (OCI layout generation, walking and digest verification) is offline, needs only Python 3, and was run and verified."
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 20
+# check.sh verifies Part A always and Part B when docker is usable; REQUIRE_DOCKER=1 turns a skipped Part B into a failure.
+# Set LAB_DIR to use a folder other than ~/c12-lab03 (name must end in c12-lab03). LAB_PORT (default 8082) is the published port.

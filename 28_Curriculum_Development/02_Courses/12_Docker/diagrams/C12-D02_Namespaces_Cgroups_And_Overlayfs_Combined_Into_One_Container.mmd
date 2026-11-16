@@ -1,0 +1,26 @@
+%% C12-D02 Namespaces cgroups and overlayfs combined into one container
+%% Used in: C12-L02. Alt text: A container process in the middle is surrounded by three groups of kernel features. Namespaces decide what it can see, cgroups decide how much it can use, and an overlay filesystem mounted as its root decides which files it sees. A container runtime sets all three up and starts the process.
+flowchart LR
+    RT["Container runtime (runc)"] -->|"creates"| NS
+    RT -->|"creates"| CG
+    RT -->|"mounts"| OV
+    subgraph NS["Namespaces: what it can see"]
+        N1["pid: own process tree"]
+        N2["mnt: own mount table"]
+        N3["net: own interfaces"]
+        N4["uts: own hostname"]
+        N5["ipc, user, cgroup, time"]
+    end
+    subgraph CG["cgroup v2: how much it can use"]
+        G1["memory.max"]
+        G2["cpu.max"]
+        G3["pids.max"]
+    end
+    subgraph OV["overlayfs root: which files it sees"]
+        O1["lowerdir: read-only image layers"]
+        O2["upperdir: writable layer"]
+        O3["merged: the root the process sees"]
+    end
+    NS --> P(("Container process = ordinary Linux process"))
+    CG --> P
+    OV --> P

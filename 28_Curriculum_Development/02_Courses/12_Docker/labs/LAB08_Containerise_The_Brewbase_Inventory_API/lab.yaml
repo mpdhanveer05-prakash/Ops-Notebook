@@ -1,0 +1,10 @@
+id: C12-LAB08
+lesson: C12-L08
+title: Containerise the Brewbase inventory API with a multi-stage build
+automation: partial
+reason: "Image builds, size and timing measurements, the docker history secret scan and the run test need Docker Engine with BuildKit on Linux and network access to mcr.microsoft.com. The scripts run the static Dockerfile checks and the results.csv checks everywhere. Not run against a real Docker daemon during authoring (docker was not installed on the authoring machine); the stand-in app itself was built with the .NET SDK on the authoring machine."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30
+# Public base images only: mcr.microsoft.com/dotnet/sdk:10.0 and aspnet:10.0-noble-chiseled. The "token" is a dummy file.

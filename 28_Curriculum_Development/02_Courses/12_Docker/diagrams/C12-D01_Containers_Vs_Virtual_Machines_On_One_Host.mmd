@@ -1,0 +1,18 @@
+%% C12-D01 Containers vs virtual machines on one host
+%% Used in: C12-L01. Alt text: Two stacks drawn side by side. On the left a virtual machine host has hardware, a hypervisor and two virtual machines that each carry their own guest kernel, libraries and application. On the right a container host has hardware, one shared host kernel, a container runtime and two containers that each carry only libraries and an application.
+flowchart TB
+    subgraph VMH["Virtual machine host"]
+        direction TB
+        HW1["Hardware"] --> HV["Hypervisor"]
+        HV --> VM1["VM 1: guest kernel + libraries + orders-api"]
+        HV --> VM2["VM 2: guest kernel + libraries + inventory-api"]
+    end
+    subgraph CH["Container host"]
+        direction TB
+        HW2["Hardware"] --> K["One shared host kernel"]
+        K --> RT["Container runtime"]
+        RT --> C1["Container 1: libraries + orders-api"]
+        RT --> C2["Container 2: libraries + inventory-api"]
+    end
+    classDef kernel fill:#fde68a,stroke:#92400e,color:#1c1917
+    class K,VM1,VM2 kernel

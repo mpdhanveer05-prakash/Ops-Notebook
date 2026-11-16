@@ -1,0 +1,9 @@
+{
+  "name": "orders-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stand-in for the Brewbase orders-api (C12-LAB07)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "license": "UNLICENSED"
+}

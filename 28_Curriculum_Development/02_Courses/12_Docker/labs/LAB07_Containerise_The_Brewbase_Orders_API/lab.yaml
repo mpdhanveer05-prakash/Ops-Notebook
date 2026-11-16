@@ -1,0 +1,10 @@
+id: C12-LAB07
+lesson: C12-L07
+title: Containerise the Brewbase orders API
+automation: partial
+reason: "Build and run checks need Docker Engine (or Podman with a docker CLI alias) on Linux. The scripts run the static Dockerfile and .dockerignore checks everywhere and the build, non-root UID, healthz, stop-time and image-content checks only when docker is available. Not run against a real Docker daemon during authoring (docker was not installed on the authoring machine)."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Uses a dependency-free stand-in for orders-api in files/orders-api. Public base image node:26-alpine only; no accounts.

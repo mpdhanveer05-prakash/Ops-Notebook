@@ -1,0 +1,5 @@
+FROM gcr.io/distroless/nodejs22-debian12:nonroot
+WORKDIR /app
+COPY package.json server.js ./
+EXPOSE 3000
+CMD ["server.js"]

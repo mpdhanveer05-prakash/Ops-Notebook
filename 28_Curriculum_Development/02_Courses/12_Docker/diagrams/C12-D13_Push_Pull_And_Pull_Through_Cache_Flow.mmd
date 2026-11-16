@@ -1,0 +1,24 @@
+%% C12-D13 Push pull and pull-through cache flow
+%% Used in: C12-L16. Alt text: A sequence diagram with a CI runner, a deploy host, a pull-through cache and an origin registry. The runner authenticates and pushes blobs then a manifest to the origin; the deploy host asks the cache for the manifest by digest, the cache fetches it from the origin on the first request and later answers from its own storage.
+sequenceDiagram
+    participant CI as CI runner
+    participant O as Origin registry
+    participant C as Pull-through cache
+    participant D as Deploy host
+    CI->>O: GET /v2/ (no credentials)
+    O-->>CI: 401 with WWW-Authenticate
+    CI->>O: authenticated request with token
+    O-->>CI: 200 OK
+    CI->>O: PUT layer blobs and config blob
+    CI->>O: PUT manifest as tag 1.4.0 and tag sha-3f9c2ab
+    O-->>CI: 201 Created with Docker-Content-Digest
+    Note over D: Deployment names the image by digest
+    D->>C: GET manifest by digest (TLS, CA trusted)
+    alt first request, not cached
+        C->>O: GET manifest and blobs by digest
+        O-->>C: manifest and blobs
+        C-->>D: manifest and blobs, stored on cache disk
+    else already cached
+        C-->>D: manifest and blobs from cache disk
+    end
+    D->>D: verify sha256 of manifest equals the digest requested

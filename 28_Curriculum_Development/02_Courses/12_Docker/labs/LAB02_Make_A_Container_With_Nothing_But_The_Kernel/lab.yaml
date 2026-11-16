@@ -1,0 +1,13 @@
+id: C12-LAB02
+lesson: C12-L02
+title: Make a container with nothing but the kernel
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 15
+# setup.sh runs apt-get once (busybox-static, iproute2) when they are missing. Needs cgroup v2 and the overlay filesystem (standard on Ubuntu 24.04).
+# Names used: cgroup, netns c12lab02; bridge br-c12l2; subnet 192.168.77.0/24. Set LAB_DIR to use a folder other than ~/c12-lab02 (name must end in c12-lab02).
+# AUTHORING NOTE: the scripts were syntax-checked (bash -n, ShellCheck) but the namespace, cgroup and overlay commands were written on a Windows
+# machine without a Linux kernel and have NOT been executed. Treat them as unvalidated until run on Ubuntu 24.04.

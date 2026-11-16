@@ -1,0 +1,22 @@
+%% C12-D15 Docker daemon model vs Podman fork-exec and rootless user namespaces
+%% Used in: C12-L19. Alt text: Two side-by-side models. In the Docker model a client talks over a root-owned socket to the dockerd daemon, which calls containerd and runc to start containers that are all children of the daemon tree. In the Podman model the podman command forks a conmon monitor per container which runs crun; no daemon is involved, and in rootless mode a user namespace maps container root to the unprivileged host user and container IDs 1 and up to the subordinate ID range from etc subuid.
+flowchart LR
+    subgraph DOCKER["Docker: client and daemon"]
+        DC["docker CLI<br/>(user, in the docker group)"] -->|"/var/run/docker.sock<br/>owned by root"| DD["dockerd<br/>runs as root, always on"]
+        DD --> DCT["containerd"]
+        DCT --> DSH["containerd-shim"]
+        DSH --> DR["runc"]
+        DR --> DP["container process"]
+    end
+    subgraph PODMAN["Podman: fork and exec, no daemon"]
+        PC["podman CLI<br/>(runs as the user)"] -->|"fork and exec"| PM["conmon<br/>one per container"]
+        PM --> PR["crun or runc"]
+        PR --> PP["container process"]
+        PC -. "optional" .-> PS["podman system service<br/>Docker-compatible API socket"]
+        SD["systemd user manager<br/>(Quadlet units)"] -->|"starts"| PC
+    end
+    subgraph USERNS["Rootless user namespace mapping"]
+        U0["container UID 0"] --> H0["host UID 1000<br/>the user who ran podman"]
+        U1["container UID 1 to N"] --> H1["host subordinate range<br/>from /etc/subuid, e.g. 100000 and up"]
+    end
+    PP -. "rootless: runs inside" .-> USERNS

@@ -1,0 +1,29 @@
+variable "REGISTRY" {
+  default = "localhost:5001"
+}
+
+variable "TAG" {
+  default = "lab"
+}
+
+group "default" {
+  targets = ["orders-api", "inventory-api"]
+}
+
+target "_common" {
+  platforms = ["linux/amd64", "linux/arm64"]
+}
+
+target "orders-api" {
+  inherits   = ["_common"]
+  context    = "./orders-api"
+  dockerfile = "Dockerfile"
+  tags       = ["${REGISTRY}/orders-api:${TAG}"]
+}
+
+target "inventory-api" {
+  inherits   = ["_common"]
+  context    = "./inventory-api"
+  dockerfile = "Dockerfile"
+  tags       = ["${REGISTRY}/inventory-api:${TAG}"]
+}

@@ -1,0 +1,18 @@
+%% C12-D16 From one container host to an orchestrated cluster
+%% Used in: C12-L20. Alt text: A decision flow that starts at a single Docker host running Compose and asks four questions in turn: whether a host failure can be tolerated, whether the deploy gap can be tolerated, whether capacity exceeds one host, and whether many teams need self-service. If all answers allow it the flow stays on one operated host; any failure leads to an orchestrator such as Kubernetes, with a middle stop at a managed container service.
+flowchart TB
+    A["One host running a Compose stack<br/>(this course so far)"] --> O["Operate it well first:<br/>log rotation, live-restore, restart policies,<br/>monitoring, backups, pruning routine"]
+    O --> Q1{"Can the service be down<br/>while one host is repaired?"}
+    Q1 -- "yes" --> Q2{"Is a short gap during<br/>each deploy acceptable?"}
+    Q1 -- "no: need survival of a host loss" --> ORCH
+    Q2 -- "yes" --> Q3{"Does the workload fit<br/>on one host with headroom?"}
+    Q2 -- "no: need zero-downtime rollouts" --> HAND["Hand-made health-gated replacement<br/>behind a reverse proxy (limits: one host,<br/>manual steps, your own scripts)"]
+    HAND --> Q4
+    Q3 -- "yes" --> Q4{"Do many teams need<br/>self-service deploys and policy?"}
+    Q3 -- "no: need many hosts" --> ORCH
+    Q4 -- "no" --> STAY["Stay on one operated host<br/>(a sufficient and honest answer)"]
+    Q4 -- "yes" --> ORCH["Orchestrator: scheduling, self-healing across hosts,<br/>service discovery, rolling updates<br/>(Kubernetes, C15; or a managed container service)"]
+    classDef good fill:#dcfce7,stroke:#166534,color:#1c1917
+    classDef move fill:#fef9c3,stroke:#854d0e,color:#1c1917
+    class STAY good
+    class ORCH,HAND move

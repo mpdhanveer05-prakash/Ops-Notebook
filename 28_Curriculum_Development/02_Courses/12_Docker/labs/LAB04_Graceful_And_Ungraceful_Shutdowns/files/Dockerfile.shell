@@ -1,0 +1,7 @@
+# C12-LAB04: the problem. Shell form, and a second command keeps the shell alive as PID 1.
+ARG NODE_IMAGE=node:24-alpine
+FROM ${NODE_IMAGE}
+WORKDIR /app
+COPY server.js .
+EXPOSE 3000
+CMD node server.js; echo "server exited"

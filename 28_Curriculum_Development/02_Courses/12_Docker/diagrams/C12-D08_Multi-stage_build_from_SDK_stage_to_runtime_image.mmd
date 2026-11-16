@@ -1,0 +1,21 @@
+%% C12-D08 Multi-stage build from SDK stage to runtime image
+%% Used in: C12-L08. Alt text: A flow showing the build stage on the .NET SDK image restoring packages with a cache mount, compiling and publishing to /out, and the runtime stage on a chiseled aspnet image copying only /out; the SDK, source and caches stay in the discarded build stage.
+flowchart LR
+    subgraph BUILD["Stage build: mcr.microsoft.com/dotnet/sdk (discarded)"]
+        direction TB
+        B1["COPY InventoryApi.csproj"] --> B2["RUN dotnet restore<br/>cache mount: /root/.nuget/packages"]
+        B2 --> B3["COPY source"]
+        B3 --> B4["RUN dotnet publish -c Release -o /out<br/>secret mount: feed_token"]
+    end
+    subgraph FINAL["Stage final: aspnet chiseled (shipped)"]
+        direction TB
+        F1["WORKDIR /app"] --> F2["COPY --from=build /out ."]
+        F2 --> F3["USER APP_UID<br/>ENTRYPOINT dotnet InventoryApi.dll"]
+    end
+    B4 -->|"only /out crosses"| F2
+    F3 --> IMG["Image: runtime and published app only"]
+    B4 -.->|"SDK, source, obj, caches stay behind"| X["Not in the final image"]
+    classDef ship fill:#bbf7d0,stroke:#166534,color:#1c1917
+    classDef drop fill:#e5e7eb,stroke:#4b5563,color:#1c1917
+    class IMG ship
+    class X drop

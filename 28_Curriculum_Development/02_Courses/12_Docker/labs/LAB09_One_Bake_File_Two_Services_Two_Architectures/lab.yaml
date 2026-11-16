@@ -1,0 +1,11 @@
+id: C12-LAB09
+lesson: C12-L09
+title: One bake file, two services, two architectures
+automation: partial
+reason: "Multi-platform builds, the QEMU binfmt install (a privileged container), the local registry and imagetools inspection need Docker Engine with Buildx on Linux. The scripts run static checks on the bake file, the cross-compile pattern and the seeded Dockerfile warnings everywhere, and the Docker checks only when docker is available. Not run against a real Docker daemon during authoring (docker was not installed on the authoring machine)."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 45
+# Public images only: registry:2, tonistiigi/binfmt, node:26-alpine, mcr.microsoft.com/dotnet/sdk:10.0 and aspnet:10.0-noble-chiseled.
+# Reuses the stand-in apps in LAB07/files and LAB08/files, so those folders must sit next to this one.

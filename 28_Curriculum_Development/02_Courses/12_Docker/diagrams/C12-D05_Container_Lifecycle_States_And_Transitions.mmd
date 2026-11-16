@@ -1,0 +1,16 @@
+%% C12-D05 Container lifecycle states and transitions
+%% Used in: C12-L04. Alt text: A state diagram of a container. Created moves to running on start, running can be paused and unpaused, running moves to exited when its process ends or is stopped, a restart policy can move exited back through restarting to running, and exited moves to removed with docker rm.
+stateDiagram-v2
+    [*] --> created: docker create
+    created --> running: docker start
+    [*] --> running: docker run
+    running --> paused: docker pause
+    paused --> running: docker unpause
+    running --> exited: process ends, docker stop, docker kill
+    running --> restarting: process fails and a restart policy applies
+    restarting --> running: restart succeeds
+    exited --> running: docker start
+    exited --> restarting: restart policy (on-failure, always, unless-stopped)
+    exited --> [*]: docker rm
+    running --> dead: removal failed (rare)
+    dead --> [*]: cleaned up by hand

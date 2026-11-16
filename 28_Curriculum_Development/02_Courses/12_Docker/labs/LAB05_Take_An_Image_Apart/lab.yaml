@@ -1,0 +1,11 @@
+id: C12-LAB05
+lesson: C12-L05
+title: Take an image apart
+automation: partial
+reason: "Part B needs a live Docker Engine and internet access to Docker Hub (pulls node:24-alpine, reads its index, builds a derived image); the author had no Docker host, so Part B was not run. Part A (image reference normalisation with an offline parser and its checks) is Python-only and was run and verified."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20
+# check.sh verifies Part A always and Part B when docker is usable; REQUIRE_DOCKER=1 turns a skipped Part B into a failure.
+# NODE_IMAGE (default node:24-alpine) selects the base image. Set LAB_DIR to use a folder other than ~/c12-lab05 (name must end in c12-lab05).

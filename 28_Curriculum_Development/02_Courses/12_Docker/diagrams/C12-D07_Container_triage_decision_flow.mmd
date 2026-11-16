@@ -1,0 +1,29 @@
+%% C12-D07 Container triage decision flow
+%% Used in: C12-L06. Alt text: A decision flow for a failing container. It starts at docker ps -a, then reads logs, then inspects State and exit code, and branches by exit code into start-up errors (125, 126, 127), a resource kill (137 with OOMKilled), a crash (139 or 1), a graceful stop (143 or 0) and a restart loop, ending in a fix and an incident note.
+flowchart TD
+    A["docker ps -a<br/>Status: Exited, Restarting, Up (unhealthy)?"] --> B["docker logs --tail 50 NAME<br/>Is there an error message?"]
+    B --> C["docker inspect -f State NAME<br/>ExitCode, OOMKilled, Error, RestartCount"]
+    C --> D{"ExitCode?"}
+    D -->|"125"| E["Daemon could not run it:<br/>bad docker run flag, bad mount"]
+    D -->|"126"| F["Found but not executable:<br/>missing execute bit, directory, wrong format"]
+    D -->|"127"| G["Command not found:<br/>wrong path, CRLF in shebang, missing shell"]
+    D -->|"137"| H{"OOMKilled true?"}
+    H -->|"yes"| I["Out of memory:<br/>raise --memory or fix the leak"]
+    H -->|"no"| J["SIGKILL from outside:<br/>docker kill, stop timeout, host OOM"]
+    D -->|"139"| K["Segmentation fault:<br/>bug or wrong libc or architecture"]
+    D -->|"143"| L["SIGTERM received:<br/>normal stop, check who sent it"]
+    D -->|"1 or other"| M["Application error:<br/>read the logs, config, permissions"]
+    D -->|"0 but gone"| N["Process finished:<br/>PID 1 exited, not a long-running service"]
+    C --> O{"RestartCount rising?"}
+    O -->|"yes"| P["Restart loop hides the first error:<br/>docker logs from the first run, set restart no while debugging"]
+    E --> Q["Fix, rebuild, rerun"]
+    F --> Q
+    G --> Q
+    I --> Q
+    J --> Q
+    K --> Q
+    L --> Q
+    M --> Q
+    N --> Q
+    P --> Q
+    Q --> R["Incident note:<br/>symptom, timeline, cause, fix, prevention"]

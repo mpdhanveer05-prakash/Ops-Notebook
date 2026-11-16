@@ -1,0 +1,20 @@
+# Quadlet unit for the rootless orders-api stand-in (nginx serving files from a bind mount).
+[Unit]
+Description=Brewbase orders-api (stand-in)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/library/nginx:1.27-alpine
+ContainerName=orders-api
+PublishPort=80:80
+Volume=%h/orders-data:/usr/share/nginx/html:ro
+HealthCmd=wget -q -O /dev/null http://127.0.0.1/healthz
+HealthInterval=30s
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

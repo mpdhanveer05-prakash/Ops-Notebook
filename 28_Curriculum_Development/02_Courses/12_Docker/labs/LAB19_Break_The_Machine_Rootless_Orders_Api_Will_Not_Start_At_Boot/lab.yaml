@@ -1,0 +1,12 @@
+id: C12-LAB19
+lesson: C12-L19
+title: "Break the machine: rootless orders-api will not start at boot"
+automation: partial
+reason: "Needs a disposable Rocky Linux 9 virtual machine with systemd, SELinux enforcing, root access and a real reboot: users, subordinate ID ranges, lingering and user managers cannot be exercised in a plain CI container. setup.sh, solution.sh and check.sh run unattended on such a VM (CI runs them when a systemd VM is available); the reboot proof at the end is done by the learner and recorded in RUNBOOK.md."
+platforms: [rockylinux-9]
+needs_root: true
+broken_start: true         # check.sh fails after setup.sh and passes after solution.sh
+timeout_minutes: 20
+# Public image only (docker.io/library/nginx:1.27-alpine). No accounts. setup.sh creates the local user brewops;
+# cleanup.sh removes it. Do NOT run on a machine you care about.
+# STATUS: scripts syntax-checked only. NOT yet run on a Rocky Linux VM; exact Podman/pasta error wording unverified.

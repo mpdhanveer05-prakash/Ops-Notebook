@@ -1,0 +1,11 @@
+id: C12-LAB04
+lesson: C12-L04
+title: Graceful and ungraceful shutdowns
+automation: partial
+reason: "The timing and signal parts need a live Docker Engine and pull node:24-alpine and alpine from Docker Hub; the author had no Docker host, so those parts were not run. The Dockerfile linter and the static part of check.sh were run offline, and server.js was syntax-checked."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs docker usable by the current user (docker group or rootless). NODE_IMAGE (default node:24-alpine) can be overridden at build time.
+# Set LAB_DIR to use a folder other than ~/c12-lab04 (name must end in c12-lab04). GRACE (default 10) is the stop grace period used by check.sh.

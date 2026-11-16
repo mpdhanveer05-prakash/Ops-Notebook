@@ -1,0 +1,12 @@
+id: C12-LAB20
+lesson: C12-L20
+title: "Break the machine: the container host is out of disk"
+automation: partial
+reason: "Needs a disposable Ubuntu 24.04 VM with Docker Engine and root: it loop-mounts a 1 GiB filesystem and starts a second dockerd. setup.sh, solution.sh and check.sh run unattended on such a VM; they cannot run in an unprivileged CI container, and the fill rates and exact error text depend on the VM. The learner's diagnosis steps are manual."
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true         # check.sh fails after setup.sh and passes after solution.sh
+timeout_minutes: 25
+# Public image only (docker.io/library/busybox:1.36). No accounts. The lab runs its OWN dockerd (socket /run/c12lab20/docker.sock,
+# data in a loop-mounted ext4 file) so that the machine's real Docker is not affected. Do not run on a machine you care about.
+# STATUS: scripts syntax-checked only. NOT yet run on a VM; the second-daemon technique and the fill timing are unverified.

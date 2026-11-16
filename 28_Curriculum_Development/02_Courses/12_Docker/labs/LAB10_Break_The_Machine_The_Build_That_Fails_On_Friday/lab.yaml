@@ -1,0 +1,10 @@
+id: C12-LAB10
+lesson: C12-L10
+title: "Break the machine: the build that fails on Friday"
+automation: partial
+reason: "Reading real BuildKit errors, running ci.sh, the healthy-container check and the warm-build timing need Docker Engine on Linux. The scripts always write the broken repository and run static checks that simulate each of the six faults offline (context paths, .dockerignore, cache order, CRLF, ownership, foreign binary); the docker part runs only when docker is available. Not run against a real Docker daemon during authoring (docker was not installed on the authoring machine). The foreign-binary fault is a synthetic ELF header and behaves differently on hosts with QEMU binfmt emulation registered for that architecture."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 40
+# Public base image node:26-alpine only. check.sh fails after setup.sh and passes after solution.sh (static part verified offline).

@@ -1,0 +1,16 @@
+%% C12-D03 Overlay filesystem layers and copy-up
+%% Used in: C12-L02. Alt text: A merged directory is built from a read-only lower directory and a writable upper directory. Reading an unchanged file comes from the lower layer. Writing to a file copies it up to the upper layer first, and deleting a file leaves a whiteout marker in the upper layer while the lower layer stays untouched.
+flowchart TB
+    M["merged/ : what the container process sees"]
+    U["upperdir (writable, per container)"]
+    L["lowerdir (read-only, shared by many containers)"]
+    M -->|"read of an unchanged file"| L
+    M -->|"read of a changed or new file"| U
+    W["write to file from lower"] -->|"1 copy-up whole file"| U
+    W -->|"2 modify the copy"| U
+    D["delete file from lower"] -->|"whiteout marker (char device 0/0)"| U
+    L -.->|"never modified"| L
+    classDef ro fill:#e5e7eb,stroke:#4b5563,color:#1c1917
+    classDef rw fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class L ro
+    class U rw

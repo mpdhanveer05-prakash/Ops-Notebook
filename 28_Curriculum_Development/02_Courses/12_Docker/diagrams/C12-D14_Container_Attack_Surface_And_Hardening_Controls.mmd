@@ -1,0 +1,37 @@
+%% C12-D14 Container attack surface and hardening controls
+%% Used in: C12-L18. Alt text: A top-to-bottom diagram in three bands. The image band lists contents, secrets and a non-root user with scanning and minimal bases as controls; the runtime band lists capabilities, seccomp, read-only filesystem and resource limits; the host band lists the Docker socket, privileged mode and the daemon with rootless mode as the control. Arrows show an attacker moving from the application through the container toward the host, and each control blocks one step.
+flowchart TB
+    A["Attacker reaches the application<br/>(vulnerable library, stolen token)"]
+    subgraph IMG["Band 1: image contents (build time)"]
+        I1["Packages and libraries<br/>control: minimal base, rebuild, Trivy scan"]
+        I2["Secrets baked into layers or ENV<br/>control: build secrets, runtime secret files"]
+        I3["Process starts as root<br/>control: USER with numeric non-root UID"]
+    end
+    subgraph RUN["Band 2: runtime privileges (run time)"]
+        R1["Extra Linux capabilities<br/>control: cap_drop ALL, add back only what is needed"]
+        R2["Privilege gain and risky system calls<br/>control: no-new-privileges, default seccomp and AppArmor or SELinux"]
+        R3["Writing tools or malware into the container<br/>control: read-only root, tmpfs for /tmp"]
+        R4["Resource exhaustion<br/>control: memory, CPU and PID limits"]
+    end
+    subgraph HOST["Band 3: host access"]
+        H1["Docker socket mounted into the container<br/>control: never mount it; use a restricted proxy"]
+        H2["Privileged mode, host namespaces, host paths<br/>control: never use for applications"]
+        H3["Daemon runs as root<br/>control: rootless engine, user namespaces"]
+    end
+    A --> I1
+    A --> I2
+    I1 --> I3
+    I2 --> I3
+    I3 --> R1
+    R1 --> R2
+    R2 --> R3
+    R3 --> R4
+    R4 --> H1
+    R4 --> H2
+    H1 --> H3
+    H2 --> H3
+    H3 --> X["Root on the host"]
+    classDef band fill:#e0f2fe,stroke:#0369a1,color:#1c1917
+    classDef goal fill:#fecaca,stroke:#991b1b,color:#1c1917
+    class I1,I2,I3,R1,R2,R3,R4,H1,H2,H3 band
+    class X goal

@@ -1,0 +1,13 @@
+id: C12-LAB18
+lesson: C12-L18
+title: Harden and scan the Brewbase images
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false          # the user must be able to run docker
+broken_start: false
+timeout_minutes: 15
+# Stand-in orders-api (Node, dependency-free) so that the lab does not depend on earlier labs. Public image node:22-slim only.
+# Trivy is optional: without it check.sh prints SKIP for the scan check; install it to complete the lab.
+# STATUS: static_check.py was run on a machine without Docker (baseline fails 10 checks, solution passes all);
+# the build, runtime and scan checks have NOT been run against a container engine.

@@ -1,0 +1,11 @@
+id: C12-LAB01
+lesson: C12-L01
+title: Install a container engine and run your first services
+automation: partial
+reason: "Installing Docker Engine needs sudo and internet access to Docker's apt repository, and the lab pulls images from Docker Hub; the scripts were syntax-checked and the evidence validator was tested offline, but nothing here was run against a live Docker Engine."
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 20
+# setup.sh never installs software; install with files/install_docker_ubuntu.sh (sudo). Use LAB_PORT to avoid a busy port 8080.
+# Set LAB_DIR to use a folder other than ~/c12-lab01 (its name must end in c12-lab01 for cleanup.sh).

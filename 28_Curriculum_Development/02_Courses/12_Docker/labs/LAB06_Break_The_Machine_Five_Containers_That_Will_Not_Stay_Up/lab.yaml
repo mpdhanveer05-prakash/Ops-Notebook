@@ -1,0 +1,10 @@
+id: C12-LAB06
+lesson: C12-L06
+title: "Break the machine: five containers that will not stay up"
+automation: partial
+reason: "The diagnosis itself needs Docker Engine on Linux (docker ps, logs, inspect, events, an OOM kill). The scripts always write the broken project and run static checks on the five fixes; they start containers and check running/healthy state only when docker is available. Not run against a real Docker daemon during authoring (docker was not installed on the authoring machine). The wrong-arch fault is a synthetic ELF header and behaves differently on hosts with QEMU binfmt emulation registered for that architecture."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 30
+# Public base images only: alpine:3.20 and python:3.12-alpine. check.sh fails after setup.sh and passes after solution.sh (static part verified offline).

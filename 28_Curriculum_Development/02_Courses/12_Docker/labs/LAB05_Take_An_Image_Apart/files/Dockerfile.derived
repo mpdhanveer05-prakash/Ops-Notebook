@@ -1,0 +1,4 @@
+# C12-LAB05: a derived image. One RUN step adds exactly one layer on top of the base.
+ARG BASE=node:24-alpine
+FROM ${BASE}
+RUN echo "brewbase" > /etc/c12-lab05
