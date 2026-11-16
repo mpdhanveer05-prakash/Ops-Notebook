@@ -51,3 +51,4 @@ How to see what is really finished: `python 28_Curriculum_Development/_tools/che
 - 2026-11-13, Terminal: **C16 complete in draft (27/27)**, committed. Not validated on Linux or any real cloud. Terminal's next claim: none yet.
 - 2026-11-13, Terminal: claims **C10 DevOps Fundamentals** (next unclaimed core course). Writes only `02_Courses/10_DevOps_Fundamentals/`.
 - 2026-11-13, Terminal: **C10 complete in draft (12/12)**, committed. Research citations (DORA etc.) need checking against current sources. Terminal's next claim: none yet.
+- 2026-11-16, Terminal: claims **C12 Docker** (core prerequisite for CI/CD, Kubernetes). Writes only `02_Courses/12_Docker/`.
