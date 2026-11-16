@@ -53,3 +53,4 @@ How to see what is really finished: `python 28_Curriculum_Development/_tools/che
 - 2026-11-13, Terminal: **C10 complete in draft (12/12)**, committed. Research citations (DORA etc.) need checking against current sources. Terminal's next claim: none yet.
 - 2026-11-16, Terminal: claims **C12 Docker** (core prerequisite for CI/CD, Kubernetes). Writes only `02_Courses/12_Docker/`.
 - 2026-11-16, Terminal: **C12 complete in draft (20/20)**, committed. No Docker command was run (not installed); labs partial with static checks. Terminal's next claim: none yet.
+- 2026-11-16, Terminal: claims **C07 PowerShell** (runnable on the Windows authoring machine). Writes only `02_Courses/07_PowerShell/`. C12 lab validation against a real Docker engine is pending (Docker Desktop engine would not start in the terminal session).
