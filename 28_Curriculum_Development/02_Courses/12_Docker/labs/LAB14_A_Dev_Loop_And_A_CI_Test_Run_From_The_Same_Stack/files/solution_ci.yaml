@@ -1,0 +1,14 @@
+# C12-LAB14 reference solution: compose.ci.yaml, used as
+#   docker compose -f compose.yaml -f compose.ci.yaml run --rm tests
+# Naming files with -f switches the automatic compose.override.yaml off, so no host ports and no watch rules.
+services:
+  tests:
+    build: ./sim
+    image: brewbase-sim:lab
+    command: ["python", "/app/test_flow.py"]
+    environment:
+      BASE_URL: http://web
+    networks: [edge]
+    depends_on:
+      web:
+        condition: service_healthy

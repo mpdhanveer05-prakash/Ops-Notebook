@@ -1,0 +1,11 @@
+id: C12-LAB12
+lesson: C12-L12
+title: Persist, back up and restore the Brewbase database
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs Docker Engine and Docker Hub access (postgres:17.2, postgres:17, alpine). Tag 17.2 was chosen as an older 17.x patch release; override with OLD_TAG / NEW_TAG if it is unavailable.
+# AUTHORING NOTE: written on a Windows machine without Docker; the docker commands were NOT run. bash -n passes on all scripts.

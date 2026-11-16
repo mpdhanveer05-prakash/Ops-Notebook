@@ -1,0 +1,33 @@
+%% C12-D12 Brewbase request path for troubleshooting
+%% Used in: C12-L15. Alt text: A sequence diagram of one order passing from the browser through web, orders-api, PostgreSQL and the queue, then from the worker through inventory-api back to PostgreSQL, with notes showing the symptom each hop produces when it fails (502 at web, 503 from readiness, PENDING forever, REJECTED).
+sequenceDiagram
+    autonumber
+    participant B as Browser
+    participant W as web (nginx)
+    participant O as orders-api
+    participant P as PostgreSQL
+    participant Q as queue (RabbitMQ)
+    participant K as worker
+    participant I as inventory-api
+    B->>W: POST /api/orders
+    Note over W: upstream closed or unreachable gives 502
+    W->>O: POST /orders
+    Note over O: pool exhausted or crash: connection dropped
+    O->>P: INSERT order (PENDING)
+    Note over P: wrong host or password: 500 from orders-api
+    O->>Q: publish order-processing message
+    Note over Q: wrong host or credentials: order created but no message
+    O-->>W: 201 id, PENDING
+    W-->>B: 201 id, PENDING
+    K->>Q: get next message
+    Note over K: wrong queue host: worker loops on errors, PENDING forever
+    K->>I: POST /reservations
+    Note over I: unready or slow: worker waits or fails
+    I-->>K: 200 reserved (or 409)
+    K->>P: UPDATE order CONFIRMED (or REJECTED)
+    loop every 500 ms
+        B->>W: GET /api/orders/id
+        W->>O: GET /orders/id
+        O->>P: SELECT status
+        O-->>B: status through web
+    end

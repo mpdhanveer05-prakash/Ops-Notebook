@@ -1,0 +1,12 @@
+id: C12-LAB13
+lesson: C12-L13
+title: Run the whole Brewbase system with Compose
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs Docker Engine with the Compose v2 and Buildx plugins and network access to Docker Hub and PyPI (public images and one pip package, no accounts).
+# AUTHORING NOTE: written on a Windows machine without Docker. NOT RUN end to end. Run here: python syntax, the stand-in service logic against fakes, compose_lint.py on the solution, bash -n on every script.
+# check.sh passes only against a stack that is actually running; setup.sh -> solution.sh -> check.sh -> cleanup.sh is the CI sequence.

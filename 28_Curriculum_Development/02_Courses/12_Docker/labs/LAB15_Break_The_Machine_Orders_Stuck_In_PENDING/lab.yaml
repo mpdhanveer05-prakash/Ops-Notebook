@@ -1,0 +1,12 @@
+id: C12-LAB15
+lesson: C12-L15
+title: "Break the machine: orders stuck in PENDING"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 20
+# Needs Docker Engine with Compose v2, Docker Hub and PyPI access. check.sh must FAIL after setup.sh and PASS after solution.sh.
+# Four faults: inventory-api DROP_READINESS (blocks the worker through depends_on), worker QUEUE_HOST=rabbitmq, worker WORKER_CRASH_RATE=0.3, orders-api FAIL_DB_POOL_SIZE=1.
+# AUTHORING NOTE: written on a Windows machine without Docker; NOT RUN end to end. Run here: python syntax, stand-in service logic against fakes, compose_lint.py on both compose files, bash -n on every script.

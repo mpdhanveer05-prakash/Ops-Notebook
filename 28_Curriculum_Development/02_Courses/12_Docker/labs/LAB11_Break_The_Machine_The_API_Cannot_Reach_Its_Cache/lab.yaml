@@ -1,0 +1,11 @@
+id: C12-LAB11
+lesson: C12-L11
+title: "Break the machine: the API cannot reach its cache"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 10
+# Needs Docker Engine and Docker Hub access (python:3.12-slim, valkey/valkey:8). check.sh must FAIL after setup.sh and PASS after solution.sh.
+# AUTHORING NOTE: written on a Windows machine without Docker; the docker commands were NOT run. api.py was tested against a fake cache. bash -n passes on all scripts.

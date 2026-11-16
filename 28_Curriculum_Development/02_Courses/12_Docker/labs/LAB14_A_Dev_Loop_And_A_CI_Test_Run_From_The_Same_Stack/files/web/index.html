@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Brewbase (stand-in)</title></head>
+<body>
+<h1>Brewbase order desk (stand-in)</h1>
+<p>Teaching stand-in for the Brewbase web component, not the real React front end.</p>
+<button id="go">Order one latte</button>
+<pre id="out">No order yet.</pre>
+<script>
+const out = document.getElementById("out");
+document.getElementById("go").onclick = async () => {
+  const r = await fetch("/api/orders", {method: "POST", headers: {"Content-Type": "application/json"},
+                                         body: JSON.stringify({item: "latte", qty: 1})});
+  if (!r.ok) { out.textContent = "Order failed: HTTP " + r.status; return; }
+  const {id} = await r.json();
+  for (let i = 0; i < 20; i++) {
+    const o = await (await fetch("/api/orders/" + id)).json();
+    out.textContent = "Order " + id + ": " + o.status;
+    if (o.status !== "PENDING") return;
+    await new Promise(res => setTimeout(res, 500));
+  }
+};
+</script></body></html>

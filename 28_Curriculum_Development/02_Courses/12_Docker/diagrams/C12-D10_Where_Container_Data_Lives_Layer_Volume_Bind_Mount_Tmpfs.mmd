@@ -1,0 +1,19 @@
+%% C12-D10 Where container data lives: layer, volume, bind mount, tmpfs
+%% Used in: C12-L12. Alt text: One running container at the centre with four storage locations around it: its writable layer that disappears with the container, a named volume managed by Docker, a bind mount of a host directory, and a tmpfs mount that lives only in memory; the lifetimes and typical uses are written beside each.
+flowchart TB
+    c["Running container (process sees one filesystem tree)"]
+    layer["Writable layer on top of the read-only image layers<br/>lifetime: removed with the container<br/>use: scratch files, never data you need"]
+    vol["Named volume (managed by Docker, under Docker's data directory)<br/>lifetime: until docker volume rm<br/>use: databases, anything that must outlive containers"]
+    bind["Bind mount (a path you choose on the host)<br/>lifetime: the host files themselves<br/>use: source code in development, read-only configuration"]
+    tmp["tmpfs mount (host memory only)<br/>lifetime: until the container stops<br/>use: secrets in transit, temporary working space"]
+    c --- layer
+    c ---|"/var/lib/postgresql/data"| vol
+    c ---|"/config (read-only)"| bind
+    c ---|"/run/scratch"| tmp
+    layer -. "docker rm: data lost" .-> gone["gone"]
+    vol -. "docker rm: data survives" .-> kept["still there"]
+    tmp -. "docker stop: data lost" .-> gone
+    classDef lost fill:#fecaca,stroke:#991b1b,color:#1c1917
+    classDef kept fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class layer,tmp,gone lost
+    class vol,bind,kept kept

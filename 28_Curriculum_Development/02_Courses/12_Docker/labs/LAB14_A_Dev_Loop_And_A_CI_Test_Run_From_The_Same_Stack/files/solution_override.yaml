@@ -1,0 +1,17 @@
+# C12-LAB14 reference solution: compose.override.yaml (merged automatically by plain "docker compose up").
+# Developer conveniences only: the published port and the watch rules.
+services:
+  web:
+    ports:
+      - "8080:80"
+  orders-api:
+    develop:
+      watch:
+        - action: sync
+          path: ./sim/VERSION
+          target: /app/VERSION
+        - action: sync+restart
+          path: ./sim/brewbase_sim.py
+          target: /app/brewbase_sim.py
+        - action: rebuild
+          path: ./sim/Dockerfile

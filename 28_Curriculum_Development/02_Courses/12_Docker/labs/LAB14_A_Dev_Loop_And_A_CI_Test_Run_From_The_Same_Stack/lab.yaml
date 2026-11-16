@@ -1,0 +1,12 @@
+id: C12-LAB14
+lesson: C12-L14
+title: A dev loop and a CI test run from the same stack
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20
+# Needs Docker Engine with a Compose v2 recent enough for "docker compose watch" and "watch --no-up" (record `docker compose version`), Docker Hub and PyPI access.
+# AUTHORING NOTE: written on a Windows machine without Docker; NOT RUN end to end. Run here: python syntax, stand-in service logic against fakes, compose_lint.py on the solution files, bash -n on every script.
+# The watch check is time sensitive (it waits up to 30 s); treat one flaky failure there as a reason to re-run, not to change the lab.

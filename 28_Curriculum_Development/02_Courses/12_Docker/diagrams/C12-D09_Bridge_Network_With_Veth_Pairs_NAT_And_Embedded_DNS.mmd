@@ -1,0 +1,28 @@
+%% C12-D09 Bridge network with veth pairs, NAT and embedded DNS
+%% Used in: C12-L11. Alt text: A host with one physical interface and a Linux bridge for a user-defined network; two containers connect to the bridge through veth pairs, a NAT table forwards published port 8080 to the API container, and each container asks Docker's embedded DNS at 127.0.0.11 to resolve the other container by name.
+flowchart LR
+    client["Client on the LAN or on localhost"] -->|"TCP to host port 8080"| eth0
+    subgraph host["Linux host (network namespace of the host)"]
+        eth0["eth0 (host interface)"]
+        nat["NAT table: DNAT host:8080 to api:3000, MASQUERADE for outbound traffic"]
+        br["Linux bridge br-xxxx (the gateway, illustrative 172.18.0.1)"]
+        dockerd["dockerd embedded DNS server"]
+        eth0 --> nat --> br
+        subgraph apins["Container api (own network namespace)"]
+            apiif["eth0 (illustrative 172.18.0.2)"]
+            apires["resolver 127.0.0.11"]
+        end
+        subgraph cachens["Container cache (own network namespace)"]
+            cacheif["eth0 (illustrative 172.18.0.3)"]
+        end
+        br ---|"veth pair"| apiif
+        br ---|"veth pair"| cacheif
+        apires -.->|"query: cache?"| dockerd
+        dockerd -.->|"answer: 172.18.0.3"| apires
+        apiif -->|"TCP to cache:6379 through the bridge"| cacheif
+    end
+    br -->|"outbound via MASQUERADE"| internet["Internet"]
+    classDef ns fill:#e0f2fe,stroke:#075985,color:#1c1917
+    classDef kernel fill:#fef3c7,stroke:#92400e,color:#1c1917
+    class apins,cachens ns
+    class nat,br kernel

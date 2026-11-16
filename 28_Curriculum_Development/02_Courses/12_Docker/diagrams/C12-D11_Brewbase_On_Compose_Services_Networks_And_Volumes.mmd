@@ -1,0 +1,36 @@
+%% C12-D11 Brewbase on Compose: services, networks and volumes
+%% Used in: C12-L13. Alt text: The seven Brewbase services and the one-shot migrate job drawn inside two Compose networks, edge and backend; only web publishes a port to the host, postgres and queue each use a named volume, and arrows show which service waits for which health check or for the migrate job to finish.
+flowchart LR
+    user["Browser on the host: localhost:8080"] -->|"published port 8080:80"| web
+    subgraph edge["network: edge"]
+        web["web (nginx)"]
+        oapi["orders-api"]
+    end
+    subgraph backend["network: backend"]
+        oapi2["orders-api (second interface)"]
+        inv["inventory-api"]
+        wrk["worker"]
+        mig["migrate (one-shot job)"]
+        pg[("postgres")]
+        cache[("cache (Valkey)")]
+        q[("queue (RabbitMQ)")]
+    end
+    web -->|"/api/ proxied"| oapi
+    oapi --- oapi2
+    oapi2 --> pg
+    oapi2 --> cache
+    oapi2 --> q
+    wrk --> q
+    wrk --> inv
+    wrk --> pg
+    mig --> pg
+    pg --- pgdata[["volume pgdata"]]
+    q --- mqdata[["volume mqdata"]]
+    web -. "waits: healthy" .-> oapi
+    oapi -. "waits: completed successfully" .-> mig
+    oapi -. "waits: healthy" .-> cache
+    oapi -. "waits: healthy" .-> q
+    wrk -. "waits: healthy" .-> inv
+    mig -. "waits: healthy" .-> pg
+    classDef job fill:#fef3c7,stroke:#92400e,color:#1c1917
+    class mig job
