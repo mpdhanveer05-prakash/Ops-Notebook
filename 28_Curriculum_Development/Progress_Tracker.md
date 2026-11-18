@@ -50,7 +50,7 @@
 | C11 CI/CD | draft | **29/29 (draft)** | 29/29 written | 16 | designed | Complete in draft (committed 001eb0e); covers GitHub Actions, GitLab CI, Jenkins, Azure Pipelines, Bitbucket; not validated against live runners |
 | C12 Docker | draft | 20/20 | 20/20 | 0 | drafted | Docker not installed here: no docker/buildx/compose command was run; static checks only |
 | C13 Terraform & IaC | draft | **19/19 (draft)** | 19/19 written | 12 | designed | Complete in draft (committed 7891906); no Terraform/Packer/Pulumi commands run |
-| C14 Ansible | draft | 0/16 | 0/15 | 0 | designed | |
+| C14 Ansible | draft | **16/16 (draft)** | 16/16 written | 11 | designed | Complete in draft (committed 3269837); no Ansible commands run; labs draft |
 | C15 Kubernetes | draft | **37/37 (draft)** | 37/37 written | 29 | designed | Complete in draft (committed 3257e81); not validated against a real cluster |
 | C16 Cloud Fundamentals | draft | 27/27 | 27/27 | 0 | drafted | No real cloud or Linux validation; provider facts hedged, namespace/nftables labs never run |
 | C17 AWS | draft | 0/32 | 0/32 | 0 | designed | Free-tier rules re-check (R5) |
