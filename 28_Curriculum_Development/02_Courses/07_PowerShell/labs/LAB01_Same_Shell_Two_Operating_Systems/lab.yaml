@@ -1,0 +1,11 @@
+id: C07-LAB01
+lesson: C07-L01
+title: Same shell, two operating systems
+automation: partial
+reason: "Installing PowerShell 7 and the Ubuntu VM (or WSL2) is a manual, machine-changing step and the CI image has no Windows host. The .ps1 scripts (setup, solution, check, cleanup) run on Windows PowerShell 5.1 and PowerShell 7; they were run on Windows PowerShell 5.1 only. No .sh wrappers are provided."
+platforms: [windows, ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 120
+# Offline apart from the installers. Scripts are PowerShell: run them with powershell.exe -File or pwsh -File.
+# Set LAB_DIR to use a folder other than the temp folder (its name must end in c07-lab01 for cleanup.ps1).

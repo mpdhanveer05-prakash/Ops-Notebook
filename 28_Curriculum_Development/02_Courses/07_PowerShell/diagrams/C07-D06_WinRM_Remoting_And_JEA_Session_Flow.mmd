@@ -1,0 +1,22 @@
+%% C07-D06 WinRM remoting and JEA session flow
+%% Used in: C07-L14. Alt text: A client connects to the WinRM service on a server over HTTP 5985 or HTTPS 5986, authenticates with Kerberos or NTLM, and picks a session configuration. For a normal endpoint the commands run as the caller; for a JEA endpoint the help-desk user is mapped to a role, the session is constrained to the allowed commands, and the work runs under a temporary virtual account while a transcript is written.
+sequenceDiagram
+    autonumber
+    participant C as Client (HelpDesk user)
+    participant W as WinRM service on APP01
+    participant A as Authentication (Kerberos / NTLM)
+    participant S as Session configuration BrewHelpDesk
+    participant V as Constrained runspace (virtual account)
+    participant T as Transcript folder
+    C->>W: Connect on 5985 (HTTP) or 5986 (HTTPS), ask for BrewHelpDesk
+    W->>A: Validate the caller
+    A-->>W: Identity BREWBASE\alex
+    W->>S: Is this identity allowed to connect?
+    S-->>W: Yes, group HelpDesk maps to role BrewHelpDesk
+    W->>V: Start a constrained session as a virtual account
+    V->>T: Start transcript
+    C->>V: Restart-Service -Name BrewApi
+    V-->>C: Allowed command runs, output returns
+    C->>V: Get-Process
+    V-->>C: Error: term is not recognised (not visible in this role)
+    V->>T: Record both commands

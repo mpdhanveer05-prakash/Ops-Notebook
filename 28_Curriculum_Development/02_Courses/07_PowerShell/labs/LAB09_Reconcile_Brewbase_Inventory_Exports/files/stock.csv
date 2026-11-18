@@ -1,0 +1,9 @@
+sku,name,qty_on_hand,location
+BEAN-ETH-1KG,Ethiopia Yirgacheffe 1kg,40,A1
+BEAN-COL-1KG,Colombia Huila 1kg,25,A2
+BEAN-BRA-1KG,Brazil Santos 1kg,60,A3
+BEAN-KEN-500G,Kenya AA 500g,12,A4
+FILT-V60-100,V60 filters 100pk,80,B1
+CUP-12OZ-50,"Paper cups, 12oz 50pk",30,B2
+MILK-OAT-1L,Oat milk 1L,0,C1
+GRND-ESP-250,Espresso grind 250g,18,A5

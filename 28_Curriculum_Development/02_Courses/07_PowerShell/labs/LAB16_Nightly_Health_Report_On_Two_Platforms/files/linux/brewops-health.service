@@ -1,0 +1,12 @@
+[Unit]
+Description=BrewOps nightly health report
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=brewops
+Environment=DOTNET_CLI_TELEMETRY_OPTOUT=1 POWERSHELL_TELEMETRY_OPTOUT=1
+ExecStart=/usr/bin/pwsh -NoProfile -NonInteractive -File /opt/brewops/BrewOpsHealth.ps1 -WorkDir /var/lib/brewops
+# Exit code 1 means "warning": the run worked, so do not mark the unit failed.
+SuccessExitStatus=1

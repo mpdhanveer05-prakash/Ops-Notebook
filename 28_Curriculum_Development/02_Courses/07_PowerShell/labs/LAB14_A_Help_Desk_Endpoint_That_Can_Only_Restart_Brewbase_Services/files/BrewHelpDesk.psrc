@@ -1,0 +1,11 @@
+@{
+    GUID = '8c1f0b7e-3f0e-4a0a-9a3b-5a8a1d1b0a11'
+    Author = 'Brewbase Ops'
+    Description = 'Help desk: read status of and restart the Brewbase services only'
+    VisibleCmdlets = @(
+        @{ Name = 'Get-Service'; Parameters = @{ Name = 'Name'; ValidateSet = 'BrewApi', 'BrewWorker' } },
+        @{ Name = 'Restart-Service'; Parameters = @{ Name = 'Name'; ValidateSet = 'BrewApi', 'BrewWorker' } }
+    )
+    VisibleFunctions = @()
+    VisibleExternalCommands = @()
+}

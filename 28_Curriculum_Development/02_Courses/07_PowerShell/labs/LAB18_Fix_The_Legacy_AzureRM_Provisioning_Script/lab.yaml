@@ -1,0 +1,15 @@
+id: C07-LAB18
+lesson: C07-L18
+title: Fix the legacy AzureRM provisioning script
+automation: partial
+reason: >-
+  The real run needs an Azure account (free account or student credits), an interactive or device-code sign-in and
+  Az modules, so it is manual and is never automated with real credentials. The migrated script's logic (no AzureRM
+  cmdlets, no hard-coded subscription, get-then-create idempotence, tags, -WhatIf, cleanup verification) is checked
+  offline by check.ps1 against in-memory stand-ins for the Az cmdlets; that part is PowerShell (setup.ps1, solution.ps1,
+  check.ps1, cleanup.ps1), was run on Windows 11 with Windows PowerShell 5.1 and is not wired into the Bash-based CI runner.
+platforms: [windows-powershell-5.1]
+needs_root: false
+broken_start: true
+timeout_minutes: 20
+# Cost of the manual Azure run: under USD 0.10 if the resource group is deleted the same day.

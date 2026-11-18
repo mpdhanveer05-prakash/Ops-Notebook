@@ -1,0 +1,25 @@
+%% C07-D03 How errors flow through a PowerShell script
+%% Used in: C07-L08. Alt text: A flowchart that starts with a failing command and splits into terminating errors, non-terminating errors and native exit codes. Non-terminating errors are either converted to terminating by ErrorAction Stop or continue; terminating errors go to a catch block and then finally; native exit codes only matter if the script checks LASTEXITCODE.
+flowchart TD
+    A["A command fails"] --> B{"Kind of failure"}
+    B -->|"throw, .NET exception, binding error, ThrowTerminatingError"| T["Terminating error"]
+    B -->|"cmdlet reports one item failed, Write-Error"| N["Non-terminating error"]
+    B -->|"native program exits with a non-zero code"| X["Exit code stored in LASTEXITCODE"]
+    N --> P{"ErrorAction or ErrorActionPreference"}
+    P -->|"Stop"| T
+    P -->|"Continue (default)"| C1["Printed, added to Error, script continues"]
+    P -->|"SilentlyContinue"| C2["Added to Error, not printed, script continues"]
+    P -->|"Ignore"| C3["Not recorded, script continues"]
+    X --> Q{"Does the script check it?"}
+    Q -->|"No, or only PowerShell 5.1 and 7.3 defaults"| C4["Failure is invisible, script continues"]
+    Q -->|"Yes: if LASTEXITCODE is not 0, throw"| T
+    Q -->|"PowerShell 7.4 and later with PSNativeCommandUseErrorActionPreference true"| N
+    T --> D{"try and catch around it?"}
+    D -->|"Yes, matching catch"| E["Catch block handles it or rethrows"]
+    D -->|"No"| F["Script ends with an error and a non-zero exit code"]
+    E --> G["Any finally blocks on the way out run"]
+    F --> G
+    classDef bad fill:#fecaca,stroke:#991b1b,color:#1c1917
+    classDef good fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class C1,C2,C3,C4 bad
+    class E good

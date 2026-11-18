@@ -1,0 +1,11 @@
+@{
+    SchemaVersion = '2.0.0.0'
+    GUID = '2d5e6a3c-7a3b-4c52-8f1d-6c1f0b7e9a22'
+    Author = 'Brewbase Ops'
+    SessionType = 'RestrictedRemoteServer'
+    RunAsVirtualAccount = $true
+    TranscriptDirectory = 'C:\ProgramData\JEAConfiguration\Transcripts'
+    RoleDefinitions = @{
+        'BREWBASE\HelpDesk' = @{ RoleCapabilities = 'BrewHelpDesk' }
+    }
+}

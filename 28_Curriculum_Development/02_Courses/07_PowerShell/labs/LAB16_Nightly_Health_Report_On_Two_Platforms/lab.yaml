@@ -1,0 +1,14 @@
+id: C07-LAB16
+lesson: C07-L16
+title: Nightly health report on two platforms
+automation: partial
+reason: >-
+  The Windows half (scheduled task, wrapper with transcript, JSON log, lock, overlap test) is scripted in PowerShell
+  (setup.ps1, solution.ps1, check.ps1, cleanup.ps1) and was run on Windows 11 with Windows PowerShell 5.1 as a
+  non-administrator; it is not wired into the Bash-based CI runner. The Ubuntu systemd timer half, the gMSA
+  run-as account (needs a domain) and PowerShell 7 need a VM and are manual.
+platforms: [windows-powershell-5.1]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Scripts are PowerShell, not Bash: run them with  powershell.exe -NoProfile -File setup.ps1  (or pwsh -File).

@@ -1,0 +1,8 @@
+2026-11-12T09:14:03Z INFO  orders-api started version=1.8.2
+2026-11-12T09:14:41Z WARN  reservation failed order=ORD-1004 sku=BEAN-COL-1KG requested=5 available=2 reason=insufficient_stock
+2026-11-12T09:15:10Z INFO  reservation ok order=ORD-1005 sku=BEAN-ETH-1KG requested=2
+2026-11-12T10:02:55Z WARN  reservation failed order=ORD-1011 sku=BEAN-KEN-500G requested=6 available=0 reason=insufficient_stock
+2026-11-12T10:20:00Z ERROR db connection reset retry=1
+2026-11-12T11:45:12Z WARN  reservation failed order=ORD-1019 sku=GRND-ESP-250 requested=1 available=0 reason=sku_unknown
+2026-11-12T12:30:47Z WARN  reservation failed order=ORD-1023 sku=BEAN-COL-1KG requested=3 available=2 reason=insufficient_stock
+2026-11-12T12:31:00Z INFO  reservation ok order=ORD-1024 sku=FILT-V60-100 requested=10

@@ -1,0 +1,11 @@
+id: C07-LAB15
+lesson: C07-L15
+title: Remoting worked yesterday
+automation: manual
+reason: "Needs PowerShell 7, an Ubuntu VM running sshd and a Windows Server VM, plus administrator rights to change services, sshd_config and firewall rules. Not runnable in CI or on the authoring machine (Windows 11, Windows PowerShell 5.1 only, non-elevated)."
+platforms: [ubuntu-24.04, windows-server-2025]
+needs_root: true
+broken_start: true
+timeout_minutes: 90
+# broken_start is true because the fault scripts break four things; there is no check.sh, so the proof is the successful fan-out in README step 8.
+# Not executed anywhere. Only ssh-keygen and ssh -V were run on the authoring machine.

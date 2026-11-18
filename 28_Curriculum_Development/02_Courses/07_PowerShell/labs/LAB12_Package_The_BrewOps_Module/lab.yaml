@@ -1,0 +1,11 @@
+id: C07-LAB12
+lesson: C07-L12
+title: Package the BrewOps module
+automation: partial
+reason: "setup.ps1, solution.ps1, check.ps1 and cleanup.ps1 are PowerShell (run by hand on Windows PowerShell 5.1), not Bash, so the standard CI runner cannot execute them. Publishing with PSResourceGet and installing on the Ubuntu VM need the Gallery module and a VM and are manual."
+platforms: [windows-11, ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 90
+# Verified on Windows PowerShell 5.1.26100.9711: setup -> check (4 FAIL) -> solution -> check (all PASS) -> cleanup.
+# Not run: Register-PSResourceRepository, Publish-PSResource, Install-PSResource, the Ubuntu VM step, PowerShell 7.

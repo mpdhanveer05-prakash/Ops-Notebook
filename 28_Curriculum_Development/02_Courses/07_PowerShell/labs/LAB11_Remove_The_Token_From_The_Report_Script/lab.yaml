@@ -1,0 +1,11 @@
+id: C07-LAB11
+lesson: C07-L11
+title: Remove the token from the report script
+automation: partial
+reason: "The scripts (setup.ps1, solution.ps1, check.ps1, cleanup.ps1) are PowerShell, not Bash, so the standard Bash CI runner cannot execute them; they were run by hand on Windows PowerShell 5.1. The vault part needs the SecretManagement and SecretStore modules from the PowerShell Gallery and is performed and judged by a person."
+platforms: [windows-11, ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 60
+# Verified on Windows PowerShell 5.1.26100.9711 (authoring machine): setup -> check (fails) -> solution -> check (passes) -> cleanup.
+# Not run on PowerShell 7 or Linux, and the Get-Secret path was not exercised (modules not installed).

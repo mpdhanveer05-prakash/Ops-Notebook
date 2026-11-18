@@ -1,0 +1,21 @@
+%% C07-D09 Execution policy and signing decision flow
+%% Used in: C07-L19. Alt text: A flowchart of what happens when a script file is started. PowerShell reads the effective execution policy; Restricted blocks all script files; Bypass runs everything. For AllSigned and RemoteSigned it checks whether a signature is required, then whether the signature is intact, then whether the signer is trusted, and finally the Mark of the Web. Each refusal points to its fix. Constrained Language Mode, AMSI and logging apply after the file is allowed to run.
+flowchart TD
+    S["Script file started"] --> P{"Effective execution policy?<br/>Get-ExecutionPolicy -List<br/>(first defined scope wins)"}
+    P -- "Restricted" --> X1["Blocked: running scripts is disabled<br/>Fix: choose RemoteSigned or AllSigned"]
+    P -- "Bypass / Unrestricted" --> RUN
+    P -- "AllSigned" --> SIG{"Signed and signature intact?<br/>Get-AuthenticodeSignature"}
+    P -- "RemoteSigned" --> MOTW{"Mark of the Web present?<br/>(Zone.Identifier stream)"}
+    MOTW -- "no: local file" --> RUN
+    MOTW -- "yes: downloaded" --> SIG
+    SIG -- "NotSigned" --> X2["Blocked: not digitally signed<br/>Fix: review, then sign it - or Unblock-File for RemoteSigned"]
+    SIG -- "HashMismatch" --> X3["Blocked: file changed after signing<br/>Fix: review the change, then re-sign"]
+    SIG -- "intact" --> TR{"Chain ends in a trusted root<br/>and signer is a trusted publisher?"}
+    TR -- "root not trusted" --> X4["Blocked: certificate chain not trusted<br/>Fix: distribute the root deliberately; never disable the check"]
+    TR -- "publisher unknown" --> X5["Prompt or block under AllSigned<br/>Fix: add to Trusted Publishers by policy"]
+    TR -- "trusted" --> RUN["Script is allowed to start"]
+    RUN --> LM{"Language mode and<br/>application control"}
+    LM -- "Constrained (WDAC / AppLocker policy)" --> CLM["Runs with limited language: no arbitrary .NET, no Add-Type"]
+    LM -- "Full" --> AMSI["AMSI scans script content<br/>before it executes"]
+    CLM --> AMSI
+    AMSI --> LOG["Script block logging 4104, module logging,<br/>transcription record what ran"]

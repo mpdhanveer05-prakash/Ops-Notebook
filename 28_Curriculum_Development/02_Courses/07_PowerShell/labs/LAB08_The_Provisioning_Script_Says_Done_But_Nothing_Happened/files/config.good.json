@@ -1,0 +1,7 @@
+{
+  "region": "eu-west",
+  "services": [
+    { "name": "orders-api", "port": 3000, "template": "orders-api.tmpl" },
+    { "name": "web",        "port": 8080, "template": "web.tmpl" }
+  ]
+}

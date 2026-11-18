@@ -1,0 +1,10 @@
+id: C07-LAB04
+lesson: C07-L04
+title: Build a server inventory object model
+automation: partial
+reason: "The scripts are PowerShell (.ps1), not Bash, and the CI image has not been set up to run PowerShell scripts. They were run on Windows PowerShell 5.1 only (empty starter fails, reference solution passes all 18 checks). Not run on PowerShell 7 or Linux. No .sh wrappers are provided."
+platforms: [windows, ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# Offline. Set LAB_DIR to use a folder other than the temp folder (its name must end in c07-lab04 for cleanup.ps1).

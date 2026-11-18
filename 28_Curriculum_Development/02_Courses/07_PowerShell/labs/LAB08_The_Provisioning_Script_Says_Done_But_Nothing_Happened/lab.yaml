@@ -1,0 +1,12 @@
+id: C07-LAB08
+lesson: C07-L08
+title: The provisioning script says 'done' but nothing happened
+automation: partial
+reason: "The scripts are PowerShell (setup.ps1, solution.ps1, check.ps1, cleanup.ps1), not Bash, and the provided validator is a Windows batch file (validate.cmd), so the Linux-only CI runner cannot run them. They run unattended on Windows PowerShell 5.1. A Linux port would replace validate.cmd with a shell script."
+platforms: [windows-powershell-5.1]
+needs_root: false
+broken_start: true
+timeout_minutes: 10
+# Sequence: setup.ps1 (installs the broken script), check.ps1 must FAIL, solution.ps1, check.ps1 must PASS, cleanup.ps1.
+# Verified on Windows PowerShell 5.1.26100: check.ps1 printed 9 FAIL lines after setup and 'All checks passed.' after solution.
+# Work folder $env:TEMP\c07-lab08 (LAB_DIR; the name must end in c07-lab08).

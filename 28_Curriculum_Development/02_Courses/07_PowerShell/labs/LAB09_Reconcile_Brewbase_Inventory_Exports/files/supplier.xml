@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<suppliers>
+  <supplier name="Highland Roasters">
+    <item sku="BEAN-ETH-1KG" incoming="20" eta="2026-11-20" />
+    <item sku="BEAN-KEN-500G" incoming="24" eta="2026-11-18" />
+  </supplier>
+  <supplier name="Dairy Free Ltd">
+    <item sku="MILK-OAT-1L" incoming="0" eta="" />
+  </supplier>
+  <supplier name="Paper Goods Co">
+    <item sku="CUP-12OZ-50" incoming="100" eta="2026-11-25" />
+  </supplier>
+</suppliers>

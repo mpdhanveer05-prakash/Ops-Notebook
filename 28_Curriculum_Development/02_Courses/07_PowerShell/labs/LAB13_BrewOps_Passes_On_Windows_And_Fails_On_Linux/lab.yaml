@@ -1,0 +1,10 @@
+id: C07-LAB13
+lesson: C07-L13
+title: BrewOps passes on Windows and fails on Linux
+automation: partial
+reason: "The scripts are PowerShell (not Bash) and the second half needs the Ubuntu VM with PowerShell 7 and Pester 5; neither runs in the standard Bash CI. Run by hand on Windows PowerShell 5.1: setup -> check fails five checks -> solution -> check passes. The Pester 5 tests and the Linux run were not executed (only Pester 3.4.0 and no PowerShell 7 or Linux on the authoring machine)."
+platforms: [windows-11, ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 150
+# broken_start: check.ps1 fails after setup.ps1 (static portability checks) and passes after solution.ps1.

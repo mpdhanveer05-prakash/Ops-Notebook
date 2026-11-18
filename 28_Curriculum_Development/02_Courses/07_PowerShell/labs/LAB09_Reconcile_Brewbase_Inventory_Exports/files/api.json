@@ -1,0 +1,13 @@
+{
+  "generated": "2026-11-14T06:00:00Z",
+  "items": [
+    { "sku": "BEAN-ETH-1KG",  "available": 35, "reserved": 5, "details": { "supplier": { "name": "Highland Roasters", "contact": { "email": "orders@highland.example" } } } },
+    { "sku": "BEAN-COL-1KG",  "available": 20, "reserved": 3, "details": { "supplier": { "name": "Highland Roasters", "contact": { "email": "orders@highland.example" } } } },
+    { "sku": "BEAN-BRA-1KG",  "available": 60, "reserved": 0, "details": { "supplier": { "name": "Santos Direct", "contact": { "email": "sales@santos.example" } } } },
+    { "sku": "BEAN-KEN-500G", "available": 12, "reserved": 4, "details": { "supplier": { "name": "Highland Roasters", "contact": { "email": "orders@highland.example" } } } },
+    { "sku": "FILT-V60-100",  "available": 80, "reserved": 0, "details": { "supplier": { "name": "Paper Goods Co", "contact": { "email": "hello@paper.example" } } } },
+    { "sku": "CUP-12OZ-50",   "available": 30, "reserved": 0, "details": { "supplier": { "name": "Paper Goods Co", "contact": { "email": "hello@paper.example" } } } },
+    { "sku": "MILK-OAT-1L",   "available": 0,  "reserved": 0, "details": { "supplier": { "name": "Dairy Free Ltd", "contact": { "email": "po@dairyfree.example" } } } },
+    { "sku": "TEA-EARL-100",  "available": 15, "reserved": 0, "details": { "supplier": { "name": "Santos Direct", "contact": { "email": "sales@santos.example" } } } }
+  ]
+}

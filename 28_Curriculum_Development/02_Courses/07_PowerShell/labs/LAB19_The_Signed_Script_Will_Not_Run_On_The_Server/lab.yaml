@@ -1,0 +1,17 @@
+id: C07-LAB19
+lesson: C07-L19
+title: The signed script will not run on the server
+automation: partial
+reason: >-
+  The setup, fault injection, checks and re-signing are scripted in PowerShell (setup.ps1, solution.ps1, check.ps1,
+  cleanup.ps1) and were run on Windows 11 with Windows PowerShell 5.1 as a non-administrator; they are not wired into the
+  Bash-based CI runner. Trusting the lab certificate (CurrentUser Root store) needs the learner's explicit consent in a
+  Windows dialog and was NOT performed on the authoring machine, so the AllSigned success path is unverified. Enabling
+  script block logging and transcription by Group Policy needs administrator rights and was not run.
+platforms: [windows-powershell-5.1]
+needs_root: false
+broken_start: true
+timeout_minutes: 20
+# broken_start: check.ps1 fails after setup.ps1 (7 failures) and, after solution.ps1 without -TrustLabCertificate, fails only
+# the three trust-dependent checks. With trust granted by the learner every check passes (not verified by the authors).
+# Scripts are PowerShell, not Bash: run them with  powershell.exe -NoProfile -File setup.ps1  (or pwsh -File).

@@ -1,0 +1,19 @@
+%% C07-D08 Az module authentication options
+%% Used in: C07-L18. Alt text: A decision tree for signing in with Connect-AzAccount. A person at a keyboard uses interactive sign-in, or device-code authentication when there is no browser. Unattended code running in Azure uses a managed identity. Unattended code in a CI pipeline uses workload identity federation with no stored secret. Other unattended code uses a service principal with a certificate, or a secret fetched from a vault as the last resort.
+flowchart TD
+    Q["Who or what is signing in?"] --> H{"A person<br/>at a keyboard?"}
+    H -- "yes" --> B{"Browser available<br/>on this machine?"}
+    B -- "yes" --> I["Connect-AzAccount<br/>interactive; MFA applies"]
+    B -- "no (SSH, container)" --> DC["Connect-AzAccount<br/>-UseDeviceAuthentication<br/>code entered on another device"]
+    H -- "no: unattended" --> A{"Where does the code run?"}
+    A -- "inside Azure<br/>(VM, Function, Automation)" --> MI["Connect-AzAccount -Identity<br/>managed identity: no secret"]
+    A -- "CI pipeline with an<br/>OIDC token (GitHub, Azure DevOps)" --> WIF["Connect-AzAccount -ServicePrincipal<br/>-FederatedToken<br/>workload identity federation: no secret"]
+    A -- "elsewhere<br/>(on-premises server)" --> SP{"Can it hold a certificate?"}
+    SP -- "yes" --> CERT["Service principal with certificate<br/>-CertificateThumbprint"]
+    SP -- "no" --> SEC["Service principal with a secret<br/>read from a vault at run time<br/>rotate and expire it"]
+    I --> CTX["Context: account, tenant, subscription<br/>Get-AzContext / Set-AzContext"]
+    DC --> CTX
+    MI --> CTX
+    WIF --> CTX
+    CERT --> CTX
+    SEC --> CTX

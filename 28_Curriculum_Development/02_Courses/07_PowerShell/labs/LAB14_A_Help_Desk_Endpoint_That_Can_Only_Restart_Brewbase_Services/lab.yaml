@@ -1,0 +1,10 @@
+id: C07-LAB14
+lesson: C07-L14
+title: A help-desk endpoint that can only restart Brewbase services
+automation: manual
+reason: "Needs the two Windows Server VMs and the C03 lab domain (APP01, a client, the HelpDesk (BREWBASE domain) group), administrator rights and WinRM. None of that exists on a CI runner or on the authoring machine; Part A (generating and validating the JEA files) can be run on any Windows machine without elevation."
+platforms: [windows-server-2025]
+needs_root: true
+broken_start: false
+timeout_minutes: 90
+# Validated by a person following README.md. Authoring machine (Windows 11, non-elevated, Windows PowerShell 5.1) ran only the file-validation step (Test-PSSessionConfigurationFile) and confirmed that Invoke-Command to localhost is refused without elevation.

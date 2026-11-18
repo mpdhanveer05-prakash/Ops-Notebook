@@ -1,0 +1,14 @@
+id: C07-LAB17
+lesson: C07-L17
+title: Declare the Brewbase web server
+automation: partial
+reason: >-
+  Applying the IIS configuration needs an elevated session on a Windows Server VM (LCM, WindowsFeature, IIS), and the
+  DSC v3 half needs the dsc command, which is not installed on the authoring machine. The scripted part (compiling the
+  configuration to a MOF and the Get/Test/Set convergence demo against the in-box Registry resource under HKCU) is
+  PowerShell (setup.ps1, solution.ps1, check.ps1, cleanup.ps1), needs no administrator rights and was run on Windows 11
+  with Windows PowerShell 5.1. It is not wired into the Bash-based CI runner.
+platforms: [windows-powershell-5.1]
+needs_root: false
+broken_start: false
+timeout_minutes: 15

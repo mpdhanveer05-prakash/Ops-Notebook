@@ -1,0 +1,18 @@
+%% C07-D07 Get-Test-Set convergence loop
+%% Used in: C07-L17. Alt text: A loop that starts from a desired-state document. For each resource the engine runs Get to read the current state and Test to compare it with the desired state. If they match it reports compliant and does nothing; if not, it runs Set to change only what differs and tests again. Manual changes (drift) re-enter the loop on the next run or monitoring interval.
+flowchart TD
+    D["Desired state document<br/>(configuration / MOF / dsc YAML)"] --> R["Take next resource"]
+    R --> G["Get: read the current state"]
+    G --> T{"Test: current state<br/>equals desired state?"}
+    T -- "yes" --> OK["Compliant: change nothing<br/>(idempotent no-op)"]
+    T -- "no" --> S["Set: change only what differs"]
+    S --> T2{"Test again:<br/>now equal?"}
+    T2 -- "yes" --> OK2["Converged: report changed"]
+    T2 -- "no" --> F["Report failure with the reason"]
+    OK --> N{"More resources?"}
+    OK2 --> N
+    F --> N
+    N -- "yes" --> R
+    N -- "no" --> W["Wait for next run or monitor interval"]
+    DR["Drift: someone edits the server by hand"] -.-> W
+    W --> R

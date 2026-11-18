@@ -1,0 +1,28 @@
+%% C07-D01 Windows PowerShell 5.1 and PowerShell 7 side by side
+%% Used in: C07-L01. Alt text: Two columns on one Windows machine. The left column shows Windows PowerShell 5.1 (powershell.exe, Desktop edition, .NET Framework, in-box, security fixes only). The right column shows PowerShell 7 (pwsh.exe, Core edition, .NET, installed beside it, regular releases, also available on Linux and macOS). A dashed arrow shows the Windows PowerShell compatibility layer from 7 to 5.1 for modules that only load in 5.1.
+flowchart LR
+    subgraph WIN["One Windows machine"]
+        direction LR
+        subgraph PS5["Windows PowerShell 5.1"]
+            direction TB
+            E5["powershell.exe in System32 WindowsPowerShell v1.0"]
+            R5[".NET Framework 4.x, PSEdition Desktop"]
+            M5["Modules: in-box Windows modules, older vendor modules"]
+            S5["Support: ships with Windows, security fixes only"]
+            E5 --> R5 --> M5 --> S5
+        end
+        subgraph PS7["PowerShell 7"]
+            direction TB
+            E7["pwsh.exe in Program Files PowerShell 7"]
+            R7[".NET (current), PSEdition Core"]
+            M7["Modules: PSResourceGet, Az, Pester 5, cross-platform modules"]
+            S7["Support: LTS and stable releases with end-of-support dates"]
+            E7 --> R7 --> M7 --> S7
+        end
+        M7 -. "Import-Module -UseWindowsPowerShell (compatibility session)" .-> M5
+    end
+    L["Linux and macOS hosts"] --> E7
+    classDef old fill:#fde68a,stroke:#92400e,color:#1c1917
+    classDef new fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class E5,R5,M5,S5 old
+    class E7,R7,M7,S7 new

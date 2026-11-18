@@ -1,0 +1,23 @@
+%% C07-D04 Resilient API call with pagination and retry
+%% Used in: C07-L10. Alt text: A flowchart of a loop that requests one page of an API. A 2xx answer adds the items and moves to the next page until there is none, then checks the count. 401 and other client errors stop at once, while 429, 503 and timeouts wait for Retry-After or an exponential delay and retry up to a limit before failing.
+flowchart TD
+    S["Start: page = 1, attempt = 1"] --> R["Send request with Bearer token and a timeout"]
+    R --> C{"Result"}
+    C -->|"2xx"| A["Add items to the result list"]
+    C -->|"401 or 403"| F1["Stop: wrong or missing token. Never retry"]
+    C -->|"400, 404, 415 or other 4xx"| F2["Stop: the request is wrong. Fix the script"]
+    C -->|"429, 503 or timeout"| T{"attempt below the limit?"}
+    T -->|"No"| F3["Stop: report the page, status and attempts"]
+    T -->|"Yes"| W["Wait: Retry-After seconds if sent, else 1, 2, 4 seconds (capped)"]
+    W --> N1["attempt = attempt + 1"]
+    N1 --> R
+    A --> M{"next_page present?"}
+    M -->|"Yes"| P["page = next_page, attempt = 1"]
+    P --> R
+    M -->|"No"| V{"collected count equals total?"}
+    V -->|"Yes"| D["Done: write the report"]
+    V -->|"No"| F4["Stop: data is missing, do not write a partial report"]
+    classDef stop fill:#fecaca,stroke:#991b1b,color:#1c1917
+    classDef ok fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class F1,F2,F3,F4 stop
+    class D ok

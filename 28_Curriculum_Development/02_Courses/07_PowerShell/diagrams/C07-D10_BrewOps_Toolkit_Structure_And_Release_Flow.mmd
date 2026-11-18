@@ -1,0 +1,31 @@
+%% C07-D10 BrewOps toolkit structure and release flow
+%% Used in: C07-L20. Alt text: An architecture diagram. A repository holds a BrewOps module with Public and Private functions and a manifest, entry scripts that call the module, configuration files, tests and a CHANGELOG. A CI workflow runs on a Windows runner and an Ubuntu runner, executing PSScriptAnalyzer and Pester. When both pass and a version tag is pushed, a release job builds the module folder, signs it, and publishes the versioned package and a checksum to a private repository where servers install a pinned version.
+flowchart LR
+    subgraph REPO["Repository"]
+        direction TB
+        SRC["src/BrewOps<br/>BrewOps.psd1 manifest<br/>Public/ and Private/ functions"]
+        ENT["bin/ entry scripts<br/>thin: parameters in,<br/>exit code out"]
+        CFG["config/<br/>brewops.psd1 defaults<br/>(no secrets)"]
+        TST["tests/<br/>Pester + coverage gate"]
+        DOC["README.md, CHANGELOG.md<br/>semantic version"]
+        ENT --> SRC
+        CFG --> SRC
+        TST --> SRC
+    end
+    REPO --> PR["Pull request or push"]
+    PR --> CI
+    subgraph CI["CI workflow (owned by C11)"]
+        direction TB
+        W["windows-latest<br/>PSScriptAnalyzer + Pester"]
+        U["ubuntu-latest<br/>PSScriptAnalyzer + Pester"]
+    end
+    CI -- "both green + tag v1.0.0" --> REL
+    subgraph REL["Release job"]
+        direction TB
+        B["Build: copy src to a<br/>versioned folder, set manifest version"]
+        SG["Sign scripts with<br/>the code-signing certificate"]
+        PUB["Publish package + SHA256<br/>to private repository"]
+        B --> SG --> PUB
+    end
+    REL --> RP[("Private repository<br/>BrewOps 1.0.0")]
+    RP --> SRV["Servers: Install a pinned version<br/>AllSigned verifies the signature"]

@@ -1,0 +1,16 @@
+id: C07-LAB20
+lesson: C07-L20
+title: Ship BrewOps 1.0
+automation: partial
+reason: >-
+  The toolkit, tests, coverage gate, build, checksum, local-repository publish and checks are PowerShell scripts
+  (setup.ps1, solution.ps1, check.ps1, cleanup.ps1, files/) that were run on Windows 11 with Windows PowerShell 5.1 and
+  Pester 3.4.0 as a non-administrator; they are not wired into the Bash-based CI runner. Not run: Pester 5 (the tests are
+  written in Pester 5 syntax and run on 3.4 through a converted copy), PSScriptAnalyzer (not installed), PowerShell 7,
+  Linux, the GitHub Actions workflow, signing with a trusted certificate, Publish-Module/Publish-PSResource, and the
+  peer review (needs a second learner).
+platforms: [windows-powershell-5.1]
+needs_root: false
+broken_start: false
+timeout_minutes: 25
+# Scripts are PowerShell, not Bash: run them with  powershell.exe -NoProfile -File setup.ps1  (or pwsh -File).

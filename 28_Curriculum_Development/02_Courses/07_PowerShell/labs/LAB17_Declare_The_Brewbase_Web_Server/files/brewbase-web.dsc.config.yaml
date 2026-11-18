@@ -1,0 +1,19 @@
+# DSC v3 configuration document (simplified): a marker value plus an OS information query.
+# Run on a machine with the dsc command installed:
+#   dsc config get  --file brewbase-web.dsc.config.yaml
+#   dsc config test --file brewbase-web.dsc.config.yaml
+#   dsc config set  --file brewbase-web.dsc.config.yaml
+# NOT executed by the authors (dsc was not installed on the authoring machine). Check the property names against
+# the output of "dsc resource schema --resource Microsoft.Windows/Registry" for your installed version.
+$schema: https://aka.ms/dsc/schemas/v3/bundled/config/document.json
+resources:
+  - name: Brewbase role marker
+    type: Microsoft.Windows/Registry
+    properties:
+      keyPath: HKCU\Software\C07Lab
+      valueName: Role
+      valueData:
+        String: web
+  - name: Operating system
+    type: Microsoft/OSInfo
+    properties: {}

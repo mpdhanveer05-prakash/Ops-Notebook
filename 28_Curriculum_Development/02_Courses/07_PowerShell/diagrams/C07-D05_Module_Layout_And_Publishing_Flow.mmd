@@ -1,0 +1,19 @@
+%% C07-D05 Module layout and publishing flow
+%% Used in: C07-L12. Alt text: A module folder with Public and Private function files, a root module file and a manifest is validated with Test-ModuleManifest, packed and published to a repository by Publish-PSResource, then found and installed on another machine by Find-PSResource and Install-PSResource, where it is auto-loaded from the module path.
+flowchart LR
+    subgraph SRC["Source folder BrewOps/"]
+        PUB["Public/*.ps1\nexported functions"]
+        PRI["Private/*.ps1\nhelpers"]
+        PSM["BrewOps.psm1\ndot-sources files"]
+        PSD["BrewOps.psd1\nversion, exports, requirements"]
+    end
+    PUB --> PSM
+    PRI --> PSM
+    PSM --> PSD
+    PSD --> TEST["Test-ModuleManifest\nPester + PSScriptAnalyzer"]
+    TEST --> PUBLISH["Publish-PSResource\n-Repository BrewLocal"]
+    PUBLISH --> REPO[("Repository\nfolder or feed\nBrewOps.0.1.0.nupkg")]
+    REPO --> FIND["Find-PSResource\nreview the code"]
+    FIND --> INST["Install-PSResource\n-Version 0.1.0"]
+    INST --> PATH["PSModulePath\nBrewOps/0.1.0/"]
+    PATH --> USE["Auto-load on first\ncommand use"]

@@ -1,0 +1,11 @@
+id: C07-LAB07
+lesson: C07-L07
+title: Write Test-BrewbaseHealth
+automation: partial
+reason: "The scripts are PowerShell (setup.ps1, solution.ps1, check.ps1, cleanup.ps1), not Bash, so the Linux-only CI runner cannot run them yet. They run unattended on Windows PowerShell 5.1. The syllabus tier is local-containers (Compose orders-api); no Docker was available on the authoring machine, so the lab uses a local mock of /healthz and /readyz. Running against the real Compose stack is a manual variant."
+platforms: [windows-powershell-5.1]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Sequence: setup.ps1, (learner completes BrewbaseTools.ps1), solution.ps1, check.ps1, cleanup.ps1.
+# Offline: mock services on 127.0.0.1:18770 (orders-api, ready), :18771 (payments, not ready), :18779 (ghost, nothing listening). LAB_PORT moves all three. Work folder $env:TEMP\c07-lab07 (LAB_DIR, name must end in c07-lab07).

@@ -1,0 +1,11 @@
+id: C07-LAB05
+lesson: C07-L05
+title: Health-check twenty endpoints, fast
+automation: partial
+reason: "The scripts are PowerShell (.ps1), not Bash, and the CI image has not been set up to run PowerShell scripts. They were run on Windows PowerShell 5.1 only (empty starter fails 2 checks, reference solution passes the Sequential checks and skips the Parallel ones). The ForEach-Object -Parallel path needs PowerShell 7, which was not installed on the authoring machine, so it is untested. Not run on Linux. No .sh wrappers are provided."
+platforms: [windows, ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Offline: a test server on 127.0.0.1 only. Set LAB_DIR to use a folder other than the temp folder (its name must end in c07-lab05 for cleanup.ps1).
+# Set C07_LAB05_PORT if port 18080 is busy (the two closed-port endpoints use port + 11 and + 12).

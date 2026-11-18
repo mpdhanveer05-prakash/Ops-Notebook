@@ -1,0 +1,12 @@
+%% C07-D02 Objects flowing through the pipeline
+%% Used in: C07-L02. Alt text: A left-to-right pipeline of four stages. Get-Process emits process objects, Where-Object keeps those with a working set above 100 MB, Sort-Object orders them by working set, and Select-Object -First 3 keeps three objects that are formatted into a table only at the very end. A side note shows binding by value and by property name, and that Format-Table output is not an object stream for later commands.
+flowchart LR
+    A["Get-Process<br/>emits Process objects"] -->|"objects"| B["Where-Object WS -gt 100MB<br/>keeps matching objects"]
+    B -->|"objects"| C["Sort-Object WS -Descending<br/>reorders objects"]
+    C -->|"objects"| D["Select-Object -First 3<br/>passes first 3 objects"]
+    D -->|"objects"| E["Out-Default then Format-Table<br/>formatting objects, display text only"]
+    E --> F["Terminal text"]
+    B -.-> N1["Parameter binding: a command receives each object<br/>ByValue (by type) or ByPropertyName (by name)"]
+    E -.-> N2["Never pipe Format-* output to another command:<br/>it emits formatting objects, not your data"]
+    classDef note fill:#e5e7eb,stroke:#4b5563,color:#1c1917
+    class N1,N2 note
