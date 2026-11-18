@@ -1,0 +1,32 @@
+---
+id: C04-D14
+title: "DHCP DORA exchange and lease lifecycle"
+lesson: C04-L13
+---
+sequenceDiagram
+    %% C04-D14
+    participant C as Client<br/>(no IP, MAC aa:bb:cc:dd:ee:ff)
+    participant S as DHCP Server<br/>(10.1.0.1, pool 10.1.0.100-200)
+
+    Note over C: Boot — no IP address
+
+    C->>S: 1. DISCOVER (broadcast)<br/>src: 0.0.0.0:68 → 255.255.255.255:67<br/>chaddr: aa:bb:cc:dd:ee:ff
+
+    S->>C: 2. OFFER (broadcast)<br/>yiaddr: 10.1.0.100<br/>lease: 86400 s<br/>options: gw=10.1.0.1, dns=10.1.0.1
+
+    C->>S: 3. REQUEST (broadcast)<br/>"I accept 10.1.0.100 from server 10.1.0.1"
+
+    S->>C: 4. ACKNOWLEDGE (unicast)<br/>10.1.0.100 / 255.255.255.0<br/>lease confirmed 86400 s
+
+    Note over C: Configure:<br/>ip 10.1.0.100/24<br/>gw 10.1.0.1<br/>dns 10.1.0.1
+
+    Note over C,S: T1 = 43200 s (50% of lease)
+    C->>S: REQUEST unicast (renewal)
+    S->>C: ACK (lease extended from now)
+
+    Note over C,S: T2 = 75600 s (87.5% of lease) if no T1 response
+    C->>S: REQUEST broadcast (rebind — any server)
+    S->>C: ACK (lease extended)
+
+    Note over C,S: If no response by T=86400 s
+    Note over C: Lease expires — stop using 10.1.0.100<br/>Begin new DORA cycle

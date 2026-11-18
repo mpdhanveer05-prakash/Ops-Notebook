@@ -1,0 +1,41 @@
+---
+id: C04-D15
+title: "HTTP/1.1 to HTTP/2 to HTTP/3 protocol stack"
+lesson: C04-L14
+---
+graph LR
+    %% C04-D15
+    subgraph "HTTP/1.1"
+        direction TB
+        A_HTTP["HTTP/1.1\n(text, one req/connection)"]
+        A_TLS["TLS 1.2/1.3"]
+        A_TCP["TCP"]
+        A_IP["IP"]
+        A_HTTP --> A_TLS --> A_TCP --> A_IP
+    end
+
+    subgraph "HTTP/2"
+        direction TB
+        B_HTTP["HTTP/2\n(binary, multiplexed streams\nHPACK header compression)"]
+        B_TLS["TLS 1.2/1.3\n(ALPN h2)"]
+        B_TCP["TCP"]
+        B_IP["IP"]
+        B_HTTP --> B_TLS --> B_TCP --> B_IP
+    end
+
+    subgraph "HTTP/3"
+        direction TB
+        C_HTTP["HTTP/3\n(binary, QPACK compression\nindependent streams)"]
+        C_QUIC["QUIC\n(TLS 1.3 built-in\n0-RTT reconnect)"]
+        C_UDP["UDP"]
+        C_IP["IP"]
+        C_HTTP --> C_QUIC --> C_UDP --> C_IP
+    end
+
+    HTTP1["Limitations:\nHead-of-line blocking\n6 parallel conns needed"]
+    HTTP2["Improvement:\nMultiplex on 1 TCP conn\n~40% fewer round trips"]
+    HTTP3["Improvement:\nNo TCP HoL blocking\nFaster reconnect\n1-RTT handshake"]
+
+    A_IP -.-> HTTP1
+    B_IP -.-> HTTP2
+    C_IP -.-> HTTP3

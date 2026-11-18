@@ -1,0 +1,28 @@
+%% C04-D18 SSH Secure Transport, Tunnel and Jump Host
+%% Used in: C04-L16. Alt text: Diagram showing SSH key exchange and session setup on the left, an SSH local tunnel forwarding a database port on the right, and an SSH jump-host chain at the bottom where a bastion host relays the connection to a private server.
+
+flowchart TD
+    subgraph KX["Key Exchange and Authentication"]
+        C1([Client]) -->|"1 TCP SYN → port 22"| S1([Server])
+        S1 -->|"2 Server sends public host key"| C1
+        C1 -->|"3 Client verifies host key (known_hosts)"| C1
+        C1 -->|"4 DH / ECDH key agreement"| S1
+        S1 -->|"5 Both sides derive session key"| S1
+        C1 -->|"6 Client authenticates (key or password)"| S1
+        S1 -->|"7 Encrypted shell or command channel"| C1
+    end
+
+    subgraph TUN["Local Port Forwarding (Tunnel)"]
+        DEV([Developer laptop\nlocalhost:5433]) -->|"ssh -L 5433:db:5432 jump"| JUMP([Jump host])
+        JUMP -->|"forwards to"| DB([PostgreSQL\ndb:5432])
+        DEV -->|"psql -h localhost -p 5433"| DEV
+    end
+
+    subgraph JUMP_CHAIN["Jump Host / ProxyJump Chain"]
+        WS([Workstation]) -->|"ssh -J bastion app-server"| BAS([Bastion host\npublic IP])
+        BAS -->|"SSH relay (ProxyJump)"| APP([app-server\nprivate 10.0.1.10])
+    end
+
+    style KX fill:#1a3a5c,color:#e8f4f8,stroke:#2d6a9f
+    style TUN fill:#1a4a2e,color:#e8f8ed,stroke:#2d9f5f
+    style JUMP_CHAIN fill:#4a2d1a,color:#f8ede8,stroke:#9f5f2d

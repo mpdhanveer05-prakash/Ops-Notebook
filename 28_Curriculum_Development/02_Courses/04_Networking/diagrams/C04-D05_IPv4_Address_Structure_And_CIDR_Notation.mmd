@@ -1,0 +1,41 @@
+---
+id: C04-D05
+title: "IPv4 address structure and CIDR notation"
+lesson: C04-L04
+---
+graph TB
+    %% C04-D05
+    subgraph "32-bit IPv4 Address: 192.168.1.10"
+        direction LR
+        O1["Octet 1\n11000000\n= 192"]
+        O2["Octet 2\n10101000\n= 168"]
+        O3["Octet 3\n00000001\n= 1"]
+        O4["Octet 4\n00001010\n= 10"]
+        O1 --- O2 --- O3 --- O4
+    end
+
+    subgraph "Subnet Mask /24 = 255.255.255.0"
+        direction LR
+        M1["11111111\n= 255"]
+        M2["11111111\n= 255"]
+        M3["11111111\n= 255"]
+        M4["00000000\n= 0"]
+        M1 --- M2 --- M3 --- M4
+    end
+
+    subgraph "Bitwise AND → Network Address"
+        direction LR
+        N1["11000000\n= 192"]
+        N2["10101000\n= 168"]
+        N3["00000001\n= 1"]
+        N4["00000000\n= 0"]
+        N1 --- N2 --- N3 --- N4
+    end
+
+    subgraph "CIDR Block 192.168.1.0/24"
+        NET2["Network: 192.168.1.0"]
+        BC2["Broadcast: 192.168.1.255"]
+        RANGE2["Usable hosts: 192.168.1.1 – 192.168.1.254\n(254 addresses)"]
+        NET2 --> RANGE2
+        RANGE2 --> BC2
+    end

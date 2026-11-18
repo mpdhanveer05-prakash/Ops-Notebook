@@ -1,0 +1,9 @@
+id: C04-LAB13
+lesson: C04-L13
+title: DHCP server, client and reservation
+automation: manual
+reason: "Requires dnsmasq DHCP server and dhclient in network namespaces"
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true
+timeout_minutes: 25

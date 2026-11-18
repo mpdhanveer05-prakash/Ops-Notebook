@@ -1,0 +1,9 @@
+id: C04-LAB25
+lesson: C04-L25
+title: Spoke A cannot reach Spoke B
+automation: manual
+reason: "Troubleshooting lab using Linux network namespaces to model a broken hub-and-spoke VPC topology; requires root access; not automatable in CI without a nested Linux environment."
+platforms: [ubuntu-24.04-server]
+needs_root: true
+broken_start: true
+timeout_minutes: 120

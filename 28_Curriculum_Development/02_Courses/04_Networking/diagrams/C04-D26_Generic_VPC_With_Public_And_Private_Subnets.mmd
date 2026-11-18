@@ -1,0 +1,47 @@
+%% C04-D26 Generic VPC with public and private subnets across two zones
+%% Used in: C04-L24. Alt text: Architecture diagram showing a VPC address space divided into two availability zones; each zone has a public subnet (with internet gateway route) and a private subnet (with NAT gateway route). A web tier sits in the public subnets, an application tier in the private subnets. Security groups control traffic between tiers. A NAT gateway in each public subnet provides outbound internet access for private instances.
+
+flowchart TB
+    IG([Internet Gateway\npublic IP]) --- VPC
+
+    subgraph VPC["VPC 10.0.0.0/16"]
+        subgraph ZA["Zone A"]
+            subgraph PUBA["Public subnet\n10.0.1.0/24"]
+                NGWA([NAT Gateway A\n10.0.1.10])
+                WEB1([Web server\n10.0.1.20])
+            end
+            subgraph PRVA["Private subnet\n10.0.2.0/24"]
+                APP1([App server\n10.0.2.10])
+                DB1([Database\n10.0.2.20])
+            end
+        end
+        subgraph ZB["Zone B"]
+            subgraph PUBB["Public subnet\n10.0.3.0/24"]
+                NGWB([NAT Gateway B\n10.0.3.10])
+                WEB2([Web server\n10.0.3.20])
+            end
+            subgraph PRVB["Private subnet\n10.0.4.0/24"]
+                APP2([App server\n10.0.4.10])
+                DB2([Database replica\n10.0.4.20])
+            end
+        end
+    end
+
+    IG -->|"inbound :443"| WEB1
+    IG -->|"inbound :443"| WEB2
+    WEB1 -->|"SG: port 3000"| APP1
+    WEB2 -->|"SG: port 3000"| APP2
+    APP1 -->|"SG: port 5432"| DB1
+    APP2 -->|"SG: port 5432"| DB2
+    APP1 -->|"outbound via NAT"| NGWA
+    APP2 -->|"outbound via NAT"| NGWB
+    NGWA -->|"SNAT"| IG
+    NGWB -->|"SNAT"| IG
+
+    style VPC fill:#0a1a2a,color:#e0eeff,stroke:#2a5a9f
+    style ZA fill:#0a2a1a,color:#e0ffee,stroke:#2a9f5a
+    style ZB fill:#1a0a2a,color:#eee0ff,stroke:#5a2a9f
+    style PUBA fill:#1a3a1a,color:#e8f8e8,stroke:#3a8f3a
+    style PRVA fill:#1a1a3a,color:#e8e8f8,stroke:#3a3a8f
+    style PUBB fill:#1a3a1a,color:#e8f8e8,stroke:#3a8f3a
+    style PRVB fill:#1a1a3a,color:#e8e8f8,stroke:#3a3a8f

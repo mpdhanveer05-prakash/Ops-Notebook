@@ -1,0 +1,9 @@
+id: C04-LAB12
+lesson: C04-L12
+title: Local DNS resolver and custom zone
+automation: manual
+reason: "Requires dnsmasq or systemd-resolved configuration on the course VM"
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 25

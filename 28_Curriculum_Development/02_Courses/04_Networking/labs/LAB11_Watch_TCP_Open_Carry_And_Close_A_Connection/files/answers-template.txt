@@ -1,0 +1,18 @@
+# C04-LAB11 answers. Fill in each value after the = sign (no spaces needed). Lines starting with # are ignored.
+# check.sh compares every answer with what tshark finds in your own capture files.
+
+# Part A (handshake.pcap and listener.txt)
+listener_process=
+client_port=
+client_isn=
+server_isn=
+handshake_ack=
+payload_bytes=
+# client or server
+first_fin=
+
+# Part B (refused.pcap): flags on the reply to your SYN, for example SYN,ACK or RST,ACK
+refused_flags=
+
+# Part C (loss.pcap): number of frames tshark lists with the filter tcp.analysis.retransmission
+retransmissions=

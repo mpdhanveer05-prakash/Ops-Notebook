@@ -1,0 +1,9 @@
+id: C04-LAB16
+lesson: C04-L16
+title: SSH keys, tunnels and jump hosts
+automation: manual
+reason: "Requires a running Ubuntu VM (ubu1) and interactive key generation, file permission changes, and SSH daemon configuration; no CI environment provides this."
+platforms: [ubuntu-24.04-server]
+needs_root: true
+broken_start: false
+timeout_minutes: 60

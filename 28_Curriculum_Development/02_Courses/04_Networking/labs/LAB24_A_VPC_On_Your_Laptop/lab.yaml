@@ -1,0 +1,9 @@
+id: C04-LAB24
+lesson: C04-L24
+title: A VPC on your laptop
+automation: manual
+reason: "Uses Linux network namespaces, nftables and ip route to model a cloud VPC; requires root access on a Linux VM; not automatable in CI without a nested Linux environment."
+platforms: [ubuntu-24.04-server]
+needs_root: true
+broken_start: false
+timeout_minutes: 120

@@ -1,0 +1,36 @@
+---
+id: C04-D09
+title: "VLAN tagged frames across a trunk link"
+lesson: C04-L08
+---
+graph LR
+    %% C04-D09
+    subgraph "Switch A"
+        SA_P1["Port 1\nAccess VLAN 10"]
+        SA_P2["Port 2\nAccess VLAN 20"]
+        SA_T["Port 24\nTrunk\n(VLANs 10,20)"]
+    end
+
+    subgraph "Switch B"
+        SB_T["Port 24\nTrunk\n(VLANs 10,20)"]
+        SB_P1["Port 1\nAccess VLAN 10"]
+        SB_P2["Port 2\nAccess VLAN 20"]
+    end
+
+    H1["Host A\nVLAN 10\n10.10.10.5"]
+    H2["Host B\nVLAN 20\n10.10.20.5"]
+    H3["Host C\nVLAN 10\n10.10.10.6"]
+    H4["Host D\nVLAN 20\n10.10.20.6"]
+
+    H1 -->|"Untagged\nframe"| SA_P1
+    H2 -->|"Untagged\nframe"| SA_P2
+    SA_P1 -->|"Tag VLAN 10"| SA_T
+    SA_P2 -->|"Tag VLAN 20"| SA_T
+    SA_T -->|"802.1Q tagged\n[VLAN 10]\n[VLAN 20]"| SB_T
+    SB_T -->|"Strip tag\nVLAN 10"| SB_P1
+    SB_T -->|"Strip tag\nVLAN 20"| SB_P2
+    SB_P1 -->|"Untagged\nframe"| H3
+    SB_P2 -->|"Untagged\nframe"| H4
+
+    style SA_T fill:#f4a,stroke:#a00
+    style SB_T fill:#f4a,stroke:#a00

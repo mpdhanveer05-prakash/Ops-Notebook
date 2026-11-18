@@ -1,0 +1,16 @@
+%% C04-D08 Routing and the path a packet takes
+%% Used in: C04-L07. Alt text: Four Linux network namespaces connected across three subnets. Host h1 at 10.7.1.10 connects to router r1; r1 connects to router r2 over a /30 transit link; r2 connects to host h3 at 10.7.3.10. Arrows show a packet travelling left to right with TTL decrementing from 64 at h1 to 63 at r1 to 62 at r2.
+graph LR
+    h1["**h1**\n10.7.1.10/24"]
+    r1["**r1** (router)\neth1: 10.7.1.1/24\neth0: 10.7.12.1/30"]
+    r2["**r2** (router)\neth0: 10.7.12.2/30\neth1: 10.7.3.1/24"]
+    h3["**h3**\n10.7.3.10/24"]
+
+    h1 -- "10.7.1.0/24\nTTL=64" --> r1
+    r1 -- "10.7.12.0/30 transit\nTTL=63" --> r2
+    r2 -- "10.7.3.0/24\nTTL=62" --> h3
+
+    style h1 fill:#1a73e8,color:#fff,stroke:#1557b0
+    style r1 fill:#e37400,color:#fff,stroke:#b35a00
+    style r2 fill:#e37400,color:#fff,stroke:#b35a00
+    style h3 fill:#1a73e8,color:#fff,stroke:#1557b0

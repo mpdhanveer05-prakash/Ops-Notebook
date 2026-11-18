@@ -1,0 +1,9 @@
+id: C04-LAB10
+lesson: C04-L10
+title: "The data centre cannot be reached from Shop 2"
+automation: manual
+reason: "Troubleshooting scenario requiring nftables and network namespaces"
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true
+timeout_minutes: 30

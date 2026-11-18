@@ -1,0 +1,17 @@
+%% C04-D07 SLAAC and Neighbor Discovery exchange
+%% Used in: C04-L06. Alt text: A sequence diagram between host h1, router r1 and other nodes on the link. h1 creates a link-local address and checks it is unique, solicits a router, receives a router advertisement with the prefix fd00:6:0:1::/64, builds its global address and default route, checks the new address, resolves the router's MAC with a neighbor solicitation and advertisement, then sends its first packet through the router.
+sequenceDiagram
+    participant H as h1 (MAC 02:00:00:06:01:10)
+    participant R as r1 eth1 (fe80::ff:fe06:101)
+    participant N as Other nodes on the link
+    Note over H: Link up: build link-local fe80::ff:fe06:110 (tentative)
+    H->>N: NS from :: to ff02::1:ff06:110 "is anyone using fe80::ff:fe06:110?" (DAD)
+    Note over H: No answer within about 1 s: link-local becomes usable
+    H->>R: RS from fe80::ff:fe06:110 to ff02::2 "any routers?"
+    R->>H: RA from fe80::ff:fe06:101 to ff02::1: prefix fd00:6:0:1::/64, A=1, L=1, router lifetime 30 s
+    Note over H: Build fd00:6:0:1:0:ff:fe06:110 (EUI-64) and default route via fe80::ff:fe06:101
+    H->>N: NS from :: to ff02::1:ff06:110 (DAD for the new global address)
+    Note over H: Address becomes usable
+    H->>R: NS to ff02::1:ff06:101 "what is the MAC of fe80::ff:fe06:101?"
+    R->>H: NA "fe80::ff:fe06:101 is at 02:00:00:06:01:01"
+    H->>R: First packet to fd00:6:0:2:0:ff:fe06:210 via the router

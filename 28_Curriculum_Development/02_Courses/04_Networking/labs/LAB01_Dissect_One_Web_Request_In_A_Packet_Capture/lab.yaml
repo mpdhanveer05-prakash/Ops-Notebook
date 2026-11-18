@@ -1,0 +1,9 @@
+id: C04-LAB01
+lesson: C04-L01
+title: Dissect one web request in a packet capture
+automation: partial
+reason: "Labelling each header with its layer and PDU name is done by eye in the Wireshark GUI on the learner's own computer. The ten graded questions are automated: setup.sh copies the capture and a blank answer sheet, solution.sh fills in the reference answers, and check.sh grades the sheet against facts it reads from the capture itself."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 45

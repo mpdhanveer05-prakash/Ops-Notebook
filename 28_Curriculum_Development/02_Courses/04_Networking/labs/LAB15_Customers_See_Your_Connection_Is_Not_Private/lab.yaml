@@ -1,0 +1,12 @@
+id: C04-LAB15
+lesson: C04-L15
+title: "Customers see 'Your connection is not private'"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # apt installs (docker.io, tcpdump), docker through sudo, tcpdump capture
+broken_start: true        # setup.sh ends by running break.sh: expired shop leaf without intermediate, wrong name on api
+timeout_minutes: 20
+# Needs Docker Engine (installed as Ubuntu's docker.io package if missing) and internet access to pull nginx:stable-alpine.
+# Work directory: ~/c04-lab15 (created by setup.sh, removed by cleanup.sh). Container: c04-lab15-nginx on 127.0.0.1:8443.
+# The Wireshark step (Part C) happens on the learner's host; check.sh only verifies that the capture and key log exist.

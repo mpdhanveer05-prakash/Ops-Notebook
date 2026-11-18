@@ -1,0 +1,23 @@
+%% C04-D21 Brewbase behind an NGINX reverse proxy
+%% Used in: C04-L19. Alt text: Customers reach one NGINX proxy over HTTPS. NGINX redirects plain HTTP, terminates TLS, serves the static web files itself and forwards /api/ requests with client headers to a pool of three orders-api replicas over plain HTTP on a private network.
+flowchart LR
+    C["Customer browser or curl<br/>shop.brewbase.test"]
+    subgraph EDGE["Public side"]
+      P80["NGINX :80<br/>return 301 to HTTPS"]
+      P443["NGINX :443<br/>TLS termination, HTTP/2<br/>access log, limit_req"]
+    end
+    subgraph PRIV["Private network (Docker bridge)"]
+      WEB["location /<br/>static web files<br/>/usr/share/nginx/html"]
+      UP{{"upstream orders_api<br/>round robin, max_fails,<br/>keepalive"}}
+      O1["orders-1 :3000"]
+      O2["orders-2 :3000"]
+      O3["orders-3 :3000"]
+    end
+    C -- "1 HTTP" --> P80
+    P80 -. "2 301 Location: https://..." .-> C
+    C -- "3 HTTPS (TLS 1.3, h2)" --> P443
+    P443 -- "4a GET /" --> WEB
+    P443 -- "4b /api/* plus Host,<br/>X-Real-IP, X-Forwarded-For,<br/>X-Forwarded-Proto" --> UP
+    UP -- "5 plain HTTP/1.1" --> O1
+    UP --> O2
+    UP --> O3

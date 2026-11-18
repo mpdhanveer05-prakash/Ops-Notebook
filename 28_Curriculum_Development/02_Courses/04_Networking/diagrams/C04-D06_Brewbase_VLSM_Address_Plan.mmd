@@ -1,0 +1,23 @@
+%% C04-D06 Brewbase VLSM address plan
+%% Used in: C04-L05. Alt text: A topology diagram showing the Brewbase 10.0.0.0/16 address space divided into zones. The parent block is split into HQ LAN 10.0.0.0/24, Data-centre LAN 10.0.1.0/24, a shop zone 10.0.2.0/22 containing per-shop /27 tills and staff subnets, and a point-to-point zone 10.0.16.0/22 containing /30 links from each shop to the data centre.
+graph TD
+    Parent["<b>10.0.0.0/16</b><br/>Brewbase master allocation"]
+
+    Parent --> HQ["<b>10.0.0.0/24</b><br/>HQ LAN<br/>254 usable hosts<br/>Gateway 10.0.0.1"]
+    Parent --> DC["<b>10.0.1.0/24</b><br/>Data-centre LAN<br/>254 usable hosts<br/>Gateway 10.0.1.1"]
+    Parent --> ShopZone["<b>10.0.2.0/22</b><br/>Shop LANs (80 × /27)"]
+    Parent --> PtPZone["<b>10.0.16.0/22</b><br/>Point-to-point links (40 × /30)"]
+
+    ShopZone --> S1T["10.0.2.0/27<br/>Shop 1 Tills<br/>30 usable"]
+    ShopZone --> S1S["10.0.2.32/27<br/>Shop 1 Staff<br/>30 usable"]
+    ShopZone --> S2T["10.0.2.64/27<br/>Shop 2 Tills<br/>30 usable"]
+    ShopZone --> S2S["10.0.2.96/27<br/>Shop 2 Staff<br/>30 usable"]
+    ShopZone --> SDOT["… Shop 3–40<br/>same pattern …"]
+
+    PtPZone --> L1["10.0.16.0/30<br/>Shop 1 ↔ DC<br/>2 usable"]
+    PtPZone --> L2["10.0.16.4/30<br/>Shop 2 ↔ DC<br/>2 usable"]
+    PtPZone --> LDOT["… Shop 3–40 ↔ DC …"]
+
+    style Parent fill:#1a3a5c,color:#fff
+    style ShopZone fill:#1a4a2c,color:#fff
+    style PtPZone fill:#4a2c1a,color:#fff

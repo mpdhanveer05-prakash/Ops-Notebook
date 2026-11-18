@@ -1,0 +1,31 @@
+%% C04-D10 Address rewriting through source and destination NAT
+%% Used in: C04-L09. Alt text: Flow diagram showing a NAT router between a private network (10.100.0.0/24) and the internet. Numbered arrows trace two packet flows: (1-4) a private client making an outbound request where the postrouting hook replaces the source address with the router's public IP (masquerade), and the prerouting hook restores the destination on the reply using conntrack. (5-8) an external client hitting a port-forward where the prerouting hook changes the destination to an internal server (DNAT), and postrouting restores the source on the reply.
+flowchart TD
+    subgraph PRI ["Private  10.100.0.0/24"]
+        direction LR
+        CLI["Client\n10.100.0.10"]
+        WEB["Web server\n10.100.0.20 : 80"]
+    end
+
+    subgraph RTR ["NAT router   eth-lan=10.100.0.1   eth-wan=203.0.113.1"]
+        PRE["prerouting hook  (priority –100)\nDNAT: dst 203.0.113.1:8080 → 10.100.0.20:80"]
+        POST["postrouting hook  (priority 100)\nmasquerade: src 10.100.0.x → 203.0.113.1"]
+        CT[("conntrack table\nproto | orig-src:port | orig-dst:port | xlat-src:port")]
+    end
+
+    subgraph NET ["Internet"]
+        REM["Remote host\n198.51.100.5"]
+    end
+
+    CLI -- "① src=10.100.0.10:4321  dst=1.1.1.1:443" --> POST
+    POST -- "② src=203.0.113.1:4321  dst=1.1.1.1:443\n(masquerade rewrites source)" --> REM
+    REM -- "③ reply  src=1.1.1.1:443  dst=203.0.113.1:4321" --> PRE
+    PRE -- "④ src=1.1.1.1:443  dst=10.100.0.10:4321\n(reverse SNAT from conntrack)" --> CLI
+
+    REM -- "⑤ src=198.51.100.5:7000  dst=203.0.113.1:8080" --> PRE
+    PRE -- "⑥ src=198.51.100.5:7000  dst=10.100.0.20:80\n(DNAT rewrites destination)" --> WEB
+    WEB -- "⑦ reply  src=10.100.0.20:80  dst=198.51.100.5:7000" --> POST
+    POST -- "⑧ src=203.0.113.1:8080  dst=198.51.100.5:7000\n(reverse DNAT from conntrack)" --> REM
+
+    POST -. "records translation" .-> CT
+    PRE -. "looks up translation" .-> CT

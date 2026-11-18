@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    participant C as Client<br/>(Browser / curl)
+    participant S as Server<br/>(NGINX)
+
+    Note over C,S: TCP connection already established
+
+    rect rgb(230, 245, 255)
+        Note over C,S: TLS 1.3 Handshake (1 RTT)
+        C->>S: ClientHello<br/>[TLS version, cipher suites, key_share (DH public key), SNI]
+        S->>C: ServerHello<br/>[chosen cipher, key_share (DH public key)]
+        Note over C,S: Both sides derive handshake keys<br/>from DH shared secret (never transmitted)
+        S->>C: {EncryptedExtensions}<br/>[ALPN result, server params]
+        S->>C: {Certificate}<br/>[leaf + intermediate chain]
+        S->>C: {CertificateVerify}<br/>[signature over handshake transcript]
+        S->>C: {Finished}<br/>[HMAC over handshake]
+        Note over C: Verify certificate chain → root CA in trust store<br/>Verify CertificateVerify signature<br/>Verify Finished MAC
+        C->>S: {Finished}<br/>[HMAC over handshake]
+        Note over C,S: Both sides derive application keys
+    end
+
+    rect rgb(230, 255, 230)
+        Note over C,S: Encrypted Application Data
+        C->>S: [GET /orders HTTP/2]
+        S->>C: [200 OK — application data]
+    end
+
+    Note over C,S: Optional: 0-RTT resumption on reconnect<br/>Client sends early data with ClientHello

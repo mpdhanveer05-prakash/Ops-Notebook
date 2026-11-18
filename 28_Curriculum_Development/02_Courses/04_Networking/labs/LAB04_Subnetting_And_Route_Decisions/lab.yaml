@@ -1,0 +1,9 @@
+id: C04-LAB04
+lesson: C04-L04
+title: Subnetting and route decisions
+automation: manual
+reason: "Primarily a calculation exercise with optional namespace verification"
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20

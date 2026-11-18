@@ -1,0 +1,9 @@
+id: C04-LAB03
+lesson: C04-L03
+title: Build a mini switched network
+automation: manual
+reason: "Requires Linux network namespaces and bridge utilities"
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 20

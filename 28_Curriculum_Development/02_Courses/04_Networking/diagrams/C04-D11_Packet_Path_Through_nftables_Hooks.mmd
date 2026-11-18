@@ -1,0 +1,29 @@
+%% C04-D11 Packet path through nftables hooks
+%% Used in: C04-L10. Alt text: Flow diagram showing the five netfilter hooks a packet passes through on a Linux router. Packets arriving on a NIC always enter the prerouting hook. Packets destined for the local machine continue to the input hook and then to a local process; that process's replies go to the output hook. Packets being forwarded continue from prerouting to the forward hook. Both the output and forward paths converge at the postrouting hook before leaving the NIC. nftables filter rules sit at the input and forward hooks; NAT rules sit at prerouting and postrouting.
+flowchart LR
+    NIC_IN(["NIC in\n(ingress)"])
+    PRE["prerouting\npriority –100 … 0\nconntrack, raw, DNAT"]
+
+    subgraph LOCAL ["Packet for this host"]
+        direction TB
+        INP["input\npriority 0\nhost firewall rules\nct state new/estab/related/invalid"]
+        LPROC(["local process"])
+    end
+
+    subgraph FWDED ["Packet being forwarded"]
+        direction TB
+        FWD["forward\npriority 0\nrouted-traffic filter\nnet.ipv4.ip_forward = 1"]
+    end
+
+    OUT["output\npriority 0\nlocally generated packets"]
+    POST["postrouting\npriority 100\nSNAT / masquerade"]
+    NIC_OUT(["NIC out\n(egress)"])
+
+    NIC_IN --> PRE
+    PRE -- "dst = local address" --> INP
+    INP --> LPROC
+    LPROC --> OUT
+    PRE -- "dst = other host\n(forwarding)" --> FWD
+    FWD --> POST
+    OUT --> POST
+    POST --> NIC_OUT

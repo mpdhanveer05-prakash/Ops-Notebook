@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brewbase shop</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  li { margin: .3rem 0; } small { color: #666; }
+</style>
+</head>
+<body>
+<h1>Brewbase shop</h1>
+<p>Menu loaded from <code>/api/menu</code> through the NGINX reverse proxy.</p>
+<ul id="menu"><li>Loading...</li></ul>
+<p><small id="served"></small></p>
+<script>
+fetch("/api/menu").then(function (r) {
+  document.getElementById("served").textContent = "Answered by " + (r.headers.get("X-Served-By") || "unknown");
+  return r.json();
+}).then(function (items) {
+  document.getElementById("menu").innerHTML = items.map(function (i) {
+    return "<li>" + i.name + " - " + (i.price_cents / 100).toFixed(2) + "</li>";
+  }).join("");
+}).catch(function () {
+  document.getElementById("menu").innerHTML = "<li>The menu could not be loaded.</li>";
+});
+</script>
+</body>
+</html>

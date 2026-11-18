@@ -1,0 +1,24 @@
+%% C04-D25 Layered troubleshooting decision flow
+%% Used in: C04-L23. Alt text: A flowchart that starts with triage questions, reproduces the symptom, then tests seven layers in order (link, address, route, name, port, TLS, application); the first failing layer leads to a half-split along the path, one change, a re-test as the user and an incident note.
+flowchart TD
+    T["Triage<br/>what fails, for whom,<br/>since when, what changed?"] --> R["Reproduce as the user<br/>and write down the exact error"]
+    R --> L1{"1 Link<br/>interface UP, neighbour<br/>MAC resolved?"}
+    L1 -- no --> FIX
+    L1 -- yes --> L2{"2 Address<br/>right IP, mask,<br/>no duplicate?"}
+    L2 -- no --> FIX
+    L2 -- yes --> L3{"3 Route<br/>gateway reachable,<br/>path there AND back?"}
+    L3 -- no --> HS
+    L3 -- yes --> L4{"4 Name<br/>does DNS return<br/>the right address?"}
+    L4 -- no --> FIX
+    L4 -- yes --> L5{"5 Port<br/>TCP connect works,<br/>nothing drops it?"}
+    L5 -- no --> HS
+    L5 -- yes --> L6{"6 TLS<br/>handshake and<br/>certificate valid?"}
+    L6 -- no --> FIX
+    L6 -- yes --> L7{"7 Application<br/>right status code<br/>and full response?"}
+    L7 -- no --> HS
+    L7 -- yes --> DONE["Symptom gone?<br/>re-check every layer<br/>for a second fault"]
+    HS["Half-split the path<br/>test from the midpoint<br/>(router, LB, server)"] --> FIX
+    FIX["Change ONE thing<br/>(note time and reason)"] --> V["Re-test as the user"]
+    V -- still failing --> L1
+    V -- works --> DONE
+    DONE --> N["Write the incident note<br/>timeline, evidence, cause,<br/>fix, prevention"]

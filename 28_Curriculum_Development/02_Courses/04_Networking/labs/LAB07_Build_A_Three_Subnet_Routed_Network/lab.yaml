@@ -1,0 +1,19 @@
+id: C04-LAB07
+title: Build a three-subnet routed network
+lesson: C04-L07
+tier: local-vm
+automation: full
+duration_minutes: 75
+broken_start: false
+scripts:
+  setup: setup.sh
+  solution: solution.sh
+  check: check.sh
+  cleanup: cleanup.sh
+objectives:
+  - Build a three-subnet topology with Linux network namespaces
+  - Enable IP forwarding on router namespaces
+  - Add static routes including return paths
+  - Verify end-to-end connectivity with ping and traceroute
+environment: Ubuntu Server 24.04 LTS VM (ubu1) with iproute2 and netlab
+cost: Free

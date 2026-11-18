@@ -1,0 +1,21 @@
+%% C04-D01 Encapsulation across the TCP/IP layers
+%% Used in: C04-L01. Alt text: Two vertical stacks. On the sender, an HTTP message gains a TCP header, then an IP header, then an Ethernet header and trailer as it moves down through transport, internet and link layers to the physical wire. On the receiver, the frame moves up through the same layers, each removing its header, until the web server reads the message.
+flowchart TB
+    subgraph SENDER["Sending host (the customer's laptop)"]
+      direction TB
+      A1["Application: HTTP message<br/>GET /menu ... (85 B)"]
+      T1["Transport: TCP segment<br/>[TCP hdr 20 B | message]"]
+      I1["Internet: IP packet<br/>[IP hdr 20 B | segment]"]
+      L1["Link: Ethernet frame<br/>[Eth hdr 14 B | packet | FCS 4 B]"]
+      A1 -->|"add ports"| T1 -->|"add IP addresses"| I1 -->|"add MAC addresses"| L1
+    end
+    WIRE(["Physical: bits on copper, fibre or radio"])
+    subgraph RECEIVER["Receiving host (the web server)"]
+      direction BT
+      L2["Link: check FCS, read MACs,<br/>remove Ethernet header"]
+      I2["Internet: read IP addresses,<br/>remove IP header"]
+      T2["Transport: read ports, deliver<br/>to the program on port 80"]
+      A2["Application: web server reads<br/>GET /menu"]
+      L2 --> I2 --> T2 --> A2
+    end
+    L1 --> WIRE --> L2

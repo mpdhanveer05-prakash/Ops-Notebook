@@ -1,0 +1,32 @@
+---
+id: C04-D13
+title: "DNS query path from stub resolver to root"
+lesson: C04-L12
+---
+sequenceDiagram
+    %% C04-D13
+    participant App as Application<br/>(Till)
+    participant Stub as Stub Resolver<br/>(OS libc)
+    participant Rec as Recursive Resolver<br/>(shop router / 8.8.8.8)
+    participant Root as Root Nameserver<br/>(one of 13 groups)
+    participant TLD as .test TLD NS
+    participant Auth as ns1.brewbase.test<br/>(Authoritative NS)
+
+    App->>Stub: gethostbyname("api.brewbase.test")
+    Note over Stub: Check /etc/hosts → miss<br/>Check local cache → miss
+    Stub->>Rec: Recursive query: A api.brewbase.test?
+    Note over Rec: Cache miss
+
+    Rec->>Root: Iterative: A api.brewbase.test?
+    Root-->>Rec: Referral: .test → ns1.iana.test (198.51.100.1)
+
+    Rec->>TLD: Iterative: A api.brewbase.test?
+    TLD-->>Rec: Referral: brewbase.test → ns1.brewbase.test (203.0.113.1)
+
+    Rec->>Auth: Iterative: A api.brewbase.test?
+    Auth-->>Rec: Answer: A 203.0.113.10 TTL 300
+
+    Note over Rec: Cache: api.brewbase.test → 203.0.113.10 for 300 s
+    Rec-->>Stub: Answer: 203.0.113.10
+    Note over Stub: Cache for 300 s
+    Stub-->>App: 203.0.113.10

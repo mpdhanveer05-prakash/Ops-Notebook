@@ -1,0 +1,18 @@
+id: C04-LAB11
+title: Watch TCP open, carry and close a connection
+lesson: C04-L11
+tier: local-vm
+automation: full
+duration_minutes: 60
+broken_start: false
+scripts:
+  setup: setup.sh
+  solution: solution.sh
+  check: check.sh
+objectives:
+  - Capture a TCP three-way handshake with tcpdump
+  - Identify SYN, SYN-ACK, ACK, PSH, FIN flags in a capture
+  - Observe sequence and acknowledgement numbers advancing
+  - Distinguish TCP states with ss -tnp
+environment: Ubuntu Server 24.04 LTS VM (ubu1) with iproute2 and tcpdump
+cost: Free

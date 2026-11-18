@@ -1,0 +1,37 @@
+%% C04-D20 Load Balancing Algorithms and Layers
+%% Used in: C04-L18. Alt text: Two-panel diagram. Left shows three load-balancing algorithms - round-robin cycling through three servers, least-connections directing traffic to the server with fewest active connections, and IP hash consistently routing a client to the same server. Right shows the difference between layer 4 (TCP/UDP) and layer 7 (HTTP) load balancing.
+
+flowchart TD
+    subgraph ALGOS["Load Balancing Algorithms"]
+        direction LR
+        subgraph RR["Round Robin"]
+            LB1([Load Balancer]) -->|"Request 1"| S1A([Server A])
+            LB1 -->|"Request 2"| S1B([Server B])
+            LB1 -->|"Request 3"| S1C([Server C])
+            LB1 -->|"Request 4"| S1A
+        end
+        subgraph LC["Least Connections"]
+            LB2([Load Balancer\nS1:5 conns\nS2:12 conns\nS3:3 conns]) -->|"Next request"| S3A([Server 3\n3 connections])
+        end
+        subgraph IH["IP Hash"]
+            LB3([Load Balancer]) -->|"Client 1.2.3.4\nalways"| S2A([Server A])
+            LB3 -->|"Client 5.6.7.8\nalways"| S2B([Server B])
+        end
+    end
+
+    subgraph LAYERS["L4 vs L7 Load Balancing"]
+        direction LR
+        subgraph L4["Layer 4 (Transport)"]
+            CL4([Client]) -->|"TCP/UDP by IP+port"| L4LB([L4 Load Balancer])
+            L4LB -->|"Forwards TCP stream"| BE1([Backend 1])
+            L4LB -->|"Forwards TCP stream"| BE2([Backend 2])
+        end
+        subgraph L7["Layer 7 (Application)"]
+            CL7([Client]) -->|"Full HTTP request"| L7LB([L7 Load Balancer\nterminates TLS\nreads headers])
+            L7LB -->|"GET /api → "| API([API servers])
+            L7LB -->|"GET /static → "| STAT([Static servers])
+        end
+    end
+
+    style ALGOS fill:#1a3a5c,color:#e8f4f8,stroke:#2d6a9f
+    style LAYERS fill:#1a4a2e,color:#e8f8ed,stroke:#2d9f5f

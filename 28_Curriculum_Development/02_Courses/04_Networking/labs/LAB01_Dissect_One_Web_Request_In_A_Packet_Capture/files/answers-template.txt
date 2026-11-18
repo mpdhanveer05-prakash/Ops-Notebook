@@ -1,0 +1,12 @@
+# C04-LAB01 answer sheet. Write each answer after the = sign, no spaces. Example: q6_server_port=443
+# MAC addresses in the form aa:bb:cc:dd:ee:ff; IP addresses in dotted decimal; numbers in decimal.
+q1_client_mac=
+q2_destination_mac_of_request=
+q3_client_ip=
+q4_server_ip=
+q5_client_port=
+q6_server_port=
+q7_request_ttl=
+q8_hops_from_server=
+q9_http_status=
+q10_http_bytes_in_request_frame=

@@ -1,0 +1,32 @@
+%% C04-D12 TCP connection lifecycle
+%% Used in: C04-L11. Alt text: A state diagram of one TCP connection. A client goes from CLOSED to SYN-SENT to ESTABLISHED; a server goes from LISTEN to SYN-RECEIVED to ESTABLISHED. The side that closes first passes through FIN-WAIT-1, FIN-WAIT-2 and TIME-WAIT; the other side passes through CLOSE-WAIT and LAST-ACK; a reset jumps straight to CLOSED.
+stateDiagram-v2
+    state "CLOSED" as CLOSED
+    state "LISTEN" as LISTEN
+    state "SYN-SENT" as SYN_SENT
+    state "SYN-RECEIVED" as SYN_RCVD
+    state "ESTABLISHED" as ESTAB
+    state "FIN-WAIT-1" as FIN_WAIT_1
+    state "FIN-WAIT-2" as FIN_WAIT_2
+    state "CLOSING" as CLOSING
+    state "TIME-WAIT" as TIME_WAIT
+    state "CLOSE-WAIT" as CLOSE_WAIT
+    state "LAST-ACK" as LAST_ACK
+
+    [*] --> CLOSED
+    CLOSED --> LISTEN: server app calls listen()
+    CLOSED --> SYN_SENT: client app calls connect(), send SYN
+    LISTEN --> SYN_RCVD: SYN arrives, send SYN+ACK
+    SYN_SENT --> ESTAB: SYN+ACK arrives, send ACK
+    SYN_SENT --> CLOSED: RST arrives (connection refused)
+    SYN_RCVD --> ESTAB: ACK arrives
+    ESTAB --> FIN_WAIT_1: our app closes first, send FIN
+    ESTAB --> CLOSE_WAIT: peer FIN arrives, send ACK
+    FIN_WAIT_1 --> FIN_WAIT_2: ACK of our FIN arrives
+    FIN_WAIT_1 --> CLOSING: peer FIN arrives first (simultaneous close)
+    FIN_WAIT_2 --> TIME_WAIT: peer FIN arrives, send ACK
+    CLOSING --> TIME_WAIT: ACK of our FIN arrives
+    TIME_WAIT --> CLOSED: 2 x MSL timer expires (60 s on Linux)
+    CLOSE_WAIT --> LAST_ACK: our app calls close(), send FIN
+    LAST_ACK --> CLOSED: ACK of our FIN arrives
+    ESTAB --> CLOSED: RST sent or received (abort)

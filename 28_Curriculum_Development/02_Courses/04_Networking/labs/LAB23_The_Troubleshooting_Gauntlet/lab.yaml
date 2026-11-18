@@ -1,0 +1,11 @@
+id: C04-LAB23
+lesson: C04-L23
+title: The troubleshooting gauntlet
+automation: full          # setup.sh injects one random fault for learners; in CI (CI=true) it injects all eight,
+                          # so solution.sh and check.sh exercise every fault and its fix in one run.
+                          # Not automated: the learner's incident notes (judged against the rubric in the README).
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true          # network namespaces, nftables, dnsmasq and HAProxy inside namespaces; apt installs
+broken_start: true
+timeout_minutes: 20

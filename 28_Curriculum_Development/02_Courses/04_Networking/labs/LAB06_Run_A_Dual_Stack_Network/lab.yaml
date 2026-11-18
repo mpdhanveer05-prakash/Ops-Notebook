@@ -1,0 +1,9 @@
+id: C04-LAB06
+lesson: C04-L06
+title: Run a dual-stack network
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 15

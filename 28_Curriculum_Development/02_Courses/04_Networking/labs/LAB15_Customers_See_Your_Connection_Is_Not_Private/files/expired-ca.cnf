@@ -1,0 +1,17 @@
+# C04-LAB15: minimal "openssl ca" configuration, used only by break.sh to issue a certificate with dates in
+# the past (openssl x509 -req cannot backdate on OpenSSL 3.0). LAB_CA_DIR is exported by files/pki.sh.
+[ca]
+default_ca = lab_ca
+
+[lab_ca]
+dir             = $ENV::LAB_CA_DIR
+database        = $dir/index.txt
+new_certs_dir   = $dir/newcerts
+serial          = $dir/serial
+default_md      = sha256
+policy          = policy_any
+unique_subject  = no
+copy_extensions = none
+
+[policy_any]
+commonName = supplied

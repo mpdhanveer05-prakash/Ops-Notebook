@@ -1,0 +1,46 @@
+%% C04-D27 Hub-and-spoke with hybrid VPN and DNS forwarding
+%% Used in: C04-L25. Alt text: Architecture diagram showing a hub VPC connected to two spoke VPCs via VPC peering and to an on-premises office via site-to-site VPN. DNS conditional forwarding routes .brewbase.internal queries to the hub's private DNS resolver. Traffic from Spoke A to Spoke B must transit the hub because VPC peering is non-transitive.
+
+flowchart TB
+    subgraph ON_PREM["On-premises office\n192.168.0.0/16"]
+        OFW([VPN gateway\n192.168.1.1])
+        DNS_OP([DNS resolver\n192.168.1.53\nforwards *.brewbase.internal → 10.0.0.2])
+        DEVBOX([Developer workstation\n192.168.1.100])
+    end
+
+    subgraph HUB["Hub VPC\n10.0.0.0/16"]
+        VGW([VPN endpoint\n10.0.0.1])
+        DNS_HUB([Private DNS resolver\n10.0.0.2\n*.brewbase.internal])
+        TGW([Transit route table\nenforces spoke isolation])
+        SH([Shared services\n10.0.1.0/24])
+    end
+
+    subgraph SPOKE_A["Spoke A VPC\n10.1.0.0/16\n(orders workload)"]
+        APP_A([orders-api\n10.1.0.10])
+        DB_A([orders-db\n10.1.1.10])
+    end
+
+    subgraph SPOKE_B["Spoke B VPC\n10.2.0.0/16\n(inventory workload)"]
+        APP_B([inventory-api\n10.2.0.10])
+        DB_B([inventory-db\n10.2.1.10])
+    end
+
+    OFW <-->|"IPsec/IKEv2 tunnel\nencrypted"| VGW
+    DNS_OP -.->|"conditional forward"| DNS_HUB
+    DEVBOX -.->|"query *.brewbase.internal"| DNS_OP
+
+    HUB <-->|"VPC peering\nnon-transitive"| SPOKE_A
+    HUB <-->|"VPC peering\nnon-transitive"| SPOKE_B
+    SPOKE_A -. "X no direct peering" .-> SPOKE_B
+    TGW -->|"route: 10.1.0.0/16 via spoke-a peering"| SPOKE_A
+    TGW -->|"route: 10.2.0.0/16 via spoke-b peering"| SPOKE_B
+
+    APP_A -.->|"resolve inventory-api.brewbase.internal"| DNS_HUB
+    DNS_HUB -.->|"returns 10.2.0.10"| APP_A
+    APP_A -->|"traffic: hub → spoke-b route"| TGW
+    TGW --> APP_B
+
+    style ON_PREM fill:#1a2a1a,color:#e0ffe0,stroke:#3a6a3a
+    style HUB fill:#1a1a2a,color:#e0e0ff,stroke:#3a3a6a
+    style SPOKE_A fill:#2a1a1a,color:#ffe0e0,stroke:#6a3a3a
+    style SPOKE_B fill:#2a1a2a,color:#ffe0ff,stroke:#6a3a6a

@@ -1,0 +1,9 @@
+id: C04-LAB08
+lesson: C04-L08
+title: VLAN-aware bridge and inter-VLAN routing
+automation: manual
+reason: "Requires Linux VLAN-aware bridge and multiple network namespaces"
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 30

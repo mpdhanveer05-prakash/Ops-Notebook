@@ -1,0 +1,20 @@
+%% C04-D22 HAProxy L4 and L7 Configuration
+%% Used in: C04-L20. Alt text: Diagram showing HAProxy configured for two purposes: on the left, a TCP (layer 4) frontend forwarding PostgreSQL connections to two database backends; on the right, an HTTP (layer 7) frontend with ACL-based routing directing /api requests to the API backend pool and all other requests to the static backend pool, with health checks on both pools.
+
+flowchart LR
+    subgraph L4["HAProxy Layer 4 — TCP Passthrough"]
+        CDB([DB client]) -->|"TCP :5432"| FE4([frontend db_frontend\nmode tcp\nbind *:5432])
+        FE4 -->|"balance leastconn"| BE4A([db-primary\n10.0.1.1:5432])
+        FE4 -->|"balance leastconn"| BE4B([db-replica\n10.0.1.2:5432])
+    end
+
+    subgraph L7["HAProxy Layer 7 — HTTP ACL Routing"]
+        CH([HTTP client]) -->|"HTTP :80"| FE7([frontend http_frontend\nmode http\nbind *:80])
+        FE7 -->|"ACL: path_beg /api"| BE7A([backend api_servers\n3 × orders-api])
+        FE7 -->|"default_backend"| BE7B([backend static_servers\nnginx static files])
+        BE7A -->|"option httpchk\nGET /api/health"| HC1([Health check])
+        BE7B -->|"option httpchk\nGET /ping"| HC2([Health check])
+    end
+
+    style L4 fill:#1a3a5c,color:#e8f4f8,stroke:#2d6a9f
+    style L7 fill:#1a4a2e,color:#e8f8ed,stroke:#2d9f5f

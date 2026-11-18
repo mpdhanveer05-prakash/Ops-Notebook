@@ -1,0 +1,28 @@
+%% C04-D19 VPN and Encrypted Overlay Types
+%% Used in: C04-L17. Alt text: Three-panel diagram comparing IPsec site-to-site tunnel between two offices, OpenVPN/WireGuard remote-access VPN from a laptop to a cloud network, and an overlay mesh network where all peers connect directly with encrypted tunnels.
+
+flowchart LR
+    subgraph SITE["Site-to-Site IPsec VPN"]
+        OFF([Office\n192.168.1.0/24]) -->|"Encrypted IPsec tunnel"| GW([VPN gateway\npublic IP])
+        GW -->|"Internet"| GW2([VPN gateway\npublic IP])
+        GW2 --> DC([Data centre\n10.0.0.0/8])
+    end
+
+    subgraph REMOTE["Remote Access VPN (WireGuard)"]
+        LAP([Laptop\n100.64.0.2]) -->|"WireGuard UDP tunnel"| SRV([WireGuard server\npublic IP])
+        SRV -->|"Routes to"| PRIV([Private cloud\n10.10.0.0/16])
+        LAP -.->|"Sees as local subnet"| PRIV
+    end
+
+    subgraph MESH["Zero-Trust Mesh (Tailscale/WireGuard)"]
+        N1([Node A\n100.64.1.1]) -->|"Direct P2P WireGuard"| N2([Node B\n100.64.1.2])
+        N1 -->|"Direct P2P WireGuard"| N3([Node C\n100.64.1.3])
+        N2 -->|"Via relay DERP"| N3
+        COORD([Coordination\nserver]) -. "Key distribution" .-> N1
+        COORD -. "Key distribution" .-> N2
+        COORD -. "Key distribution" .-> N3
+    end
+
+    style SITE fill:#1a3a5c,color:#e8f4f8,stroke:#2d6a9f
+    style REMOTE fill:#1a4a2e,color:#e8f8ed,stroke:#2d9f5f
+    style MESH fill:#4a2d1a,color:#f8ede8,stroke:#9f5f2d

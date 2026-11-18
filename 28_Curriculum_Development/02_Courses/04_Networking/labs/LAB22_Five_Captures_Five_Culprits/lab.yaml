@@ -1,0 +1,9 @@
+id: C04-LAB22
+lesson: C04-L22
+title: Five captures, five culprits
+automation: manual
+reason: "Requires Wireshark on the host desktop and analysis of provided or learner-generated capture files; not automatable in CI."
+platforms: [ubuntu-24.04-server, windows-11, macos]
+needs_root: true
+broken_start: true
+timeout_minutes: 120

@@ -1,0 +1,31 @@
+%% C04-D23 CDN request flow with edge and origin shield
+%% Used in: C04-L21. Alt text: Sequence diagram showing a browser making a request that hits a CDN edge PoP first; on a cache miss the edge checks an origin shield, which either returns a cached response or fetches from the origin server; subsequent requests from the same or nearby PoPs are served from edge cache without reaching the origin.
+
+sequenceDiagram
+    participant B as Browser
+    participant E as CDN Edge PoP<br/>(nearest city)
+    participant S as Origin Shield<br/>(central cache)
+    participant O as Origin Server<br/>(Brewbase)
+
+    Note over B,O: First request — cache cold
+
+    B->>E: GET /static/logo.png
+    E-->>B: X-Cache-Status: MISS
+    E->>S: GET /static/logo.png
+    S-->>E: X-Cache-Status: MISS
+    S->>O: GET /static/logo.png
+    O-->>S: 200 OK + Cache-Control: max-age=86400
+    S-->>E: 200 OK (now cached at shield)
+    E-->>B: 200 OK (now cached at edge)
+
+    Note over B,O: Subsequent requests — edge cache warm
+
+    B->>E: GET /static/logo.png
+    E-->>B: 200 OK + X-Cache-Status: HIT<br/>(origin not contacted)
+
+    Note over B,O: API endpoint — not cached
+
+    B->>E: GET /api/orders (no-store)
+    E->>O: GET /api/orders (bypasses cache)
+    O-->>E: 200 OK + Cache-Control: no-store
+    E-->>B: 200 OK (not cached)

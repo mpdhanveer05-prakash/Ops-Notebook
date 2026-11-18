@@ -1,0 +1,26 @@
+---
+id: C04-D04
+title: "MAC address table and ARP resolution flow"
+lesson: C04-L03
+---
+sequenceDiagram
+    %% C04-D04
+    participant T as Till 10.1.0.25<br/>MAC aa:bb:cc:00:00:01
+    participant SW as Switch<br/>(MAC table empty)
+    participant R as Router 10.1.0.1<br/>MAC 02:c4:01:00:00:01
+
+    Note over T,R: ARP cache empty — till must resolve gateway MAC
+
+    T->>SW: ARP Request<br/>Dst: ff:ff:ff:ff:ff:ff<br/>"Who has 10.1.0.1? Tell 10.1.0.25"
+    Note over SW: Learn: aa:bb:cc:00:00:01 → port 1
+    SW->>R: Flood to all ports except port 1
+
+    R->>SW: ARP Reply<br/>Dst: aa:bb:cc:00:00:01<br/>"10.1.0.1 is at 02:c4:01:00:00:01"
+    Note over SW: Learn: 02:c4:01:00:00:01 → port 3
+    SW->>T: Unicast forward to port 1
+
+    Note over T: ARP cache updated:<br/>10.1.0.1 → 02:c4:01:00:00:01
+
+    T->>SW: IP Packet<br/>Dst MAC: 02:c4:01:00:00:01<br/>Dst IP: 10.1.0.1
+    Note over SW: Table hit: 02:c4:01:00:00:01 → port 3
+    SW->>R: Unicast forward to port 3 only

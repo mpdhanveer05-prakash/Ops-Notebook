@@ -1,0 +1,14 @@
+%% C04-D03 The lab network topology
+graph LR
+  subgraph host["ubu1 — host namespace"]
+    CMD["ip netns exec h1 ...\nip netns exec h2 ..."]
+  end
+  subgraph h1["namespace h1"]
+    V1["veth-h1\n10.100.1.1/30"]
+  end
+  subgraph h2["namespace h2"]
+    V2["veth-h2\n10.100.1.2/30"]
+  end
+  CMD -. "manages" .-> V1
+  CMD -. "manages" .-> V2
+  V1 <-->|"veth pair (virtual cable)"| V2

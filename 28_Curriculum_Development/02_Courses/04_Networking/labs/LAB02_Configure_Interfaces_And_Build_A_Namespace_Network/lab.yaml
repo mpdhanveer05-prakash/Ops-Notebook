@@ -1,0 +1,19 @@
+id: C04-LAB02
+lesson: C04-L02
+title: Configure interfaces and build a two-host namespace network
+automation: manual
+reason: >-
+  Lab requires root access to manage network namespaces and modify netplan files on the
+  learner's own VM; the check script verifies namespace connectivity and address persistence
+  but cannot be run in a fully automated CI environment without a live kernel network stack.
+duration_minutes: 60
+broken_start: false
+platforms: [ubuntu-24.04-server]
+needs_root: true
+objectives:
+  - Configure a temporary static IPv4 address with ip addr and ip route and verify it
+  - Write a persistent netplan configuration and confirm it survives netplan apply
+  - Create two network namespaces connected by a veth pair
+  - Assign addresses and verify cross-namespace connectivity with ping
+environment: Ubuntu Server 24.04 LTS VM (ubu1) with iproute2 and netplan preinstalled
+cost: Free

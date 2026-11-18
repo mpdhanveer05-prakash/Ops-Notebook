@@ -1,0 +1,9 @@
+id: C04-LAB05
+lesson: C04-L05
+title: "Shop 7 can reach some tills but not others"
+automation: partial
+reason: "Fault-injection break.sh requires netlab topology scripting not yet written; setup and check scripts pending."
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true
+timeout_minutes: 60

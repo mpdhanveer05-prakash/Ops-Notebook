@@ -1,0 +1,9 @@
+id: C04-LAB13
+lesson: C04-L13
+title: "New tills in Shop 9 get no address"
+automation: manual
+reason: "Troubleshooting scenario requiring dnsmasq and network namespaces"
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true
+timeout_minutes: 25

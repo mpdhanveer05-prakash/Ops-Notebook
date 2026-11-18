@@ -1,0 +1,9 @@
+id: C04-LAB17
+lesson: C04-L17
+title: WireGuard peer-to-peer tunnel
+automation: manual
+reason: "Requires two machines or two network namespaces with WireGuard installed; involves interactive key exchange and manual interface configuration not suitable for CI automation."
+platforms: [ubuntu-24.04-server]
+needs_root: true
+broken_start: false
+timeout_minutes: 60

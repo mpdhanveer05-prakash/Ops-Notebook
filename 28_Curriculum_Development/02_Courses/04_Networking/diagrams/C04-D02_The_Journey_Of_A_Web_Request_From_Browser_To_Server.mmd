@@ -1,0 +1,21 @@
+%% C04-D02 The journey of a web request from browser to server
+%% Used in: C04-L01. Alt text: A sequence diagram with four participants: browser, home router, internet routers and web server. The browser resolves the gateway's MAC with ARP, asks the router for the server's address with DNS, opens a TCP connection through the internet routers with SYN, SYN-ACK and ACK, sends an HTTP GET, receives a 200 OK, and both sides close the connection with FIN messages.
+sequenceDiagram
+    autonumber
+    participant B as Browser (laptop 10.1.0.25)
+    participant R as Home router and DNS resolver (10.1.0.1)
+    participant N as Internet routers (ISPs, about 12 hops)
+    participant S as Web server shop.brewbase.test (203.0.113.80)
+    B->>R: ARP: who has 10.1.0.1? (only if not cached)
+    R-->>B: ARP: 10.1.0.1 is at 02:c4:01:00:00:01
+    B->>R: DNS query (UDP to port 53): A record for shop.brewbase.test?
+    R-->>B: DNS response: 203.0.113.80
+    B->>N: TCP SYN to 203.0.113.80:80 (via the router, which applies NAT)
+    N->>S: SYN forwarded hop by hop, TTL decreasing
+    S-->>B: SYN-ACK (back along the routers)
+    B->>S: ACK - the connection is open
+    Note over B,S: HTTPS only: TLS handshake here (C04-L15)
+    B->>S: HTTP GET /menu, Host: shop.brewbase.test
+    S-->>B: HTTP/1.1 200 OK + JSON menu
+    B->>S: FIN - client closes its side
+    S-->>B: FIN - server closes its side, final ACK follows

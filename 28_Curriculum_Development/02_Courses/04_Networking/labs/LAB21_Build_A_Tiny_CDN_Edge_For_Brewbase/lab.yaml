@@ -1,0 +1,9 @@
+id: C04-LAB21
+lesson: C04-L21
+title: Build a tiny CDN edge for the Brewbase web front end
+automation: manual
+reason: "Requires NGINX proxy_cache configuration, tc netem for latency simulation, and Docker for Brewbase containers; not suitable for CI automation."
+platforms: [ubuntu-24.04-server]
+needs_root: true
+broken_start: false
+timeout_minutes: 60

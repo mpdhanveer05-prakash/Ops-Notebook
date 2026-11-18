@@ -1,0 +1,9 @@
+id: C04-LAB09
+lesson: C04-L09
+title: Give a private network internet access and publish one service
+automation: manual
+reason: "Requires Linux network namespaces, nftables, and conntrack-tools"
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 30

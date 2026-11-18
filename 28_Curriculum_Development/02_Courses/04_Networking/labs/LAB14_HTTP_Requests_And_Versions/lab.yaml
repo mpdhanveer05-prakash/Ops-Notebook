@@ -1,0 +1,9 @@
+id: C04-LAB14
+lesson: C04-L14
+title: HTTP requests and versions
+automation: manual
+reason: "Primarily uses curl and tcpdump; httpbin.org requires internet access"
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 25

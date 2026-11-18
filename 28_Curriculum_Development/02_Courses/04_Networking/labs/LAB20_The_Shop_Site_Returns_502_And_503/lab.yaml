@@ -1,0 +1,9 @@
+id: C04-LAB20
+lesson: C04-L20
+title: "The shop site returns 502 and 503"
+automation: manual
+reason: "Requires Docker Compose with Brewbase containers and HAProxy installation; fault injection uses application environment variables that cannot be automated without the full Brewbase container images."
+platforms: [ubuntu-24.04-server]
+needs_root: true
+broken_start: true
+timeout_minutes: 90

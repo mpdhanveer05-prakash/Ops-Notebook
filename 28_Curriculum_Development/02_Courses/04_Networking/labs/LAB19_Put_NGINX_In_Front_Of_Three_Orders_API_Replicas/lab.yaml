@@ -1,0 +1,11 @@
+id: C04-LAB19
+lesson: C04-L19
+title: Put NGINX in front of three orders-api replicas
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false          # needs a user that can run docker (CI runners can); otherwise run the scripts with sudo
+broken_start: false
+timeout_minutes: 15
+# Images: python:3.12-slim and nginx:1.28-alpine (official images; verify the current tags before running).
+# STATUS: draft. Scripts were syntax-checked with bash -n only; they have not yet been run on Ubuntu.

@@ -1,0 +1,9 @@
+id: C04-LAB10
+lesson: C04-L10
+title: Default-deny firewall with nftables
+automation: manual
+reason: "Requires nftables on the course VM; risk of locking out SSH if misconfigured"
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true
+timeout_minutes: 30

@@ -1,0 +1,27 @@
+flowchart TD
+    Browser["🌐 Client / Browser"]
+
+    subgraph Served["Served by NGINX (fullchain.pem)"]
+        Leaf["Leaf Certificate\nCN=shop.brewbase.test\nSAN: DNS:shop.brewbase.test\nValid: 90 days\nSigned by: Intermediate CA"]
+        Inter["Intermediate CA Certificate\nCN=Brewbase Intermediate CA\nCA:TRUE, pathlen:0\nValid: 5 years\nSigned by: Root CA"]
+    end
+
+    subgraph TrustStore["Client Trust Store (OS / Browser)"]
+        Root["Root CA Certificate\nCN=Brewbase Root CA\nCA:TRUE, pathlen:1\nSelf-signed\n(NOT served by server)"]
+    end
+
+    Browser -->|"1 — Server sends chain\n(leaf + intermediate)"| Leaf
+    Leaf -->|"2 — Issued by?"| Inter
+    Inter -->|"3 — Issued by?"| Root
+    Root -->|"4 — Self-signed\n(trusted anchor)"| Root
+
+    Leaf -. "verify signature\nwith Inter pubkey" .-> Inter
+    Inter -. "verify signature\nwith Root pubkey" .-> Root
+
+    Root -->|"5 — Found in trust store\n✓ Chain valid"| Browser
+
+    style Leaf fill:#dbeafe,stroke:#2563eb
+    style Inter fill:#dbeafe,stroke:#2563eb
+    style Root fill:#dcfce7,stroke:#16a34a
+    style TrustStore fill:#f0fdf4,stroke:#16a34a
+    style Served fill:#eff6ff,stroke:#2563eb
