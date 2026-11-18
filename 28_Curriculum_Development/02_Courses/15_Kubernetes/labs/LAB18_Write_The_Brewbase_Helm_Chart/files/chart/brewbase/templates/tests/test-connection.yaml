@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ include "brewbase.fullname" . }}-test
+  labels:
+    {{- include "brewbase.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  restartPolicy: Never
+  containers:
+    - name: probe
+      image: busybox:1.37
+      command:
+        - sh
+        - -c
+        - >-
+          wget -qO- http://{{ include "brewbase.fullname" . }}-web:80 | grep -q web &&
+          wget -qO- http://{{ include "brewbase.fullname" . }}-orders-api:80 | grep -q orders &&
+          wget -qO- http://{{ include "brewbase.fullname" . }}-inventory-api:80 | grep -q inventory

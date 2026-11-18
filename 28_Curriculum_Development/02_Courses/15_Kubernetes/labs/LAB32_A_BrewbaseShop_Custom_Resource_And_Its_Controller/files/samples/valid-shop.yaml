@@ -1,0 +1,10 @@
+apiVersion: shops.brewbase.example.com/v1
+kind: BrewbaseShop
+metadata:
+  name: oak-street
+  namespace: default
+spec:
+  shopName: oak-street
+  replicas: 2
+  menu:
+    index.html: "<h1>Oak Street: flat white 3.20</h1>"

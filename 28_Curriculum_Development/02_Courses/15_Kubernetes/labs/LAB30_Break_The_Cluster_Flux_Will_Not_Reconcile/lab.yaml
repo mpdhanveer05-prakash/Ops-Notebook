@@ -1,0 +1,13 @@
+id: C15-LAB30
+lesson: C15-L30
+title: "Break the cluster: Flux will not reconcile"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 35
+# Needs Docker Engine, kind v0.33.0, kubectl, curl and internet access (downloads Flux 2.10.0, SOPS v3.13.3, age v1.3.2, public images).
+# The host must reach the kind node container IP (native Linux Docker; not Docker Desktop). check.sh must FAIL after setup.sh and PASS after solution.sh.
+# AUTHORING NOTE: written on a Windows machine without Docker, kubectl or the Flux CLI. The scripts were NOT run end to end.
+# Run here: gitserver.py verified with real git; YAML and JSON parsing; bash -n. Release asset names follow each project's usual naming and are unverified.

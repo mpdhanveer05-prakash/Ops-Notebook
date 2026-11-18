@@ -1,0 +1,6 @@
+apiVersion: v2
+name: brewbase
+description: The Brewbase ordering system (web, orders-api, inventory-api, worker) with stand-in images for labs
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

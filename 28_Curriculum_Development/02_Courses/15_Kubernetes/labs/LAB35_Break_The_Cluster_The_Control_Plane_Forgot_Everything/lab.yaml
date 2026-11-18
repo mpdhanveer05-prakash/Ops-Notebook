@@ -1,0 +1,12 @@
+id: C15-LAB35
+lesson: C15-L35
+title: "Break the cluster: the control plane forgot everything"
+automation: manual
+reason: "etcd backup and restore requires root access to the control-plane node and direct manipulation of etcd static pod manifests; not automatable without a VM with kubeadm."
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: true
+timeout_minutes: 90
+# Needs a kubeadm cluster (single-node is acceptable): a VM with kubeadm, kubelet, etcdctl and etcdutl.
+# Kind clusters do not expose the kubeadm etcd setup needed for this lab.
+# AUTHORING NOTE: written on a Windows machine without a Linux VM. NOT RUN end to end.

@@ -1,0 +1,30 @@
+%% C15-D08 Cross-node pod traffic with a CNI overlay
+%% Used in: C15-L10. Alt text: Two nodes, each with a pod whose eth0 connects through a veth pair to the node's network stack; a packet from the pod on node A is routed to the tunnel device, wrapped in a UDP packet addressed to node B's real IP, carried over the node network, unwrapped on node B and delivered through its veth pair to the destination pod.
+flowchart LR
+    subgraph A["Node A (172.18.0.3), pod CIDR 10.244.1.0/24"]
+        pa["client pod 10.244.1.5: eth0"]
+        la["veth pair, host end lxcA"]
+        ra["routing: 10.244.2.0/24 via tunnel device"]
+        ta["tunnel device cilium_vxlan: wraps in UDP 8472"]
+        ea["node eth0 172.18.0.3"]
+        pa -->|"1 inner packet src 10.244.1.5 dst 10.244.2.9"| la
+        la -->|"2"| ra
+        ra -->|"3"| ta
+        ta -->|"4 outer packet src 172.18.0.3 dst 172.18.0.4"| ea
+    end
+    subgraph NET["Node network (underlay)"]
+        sw["Docker bridge, switch or cloud VPC: knows only node IPs"]
+    end
+    subgraph B["Node B (172.18.0.4), pod CIDR 10.244.2.0/24"]
+        eb["node eth0 172.18.0.4"]
+        tb["tunnel device cilium_vxlan: unwraps"]
+        rb["routing: 10.244.2.9 is local"]
+        lb["veth pair, host end lxcB"]
+        pb["server pod 10.244.2.9: eth0"]
+        eb -->|"6 outer packet arrives"| tb
+        tb -->|"7 inner packet"| rb
+        rb -->|"8"| lb
+        lb -->|"9 delivered with the original source IP"| pb
+    end
+    ea -->|"5 carried as ordinary UDP between two nodes"| sw
+    sw --> eb

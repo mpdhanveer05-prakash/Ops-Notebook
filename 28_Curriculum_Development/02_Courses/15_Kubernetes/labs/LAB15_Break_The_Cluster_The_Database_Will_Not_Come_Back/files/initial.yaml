@@ -1,0 +1,49 @@
+# Phase 1 (healthy, before the "maintenance"): namespace, credentials and the database.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: db-credentials, namespace: brewbase}
+stringData:
+  password: labonly-not-a-real-password
+---
+apiVersion: v1
+kind: Service
+metadata: {name: postgres, namespace: brewbase}
+spec:
+  clusterIP: None
+  selector: {app: postgres}
+  ports: [{port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: postgres, namespace: brewbase}
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      securityContext: {fsGroup: 999}
+      containers:
+        - name: postgres
+          image: postgres:17
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: db-credentials, key: password}}
+            - {name: POSTGRES_DB, value: brewbase}
+            - {name: PGDATA, value: /var/lib/postgresql/data/pgdata}
+          readinessProbe:
+            exec: {command: ["pg_isready", "-h", "127.0.0.1", "-U", "postgres"]}
+            periodSeconds: 3
+          volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        storageClassName: standard
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 1Gi}}

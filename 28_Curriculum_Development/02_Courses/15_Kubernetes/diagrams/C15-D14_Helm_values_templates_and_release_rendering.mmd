@@ -1,0 +1,17 @@
+%% C15-D14 Helm values templates and release rendering
+%% Used in: C15-L18. Alt text: Values from the chart's values.yaml, values files and set flags are merged and validated against values.schema.json, then fed with release and chart information into the Go templates and helper templates to render Kubernetes YAML; the rendered manifests are linted, then installed as a release whose record is stored as a Secret, with hooks running before or after and helm test run afterwards.
+flowchart LR
+    v1["values.yaml: chart defaults"] --> m["Merge: defaults, then -f files in order, then --set"]
+    v2["values-dev.yaml / values-prod.yaml"] --> m
+    v3["--set flags"] --> m
+    m --> sch{"values.schema.json valid?"}
+    sch -->|no| err["Error before any rendering: wrong type, unknown key, missing required value"]
+    sch -->|yes| t["Go templates: templates/*.yaml with _helpers.tpl named templates"]
+    ctx["Built-in objects: .Release, .Chart, .Capabilities, .Template"] --> t
+    t --> out["Rendered Kubernetes YAML"]
+    out --> lint["helm lint, helm template | kubeconform, ct lint"]
+    out --> hooks["Hooks: pre-install / pre-upgrade Jobs"]
+    hooks --> apply["Apply resources"]
+    apply --> rec["Release record: Secret sh.helm.release.v1.NAME.vN"]
+    rec --> test["helm test: pod with helm.sh/hook: test"]
+    rec --> pkg["helm package, helm push to OCI registry"]

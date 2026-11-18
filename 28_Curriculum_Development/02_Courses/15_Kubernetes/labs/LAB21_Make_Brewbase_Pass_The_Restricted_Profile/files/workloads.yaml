@@ -1,0 +1,72 @@
+# Starting state: three stand-in Brewbase workloads written the way many real manifests are: no securityContext at all.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: brewbase
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: orders-api}
+  template:
+    metadata:
+      labels: {app: orders-api}
+    spec:
+      containers:
+        - name: orders-api
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "mkdir -p /tmp/www && echo orders-api ok > /tmp/www/index.html && exec httpd -f -p 8080 -h /tmp/www"]
+          ports:
+            - containerPort: 8080
+          resources:
+            requests: {cpu: 20m, memory: 16Mi}
+            limits: {memory: 64Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-api
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: inventory-api}
+  template:
+    metadata:
+      labels: {app: inventory-api}
+    spec:
+      containers:
+        - name: inventory-api
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "mkdir -p /tmp/www && echo inventory-api ok > /tmp/www/index.html && exec httpd -f -p 5000 -h /tmp/www"]
+          ports:
+            - containerPort: 5000
+          resources:
+            requests: {cpu: 20m, memory: 16Mi}
+            limits: {memory: 64Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: worker}
+  template:
+    metadata:
+      labels: {app: worker}
+    spec:
+      containers:
+        - name: worker
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "while true; do echo worker tick; sleep 10; done"]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+            limits: {memory: 32Mi}

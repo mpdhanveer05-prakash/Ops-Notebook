@@ -1,0 +1,33 @@
+# Steady traffic through the Gateway so that Prometheus has data for the canary. setup.sh replaces __GATEWAY_HOST__.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loadgen
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: loadgen
+  template:
+    metadata:
+      labels:
+        app: loadgen
+    spec:
+      containers:
+        - name: loadgen
+          image: curlimages/curl:8.11.1
+          command:
+            - sh
+            - -c
+            - |
+              while true; do
+                curl -s -o /dev/null -m 3 -H "Host: orders.brewbase.test" http://__GATEWAY_HOST__/orders || true
+                sleep 0.1
+              done
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi

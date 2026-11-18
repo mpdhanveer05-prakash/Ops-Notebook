@@ -1,0 +1,12 @@
+id: C15-LAB29
+lesson: C15-L29
+title: Brewbase from Git with Argo CD
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 25
+# Needs Docker Engine, kind v0.33.0 and kubectl on the PATH, plus internet access (Argo CD v3.6.1 manifests, public images).
+# AUTHORING NOTE: written on a Windows machine without Docker or kubectl. The scripts were NOT run end to end.
+# What was run: gitserver.py (clone, push, pull verified with real git), YAML parsing of every manifest, bash -n on every script.

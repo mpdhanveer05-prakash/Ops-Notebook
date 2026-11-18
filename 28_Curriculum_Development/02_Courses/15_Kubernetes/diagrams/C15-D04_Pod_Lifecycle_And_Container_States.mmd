@@ -1,0 +1,22 @@
+%% C15-D04 Pod lifecycle and container states
+%% Used in: C15-L04. Alt text: A state diagram of a pod. A pod starts Pending, runs its init containers in order, becomes Running when the app containers start, and ends as Succeeded or Failed. During deletion it gets a termination notice, runs preStop hooks, receives SIGTERM, and is killed with SIGKILL after the grace period. A separate group shows container states Waiting, Running and Terminated and the restart loop that produces CrashLoopBackOff.
+stateDiagram-v2
+    [*] --> Pending: pod created, not yet scheduled or containers not started
+    Pending --> Init: scheduled, volumes and network ready
+    Init --> Init: next init container (each must exit 0)
+    Init --> Running: init done, app containers started
+    Init --> Failed: init failed and restartPolicy Never
+    Running --> Succeeded: all containers exit 0 (restartPolicy Never or OnFailure)
+    Running --> Failed: a container fails and is not restarted
+    Running --> Terminating: delete requested
+    Terminating --> Terminating: preStop hook runs, then SIGTERM
+    Terminating --> [*]: containers exit or SIGKILL after grace period
+    Succeeded --> [*]
+    Failed --> [*]
+    state Running {
+        [*] --> Waiting
+        Waiting --> CRunning: container started
+        CRunning --> Terminated: process exits
+        Terminated --> Waiting: restart with back-off (CrashLoopBackOff)
+        Terminated --> [*]: not restarted
+    }

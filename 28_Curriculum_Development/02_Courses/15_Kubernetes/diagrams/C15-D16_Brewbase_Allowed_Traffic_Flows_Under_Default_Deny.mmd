@@ -1,0 +1,28 @@
+%% C15-D16 Brewbase allowed traffic flows under default deny
+%% Used in: C15-L22. Alt text: A topology diagram of the brewbase namespace under default deny. The worker may call inventory-api on port 5000, the queue on port 5672 and the Kubernetes API server on 6443; every pod may query CoreDNS in kube-system on port 53; a scraper in the monitoring namespace may call orders-api on port 8080; a pod in the default namespace is blocked from everything.
+flowchart LR
+    subgraph NSM["namespace monitoring"]
+        SC["scraper (Prometheus stand-in)"]
+    end
+    subgraph NSB["namespace brewbase (default deny ingress and egress)"]
+        OA["orders-api :8080"]
+        IA["inventory-api :5000"]
+        Q["queue :5672"]
+        W["worker"]
+    end
+    subgraph NSK["namespace kube-system"]
+        DNS["CoreDNS :53 udp and tcp"]
+        API["kube-apiserver :6443"]
+    end
+    subgraph NSD["namespace default"]
+        X["intruder pod"]
+    end
+    SC -->|"allowed: TCP 8080"| OA
+    W -->|"allowed: TCP 5000"| IA
+    W -->|"allowed: TCP 5672"| Q
+    W -->|"allowed: TCP 6443 to API"| API
+    OA -.->|"DNS"| DNS
+    IA -.->|"DNS"| DNS
+    W -.->|"DNS"| DNS
+    X -. "blocked" .-> OA
+    X -. "blocked" .-> Q

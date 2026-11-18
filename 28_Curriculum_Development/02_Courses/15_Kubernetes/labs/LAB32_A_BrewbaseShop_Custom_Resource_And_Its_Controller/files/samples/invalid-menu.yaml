@@ -1,0 +1,10 @@
+apiVersion: shops.brewbase.example.com/v1
+kind: BrewbaseShop
+metadata:
+  name: bad-menu
+  namespace: default
+spec:
+  shopName: bad-menu
+  replicas: 2
+  menu:
+    drinks.html: "<h1>no index</h1>"

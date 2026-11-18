@@ -1,0 +1,86 @@
+# Stand-in Brewbase pieces for the access lab: three namespaces, orders-api Deployments, a Secret and a CRD.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase-dev
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase-staging
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase-ci
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: brewbase-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: orders-api}
+  template:
+    metadata:
+      labels: {app: orders-api}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: orders-api
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "echo orders-api stand-in started; sleep 3600"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: brewbase-staging
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: orders-api}
+  template:
+    metadata:
+      labels: {app: orders-api}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: orders-api
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "echo orders-api stand-in started; sleep 3600"]
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-credentials
+  namespace: brewbase-dev
+type: Opaque
+stringData:
+  password: lab-only-not-a-real-password
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: brewrecipes.brewbase.dev
+spec:
+  group: brewbase.dev
+  scope: Namespaced
+  names:
+    plural: brewrecipes
+    singular: brewrecipe
+    kind: BrewRecipe
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                grams: {type: integer}

@@ -1,0 +1,8 @@
+Brewbase {{ .Chart.AppVersion }} ({{ .Values.global.environment }}) installed as release {{ .Release.Name }} in namespace {{ .Release.Namespace }}.
+
+Services:
+{{- range $name, $svc := .Values.services }}
+  - {{ $name }}: {{ $svc.replicas }} replica(s){{ if $svc.service }}, Service {{ include "brewbase.fullname" $ }}-{{ $name }}{{ end }}
+{{- end }}
+
+Try:  helm test {{ .Release.Name }} -n {{ .Release.Namespace }}

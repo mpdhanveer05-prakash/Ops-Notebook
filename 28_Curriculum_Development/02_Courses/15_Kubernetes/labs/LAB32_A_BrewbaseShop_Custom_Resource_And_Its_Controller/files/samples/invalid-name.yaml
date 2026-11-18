@@ -1,0 +1,8 @@
+apiVersion: shops.brewbase.example.com/v1
+kind: BrewbaseShop
+metadata:
+  name: bad-name
+  namespace: default
+spec:
+  shopName: Bad_Name
+  replicas: 2

@@ -1,0 +1,22 @@
+%% C15-D10 Outside-in traffic debugging path
+%% Used in: C15-L12. Alt text: A flowchart of questions walking inward from the client: does the Gateway have an address and is it Programmed, is the route Accepted and its references resolved, does the Service have endpoints, are the pods Ready, does the container listen on the target port, and does DNS resolve; each failed question names the object to fix.
+flowchart TD
+    start["Symptom: client gets an error or timeout"] --> q1{"Gateway Programmed and reachable?"}
+    q1 -->|no| f1["Fix Gateway, listener, TLS Secret, controller pods"]
+    q1 -->|yes| q2{"HTTP status from the Gateway?"}
+    q2 -->|"404: no rule matched"| q3{"HTTPRoute Accepted?"}
+    q3 -->|no| f2["Fix parentRef, sectionName, hostnames, allowedRoutes"]
+    q3 -->|yes| f2b["Fix matches: host, path, header"]
+    q2 -->|"500: bad backend reference"| q4{"ResolvedRefs True?"}
+    q4 -->|no| f3["Create backend or ReferenceGrant; fix Service name and port"]
+    q2 -->|"503: no healthy upstream"| q5{"EndpointSlice has ready endpoints?"}
+    q5 -->|no| q6{"Pods Ready?"}
+    q6 -->|"no pods match"| f4["Fix Service selector or namespace"]
+    q6 -->|"pods not Ready"| f5["Fix readiness probe, crash, image"]
+    q5 -->|yes| q7{"Container listens on targetPort?"}
+    q7 -->|no| f6["Fix targetPort or named port"]
+    q2 -->|"502 or 504 from the app"| q8{"Does the app resolve and reach its dependencies?"}
+    q8 -->|"DNS fails"| f7["Fix CoreDNS, Corefile, ndots"]
+    q8 -->|"connection refused or timeout"| f8["Repeat this path for the next Service"]
+    classDef fix fill:#dcfce7,stroke:#166534,color:#1c1917
+    class f1,f2,f2b,f3,f4,f5,f6,f7,f8 fix

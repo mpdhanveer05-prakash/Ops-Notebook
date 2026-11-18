@@ -1,0 +1,13 @@
+id: C15-LAB31
+lesson: C15-L31
+title: Canary the orders API on real metrics
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30
+# Needs Docker Engine, kind v0.33.0, kubectl and internet access (Envoy Gateway v1.10.0, Argo Rollouts v1.10.2, Gateway API plugin v0.17.0, public images).
+# AUTHORING NOTE: written on a Windows machine without Docker or kubectl. The scripts were NOT run end to end.
+# Run here: files/orders_api.py exercised locally (good and slow behaviour, metrics output); YAML parsing; bash -n.
+# Unverified: plugin loading, HTTPRoute weight patching, AnalysisRun phases and timings on a real cluster.

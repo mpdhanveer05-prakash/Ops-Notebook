@@ -1,0 +1,31 @@
+# Schema migration as a Job: runs to completion once; the APIs are deployed only after it has completed.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  namespace: lab08
+  labels:
+    app.kubernetes.io/name: migrate
+    app.kubernetes.io/part-of: brewbase
+spec:
+  completions: 1
+  parallelism: 1
+  backoffLimit: 2
+  activeDeadlineSeconds: 120
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: migrate
+        app.kubernetes.io/part-of: brewbase
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: busybox:1.37.0
+          command:
+            - sh
+            - -c
+            - |
+              echo "migrating orders schema v7 -> v8"
+              sleep 5
+              echo "migration complete"

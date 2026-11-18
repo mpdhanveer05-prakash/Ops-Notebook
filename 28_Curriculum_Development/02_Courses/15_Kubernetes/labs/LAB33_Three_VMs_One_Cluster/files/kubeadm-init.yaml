@@ -1,0 +1,28 @@
+# kubeadm configuration for the control-plane node. Edit the three marked values for your VM network, then:
+#   sudo kubeadm init --config kubeadm-init.yaml --dry-run      (rehearse)
+#   sudo kubeadm init --config kubeadm-init.yaml
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+localAPIEndpoint:
+  advertiseAddress: 192.168.56.11        # EDIT: the control-plane VM's IP address
+  bindPort: 6443
+nodeRegistration:
+  name: cp1
+  criSocket: unix:///run/containerd/containerd.sock
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+clusterName: brewbase-lab
+kubernetesVersion: v1.36.5               # EDIT: the exact patch from `kubeadm version -o short`
+controlPlaneEndpoint: "192.168.56.11:6443"   # EDIT: a stable name or load-balancer address in a real cluster
+networking:
+  podSubnet: 10.244.0.0/16               # must not overlap the VM network
+  serviceSubnet: 10.96.0.0/12
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+cgroupDriver: systemd
+---
+apiVersion: kubeproxy.config.k8s.io/v1alpha1
+kind: KubeProxyConfiguration
+mode: nftables

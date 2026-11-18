@@ -1,0 +1,14 @@
+%% C15-D01 The reconciliation loop: desired state, observed state, action
+%% Used in: C15-L01. Alt text: A flowchart of a controller loop. The controller reads desired state from the API server, observes current state, compares them, acts if they differ, and then waits for the next change event before repeating.
+flowchart TD
+    U["You: kubectl apply<br/>replicas: 3"] --> API[("API server<br/>desired state stored in etcd")]
+    API -->|watch event| C["Controller<br/>(Deployment / ReplicaSet)"]
+    C --> R["Read desired state<br/>3 pods"]
+    C --> O["Observe current state<br/>2 pods running"]
+    R --> D{"Same?"}
+    O --> D
+    D -- "yes" --> W["Do nothing<br/>wait for the next event"]
+    D -- "no: 1 pod missing" --> A["Act: create 1 pod<br/>(a request to the API server)"]
+    A --> API
+    W --> C
+    N["Node fails, pod deleted,<br/>or someone edits replicas"] -.->|changes observed state or desired state| API

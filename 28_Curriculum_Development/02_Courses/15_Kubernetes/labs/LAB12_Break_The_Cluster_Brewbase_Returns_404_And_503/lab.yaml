@@ -1,0 +1,13 @@
+id: C15-LAB12
+lesson: C15-L12
+title: "Break the cluster: brewbase.localtest.me returns 404 and 503"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 40
+# Needs Docker Engine and internet. check.sh must FAIL after setup.sh and PASS after solution.sh.
+# Five faults: web Service targetPort 8080; inventory Service selector typo; orders route on listener http-internal;
+# missing ReferenceGrant for brewbase-orders; CoreDNS Corefile kubernetes zone misspelt.
+# AUTHORING NOTE: written on a Windows machine without Docker or kind; NOT RUN end to end. Run here: bash -n and YAML parsing only.

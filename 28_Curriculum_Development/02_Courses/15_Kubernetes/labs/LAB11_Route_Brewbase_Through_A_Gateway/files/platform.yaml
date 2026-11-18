@@ -1,0 +1,55 @@
+# Cluster-operator resources: class, namespace, issuer, certificate and Gateway.
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: eg
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: infra
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: selfsigned
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: brewbase-tls
+  namespace: infra
+spec:
+  secretName: brewbase-tls
+  dnsNames:
+    - brewbase.localtest.me
+  issuerRef:
+    name: selfsigned
+    kind: ClusterIssuer
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: brewbase-gw
+  namespace: infra
+spec:
+  gatewayClassName: eg
+  listeners:
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: brewbase.localtest.me
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: brewbase-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              gateway-access: "true"

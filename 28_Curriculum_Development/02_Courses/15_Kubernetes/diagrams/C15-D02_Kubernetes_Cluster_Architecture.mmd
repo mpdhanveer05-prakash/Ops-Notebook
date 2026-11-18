@@ -1,0 +1,36 @@
+%% C15-D02 Kubernetes cluster architecture
+%% Used in: C15-L02. Alt text: A flowchart of a Kubernetes cluster. kubectl and every other component talk only to the API server on the control plane, which stores state in etcd. The scheduler and controller manager watch the API server. Each worker node runs a kubelet, a container runtime and kube-proxy, and the kubelet watches the API server for pods assigned to its node.
+flowchart LR
+    subgraph User["Client"]
+        K["kubectl / CI / GitOps tool"]
+    end
+    subgraph CP["Control-plane node"]
+        API["kube-apiserver<br/>authN, authZ, admission, validation"]
+        ETCD[("etcd<br/>all cluster state")]
+        SCH["kube-scheduler"]
+        CM["kube-controller-manager"]
+        CCM["cloud-controller-manager<br/>(cloud clusters only)"]
+    end
+    subgraph W1["Worker node 1"]
+        KL1["kubelet"]
+        RT1["container runtime<br/>containerd or CRI-O"]
+        KP1["kube-proxy"]
+        P1(["Pods"])
+    end
+    subgraph W2["Worker node 2"]
+        KL2["kubelet"]
+        RT2["container runtime"]
+        KP2["kube-proxy"]
+        P2(["Pods"])
+    end
+    K --> API
+    API <--> ETCD
+    SCH -- "watch and bind" --> API
+    CM -- "watch and update" --> API
+    CCM -- "nodes, load balancers" --> API
+    KL1 -- "watch my pods, report status" --> API
+    KL2 -- "watch my pods, report status" --> API
+    KL1 -- "CRI" --> RT1 --> P1
+    KL2 -- "CRI" --> RT2 --> P2
+    KP1 -- "watch Services and EndpointSlices" --> API
+    KP2 -- "watch Services and EndpointSlices" --> API

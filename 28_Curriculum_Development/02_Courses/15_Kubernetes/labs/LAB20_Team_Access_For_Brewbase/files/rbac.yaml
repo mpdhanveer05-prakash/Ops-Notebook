@@ -1,0 +1,158 @@
+# Reference RBAC for the Brewbase team (applied by solution.sh).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ci-deployer
+  namespace: brewbase-ci
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: dev-operator
+  namespace: brewbase-dev
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["delete"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-operator-devs
+  namespace: brewbase-dev
+subjects:
+  - {kind: Group, name: brewbase-devs, apiGroup: rbac.authorization.k8s.io}
+roleRef: {kind: Role, name: dev-operator, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: brewbase-oncall
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "services", "configmaps", "events"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["delete"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "deployments/scale"]
+    verbs: ["get", "list", "watch", "patch", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: oncall-dev
+  namespace: brewbase-dev
+subjects:
+  - {kind: Group, name: brewbase-oncall, apiGroup: rbac.authorization.k8s.io}
+roleRef: {kind: ClusterRole, name: brewbase-oncall, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: oncall-staging
+  namespace: brewbase-staging
+subjects:
+  - {kind: Group, name: brewbase-oncall, apiGroup: rbac.authorization.k8s.io}
+roleRef: {kind: ClusterRole, name: brewbase-oncall, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: brewbase-node-reader
+rules:
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: oncall-node-reader
+subjects:
+  - {kind: Group, name: brewbase-oncall, apiGroup: rbac.authorization.k8s.io}
+roleRef: {kind: ClusterRole, name: brewbase-node-reader, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: brewbase-deployer
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["services", "configmaps"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ci-deployer
+  namespace: brewbase-dev
+subjects:
+  - {kind: ServiceAccount, name: ci-deployer, namespace: brewbase-ci}
+roleRef: {kind: ClusterRole, name: brewbase-deployer, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ci-deployer
+  namespace: brewbase-staging
+subjects:
+  - {kind: ServiceAccount, name: ci-deployer, namespace: brewbase-ci}
+roleRef: {kind: ClusterRole, name: brewbase-deployer, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: brewbase-auditor
+aggregationRule:
+  clusterRoleSelectors:
+    - matchLabels:
+        brewbase.dev/aggregate-to-auditor: "true"
+rules: []
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: brewbase-auditor-workloads
+  labels:
+    brewbase.dev/aggregate-to-auditor: "true"
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "services", "configmaps", "events", "namespaces"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: brewbase-auditor-recipes
+  labels:
+    brewbase.dev/aggregate-to-auditor: "true"
+rules:
+  - apiGroups: ["brewbase.dev"]
+    resources: ["brewrecipes"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: brewbase-auditors
+subjects:
+  - {kind: Group, name: brewbase-auditors, apiGroup: rbac.authorization.k8s.io}
+roleRef: {kind: ClusterRole, name: brewbase-auditor, apiGroup: rbac.authorization.k8s.io}

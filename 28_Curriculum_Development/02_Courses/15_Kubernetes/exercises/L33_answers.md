@@ -1,0 +1,14 @@
+# C15-L33 Knowledge check: answers
+
+1. **(a), (b), (c), (e).** Swap must be off (or explicitly allowed through kubelet configuration), the node must be on cgroup v2, `overlay` and `br_netfilter` must be loaded, and `ip_forward` must be 1. **(d) is false**: Docker Engine is not needed (dockershim was removed in Kubernetes 1.24); a CRI runtime such as containerd is.
+2. The **cgroup driver** of the kubelet and of the container runtime: both must be `systemd` on a systemd host. With a mismatch, Pods can restart in loops, the kubelet may fail to start containers, and resource accounting is inconsistent.
+3. Each minor has its own repository so that moving to a new minor means deliberately changing the URL, which prevents accidental minor upgrades. `apt-mark hold` stops unattended `apt upgrade` from bumping the kubelet, kubeadm or kubectl on one node, which would create version skew or an unplanned upgrade.
+4. `InitConfiguration` holds node-local settings (for example `localAPIEndpoint.advertiseAddress`, `nodeRegistration.criSocket` or `name`); `ClusterConfiguration` holds cluster-wide settings (for example `kubernetesVersion`, `controlPlaneEndpoint`, `networking.podSubnet`).
+5. The control-plane node shows **NotReady** because no CNI plugin is installed yet, so the container runtime reports the network not ready and CoreDNS Pods stay Pending.
+6. `--discovery-token-ca-cert-hash sha256:<hash>`. Compute it on the control plane: `openssl x509 -pubkey -in /etc/kubernetes/pki/ca.crt | openssl rsa -pubin -outform der 2>/dev/null | openssl dgst -sha256 -hex | sed 's/^.* //'`.
+7. 24 hours by default. Create a replacement with `kubeadm token create --print-join-command` on the control plane.
+8. Stacked: simple and uses fewer machines (an advantage), but control-plane and etcd failures are coupled (a cost). External: separate failure domains and independent sizing and backup (an advantage), but three more machines to run and secure (a cost).
+9. Quorum is `floor(n/2)+1`. Three members: quorum 2, so losing one leaves 2 and writes continue. Two members: quorum 2, so losing one leaves 1 and writes stop (a two-member cluster tolerates no failures).
+10. Forward TCP 6443 to the healthy control-plane API servers (health check on `/readyz` or `/livez` or a TCP check), and be redundant itself. The `controlPlaneEndpoint` in `ClusterConfiguration` tells the cluster (certificates, kubeconfigs, join commands) to use it.
+11. The **cross-node pod traffic** test fails while same-node works. Investigate the CNI first: Pod CIDR configuration, overlay or routing, blocked UDP ports (8472/4789) and MTU, then the VM network.
+12. A fresh kubeadm cluster has no dynamic provisioner and no default StorageClass, so a claim cannot be satisfied. Fixes: install a provisioner (for example a local-path or CSI driver) and set a default StorageClass; or create a static PersistentVolume (such as `hostPath` in a lab) that matches the claim.

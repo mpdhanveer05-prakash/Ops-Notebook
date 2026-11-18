@@ -1,0 +1,14 @@
+# C15-L31 Knowledge check: answers
+
+1. Any two of: hold a release at a fixed share of traffic; send an exact percentage of *requests*; compare the new version's metrics with a threshold; abort automatically on bad metrics; wait for human approval at a chosen step; run a pre-promotion test against a preview.
+2. With 5 replicas one canary Pod is **20%** of the Pods, and the Service spreads requests across Pods, so you cannot get below that or choose 5%. A traffic router (HTTPRoute weights) sets the share of *requests* independently of the Pod count, so 1% or 5% is possible.
+3. `pause: {}` pauses the rollout **indefinitely**. Continue with `kubectl argo rollouts promote orders-api` (or by patching the Rollout status through the plugin); `--full` skips all remaining steps.
+4. **No.** The first revision has no stable version to compare against, so the Rollout goes straight to 100%. Steps apply from the second revision on.
+5. It changes the **weights** of the `orders-api-stable` and `orders-api-canary` backendRefs. It re-points the **selectors** of both Services (adding the `rollouts-pod-template-hash` of the right ReplicaSet).
+6. The measurement is an **Error** (no result to evaluate), not a pass. Fixes: add `initialDelay` (and enough traffic) so data exists; use `or vector(0)` in numerators that can be empty; confirm labels and scraping by running the query in Prometheus.
+7. Filtering by app would mix canary and stable Pods, diluting the canary's failures by the stable share of traffic, so a bad canary at low weight could pass. The hash isolates the canary and makes the signal independent of the weight.
+8. Users are fine (stable still serves), but the Rollout's **spec still contains the bad template** so it stays aborted and Degraded and Git does not match a healthy state. The GitOps fix is a `git revert` (or a fix-forward commit) that restores a good template.
+9. `ignoreDifferences` for the HTTPRoute `backendRefs[].weight` (and the Services' `/spec/selector`) with `RespectIgnoreDifferences=true` in `syncOptions`.
+10. Any two: a breaking change that cannot tolerate mixed versions (schema, protocol); an all-or-nothing cutover; very low traffic so a canary gets no data; fast reversal by keeping the old ReplicaSet; a pre-promotion smoke test against a preview Service.
+11. 15 s + 12 × 10 s = **135 s**. With `failureLimit: 1` a failing release ends sooner: the run fails at the second failed measurement, about 15 s + 10 s = 25 s after it starts (the first measurement at 15 s, the second at 25 s), so the full duration only applies to a passing release.
+12. **Flagger**. Structural difference: Flagger leaves your Deployment in place and creates its own primary and canary copies (and a canary Service), whereas Argo Rollouts replaces the Deployment with a `Rollout` resource that the controller manages directly.

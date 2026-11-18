@@ -1,0 +1,15 @@
+# C15-L19 Debugging releases and safe upgrades: knowledge check answers
+
+1. **A release in `pending-upgrade` state:** The safest first action is `helm rollback <release> <previous-revision> -n <namespace>`. This reverts the release to its last `deployed` revision and clears the stuck state. Only use `helm upgrade --force` if rollback itself fails, because `--force` deletes and recreates resources, causing downtime. Never manually delete release Secrets (Helm history) to fix this.
+
+2. **Silent value typo `database.hots`:** Helm performed the upgrade successfully because it treats unknown value keys as valid (no schema was present). The key `database.hots` was silently ignored. The existing `database.host` value was unchanged — still pointing to the old host. The application failed because it was reading `database.host`, which was never updated. Fix: add `values.schema.json` with `additionalProperties: false` so Helm rejects unknown keys before applying.
+
+3. **Pre-upgrade hook Job exits with code 1:** The release is in `failed` state. The Job object remains in the cluster with its logs intact for diagnosis. Helm does not automatically clean it up unless `"helm.sh/hook-delete-policy": hook-succeeded` is set (which only deletes on success). To retry, fix the Job logic, run `helm rollback` to clear the failed state, then upgrade again.
+
+4. **Changing a StatefulSet's `volumeClaimTemplates`:** Kubernetes does not allow in-place changes to `volumeClaimTemplates`. The correct procedure is: (1) delete the StatefulSet with `kubectl delete statefulset <name> --cascade=orphan` to preserve the pods and their PVCs; (2) apply the updated StatefulSet definition with the new `volumeClaimTemplates`; (3) the StatefulSet controller re-adopts the existing pods. New pods created by scaling will use the updated template.
+
+5. **`helm upgrade --atomic` on rollout timeout:** `--atomic` combines `--wait` with an automatic rollback. If the rollout does not complete within the timeout, Helm automatically runs `helm rollback` to the previous revision and marks the new revision as `failed`. This prevents a half-deployed state from persisting. Without `--atomic`, a timed-out upgrade leaves the release in a `deployed` state with partially updated resources.
+
+6. **Deployment selector change in `helm diff upgrade`:** Kubernetes does not allow changes to `spec.selector` on an existing Deployment (or ReplicaSet). The upgrade will fail with HTTP 422 Unprocessable Entity. The selector is immutable after the Deployment is created. A migration plan is required: (a) delete the old Deployment (`--cascade=orphan` to keep pods), (b) apply the new Deployment with the updated selector, (c) manually delete the orphaned pods once the new Deployment is healthy.
+
+7. **Viewing manifests Helm last applied:** `helm get manifest <release> -n <namespace>` prints the rendered YAML that Helm sent to the Kubernetes API server. This shows the exact resource definitions after template rendering and value substitution, which is useful for debugging unexpected resource state.

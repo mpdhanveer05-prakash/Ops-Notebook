@@ -1,0 +1,37 @@
+# ValidatingAdmissionPolicy (GA since Kubernetes v1.30): only images from the approved registry prefix may run in brewbase.
+# In this lab the "approved registry" is the Docker Official Images namespace, docker.io/library/.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: approved-registries
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  variables:
+    - name: allImages
+      expression: >-
+        object.spec.containers.map(c, c.image) +
+        (has(object.spec.initContainers) ? object.spec.initContainers.map(c, c.image) : [])
+  validations:
+    - expression: "variables.allImages.all(i, i.startsWith('docker.io/library/'))"
+      messageExpression: >-
+        'image not from an approved registry: ' +
+        variables.allImages.filter(i, !i.startsWith('docker.io/library/')).join(', ')
+      reason: Forbidden
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: approved-registries-brewbase
+spec:
+  policyName: approved-registries
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: brewbase

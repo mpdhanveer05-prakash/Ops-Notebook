@@ -1,0 +1,144 @@
+# Eight independent broken workloads in namespace lab27. Names are neutral on purpose.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab27
+---
+# S1: the app exits at start because an environment variable is missing.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: s1, namespace: lab27}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: s1}}
+  template:
+    metadata: {labels: {app: s1}}
+    spec:
+      containers:
+        - name: app
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "[ -n \"$DB_HOST\" ] || { echo 'fatal: DB_HOST is not set' >&2; exit 1; }; echo connected to $DB_HOST; sleep 3600"]
+          resources: {requests: {cpu: 5m, memory: 8Mi}}
+---
+# S2: image tag does not exist.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: s2, namespace: lab27}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: s2}}
+  template:
+    metadata: {labels: {app: s2}}
+    spec:
+      containers:
+        - name: app
+          image: docker.io/library/busybox:1.36.99-missing
+          command: ["sleep", "3600"]
+          resources: {requests: {cpu: 5m, memory: 8Mi}}
+---
+# S3: references a Secret key that does not exist.
+apiVersion: v1
+kind: Secret
+metadata: {name: s3-secret, namespace: lab27}
+type: Opaque
+stringData:
+  API_TOKEN: lab-only-not-a-real-token
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: s3, namespace: lab27}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: s3}}
+  template:
+    metadata: {labels: {app: s3}}
+    spec:
+      containers:
+        - name: app
+          image: docker.io/library/busybox:1.36
+          command: ["sleep", "3600"]
+          env:
+            - name: API_TOKEN
+              valueFrom: {secretKeyRef: {name: s3-secret, key: API_KEY}}
+          resources: {requests: {cpu: 5m, memory: 8Mi}}
+---
+# S4: the process needs more memory than its limit.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: s4, namespace: lab27}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: s4}}
+  template:
+    metadata: {labels: {app: s4}}
+    spec:
+      containers:
+        - name: app
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "x=$(head -c 24000000 /dev/zero | tr '\\0' a); echo loaded; sleep 3600"]
+          resources:
+            requests: {cpu: 5m, memory: 8Mi}
+            limits: {memory: 16Mi}
+---
+# S5: asks for a node label that no node has.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: s5, namespace: lab27}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: s5}}
+  template:
+    metadata: {labels: {app: s5}}
+    spec:
+      nodeSelector:
+        disktype: ssd
+      containers:
+        - name: app
+          image: docker.io/library/busybox:1.36
+          command: ["sleep", "3600"]
+          resources: {requests: {cpu: 5m, memory: 8Mi}}
+---
+# S7: mounts a ConfigMap that does not exist.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: s7, namespace: lab27}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: s7}}
+  template:
+    metadata: {labels: {app: s7}}
+    spec:
+      containers:
+        - name: app
+          image: docker.io/library/busybox:1.36
+          command: ["sleep", "3600"]
+          volumeMounts: [{name: cfg, mountPath: /etc/app}]
+          resources: {requests: {cpu: 5m, memory: 8Mi}}
+      volumes:
+        - name: cfg
+          configMap: {name: s7-config}
+---
+# S8: the Pods are healthy but the Service selects nothing.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: s8, namespace: lab27}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: s8}}
+  template:
+    metadata: {labels: {app: s8}}
+    spec:
+      containers:
+        - name: app
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "mkdir -p /tmp/w && echo s8 ok > /tmp/w/index.html && exec httpd -f -p 8080 -h /tmp/w"]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 3}
+          resources: {requests: {cpu: 5m, memory: 8Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: s8, namespace: lab27}
+spec:
+  selector: {app: s8-web}
+  ports: [{port: 8080, targetPort: 8080}]

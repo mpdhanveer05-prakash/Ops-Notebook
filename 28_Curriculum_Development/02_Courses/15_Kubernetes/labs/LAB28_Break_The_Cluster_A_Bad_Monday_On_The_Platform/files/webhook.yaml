@@ -1,0 +1,25 @@
+# Fault 2: a validating webhook with failurePolicy Fail whose backend Service does not exist.
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: policy-check.brewbase.dev
+webhooks:
+  - name: policy-check.brewbase.dev
+    admissionReviewVersions: ["v1"]
+    sideEffects: None
+    failurePolicy: Fail
+    timeoutSeconds: 5
+    clientConfig:
+      service:
+        name: policy-webhook
+        namespace: policy-system
+        path: /validate
+        port: 443
+    namespaceSelector:
+      matchLabels:
+        webhook-check: "on"
+    rules:
+      - operations: ["CREATE"]
+        apiGroups: [""]
+        apiVersions: ["v1"]
+        resources: ["pods"]

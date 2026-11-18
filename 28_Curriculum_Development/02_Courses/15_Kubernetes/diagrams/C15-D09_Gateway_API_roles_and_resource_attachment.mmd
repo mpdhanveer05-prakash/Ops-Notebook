@@ -1,0 +1,29 @@
+%% C15-D09 Gateway API roles and resource attachment
+%% Used in: C15-L11. Alt text: Three role boxes: the infrastructure provider owns the GatewayClass, the cluster operator owns the Gateway in the infra namespace with an HTTPS listener and TLS secret, and the application team owns an HTTPRoute in the brewbase namespace that attaches to the Gateway by parentRef and sends traffic to Services; a ReferenceGrant in another namespace allows a backend reference across namespaces.
+flowchart TB
+    subgraph prov["Infrastructure provider"]
+        gc["GatewayClass eg: names the controller"]
+    end
+    subgraph ops["Cluster operator: namespace infra"]
+        gw["Gateway brewbase-gw: listener https 443, hostname brewbase.localtest.me, allowedRoutes from labelled namespaces"]
+        sec["Secret brewbase-tls: certificate from cert-manager"]
+        gw -->|certificateRefs| sec
+    end
+    subgraph app["Application team: namespace brewbase"]
+        hr["HTTPRoute brewbase: matches path, header; weights 90 and 10"]
+        s1["Service orders-v1"]
+        s2["Service inventory"]
+        s0["Service web"]
+        hr --> s1
+        hr --> s2
+        hr --> s0
+    end
+    subgraph canary["Another team: namespace brewbase-canary"]
+        s3["Service orders-v2"]
+        rg["ReferenceGrant: allow HTTPRoute from brewbase to Services here"]
+    end
+    gw -->|gatewayClassName| gc
+    hr -->|parentRefs| gw
+    hr -->|"backendRef, weight 10"| s3
+    rg -.->|permits| s3
+    client["Client: HTTPS request"] --> gw

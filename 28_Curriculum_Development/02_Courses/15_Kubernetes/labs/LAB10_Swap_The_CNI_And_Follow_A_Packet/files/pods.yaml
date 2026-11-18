@@ -1,0 +1,30 @@
+# server on worker2, client on worker: every request between them crosses the overlay.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: server
+  labels:
+    app: server
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: c15-lab10-worker2
+  containers:
+    - name: echo
+      image: hashicorp/http-echo:1.0
+      args: ["-listen=:8080", "-text=hello-from-server"]
+      ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+  labels:
+    app: client
+spec:
+  nodeSelector:
+    kubernetes.io/hostname: c15-lab10-worker
+  containers:
+    - name: curl
+      image: curlimages/curl:8.11.1
+      command: ["sleep", "3600"]

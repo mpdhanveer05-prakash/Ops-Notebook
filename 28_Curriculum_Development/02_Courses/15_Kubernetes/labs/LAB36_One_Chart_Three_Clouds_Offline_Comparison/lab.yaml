@@ -1,0 +1,11 @@
+id: C15-LAB36
+lesson: C15-L36
+title: "One chart, three clouds - an offline comparison"
+automation: manual
+reason: "Offline chart validation lab; requires Helm and kubeconform but no live cloud cluster. Manual because the output (a comparison document) is not machine-checkable."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 60
+# Needs Helm v3.17+, kubeconform v0.6.7+. No cloud account required.
+# AUTHORING NOTE: written on a Windows machine without Docker or a Linux VM. NOT RUN end to end.

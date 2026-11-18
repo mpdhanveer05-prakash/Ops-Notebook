@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: brewbase-prod
+resources:
+  - ../../base
+components:
+  - ../../components/pdb
+images:
+  - name: hashicorp/http-echo
+    newTag: "1.0"
+replicas:
+  - name: web
+    count: 3
+  - name: orders-api
+    count: 3
+  - name: inventory-api
+    count: 2
+labels:
+  - pairs:
+      environment: prod
+    includeSelectors: false
+configMapGenerator:
+  - name: brewbase-config
+    behavior: merge
+    literals:
+      - LOG_LEVEL=warn
+patches:
+  - path: resources-prod.yaml
+  - target:
+      kind: Deployment
+      name: orders-api
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/args/1
+        value: -text=orders-prod

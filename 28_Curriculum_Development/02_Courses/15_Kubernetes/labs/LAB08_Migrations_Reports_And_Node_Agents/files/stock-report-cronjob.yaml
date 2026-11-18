@@ -1,0 +1,32 @@
+# Nightly stock report at 02:00 India Standard Time. concurrencyPolicy Forbid skips a run if the previous one is still active.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: stock-report
+  namespace: lab08
+  labels:
+    app.kubernetes.io/name: stock-report
+    app.kubernetes.io/part-of: brewbase
+spec:
+  schedule: "0 2 * * *"
+  timeZone: "Asia/Kolkata"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 300
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      ttlSecondsAfterFinished: 3600
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: report
+              image: busybox:1.37.0
+              command:
+                - sh
+                - -c
+                - |
+                  echo "STOCK REPORT generated $(date -u +%FT%TZ)"
+                  echo "beans: 120 kg, milk: 80 l, cups: 2400"

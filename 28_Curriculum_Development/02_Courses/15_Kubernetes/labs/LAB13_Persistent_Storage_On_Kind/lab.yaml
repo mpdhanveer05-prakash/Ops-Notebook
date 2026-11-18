@@ -1,0 +1,13 @@
+id: C15-LAB13
+lesson: C15-L13
+title: Persistent storage on kind
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30
+# Needs Docker Engine and internet (GitHub for csi-driver-host-path v1.19.0 and external-snapshotter v8.7.0, registry.k8s.io, Docker Hub).
+# Single-node kind cluster: the hostpath CSI driver in deploy/kubernetes-latest serves one node.
+# AUTHORING NOTE: written on a Windows machine without Docker or kind; NOT RUN end to end. Run here: bash -n and YAML parsing only.
+# Unverified: deploy.sh object names (statefulset csi-hostpathplugin in the default namespace); expansion of hostpath volumes reflecting in status.capacity.

@@ -1,0 +1,104 @@
+# Stand-in Brewbase services: each answers with its own name, so a curl shows who replied.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+  labels:
+    gateway-access: "true"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase-canary
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web, namespace: brewbase}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:5678", "-text=web"]
+          ports: [{containerPort: 5678}]
+          readinessProbe: {tcpSocket: {port: 5678}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web, namespace: brewbase}
+spec:
+  selector: {app: web}
+  ports: [{port: 80, targetPort: 5678}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders-v1, namespace: brewbase}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: orders, version: v1}}
+  template:
+    metadata: {labels: {app: orders, version: v1}}
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:5678", "-text=orders-v1"]
+          ports: [{containerPort: 5678}]
+          readinessProbe: {tcpSocket: {port: 5678}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: orders-v1, namespace: brewbase}
+spec:
+  selector: {app: orders, version: v1}
+  ports: [{port: 80, targetPort: 5678}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: inventory, namespace: brewbase}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: inventory}}
+  template:
+    metadata: {labels: {app: inventory}}
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:5678", "-text=inventory"]
+          ports: [{containerPort: 5678}]
+          readinessProbe: {tcpSocket: {port: 5678}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: inventory, namespace: brewbase}
+spec:
+  selector: {app: inventory}
+  ports: [{port: 80, targetPort: 5678}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders-v2, namespace: brewbase-canary}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: orders, version: v2}}
+  template:
+    metadata: {labels: {app: orders, version: v2}}
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:5678", "-text=orders-v2"]
+          ports: [{containerPort: 5678}]
+          readinessProbe: {tcpSocket: {port: 5678}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: orders-v2, namespace: brewbase-canary}
+spec:
+  selector: {app: orders, version: v2}
+  ports: [{port: 80, targetPort: 5678}]

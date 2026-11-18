@@ -1,0 +1,206 @@
+# Stage 1 of the broken start: everything except the worker (applied by setup.sh).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab07
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orders-config
+  namespace: lab07
+data:
+  ORDERS_MEMORY_LEAK: "1"
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: lab07-quota
+  namespace: lab07
+spec:
+  hard:
+    pods: "5"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: loadgen
+  namespace: lab07
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: loadgen
+      image: busybox:1.37.0
+      command: ["sh", "-c", "sleep 86400"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: lab07
+  labels:
+    app.kubernetes.io/name: orders-api
+    app.kubernetes.io/part-of: brewbase
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: orders-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: orders-api
+        app.kubernetes.io/part-of: brewbase
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: orders-api
+          image: busybox:1.37.0
+          command:
+            - sh
+            - -c
+            - |
+              mkdir -p /www; echo ok > /www/healthz
+              httpd -p 3000 -h /www
+              if [ "$ORDERS_MEMORY_LEAK" = "1" ]; then sleep 20; tail /dev/zero; fi
+              trap 'exit 0' TERM
+              while true; do sleep 1; done
+          ports:
+            - containerPort: 3000
+          env:
+            - name: ORDERS_MEMORY_LEAK
+              valueFrom:
+                configMapKeyRef:
+                  name: orders-config
+                  key: ORDERS_MEMORY_LEAK
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3001
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 2
+          resources:
+            limits:
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  namespace: lab07
+spec:
+  selector:
+    app.kubernetes.io/name: orders-api
+  ports:
+    - port: 3000
+      targetPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-api
+  namespace: lab07
+  labels:
+    app.kubernetes.io/name: inventory-api
+    app.kubernetes.io/part-of: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: inventory-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: inventory-api
+        app.kubernetes.io/part-of: brewbase
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: inventory-api
+          image: busybox:1.37.0
+          command:
+            - sh
+            - -c
+            - |
+              sleep 25
+              mkdir -p /www; echo ok > /www/healthz
+              exec httpd -f -p 5000 -h /www
+          ports:
+            - containerPort: 5000
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            periodSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 5000
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory-api
+  namespace: lab07
+spec:
+  selector:
+    app.kubernetes.io/name: inventory-api
+  ports:
+    - port: 5000
+      targetPort: 5000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: lab07
+  labels:
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: web
+        app.kubernetes.io/part-of: brewbase
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: web
+          image: nginx:1.30.6-alpine
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: lab07
+spec:
+  selector:
+    app.kubernetes.io/name: web
+  ports:
+    - port: 80
+      targetPort: 80

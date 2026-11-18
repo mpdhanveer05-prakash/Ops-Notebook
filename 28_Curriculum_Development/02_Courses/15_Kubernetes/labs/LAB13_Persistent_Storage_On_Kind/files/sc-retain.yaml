@@ -1,0 +1,8 @@
+# Same provisioner as kind's default class, but the PV outlives its claim.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: local-retain
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer

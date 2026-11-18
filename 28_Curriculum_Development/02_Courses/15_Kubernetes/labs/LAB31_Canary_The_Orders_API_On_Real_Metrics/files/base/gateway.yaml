@@ -1,0 +1,45 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: eg
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: brewbase-gw
+  namespace: brewbase
+spec:
+  gatewayClassName: eg
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: orders-api
+  namespace: brewbase
+spec:
+  parentRefs:
+    - name: brewbase-gw
+  hostnames:
+    - orders.brewbase.test
+  rules:
+    - backendRefs:
+        - name: orders-api-stable
+          port: 8080
+          weight: 100
+        - name: orders-api-canary
+          port: 8080
+          weight: 0

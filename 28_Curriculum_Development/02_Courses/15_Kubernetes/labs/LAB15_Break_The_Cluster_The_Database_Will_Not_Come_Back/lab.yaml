@@ -1,0 +1,13 @@
+id: C15-LAB15
+lesson: C15-L15
+title: "Break the cluster: the database will not come back"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 30
+# Needs Docker Engine and internet (Docker Hub images). check.sh must FAIL after setup.sh and PASS after solution.sh.
+# Four faults: no default StorageClass (database claim Pending, old data on a Released PV); reports claim with a wrong class name;
+# orders-api cannot read a 0400 Secret file as non-root (no fsGroup); reports scratch tmpfs too small. Backup and restore are done with pg_dump (no object store).
+# AUTHORING NOTE: written on a Windows machine without Docker or kind; NOT RUN end to end. Run here: bash -n and YAML parsing only.

@@ -1,0 +1,11 @@
+id: C15-LAB37
+lesson: C15-L37
+title: "Break the cluster: the go-live review"
+automation: manual
+reason: "Readiness review lab with ten seeded defects; the deliverable is a readiness report, which requires human evaluation and cannot be fully automated."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 120
+# Needs Docker Engine and internet access (kind, kubectl, Helm v3, Argo CD, Prometheus). Versions pinned in files/lib.sh when that file is added.
+# AUTHORING NOTE: written on a Windows machine without Docker or a Linux VM. NOT RUN end to end.

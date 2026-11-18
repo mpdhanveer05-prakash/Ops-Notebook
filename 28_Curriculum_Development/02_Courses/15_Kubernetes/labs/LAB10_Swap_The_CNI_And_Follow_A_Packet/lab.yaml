@@ -1,0 +1,12 @@
+id: C15-LAB10
+lesson: C15-L10
+title: Swap the CNI and follow a packet
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 25
+# Needs Docker Engine and internet (GitHub, get.helm.sh, helm.cilium.io, Docker Hub, apt inside the kind nodes).
+# setup.sh creates the no-CNI cluster; solution.sh installs Cilium, runs the captures and writes packet-path.md.
+# AUTHORING NOTE: written on a Windows machine without Docker or kind; NOT RUN end to end. Only bash -n and YAML parsing were run.

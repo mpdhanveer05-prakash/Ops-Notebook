@@ -1,0 +1,99 @@
+# Starting state: no PDB on orders-api, no spread, and a single-replica inventory-api protected by a PDB that blocks every drain.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: brewbase
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: orders-api}
+  template:
+    metadata:
+      labels: {app: orders-api}
+    spec:
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: orders-api
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "mkdir -p /tmp/w && echo ok > /tmp/w/index.html && exec httpd -f -p 8080 -h /tmp/w"]
+          ports: [{containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /, port: 8080}
+            periodSeconds: 2
+          lifecycle:
+            preStop:
+              exec: {command: ["sleep", "8"]}
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  namespace: brewbase
+spec:
+  selector: {app: orders-api}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-api
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: inventory-api}
+  template:
+    metadata:
+      labels: {app: inventory-api}
+    spec:
+      containers:
+        - name: inventory-api
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "mkdir -p /tmp/w && echo ok > /tmp/w/index.html && exec httpd -f -p 5000 -h /tmp/w"]
+          ports: [{containerPort: 5000}]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: inventory-api
+  namespace: brewbase
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: inventory-api}
+---
+# Request loop on the control-plane node (never drained): counts successes and failures against orders-api.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: loadgen
+  namespace: brewbase
+spec:
+  nodeSelector:
+    node-role.kubernetes.io/control-plane: ""
+  tolerations:
+    - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+  containers:
+    - name: loadgen
+      image: docker.io/library/busybox:1.36
+      command:
+        - sh
+        - -c
+        - |
+          ok=0; fail=0; n=0
+          while true; do
+            if wget -q -T 1 -O /dev/null http://orders-api.brewbase.svc:8080/; then ok=$((ok+1)); else fail=$((fail+1)); fi
+            n=$((n+1))
+            if [ $((n % 25)) -eq 0 ]; then echo "loadgen ok=$ok fail=$fail"; fi
+            sleep 0.2
+          done

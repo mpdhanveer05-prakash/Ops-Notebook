@@ -1,0 +1,23 @@
+%% C15-D15 API request authentication authorization admission
+%% Used in: C15-L20. Alt text: A sequence diagram of one API request. The client sends a request to the API server, which authenticates it with certificates, tokens or OIDC, authorizes it with the Node and RBAC authorizers, runs mutating admission, validates the schema, runs validating admission and policies, and only then writes to etcd and returns a response; failures at each stage return 401, 403 or an admission error.
+sequenceDiagram
+    autonumber
+    participant C as Client (kubectl, Pod, CI)
+    participant A as kube-apiserver
+    participant N as Authenticators (cert, OIDC, SA token)
+    participant Z as Authorizers (Node, RBAC)
+    participant M as Admission (mutating, then validating)
+    participant E as etcd
+    C->>A: HTTPS request (verb, resource, credential)
+    A->>N: Who is this?
+    N-->>A: username + groups (or 401 Unauthorized)
+    A->>Z: May username do verb on resource in namespace?
+    Z-->>A: allowed (or 403 Forbidden)
+    A->>M: Mutating webhooks and policies may change the object
+    M-->>A: modified object
+    A->>A: Validate object against the schema
+    A->>M: Validating policies and webhooks
+    M-->>A: accept (or rejection message)
+    A->>E: Persist the object
+    E-->>A: stored
+    A-->>C: 2xx response

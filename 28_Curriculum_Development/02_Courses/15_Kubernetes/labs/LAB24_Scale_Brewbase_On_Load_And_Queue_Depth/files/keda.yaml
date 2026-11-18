@@ -1,0 +1,43 @@
+# KEDA objects for the worker. The connection string lives in a Secret referenced by a TriggerAuthentication.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: rabbitmq-conn
+  namespace: brewbase
+type: Opaque
+stringData:
+  host: http://brew:lab-only-pass@rabbitmq.brewbase.svc:15672
+---
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: rabbitmq-auth
+  namespace: brewbase
+spec:
+  secretTargetRef:
+    - parameter: host
+      name: rabbitmq-conn
+      key: host
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker
+  namespace: brewbase
+spec:
+  scaleTargetRef:
+    name: worker
+  minReplicaCount: 0
+  maxReplicaCount: 6
+  pollingInterval: 5
+  cooldownPeriod: 30
+  triggers:
+    - type: rabbitmq
+      metadata:
+        protocol: http
+        queueName: order-processing
+        vhostName: "/"
+        mode: QueueLength
+        value: "5"
+      authenticationRef:
+        name: rabbitmq-auth

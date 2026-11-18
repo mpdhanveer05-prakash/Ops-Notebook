@@ -1,0 +1,18 @@
+# Parallel batch work: six indexed completions, three at a time. Each pod sees its own JOB_COMPLETION_INDEX.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: indexed
+  namespace: lab08
+spec:
+  completions: 6
+  parallelism: 3
+  completionMode: Indexed
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: worker
+          image: busybox:1.37.0
+          command: ["sh", "-c", "echo processing shard $JOB_COMPLETION_INDEX; sleep 3"]

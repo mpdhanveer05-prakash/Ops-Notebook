@@ -1,0 +1,66 @@
+%% C15-D28 Responsibility split - self-managed vs managed vs autopilot modes
+graph LR
+    subgraph LEGEND["Responsibility"]
+        YOU["Your team"]
+        CLOUD["Cloud provider"]
+        SHARED["Shared"]
+    end
+
+    subgraph SELF["Self-managed\n(kubeadm / RKE2)"]
+        SM_HW["Hardware / VMs"]
+        SM_OS["OS patching"]
+        SM_ETCD["etcd backup"]
+        SM_CP["Control plane\nupgrades"]
+        SM_NET["CNI plugin"]
+        SM_STOR["Storage driver"]
+        SM_RBAC["RBAC / PSA"]
+        SM_APP["Applications"]
+    end
+
+    subgraph MANAGED["Managed standard\n(EKS / AKS / GKE)"]
+        MG_HW["Hardware / VMs\n(node pools)"]
+        MG_OS["OS patching\n(managed node groups)"]
+        MG_ETCD["etcd\n(provider-managed)"]
+        MG_CP["Control plane\n(provider-managed)"]
+        MG_NET["CNI plugin\n(provider default)"]
+        MG_STOR["Storage driver\n(CSI provided)"]
+        MG_RBAC["RBAC / PSA"]
+        MG_APP["Applications"]
+    end
+
+    subgraph AUTOPILOT["Autopilot / fully-managed\n(GKE Autopilot / EKS Fargate)"]
+        AP_HW["Hardware / VMs\n(provider-managed)"]
+        AP_OS["OS patching\n(provider-managed)"]
+        AP_ETCD["etcd\n(provider-managed)"]
+        AP_CP["Control plane\n(provider-managed)"]
+        AP_NET["CNI plugin\n(provider-managed)"]
+        AP_STOR["Storage driver\n(provider-managed)"]
+        AP_RBAC["RBAC / PSA\n(limited control)"]
+        AP_APP["Applications"]
+    end
+
+    YOU -.->|"all layers"| SM_HW
+    YOU -.->|"all layers"| SM_OS
+    YOU -.->|"all layers"| SM_ETCD
+    YOU -.->|"all layers"| SM_CP
+
+    YOU -.->|"node pools"| MG_HW
+    CLOUD -.->|"managed"| MG_ETCD
+    CLOUD -.->|"managed"| MG_CP
+
+    CLOUD -.->|"fully managed"| AP_HW
+    CLOUD -.->|"fully managed"| AP_CP
+    CLOUD -.->|"fully managed"| AP_ETCD
+
+    style SM_HW fill:#fce4ec,stroke:#E91E63
+    style SM_OS fill:#fce4ec,stroke:#E91E63
+    style SM_ETCD fill:#fce4ec,stroke:#E91E63
+    style SM_CP fill:#fce4ec,stroke:#E91E63
+    style MG_ETCD fill:#e8f5e9,stroke:#4CAF50
+    style MG_CP fill:#e8f5e9,stroke:#4CAF50
+    style AP_HW fill:#e8f5e9,stroke:#4CAF50
+    style AP_OS fill:#e8f5e9,stroke:#4CAF50
+    style AP_CP fill:#e8f5e9,stroke:#4CAF50
+    style AP_ETCD fill:#e8f5e9,stroke:#4CAF50
+    style AP_NET fill:#e8f5e9,stroke:#4CAF50
+    style AP_STOR fill:#e8f5e9,stroke:#4CAF50

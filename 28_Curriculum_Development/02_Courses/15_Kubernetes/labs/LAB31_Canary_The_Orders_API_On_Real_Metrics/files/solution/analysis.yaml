@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: orders-health
+  namespace: brewbase
+spec:
+  args:
+    - name: canary-hash
+  metrics:
+    - name: error-rate
+      interval: 10s
+      count: 12
+      initialDelay: 15s
+      failureLimit: 1
+      successCondition: result[0] < 0.05
+      provider:
+        prometheus:
+          address: http://prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            (sum(rate(orders_http_requests_total{rollouts_pod_template_hash="{{args.canary-hash}}",code!~"2.."}[30s])) or vector(0))
+            /
+            sum(rate(orders_http_requests_total{rollouts_pod_template_hash="{{args.canary-hash}}"}[30s]))
+    - name: mean-latency
+      interval: 10s
+      count: 12
+      initialDelay: 15s
+      failureLimit: 1
+      successCondition: result[0] < 0.3
+      provider:
+        prometheus:
+          address: http://prometheus.monitoring.svc.cluster.local:9090
+          query: |
+            sum(rate(orders_http_request_duration_seconds_sum{rollouts_pod_template_hash="{{args.canary-hash}}"}[30s]))
+            /
+            sum(rate(orders_http_request_duration_seconds_count{rollouts_pod_template_hash="{{args.canary-hash}}"}[30s]))

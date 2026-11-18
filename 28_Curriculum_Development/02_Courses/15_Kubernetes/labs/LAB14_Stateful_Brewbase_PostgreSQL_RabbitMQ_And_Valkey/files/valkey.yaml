@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Service
+metadata: {name: valkey-headless, namespace: brewbase}
+spec:
+  clusterIP: None
+  selector: {app: valkey}
+  ports: [{name: redis, port: 6379}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: valkey, namespace: brewbase}
+spec:
+  serviceName: valkey-headless
+  replicas: 1
+  persistentVolumeClaimRetentionPolicy:
+    whenScaled: Delete
+    whenDeleted: Delete
+  selector: {matchLabels: {app: valkey}}
+  template:
+    metadata: {labels: {app: valkey}}
+    spec:
+      containers:
+        - name: valkey
+          image: valkey/valkey:8-alpine
+          args: ["--appendonly", "yes", "--dir", "/data"]
+          ports: [{containerPort: 6379}]
+          readinessProbe:
+            exec: {command: ["valkey-cli", "ping"]}
+            periodSeconds: 5
+          volumeMounts: [{name: data, mountPath: /data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 200Mi}}

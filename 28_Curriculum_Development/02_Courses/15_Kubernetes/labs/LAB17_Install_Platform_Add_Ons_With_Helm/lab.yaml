@@ -1,0 +1,13 @@
+id: C15-LAB17
+lesson: C15-L17
+title: Install platform add-ons with Helm
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 25
+# Needs Docker Engine and internet (kubernetes-sigs.github.io, Docker Hub OCI for Envoy Gateway, registry.k8s.io).
+# The syllabus names the RabbitMQ Cluster Operator for the second add-on; no verified upstream chart exists, so Envoy Gateway (OCI) is used.
+# AUTHORING NOTE: written on a Windows machine without Docker, kind or Helm; NOT RUN end to end. Run here: bash -n and YAML parsing only.
+# Unverified: metrics-server chart 3.14.0 accepts `args` and top-level `replicas` (taken from the chart index and README conventions).

@@ -1,0 +1,14 @@
+%% C15-D24 Operator reconcile loop with custom resources
+%% Used in: C15-L32. Alt text: A user applies a BrewbaseShop custom resource to the API server; the controller watches events through an informer cache, a work queue hands the shop name to Reconcile, which creates or updates a ConfigMap, Deployment and Service with owner references and writes status back; changes to the children re-queue the shop.
+flowchart TD
+  user["User: kubectl apply BrewbaseShop"] --> api["API server<br/>validates schema + CEL, stores in etcd"]
+  api -->|watch events| inf["Informer cache<br/>(controller-runtime)"]
+  inf -->|enqueue shop name| q["Work queue<br/>de-duplicated, rate limited"]
+  q --> rec["Reconcile(shop)<br/>read spec + observed state"]
+  rec -->|CreateOrUpdate + ownerReference| kids["ConfigMap, Deployment, Service"]
+  kids --> api
+  rec -->|status update via /status| api
+  api -.->|child status changes: Owns| inf
+  rec -.->|error: retry with back-off| q
+  user2["User: kubectl delete BrewbaseShop"] --> api
+  api -->|garbage collector removes dependents| kids

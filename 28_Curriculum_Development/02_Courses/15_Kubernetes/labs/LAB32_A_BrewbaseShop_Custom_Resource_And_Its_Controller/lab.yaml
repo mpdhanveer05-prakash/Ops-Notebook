@@ -1,0 +1,13 @@
+id: C15-LAB32
+lesson: C15-L32
+title: A BrewbaseShop custom resource and its controller
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30
+# Needs Docker Engine, kind v0.33.0, kubectl, make, curl and a Go toolchain (preinstalled on Ubuntu 24.04 CI runners), plus internet access
+# (Kubebuilder v4.16.0 binary, Go modules, controller-gen and kustomize tools fetched by the scaffold's Makefile).
+# AUTHORING NOTE: written on a Windows machine without Docker, kubectl or Go. The scripts and the Go files were NOT compiled or run.
+# Run here: YAML parsing of the CRD and samples; bash -n. The Go files follow Kubebuilder v4 / controller-runtime conventions but are unverified.

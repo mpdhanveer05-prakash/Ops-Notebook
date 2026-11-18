@@ -1,0 +1,7 @@
+# Fill in BEFORE running helm template. One line per combination: the effective replicas value.
+# 1 = -f a.yaml -f b.yaml
+# 2 = -f b.yaml -f a.yaml
+# 3 = -f a.yaml --set replicas=4
+1=
+2=
+3=

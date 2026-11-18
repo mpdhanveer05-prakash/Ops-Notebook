@@ -1,0 +1,125 @@
+# Stand-in Brewbase services. Each serves a static Prometheus-format file named "metrics" with busybox httpd.
+# The worker honours the Brewbase failure switch WORKER_CRASH_RATE: any value other than 0 makes it exit after 5 seconds.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: metrics-files
+  namespace: brewbase
+data:
+  metrics: |
+    # HELP brewbase_http_requests_total Total HTTP requests handled (static stand-in value).
+    # TYPE brewbase_http_requests_total counter
+    brewbase_http_requests_total{code="200"} 1027
+    brewbase_http_requests_total{code="500"} 3
+    # HELP brewbase_queue_depth Messages waiting in the order-processing queue (static stand-in value).
+    # TYPE brewbase_queue_depth gauge
+    brewbase_queue_depth 3
+  index.html: "ok"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: orders-api}
+  template:
+    metadata:
+      labels: {app: orders-api}
+    spec:
+      containers:
+        - name: orders-api
+          image: docker.io/library/busybox:1.36
+          command: ["httpd", "-f", "-p", "8080", "-h", "/www"]
+          ports: [{name: http, containerPort: 8080}]
+          volumeMounts: [{name: www, mountPath: /www, readOnly: true}]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+      volumes:
+        - name: www
+          configMap: {name: metrics-files}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  namespace: brewbase
+  labels: {app: orders-api}
+spec:
+  selector: {app: orders-api}
+  ports: [{name: http, port: 8080, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-api
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: inventory-api}
+  template:
+    metadata:
+      labels: {app: inventory-api}
+    spec:
+      containers:
+        - name: inventory-api
+          image: docker.io/library/busybox:1.36
+          command: ["httpd", "-f", "-p", "5000", "-h", "/www"]
+          ports: [{name: http, containerPort: 5000}]
+          volumeMounts: [{name: www, mountPath: /www, readOnly: true}]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+      volumes:
+        - name: www
+          configMap: {name: metrics-files}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory-api
+  namespace: brewbase
+  labels: {app: inventory-api}
+spec:
+  selector: {app: inventory-api}
+  ports: [{name: http, port: 5000, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: worker}
+  template:
+    metadata:
+      labels: {app: worker}
+    spec:
+      containers:
+        - name: worker
+          image: docker.io/library/busybox:1.36
+          env:
+            - {name: WORKER_CRASH_RATE, value: "0"}
+          command:
+            - sh
+            - -c
+            - |
+              if [ "$WORKER_CRASH_RATE" != "0" ]; then echo "worker: injected crash (WORKER_CRASH_RATE=$WORKER_CRASH_RATE)"; sleep 5; exit 1; fi
+              echo "worker: running"
+              exec httpd -f -p 9100 -h /www
+          ports: [{name: metrics, containerPort: 9100}]
+          volumeMounts: [{name: www, mountPath: /www, readOnly: true}]
+          resources:
+            requests: {cpu: 10m, memory: 8Mi}
+      volumes:
+        - name: www
+          configMap: {name: metrics-files}

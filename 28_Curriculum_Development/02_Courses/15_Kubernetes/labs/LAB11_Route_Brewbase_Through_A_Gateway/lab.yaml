@@ -1,0 +1,12 @@
+id: C15-LAB11
+lesson: C15-L11
+title: Route Brewbase through a Gateway
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30
+# Needs Docker Engine and internet (GitHub releases, Docker Hub for Envoy Gateway chart and images, get.helm.sh).
+# AUTHORING NOTE: written on a Windows machine without Docker or kind; NOT RUN end to end. Run here: bash -n and YAML parsing only.
+# Unverified: ingress2gateway v1.2.0 flags (taken from the project README for v1.0), Envoy Gateway service label used for port-forward.

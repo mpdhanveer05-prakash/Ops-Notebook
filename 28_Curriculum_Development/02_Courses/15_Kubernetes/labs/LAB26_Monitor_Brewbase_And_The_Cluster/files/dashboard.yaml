@@ -1,0 +1,25 @@
+# Grafana dashboard delivered as a ConfigMap; the Grafana sidecar loads ConfigMaps labelled grafana_dashboard=1.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: brewbase-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  brewbase.json: |
+    {
+      "title": "Brewbase overview",
+      "uid": "brewbase-overview",
+      "schemaVersion": 39,
+      "version": 1,
+      "time": {"from": "now-30m", "to": "now"},
+      "panels": [
+        {"id": 1, "type": "timeseries", "title": "HTTP requests (stand-in counter)", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+         "targets": [{"expr": "sum by (job) (brewbase_http_requests_total)", "refId": "A"}]},
+        {"id": 2, "type": "timeseries", "title": "Container restarts by pod", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+         "targets": [{"expr": "sum by (pod) (kube_pod_container_status_restarts_total{namespace=\"brewbase\"})", "refId": "A"}]},
+        {"id": 3, "type": "stat", "title": "Queue depth", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+         "targets": [{"expr": "max(brewbase_queue_depth)", "refId": "A"}]}
+      ]
+    }

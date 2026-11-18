@@ -1,0 +1,32 @@
+# The old way: an ingress-nginx Ingress with controller-specific annotations. Convert it with ingress2gateway.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: brewbase-legacy
+  namespace: brewbase
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "8m"
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      more_set_headers "X-Brewbase: legacy";
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [brewbase.localtest.me]
+      secretName: brewbase-tls
+  rules:
+    - host: brewbase.localtest.me
+      http:
+        paths:
+          - path: /api/orders
+            pathType: Prefix
+            backend:
+              service: {name: orders-v1, port: {number: 80}}
+          - path: /api/inventory
+            pathType: Prefix
+            backend:
+              service: {name: inventory, port: {number: 80}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: web, port: {number: 80}}

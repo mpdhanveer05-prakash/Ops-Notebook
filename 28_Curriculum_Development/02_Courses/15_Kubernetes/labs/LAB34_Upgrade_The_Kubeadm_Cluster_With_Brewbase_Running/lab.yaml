@@ -1,0 +1,11 @@
+id: C15-LAB34
+lesson: C15-L34
+title: Upgrade the kubeadm cluster with Brewbase running
+automation: partial
+reason: "Needs the three-VM kubeadm cluster built by LAB33, which requires a hypervisor. The step scripts (files/*.sh) and check.sh run on those VMs but CI has no such cluster and there is no setup.sh/solution.sh. Validated by a person following README.md."
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 180
+# AUTHORING NOTE: written on a Windows machine without VMs. Nothing was run; only bash -n and YAML parsing were checked.
+# Versions: from 1.36.5 to 1.37.1 (latest patches listed on kubernetes.io/releases when written); re-check before use.

@@ -1,0 +1,7 @@
+apiVersion: brewbase.dev/v1
+kind: BrewRecipe
+metadata:
+  name: flat-white
+  namespace: brewbase-dev
+spec:
+  grams: 18

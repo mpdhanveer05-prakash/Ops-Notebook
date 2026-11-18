@@ -1,0 +1,11 @@
+global:
+  environment: prod
+config:
+  logLevel: warn
+services:
+  web:
+    replicas: 2
+  orders-api:
+    replicas: 3
+  inventory-api:
+    replicas: 2

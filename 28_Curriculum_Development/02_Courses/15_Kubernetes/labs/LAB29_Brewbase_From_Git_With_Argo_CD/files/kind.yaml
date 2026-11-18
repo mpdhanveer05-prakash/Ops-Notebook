@@ -1,0 +1,11 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: c15-gitops
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # The in-cluster Git server (NodePort 30080) is reachable from the host as http://localhost:8080
+      - containerPort: 30080
+        hostPort: 8080
+        listenAddress: "127.0.0.1"
+        protocol: TCP

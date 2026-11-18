@@ -1,0 +1,19 @@
+%% C15-D22 GitOps repository layout and promotion flow
+%% Used in: C15-L30. Alt text: CI builds an image and opens a pull request that bumps the tag in the dev folder; after merge Flux applies dev, then a promotion pull request copies the same tag to staging and later production, each reviewed and applied by Flux from its own folder.
+flowchart LR
+  ci["CI: build, test,<br/>push image<br/>orders-api:1.8.3"] -->|bot PR: tag 1.8.3| dev
+  subgraph repo["Git repository (one branch: main)"]
+    dev["apps/dev<br/>tag 1.8.3"]
+    stg["apps/staging<br/>tag 1.8.2"]
+    prod["apps/production<br/>tag 1.8.1"]
+  end
+  dev -->|PR: promote 1.8.3<br/>after dev checks pass| stg
+  stg -->|PR + approval: promote 1.8.3<br/>after staging checks pass| prod
+  subgraph cl["Cluster(s) running Flux"]
+    f1["Kustomization apps-dev"]
+    f2["Kustomization apps-staging"]
+    f3["Kustomization apps-production"]
+  end
+  dev -.->|pulled, applied| f1
+  stg -.->|pulled, applied| f2
+  prod -.->|pulled, applied| f3

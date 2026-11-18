@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+  labels:
+    gateway-access: "true"
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase-orders
+  labels:
+    gateway-access: "true"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web, namespace: brewbase}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: web}}
+  template:
+    metadata: {labels: {app: web}}
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:5678", "-text=web"]
+          ports: [{containerPort: 5678}]
+          readinessProbe: {tcpSocket: {port: 5678}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web, namespace: brewbase}
+spec:
+  selector: {app: web}
+  ports: [{port: 80, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: inventory, namespace: brewbase}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: inventory}}
+  template:
+    metadata: {labels: {app: inventory}}
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:5678", "-text=reserved"]
+          ports: [{containerPort: 5678}]
+          readinessProbe: {tcpSocket: {port: 5678}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: inventory, namespace: brewbase}
+spec:
+  selector: {app: inventry}
+  ports: [{port: 80, targetPort: 5678}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: orders-nginx, namespace: brewbase-orders}
+data:
+  default.conf: |
+    server {
+      listen 8080;
+      resolver @@DNS_IP@@ valid=5s ipv6=off;
+      location / {
+        set $inv "inventory.brewbase.svc.cluster.local";
+        proxy_pass http://$inv:80;
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: orders-api, namespace: brewbase-orders}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: orders-api}}
+  template:
+    metadata: {labels: {app: orders-api}}
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          ports: [{containerPort: 8080}]
+          readinessProbe: {tcpSocket: {port: 8080}}
+          volumeMounts:
+            - {name: conf, mountPath: /etc/nginx/conf.d}
+      volumes:
+        - name: conf
+          configMap: {name: orders-nginx}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: orders-api, namespace: brewbase-orders}
+spec:
+  selector: {app: orders-api}
+  ports: [{port: 80, targetPort: 8080}]

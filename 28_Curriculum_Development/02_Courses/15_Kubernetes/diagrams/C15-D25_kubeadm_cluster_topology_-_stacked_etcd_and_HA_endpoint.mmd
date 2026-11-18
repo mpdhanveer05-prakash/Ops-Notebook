@@ -1,0 +1,23 @@
+%% C15-D25 kubeadm cluster topology - stacked etcd and HA endpoint
+%% Used in: C15-L33. Alt text: A client and the worker kubelets reach a load balancer at the control-plane endpoint on port 6443; behind it three control-plane nodes each run an API server, controller manager, scheduler and a stacked etcd member, with etcd members forming a quorum; three worker nodes run kubelet, containerd and kube-proxy with a CNI. A dashed box shows the external etcd alternative.
+flowchart TB
+  user["kubectl / CI / kubelets"] --> lb["Load balancer<br/>controlPlaneEndpoint :6443<br/>health check /readyz"]
+  subgraph cp["Control plane (stacked etcd)"]
+    cp1["cp1<br/>kube-apiserver<br/>controller-manager<br/>scheduler<br/>etcd member"]
+    cp2["cp2<br/>kube-apiserver<br/>controller-manager<br/>scheduler<br/>etcd member"]
+    cp3["cp3<br/>kube-apiserver<br/>controller-manager<br/>scheduler<br/>etcd member"]
+  end
+  lb --> cp1
+  lb --> cp2
+  lb --> cp3
+  cp1 <-->|"raft, quorum 2 of 3"| cp2
+  cp2 <-->|"raft"| cp3
+  cp1 <-->|"raft"| cp3
+  subgraph wk["Workers"]
+    w1["worker1<br/>kubelet, containerd,<br/>kube-proxy, CNI"]
+    w2["worker2<br/>kubelet, containerd,<br/>kube-proxy, CNI"]
+  end
+  w1 --> lb
+  w2 --> lb
+  ext["Alternative: external etcd<br/>3 separate etcd nodes,<br/>API servers connect over TLS"]
+  cp -.->|"instead of stacked"| ext

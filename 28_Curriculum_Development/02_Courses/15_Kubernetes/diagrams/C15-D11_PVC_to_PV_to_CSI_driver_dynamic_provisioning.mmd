@@ -1,0 +1,22 @@
+%% C15-D11 PVC to PV to CSI driver dynamic provisioning
+%% Used in: C15-L13. Alt text: Sequence of dynamic provisioning with WaitForFirstConsumer: the user creates a PVC that stays Pending, the scheduler places the pod on a node and annotates the PVC with that node, the CSI external-provisioner calls the driver to create the volume, a PV is created and bound, the attacher and node plugin make the volume available, and the kubelet mounts it into the container.
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant API as API server
+    participant S as Scheduler
+    participant P as external-provisioner (CSI controller)
+    participant D as CSI driver / storage backend
+    participant K as kubelet and CSI node plugin
+    U->>API: create PVC (StorageClass fast, WaitForFirstConsumer)
+    Note over API: PVC stays Pending: no consumer yet
+    U->>API: create Pod that uses the PVC
+    S->>API: schedule Pod to node-b, record selected node on the PVC
+    P->>API: sees PVC with selected node
+    P->>D: CreateVolume (size, topology of node-b)
+    D-->>P: volume id
+    P->>API: create PV (nodeAffinity node-b, claimRef = PVC)
+    API-->>U: PVC Bound
+    K->>D: NodeStage and NodePublish: attach if needed, format, mount
+    K->>K: bind-mount the volume into the container
+    Note over U,K: On delete: PVC removed, reclaimPolicy Delete asks the driver to DeleteVolume, Retain keeps the PV as Released

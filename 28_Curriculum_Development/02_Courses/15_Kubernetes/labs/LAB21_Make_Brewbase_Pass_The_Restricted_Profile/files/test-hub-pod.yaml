@@ -1,0 +1,18 @@
+# A restricted-compliant Pod whose only fault is its image registry; used by check.sh (server-side dry run).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hub-test
+  namespace: brewbase
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 101
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: web
+      image: docker.io/nginxinc/nginx-unprivileged:1.27-alpine
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: ["ALL"]}

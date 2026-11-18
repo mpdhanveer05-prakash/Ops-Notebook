@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["services", "dbSecretName"],
+  "properties": {
+    "nameOverride": {"type": "string"},
+    "fullnameOverride": {"type": "string"},
+    "global": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"environment": {"type": "string", "minLength": 1}}
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "tag": {"type": "string", "minLength": 1},
+        "pullPolicy": {"enum": ["Always", "IfNotPresent", "Never"]}
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "logLevel": {"enum": ["debug", "info", "warn", "error"]},
+        "menuSize": {"type": "string"}
+      }
+    },
+    "dbSecretName": {"type": "string", "minLength": 1},
+    "services": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["replicas", "port"],
+        "properties": {
+          "replicas": {"type": "integer", "minimum": 0},
+          "port": {"type": "integer", "minimum": 1, "maximum": 65535},
+          "text": {"type": "string"},
+          "service": {"type": "boolean"}
+        }
+      }
+    },
+    "resources": {"type": "object"},
+    "autoscaling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "minReplicas": {"type": "integer", "minimum": 1},
+        "maxReplicas": {"type": "integer", "minimum": 1},
+        "targetCPUUtilizationPercentage": {"type": "integer", "minimum": 1, "maximum": 100}
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "hostname": {"type": "string"},
+        "gatewayName": {"type": "string"},
+        "gatewayNamespace": {"type": "string"}
+      }
+    },
+    "migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"enabled": {"type": "boolean"}}
+    }
+  }
+}

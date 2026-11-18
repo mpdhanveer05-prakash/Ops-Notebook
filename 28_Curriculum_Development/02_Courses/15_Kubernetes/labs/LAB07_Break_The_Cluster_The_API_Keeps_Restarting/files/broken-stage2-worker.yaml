@@ -1,0 +1,30 @@
+# Stage 2: the worker, applied after the other pods exist so the quota blocks it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: lab07
+  labels:
+    app.kubernetes.io/name: worker
+    app.kubernetes.io/part-of: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: worker
+        app.kubernetes.io/part-of: brewbase
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: worker
+          image: busybox:1.37.0
+          command:
+            - sh
+            - -c
+            - |
+              trap 'exit 0' TERM
+              while true; do echo "$(date +%T) worker: waiting for order.placed"; sleep 5; done

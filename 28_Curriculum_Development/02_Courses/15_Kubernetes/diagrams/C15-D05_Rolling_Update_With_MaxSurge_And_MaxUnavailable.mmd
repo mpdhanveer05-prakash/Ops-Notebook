@@ -1,0 +1,24 @@
+%% C15-D05 Rolling update with maxSurge and maxUnavailable
+%% Used in: C15-L05. Alt text: A sequence diagram of a rolling update of a three-replica Deployment with maxSurge 1 and maxUnavailable 0. The Deployment controller scales the new ReplicaSet up by one, waits until the new pod is ready for minReadySeconds, then scales the old ReplicaSet down by one, repeating until three new pods are ready and the old ReplicaSet has zero.
+sequenceDiagram
+    autonumber
+    participant U as kubectl set image
+    participant D as Deployment controller
+    participant N as New ReplicaSet (v2)
+    participant O as Old ReplicaSet (v1)
+    participant S as Service endpoints
+    U->>D: pod template changed (new image)
+    Note over D,O: start: old 3 ready, new 0. Max pods 4, min ready 3
+    D->>N: scale to 1 (surge)
+    N-->>D: pod 1 Ready, then minReadySeconds
+    N->>S: pod 1 receives traffic
+    D->>O: scale to 2
+    O->>S: removed pod stops receiving traffic
+    D->>N: scale to 2
+    N-->>D: pod 2 Ready, then minReadySeconds
+    D->>O: scale to 1
+    D->>N: scale to 3
+    N-->>D: pod 3 Ready, then minReadySeconds
+    D->>O: scale to 0
+    Note over D,O: done: new 3 ready, old 0 (kept for rollback)
+    Note over D,N: if a new pod never becomes ready, progressDeadlineSeconds expires: the rollout stalls, old pods keep serving

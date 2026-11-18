@@ -1,0 +1,28 @@
+%% C15-D13 Kustomize base overlays and components
+%% Used in: C15-L16. Alt text: A base directory with plain manifests and a kustomization feeds three overlays, dev, staging and prod; the prod overlay also includes an optional pdb component; each overlay applies namespace, replicas, image, patch and generator changes and kubectl kustomize renders one complete set of manifests that kubectl apply sends to the cluster.
+flowchart LR
+    subgraph base["base/ (plain manifests, valid on their own)"]
+        b1["web.yaml, orders.yaml, inventory.yaml"]
+        b2["kustomization.yaml: resources, configMapGenerator, labels"]
+    end
+    subgraph comp["components/pdb/ (optional feature)"]
+        c1["kind: Component: adds a PodDisruptionBudget"]
+    end
+    subgraph dev["overlays/dev"]
+        d1["namespace brewbase-dev, replicas 1"]
+    end
+    subgraph stg["overlays/staging"]
+        s1["namespace brewbase-staging, replicas 2, new image tag"]
+    end
+    subgraph prod["overlays/prod"]
+        p1["namespace brewbase-prod, replicas 3, resources patch, JSON 6902 patch, ConfigMap merge"]
+    end
+    base --> dev
+    base --> stg
+    base --> prod
+    comp -.->|"components: ../../components/pdb"| prod
+    dev --> r["kubectl kustomize: rendered YAML for one environment"]
+    stg --> r
+    prod --> r
+    r --> a["kubectl diff -k, then kubectl apply -k"]
+    a --> cl["Cluster: one namespace per environment"]

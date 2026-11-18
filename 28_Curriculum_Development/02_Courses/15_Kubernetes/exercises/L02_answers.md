@@ -1,0 +1,21 @@
+# C15-L02 Cluster architecture: knowledge check answers
+
+1. **c.** Only kube-apiserver reads and writes etcd. The scheduler, controllers and kubelets all use the API server, which keeps validation, admission and watch semantics in one place.
+
+2. **b.** An unbound pod with no events means nobody is trying to place it. A running scheduler that cannot find a node writes `FailedScheduling` events, so silence points at the scheduler itself being down or unable to watch. (kubelet, kube-proxy and containerd act after a pod has a node.)
+
+3. Raft commits a write only when a majority (quorum) of members have it; quorum is floor(n/2)+1. For 3 members the quorum is 2, so one failure leaves 2 (enough); two failures leave 1 (not a majority), so writes stop and the cluster fails safe. For 4 members the quorum is 3, so it too tolerates only one failure while needing another machine and giving more chances for failure. Odd sizes (3, 5) give the best tolerance per member.
+
+4. Check the **kubelet** on that node (`journalctl -u kubelet`, `kubectl describe pod` events) and the **container runtime** (`crictl ps -a`, `crictl pods`, runtime logs); the CNI plugin is the third suspect. Causes: image pull failure or slow pull (wrong name, no registry access, rate limit); CNI not ready (node network plugin not initialised, no pod address); volume mount waiting (a PVC not bound, a ConfigMap or Secret referenced but missing); runtime sandbox creation failing; cgroup or disk-pressure problems. Any three with the matching evidence earn full credit.
+
+5. (a) `docker exec kc-control-plane ls /etc/kubernetes/manifests`. (b) `docker exec kc-control-plane crictl ps --name kube-apiserver`. (c) `docker exec kc-control-plane stat -fc %T /sys/fs/cgroup` which prints `cgroup2fs` on cgroup v2 (`tmpfs` means v1). Equivalent forms are accepted.
+
+6. A mirror pod is a read-only object the kubelet creates in the API so that a static pod (defined by a file in `/etc/kubernetes/manifests`) is visible to kubectl. Deleting the mirror removes only the API object; the kubelet still sees the file and recreates the mirror, and the container keeps running. To stop a static pod, move or delete its manifest file on the node.
+
+7. The **Deployment controller** created the ReplicaSet. The **ReplicaSet controller** should have created the Pods; its status shows 5 current because it counts the pods it *requested*, but only 2 exist. Possible blockers: a ResourceQuota or admission policy rejecting pod creation (look at `kubectl describe rs` events: `FailedCreate`), a missing ServiceAccount, or the pods are being created but quickly deleted (check events). Also acceptable: the controller manager is down (but then `CURRENT` would normally not update). The key point is to read the ReplicaSet's events.
+
+8. The **CNI plugin** (pod networking) is not initialised on that node; the kubelet reports the runtime network as not ready, so the node is `NotReady`; the scheduler stops placing pods there and existing pods cannot get network; new pods stay `ContainerCreating`. Check that the CNI DaemonSet pod on that node is running (`kubectl -n kube-system get pods -o wide`) and its logs.
+
+9. Running containers are processes on the nodes managed by the kubelet and runtime; they keep running (and kube-proxy rules keep forwarding) without the API server. What stops: any change (creating or scaling workloads), scheduling, self-healing by controllers (a crashed pod on a node whose kubelet is alive is restarted by the kubelet, but a lost node is not replaced), new rollouts, status updates, and `kubectl` itself. Autoscaling and new Service endpoints also freeze.
+
+10. Model answer: (1) kubectl sends the Deployment; (2) API server authenticates, authorises, validates; (3) writes to etcd; (4) Deployment controller creates a ReplicaSet; (5) ReplicaSet controller creates two Pod objects without a node; (6) scheduler filters and scores nodes, writes the binding; (7) kubelet on the chosen node sees the pod; (8) kubelet calls containerd via the CRI to create the sandbox, pull the image and start containers (CNI gives the pod an IP); (9) kubelet reports status to the API server; (10) the EndpointSlice controller adds the ready pod to Services. Components and objects must match the order.

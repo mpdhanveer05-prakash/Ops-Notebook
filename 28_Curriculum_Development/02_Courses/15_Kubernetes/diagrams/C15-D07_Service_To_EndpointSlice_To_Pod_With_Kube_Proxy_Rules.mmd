@@ -1,0 +1,32 @@
+%% C15-D07 Service to EndpointSlice to pod with kube-proxy rules
+graph TD
+    CLIENT["Client Pod\n(any namespace)"]
+    SVC["Service\nClusterIP: 10.96.42.7:80\ntype: ClusterIP"]
+    EPS["EndpointSlice\nkubernetes.io/service-name=brewbase-web\naddress conditions.ready=true"]
+    KP1["kube-proxy\n(node-1 nftables rules)"]
+    KP2["kube-proxy\n(node-2 nftables rules)"]
+    KP3["kube-proxy\n(node-3 nftables rules)"]
+    POD1["Pod A\n10.244.0.5:8080\nReady"]
+    POD2["Pod B\n10.244.1.3:8080\nReady"]
+    POD3["Pod C\n10.244.2.1:8080\nReady"]
+    EC["Endpoint controller\n(kube-controller-manager)"]
+    DNS["CoreDNS\nbrewbase-web.brewbase\n.svc.cluster.local"]
+
+    CLIENT -->|"DNS lookup"| DNS
+    DNS -->|"→ 10.96.42.7"| CLIENT
+    CLIENT -->|"TCP SYN 10.96.42.7:80"| KP1
+    KP1 -->|"DNAT → ready pod IP"| POD1
+    KP1 -.->|"DNAT → ready pod IP"| POD2
+    KP1 -.->|"DNAT → ready pod IP"| POD3
+
+    EC -->|"watches pod readiness"| EPS
+    EPS -->|"ready endpoints"| KP1
+    EPS -->|"ready endpoints"| KP2
+    EPS -->|"ready endpoints"| KP3
+
+    SVC -->|"selector: app=brewbase-web"| EC
+
+    style CLIENT fill:#e8f4f8,stroke:#2196F3
+    style SVC fill:#fff3e0,stroke:#FF9800
+    style EPS fill:#f3e5f5,stroke:#9C27B0
+    style DNS fill:#e8f5e9,stroke:#4CAF50

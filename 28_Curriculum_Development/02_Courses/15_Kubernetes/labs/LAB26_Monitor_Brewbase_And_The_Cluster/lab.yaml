@@ -1,0 +1,13 @@
+id: C15-LAB26
+lesson: C15-L26
+title: Monitor Brewbase and the cluster
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 45
+# Needs Docker Engine and internet access. Pinned: kind v0.33.0, Kubernetes v1.37.0, Helm v4.3.2, kube-prometheus-stack chart 93.3.1, busybox:1.36.
+# Memory: about 3 GB for the monitoring stack on a single-node cluster.
+# AUTHORING NOTE: written on a Windows machine without Docker or a Linux VM. NOT RUN end to end: manifests parsed offline, scripts syntax-checked only.
+# Unverified: that Prometheus 3 accepts busybox httpd's default text/plain for the static metrics file; chart service names with fullnameOverride kps; alert timing under 5 minutes.

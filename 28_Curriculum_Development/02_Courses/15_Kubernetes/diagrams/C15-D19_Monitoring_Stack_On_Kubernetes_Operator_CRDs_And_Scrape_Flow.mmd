@@ -1,0 +1,20 @@
+%% C15-D19 Monitoring stack on Kubernetes - operator CRDs and scrape flow
+%% Used in: C15-L26. Alt text: An architecture diagram of kube-prometheus-stack. The user applies ServiceMonitor, PodMonitor and PrometheusRule resources. The Prometheus Operator watches them and writes configuration for Prometheus and Alertmanager. Prometheus scrapes the Brewbase pods, kube-state-metrics and node-exporter, evaluates rules and sends firing alerts to Alertmanager. Grafana queries Prometheus to draw dashboards.
+flowchart LR
+    U["You: kubectl apply or Helm"] --> CR["ServiceMonitor, PodMonitor, PrometheusRule"]
+    CR --> OP["Prometheus Operator"]
+    OP -->|"generates scrape and rule config"| P["Prometheus"]
+    OP -->|"generates routing config"| AM["Alertmanager"]
+    subgraph TGT["Scrape targets"]
+        APP["Brewbase pods /metrics"]
+        KSM["kube-state-metrics: object state"]
+        NE["node-exporter (DaemonSet): host metrics"]
+        KL["kubelet and cAdvisor: container metrics"]
+    end
+    P -->|"HTTP scrape every 15 to 30 s"| APP
+    P --> KSM
+    P --> NE
+    P --> KL
+    P -->|"firing alerts"| AM
+    AM -->|"notifications"| N["Chat, email, paging"]
+    G["Grafana"] -->|"PromQL"| P

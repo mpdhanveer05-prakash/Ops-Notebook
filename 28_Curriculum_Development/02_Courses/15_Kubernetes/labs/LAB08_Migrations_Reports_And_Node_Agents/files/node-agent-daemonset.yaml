@@ -1,0 +1,48 @@
+# One node-agent pod per node, including the control-plane node (it tolerates the control-plane taint).
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: node-agent
+  namespace: lab08
+  labels:
+    app.kubernetes.io/name: node-agent
+    app.kubernetes.io/part-of: brewbase
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: node-agent
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: node-agent
+        app.kubernetes.io/part-of: brewbase
+    spec:
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: agent
+          image: busybox:1.37.0
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          command:
+            - sh
+            - -c
+            - |
+              trap 'exit 0' TERM
+              while true; do echo "$(date +%T) node-agent on $NODE_NAME: disk and memory sample"; sleep 10; done
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 50m
+              memory: 32Mi

@@ -1,0 +1,55 @@
+%% C15-D29 Production-style Brewbase platform on Kubernetes
+graph TD
+    subgraph INFRA["Infrastructure"]
+        KIND["kind cluster\n3 worker nodes\n(or cloud node pool)"]
+    end
+
+    subgraph PLATFORM["Platform layer"]
+        ARGO["Argo CD\n(GitOps reconciler)"]
+        PROM["Prometheus + Grafana\n+ Alertmanager"]
+        COST["OpenCost\n(cost allocation)"]
+        BAKU["etcd CronJob\n+ Velero\n(backup)"]
+        CM["cert-manager\n(TLS certificates)"]
+    end
+
+    subgraph NS["brewbase namespace\nPSA: restricted\nResourceQuota / LimitRange"]
+        GW["Gateway API\nHTTPRoute\n+ TLS termination"]
+        subgraph FRONTEND["Frontend tier"]
+            WEB["react-frontend\nDeployment 2 replicas\nHPA min:2 max:10\nNetworkPolicy: ingress from GW"]
+        end
+        subgraph API_TIER["API tier"]
+            ORDERS["orders-api\nNode.js\nDeployment 2 replicas\nHPA min:2 max:8"]
+            INVENTORY["inventory-api\n.NET\nDeployment 2 replicas"]
+        end
+        subgraph WORKER_TIER["Worker tier"]
+            WORKER["python-worker\nDeployment 1 replica\nKEDA ScaledObject\n(RabbitMQ queue depth)"]
+        end
+        subgraph DATA_TIER["Data tier"]
+            PG["PostgreSQL\nStatefulSet 1 replica\nPVC 10Gi\nheadless Service"]
+            VALKEY["Valkey (Redis)\nStatefulSet 1 replica\nPVC 1Gi"]
+            MQ["RabbitMQ\nStatefulSet 1 replica\nPVC 2Gi"]
+        end
+    end
+
+    KIND --> NS
+    ARGO -->|"reconciles"| NS
+    ARGO -->|"reconciles"| PLATFORM
+    GW --> WEB
+    WEB --> ORDERS
+    WEB --> INVENTORY
+    ORDERS --> PG
+    ORDERS --> VALKEY
+    ORDERS --> MQ
+    INVENTORY --> PG
+    WORKER --> MQ
+    WORKER --> PG
+
+    PROM -->|"scrapes /metrics"| NS
+    BAKU -->|"etcdctl snapshot"| KIND
+
+    style GW fill:#e3f2fd,stroke:#2196F3
+    style PG fill:#fff3e0,stroke:#FF9800
+    style VALKEY fill:#fce4ec,stroke:#E91E63
+    style MQ fill:#f3e5f5,stroke:#9C27B0
+    style ARGO fill:#e8f5e9,stroke:#4CAF50
+    style PROM fill:#e8f5e9,stroke:#4CAF50

@@ -1,0 +1,66 @@
+# Reference fix. __APISERVER_IP__ is replaced by solution.sh with the API server address from the kubernetes EndpointSlice.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-egress
+  namespace: brewbase
+spec:
+  podSelector: {}
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: worker-egress
+  namespace: brewbase
+spec:
+  podSelector:
+    matchLabels: {app: worker}
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - podSelector: {matchLabels: {app: inventory-api}}
+      ports: [{protocol: TCP, port: 5000}]
+    - to:
+        - podSelector: {matchLabels: {app: queue}}
+      ports: [{protocol: TCP, port: 5672}]
+    - to:
+        - ipBlock: {cidr: __APISERVER_IP__/32}
+      ports: [{protocol: TCP, port: 6443}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: monitoring-to-orders-api
+  namespace: brewbase
+spec:
+  podSelector:
+    matchLabels: {app: orders-api}
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+          podSelector:
+            matchLabels: {app: scraper}
+      ports: [{protocol: TCP, port: 8080}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: worker-config
+  namespace: brewbase
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["brewbase-config"]
+    verbs: ["get"]

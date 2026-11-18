@@ -1,0 +1,16 @@
+%% C15-D06 Probes and their effect on traffic and restarts
+%% Used in: C15-L07. Alt text: A flowchart of the three probes. A container starts; while the startup probe is running, liveness and readiness are disabled. If the startup probe fails past its failure threshold the container is killed and restarted. Once it succeeds, the liveness probe runs: a failure restarts the container. The readiness probe runs in parallel: a failure removes the pod from Service endpoints without restarting it, and a success adds it back.
+flowchart TD
+    S["Container starts"] --> SP{"Startup probe<br/>(if defined) succeeds?"}
+    SP -- "not yet, within<br/>failureThreshold x period" --> SP
+    SP -- "fails past threshold" --> K["kubelet kills the container<br/>restartPolicy applies"]
+    SP -- "succeeds" --> RUN["Liveness and readiness probes start"]
+    RUN --> L{"Liveness probe<br/>succeeds?"}
+    L -- "fails failureThreshold times" --> K
+    L -- "succeeds" --> L
+    RUN --> R{"Readiness probe<br/>succeeds?"}
+    R -- "succeeds" --> IN["Pod is Ready:<br/>in Service endpoints,<br/>receives traffic"]
+    R -- "fails" --> OUT["Pod is NotReady:<br/>removed from endpoints,<br/>NOT restarted"]
+    OUT --> R
+    IN --> R
+    K --> S

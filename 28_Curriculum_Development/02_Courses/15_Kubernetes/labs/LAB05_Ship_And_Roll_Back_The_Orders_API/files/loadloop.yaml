@@ -1,0 +1,23 @@
+# Request loop: calls orders-api every 200 ms and prints "<time> OK <server header>" or "<time> FAIL".
+apiVersion: v1
+kind: Pod
+metadata:
+  name: loadloop
+  namespace: lab05
+spec:
+  restartPolicy: Never
+  containers:
+    - name: loop
+      image: busybox:1.37.0
+      command:
+        - sh
+        - -c
+        - |
+          while true; do
+            if wget -q -T 2 -S -O /dev/null http://orders-api/ 2>/tmp/h; then
+              echo "$(date +%T) OK $(grep -i '^ *Server:' /tmp/h | tr -d '\r' | head -n1)"
+            else
+              echo "$(date +%T) FAIL"
+            fi
+            sleep 0.2
+          done

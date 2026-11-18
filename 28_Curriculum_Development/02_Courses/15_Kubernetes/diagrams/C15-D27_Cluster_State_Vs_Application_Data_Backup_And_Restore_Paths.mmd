@@ -1,0 +1,39 @@
+%% C15-D27 Cluster state vs application data backup and restore paths
+graph TD
+    subgraph CLUSTER["Kubernetes cluster"]
+        ETCD["etcd\nCluster state:\nDeployments, Services,\nConfigMaps, Secrets,\nRBAC rules, CRDs"]
+        PV["PersistentVolumes\nApplication data:\nPostgreSQL rows,\nfile uploads,\nqueue messages"]
+        GITOPS["GitOps repo\nDeclarative manifests:\nHelm charts,\nKustomize overlays"]
+    end
+
+    subgraph BACKUP["Backup paths"]
+        SNAP["etcd snapshot\n(etcdctl snapshot save)\nRestores: all K8s objects\nDoes NOT restore: volume data"]
+        VELERO["Velero backup\nRestores: K8s objects\n+ PVC snapshots\nDoes NOT restore: in-cluster mutations"]
+        DBDUMP["Database dump\n(pg_dump CronJob)\nRestores: application rows\nDoes NOT restore: K8s objects"]
+        GITREPO["Git history\nRestores: committed manifests\nDoes NOT restore: manual patches,\nSecrets outside repo"]
+    end
+
+    subgraph STORAGE["Off-node storage"]
+        S3["Object store\n(S3 / Azure Blob / GCS)\nencrypted at rest"]
+    end
+
+    ETCD -->|"hourly cron"| SNAP
+    PV -->|"volume snapshot"| VELERO
+    PV -->|"pg_dump"| DBDUMP
+    GITOPS -->|"PR-based changes"| GITREPO
+
+    SNAP -->|"aws s3 cp"| S3
+    VELERO --> S3
+    DBDUMP --> S3
+
+    S3 -->|"etcdutl snapshot restore\n→ update etcd manifest"| ETCD
+    S3 -->|"velero restore"| PV
+    S3 -->|"psql restore"| PV
+    GITREPO -->|"argo cd sync\n(reconcile gap)"| CLUSTER
+
+    style ETCD fill:#fff3e0,stroke:#FF9800
+    style PV fill:#e8f5e9,stroke:#4CAF50
+    style SNAP fill:#e3f2fd,stroke:#2196F3
+    style VELERO fill:#e3f2fd,stroke:#2196F3
+    style DBDUMP fill:#e3f2fd,stroke:#2196F3
+    style S3 fill:#f3e5f5,stroke:#9C27B0

@@ -1,0 +1,54 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: orders-api
+  namespace: brewbase
+spec:
+  selector:
+    matchLabels: {app: orders-api}      # labels on the Service
+  endpoints:
+    - port: http                         # the Service port NAME
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: inventory-api
+  namespace: brewbase
+spec:
+  selector:
+    matchLabels: {app: inventory-api}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: worker
+  namespace: brewbase
+spec:
+  selector:
+    matchLabels: {app: worker}           # labels on the Pods
+  podMetricsEndpoints:
+    - port: metrics                      # the container port NAME
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: brewbase-worker
+  namespace: brewbase
+spec:
+  groups:
+    - name: brewbase.workers
+      rules:
+        - alert: WorkerCrashLooping
+          expr: increase(kube_pod_container_status_restarts_total{namespace="brewbase", pod=~"worker.*"}[5m]) >= 2
+          for: 1m
+          labels: {severity: page}
+          annotations:
+            summary: "Worker {{ $labels.pod }} restarted at least twice in 5 minutes"

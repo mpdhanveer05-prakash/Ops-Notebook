@@ -1,0 +1,17 @@
+%% C15-D21 Pull-based GitOps reconciliation with Argo CD
+%% Used in: C15-L29. Alt text: A developer pushes a commit to Git; the Argo CD repo-server renders manifests, the application-controller diffs them against the live cluster and syncs, while a manual kubectl change is detected and healed.
+flowchart LR
+  dev["Developer<br/>pull request merged"] -->|git push| git[("Git repository<br/>desired state")]
+  subgraph cluster["Kubernetes cluster"]
+    repo["argocd-repo-server<br/>clone, cache, render<br/>Helm / Kustomize / YAML"]
+    ctrl["argocd-application-controller<br/>diff, sync, health"]
+    api["API server<br/>live objects"]
+    srv["argocd-server<br/>UI, CLI, RBAC"]
+  end
+  repo -->|pull, about every 3 min or webhook| git
+  repo -->|rendered manifests| ctrl
+  ctrl -->|watch live state| api
+  ctrl -->|apply, prune| api
+  oops["Engineer runs<br/>kubectl scale"] -.->|manual change = drift| api
+  ctrl -.->|selfHeal reverts| api
+  srv --- ctrl

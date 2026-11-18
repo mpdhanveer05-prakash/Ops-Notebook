@@ -1,0 +1,11 @@
+id: C15-LAB33
+lesson: C15-L33
+title: Three VMs, one cluster
+automation: partial
+reason: "Needs three virtual machines created in a hypervisor (Multipass, VirtualBox or Hyper-V), which CI cannot do. The scripts after the VMs exist (files/prep-node.sh, files/reset-node.sh, check.sh) are runnable but there is no setup.sh/solution.sh, so CI does not run this lab. Validated by a person following README.md."
+platforms: [ubuntu-24.04]
+needs_root: true
+broken_start: false
+timeout_minutes: 120
+# AUTHORING NOTE: written on a Windows machine without VMs. Nothing here was run. Only bash -n and YAML parsing were checked.
+# The CNI version is deliberately not pinned in the files: the learner looks up the current release and records it.

@@ -1,0 +1,29 @@
+%% C15-D18 Autoscaling layers - pods nodes and events
+%% Used in: C15-L24. Alt text: A concept diagram of three autoscaling layers. Metric sources (metrics-server, Prometheus adapter, queue length via KEDA) feed the HPA and KEDA, which change the replica count of a workload; VPA changes the size of each pod's requests; Pending pods caused by more or larger pods feed the node autoscaler, which adds nodes.
+flowchart TD
+    subgraph SRC["Signals"]
+        MS["metrics-server: CPU and memory"]
+        PA["Prometheus Adapter: custom metrics"]
+        Q["Queue depth and other events (KEDA scalers)"]
+    end
+    subgraph POD["Pod layer"]
+        HPA["HPA: how many replicas"]
+        KEDA["KEDA: 0 to 1 and event metrics"]
+        VPA["VPA: how big is each replica (requests)"]
+    end
+    W["Workload: Deployment replicas and requests"]
+    subgraph NODE["Node layer (C15-L25)"]
+        SCH["Scheduler: Pending when nothing fits"]
+        CA["Cluster Autoscaler or Karpenter: add or remove nodes"]
+    end
+    MS --> HPA
+    PA --> HPA
+    Q --> KEDA
+    KEDA --> HPA
+    HPA -->|"changes replicas"| W
+    KEDA -->|"scales 0 and 1"| W
+    MS --> VPA
+    VPA -->|"changes requests"| W
+    W -->|"more or larger pods"| SCH
+    SCH -->|"unschedulable pods"| CA
+    CA -->|"new nodes"| SCH

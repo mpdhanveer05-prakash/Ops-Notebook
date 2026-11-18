@@ -1,0 +1,178 @@
+# Stand-in Brewbase services. Every "service" is a busybox httpd on its real port; the worker is a curl loop that
+# calls the API server (ConfigMap read), inventory-api and the queue, and prints one status line every 5 seconds.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: brewbase-config
+  namespace: brewbase
+data:
+  ORDER_TIMEOUT_S: "30"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-credentials
+  namespace: brewbase
+type: Opaque
+stringData:
+  password: lab-only-not-a-real-password
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: worker
+  namespace: brewbase
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: orders-api}
+  template:
+    metadata:
+      labels: {app: orders-api}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: orders-api
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "mkdir -p /tmp/w && echo orders-api ok > /tmp/w/index.html && exec httpd -f -p 8080 -h /tmp/w"]
+          ports: [{containerPort: 8080}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  namespace: brewbase
+spec:
+  selector: {app: orders-api}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-api
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: inventory-api}
+  template:
+    metadata:
+      labels: {app: inventory-api}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: inventory-api
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "mkdir -p /tmp/w && echo inventory-api ok > /tmp/w/index.html && exec httpd -f -p 5000 -h /tmp/w"]
+          ports: [{containerPort: 5000}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: inventory-api
+  namespace: brewbase
+spec:
+  selector: {app: inventory-api}
+  ports: [{port: 5000, targetPort: 5000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: queue}
+  template:
+    metadata:
+      labels: {app: queue}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: queue
+          image: docker.io/library/busybox:1.36
+          command: ["sh", "-c", "mkdir -p /tmp/w && echo queue ok > /tmp/w/index.html && exec httpd -f -p 5672 -h /tmp/w"]
+          ports: [{containerPort: 5672}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: queue
+  namespace: brewbase
+spec:
+  selector: {app: queue}
+  ports: [{port: 5672, targetPort: 5672}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: worker}
+  template:
+    metadata:
+      labels: {app: worker}
+    spec:
+      serviceAccountName: worker
+      containers:
+        - name: worker
+          image: docker.io/curlimages/curl:8.10.1
+          command:
+            - sh
+            - -c
+            - |
+              SA=/var/run/secrets/kubernetes.io/serviceaccount
+              while true; do
+                c=$(curl -s -m 3 -o /dev/null -w '%{http_code}' --cacert $SA/ca.crt -H "Authorization: Bearer $(cat $SA/token)" https://kubernetes.default.svc/api/v1/namespaces/brewbase/configmaps/brewbase-config)
+                i=$(curl -s -m 3 -o /dev/null -w '%{http_code}' http://inventory-api:5000/)
+                q=$(curl -s -m 3 -o /dev/null -w '%{http_code}' http://queue:5672/)
+                echo "worker: config=$c inventory=$i queue=$q"
+                sleep 5
+              done
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scraper
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: scraper}
+  template:
+    metadata:
+      labels: {app: scraper}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: scraper
+          image: docker.io/curlimages/curl:8.10.1
+          command:
+            - sh
+            - -c
+            - |
+              while true; do
+                s=$(curl -s -m 3 -o /dev/null -w '%{http_code}' http://orders-api.brewbase.svc:8080/)
+                echo "scraper: scrape=$s"
+                sleep 5
+              done

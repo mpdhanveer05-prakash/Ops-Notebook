@@ -1,0 +1,24 @@
+%% C15-D23 Canary steps with metric analysis and automatic rollback
+%% Used in: C15-L31. Alt text: A sequence between the engineer or GitOps tool, the Rollouts controller, the Gateway HTTPRoute, Prometheus and the canary pods: the controller shifts weight in steps, an analysis run queries Prometheus, and on a failed measurement the controller aborts and restores 100 percent to the stable version.
+sequenceDiagram
+  participant G as Git / GitOps tool
+  participant R as Rollouts controller
+  participant H as HTTPRoute (Gateway)
+  participant C as Canary pods
+  participant P as Prometheus
+  G->>R: new Pod template (v3)
+  R->>C: create canary ReplicaSet
+  R->>H: setWeight 10 (stable 90, canary 10)
+  R->>R: start AnalysisRun (background)
+  loop every 10 s
+    R->>P: query error rate and latency of canary hash
+    P-->>R: result
+  end
+  alt measurements within limits
+    R->>H: setWeight 30, 60, 100
+    R->>C: canary becomes stable
+  else failureLimit exceeded
+    R->>H: restore stable 100, canary 0
+    R->>C: scale canary down
+    R-->>G: Rollout Degraded: aborted
+  end

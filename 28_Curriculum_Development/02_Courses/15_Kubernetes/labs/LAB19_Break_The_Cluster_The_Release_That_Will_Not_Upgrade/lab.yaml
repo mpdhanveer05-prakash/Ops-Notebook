@@ -1,0 +1,11 @@
+id: C15-LAB19
+lesson: C15-L19
+title: "Break the cluster: the release that will not upgrade"
+automation: manual
+reason: "Break-and-fix scenario with Helm release state machine manipulation; requires a live cluster and interactive release history inspection."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 60
+# Needs Docker Engine and internet access (kind, kubectl, Helm v3). Versions pinned in files/lib.sh when that file is added.
+# AUTHORING NOTE: written on a Windows machine without Docker or a Linux VM. NOT RUN end to end.

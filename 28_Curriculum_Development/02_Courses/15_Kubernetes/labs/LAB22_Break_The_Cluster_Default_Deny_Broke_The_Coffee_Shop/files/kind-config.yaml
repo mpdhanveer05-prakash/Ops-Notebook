@@ -1,0 +1,8 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: c15-lab22
+networking:
+  disableDefaultCNI: true       # Calico is installed by setup.sh so that NetworkPolicy is really enforced
+  podSubnet: "192.168.0.0/16"   # the pod range that the Calico manifest expects
+nodes:
+  - role: control-plane

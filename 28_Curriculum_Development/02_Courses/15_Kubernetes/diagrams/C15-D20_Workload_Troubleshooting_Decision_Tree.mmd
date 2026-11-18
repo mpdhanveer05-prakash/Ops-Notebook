@@ -1,0 +1,26 @@
+%% C15-D20 Workload troubleshooting decision tree
+%% Used in: C15-L27. Alt text: A decision tree for a failing pod. It starts from kubectl get pods and branches by status. Pending leads to FailedScheduling events; ContainerCreating leads to mount and network events; ImagePullBackOff leads to the pull error message; CreateContainerConfigError leads to missing ConfigMap or Secret keys; CrashLoopBackOff leads to previous logs and exit codes including OOMKilled; Terminating leads to finalizers and nodes; Running but not Ready leads to readiness probes and Service endpoints. Every branch ends in fix, verify and write the incident note.
+flowchart TD
+    A["kubectl get pods: scope and status"] --> B{"STATUS?"}
+    B -->|"Pending"| C["describe pod: FailedScheduling. Resources, taints, affinity, volume zone, quota (L23)"]
+    B -->|"ContainerCreating"| D["describe pod events: FailedMount, sandbox or CNI errors, big image pull"]
+    B -->|"ImagePullBackOff or ErrImagePull"| E["Event message: tag not found, unauthorized, toomanyrequests, platform mismatch"]
+    B -->|"CreateContainerConfigError"| F["Missing ConfigMap, Secret or key; runAsNonRoot mismatch"]
+    B -->|"CrashLoopBackOff"| G["logs --previous and Last State exit code"]
+    G --> G1["137 OOMKilled: raise limit or fix leak"]
+    G --> G2["126 or 127: bad command or args"]
+    G --> G3["1: app error, config, dependency"]
+    G --> G4["liveness probe failures: fix probe or app"]
+    B -->|"Terminating"| H["finalizers, unreachable node, long grace period: force delete only if safe"]
+    B -->|"Running but not Ready or no traffic"| I["readiness probe, Service selector and EndpointSlices, NetworkPolicy"]
+    C --> Z["Fix one thing, verify with the same evidence"]
+    D --> Z
+    E --> Z
+    F --> Z
+    G1 --> Z
+    G2 --> Z
+    G3 --> Z
+    G4 --> Z
+    H --> Z
+    I --> Z
+    Z --> Y["Write the incident note: timeline, cause, fix, prevention"]

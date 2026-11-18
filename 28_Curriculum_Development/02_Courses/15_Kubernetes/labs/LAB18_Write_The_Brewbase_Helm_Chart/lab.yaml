@@ -1,0 +1,13 @@
+id: C15-LAB18
+lesson: C15-L18
+title: Write the Brewbase Helm chart
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30
+# Needs Docker Engine and internet (Docker Hub: hashicorp/http-echo, busybox, registry:2).
+# chart-testing (ct) is optional: check.sh runs `ct lint` only when ct and its yamllint/yamale dependencies are installed.
+# AUTHORING NOTE: written on a Windows machine without Docker, kind or Helm; NOT RUN end to end. Run here: bash -n, YAML and JSON parsing only.
+# The Go templates were checked by reading only: helm lint / helm template were NOT executed.

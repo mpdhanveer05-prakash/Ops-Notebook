@@ -1,0 +1,32 @@
+%% C15-D12 StatefulSet identity and per-pod volumes
+%% Used in: C15-L14. Alt text: A headless Service gives each StatefulSet pod its own DNS name; pods rabbitmq-0, rabbitmq-1 and rabbitmq-2 each own a PersistentVolumeClaim created from the volumeClaimTemplate; when a pod is replaced it keeps its name and reattaches to the same claim; a separate read-write Service for PostgreSQL managed by an operator points at whichever instance is primary.
+flowchart TB
+    hs["Headless Service rabbitmq-headless: clusterIP None, DNS returns one record per pod"]
+    subgraph sts["StatefulSet rabbitmq, replicas 3, podManagementPolicy OrderedReady"]
+        p0["Pod rabbitmq-0"]
+        p1["Pod rabbitmq-1"]
+        p2["Pod rabbitmq-2"]
+    end
+    subgraph pvcs["PVCs from volumeClaimTemplates"]
+        c0[("data-rabbitmq-0")]
+        c1[("data-rabbitmq-1")]
+        c2[("data-rabbitmq-2")]
+    end
+    hs -.-> p0
+    hs -.-> p1
+    hs -.-> p2
+    p0 --- c0
+    p1 --- c1
+    p2 --- c2
+    dns["DNS: rabbitmq-0.rabbitmq-headless.brewbase.svc, rabbitmq-1..., rabbitmq-2..."] --> hs
+    note1["Update with partition 2: only rabbitmq-2 gets the new revision; 0 and 1 keep the old one"]
+    p2 -.-> note1
+    subgraph op["Operator-managed PostgreSQL (CloudNativePG)"]
+        rw["Service brewbase-db-rw"]
+        db1["Pod brewbase-db-1: primary"]
+        db2["Pod brewbase-db-2: replica"]
+        rw --> db1
+        db1 -->|"streaming replication"| db2
+    end
+    note2["Failover: operator promotes db-2 and moves the rw Service selector; db-1 returns as a replica"]
+    db2 -.-> note2

@@ -1,0 +1,53 @@
+# A throw-away Git server for labs: gitserver.py (smart HTTP, no authentication) in a Python container.
+# Repositories live in an emptyDir, so they disappear when the Pod restarts. Lab use only.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gitserver
+  namespace: gitops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gitserver
+  template:
+    metadata:
+      labels:
+        app: gitserver
+    spec:
+      containers:
+        - name: gitserver
+          image: python:3.12-alpine
+          command: ["sh", "-c", "apk add --no-cache git >/dev/null && exec python /app/gitserver.py /data 8080"]
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 3
+          volumeMounts:
+            - name: app
+              mountPath: /app
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: app
+          configMap:
+            name: gitserver
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitserver
+  namespace: gitops
+spec:
+  type: NodePort
+  selector:
+    app: gitserver
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30080

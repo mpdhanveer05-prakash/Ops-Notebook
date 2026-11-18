@@ -1,0 +1,84 @@
+# Brewbase orders-api stand-in with an init container, a native sidecar and graceful shutdown.
+# The stand-in is a busybox shell script: it serves /healthz on port 3000 and writes a heartbeat log.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  namespace: lab04
+  labels:
+    app.kubernetes.io/name: orders-api
+    app.kubernetes.io/part-of: brewbase
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: orders-api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: orders-api
+        app.kubernetes.io/part-of: brewbase
+    spec:
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: applogs
+          emptyDir: {}
+      initContainers:
+        # Init container: must exit 0 before anything else starts.
+        - name: wait-for-db
+          image: busybox:1.37.0
+          command:
+            - sh
+            - -c
+            - |
+              until nc -z db 5432; do echo "waiting for db:5432"; sleep 2; done
+              echo "db is reachable"
+        # Native sidecar: an init container with restartPolicy Always keeps running next to the app.
+        - name: log-tail
+          image: busybox:1.37.0
+          restartPolicy: Always
+          command: ["sh", "-c", "touch /var/log/app/app.log; exec tail -n +1 -F /var/log/app/app.log"]
+          volumeMounts:
+            - name: applogs
+              mountPath: /var/log/app
+      containers:
+        - name: orders-api
+          image: busybox:1.37.0
+          command:
+            - sh
+            - -c
+            - |
+              mkdir -p /www
+              echo ok > /www/healthz
+              httpd -f -p 3000 -h /www &
+              pid=$!
+              ( while true; do echo "$(date +%T) heartbeat from $HOSTNAME" >> /var/log/app/app.log; sleep 2; done ) &
+              trap 'echo "got SIGTERM, exiting"; kill $pid; exit 0' TERM
+              wait $pid
+          ports:
+            - name: http
+              containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 2
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
+          volumeMounts:
+            - name: applogs
+              mountPath: /var/log/app
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  namespace: lab04
+spec:
+  selector:
+    app.kubernetes.io/name: orders-api
+  ports:
+    - port: 3000
+      targetPort: http

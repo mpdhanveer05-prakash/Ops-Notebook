@@ -1,0 +1,10 @@
+# Selects the server pod and allows no ingress at all.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-to-server
+spec:
+  podSelector:
+    matchLabels:
+      app: server
+  policyTypes: [Ingress]

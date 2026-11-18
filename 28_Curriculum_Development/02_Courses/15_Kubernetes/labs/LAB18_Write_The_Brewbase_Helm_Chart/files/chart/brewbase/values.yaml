@@ -1,0 +1,68 @@
+# Default values for the Brewbase chart. The services use stand-in echo images in the labs.
+
+# -- Optional overrides for generated names
+nameOverride: ""
+fullnameOverride: ""
+
+global:
+  # -- Environment name shown in the ConfigMap
+  environment: dev
+
+image:
+  # -- Image used by every stand-in service
+  repository: hashicorp/http-echo
+  # -- Image tag (pinned; quoted so it stays a string)
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+
+config:
+  # -- One of debug, info, warn, error
+  logLevel: info
+  menuSize: small
+
+# -- Name of an EXISTING Secret with the key "password" (the chart never creates or renders secrets)
+dbSecretName: brewbase-db
+
+# -- One entry per service. service: true creates a ClusterIP Service on port 80.
+services:
+  web:
+    replicas: 1
+    port: 5678
+    text: web
+    service: true
+  orders-api:
+    replicas: 1
+    port: 5678
+    text: orders
+    service: true
+  inventory-api:
+    replicas: 1
+    port: 5678
+    text: inventory
+    service: true
+  worker:
+    replicas: 1
+    port: 5678
+    text: worker
+    service: false
+
+# -- Container resources applied to every service (empty means none)
+resources: {}
+
+autoscaling:
+  # -- Create an HPA for orders-api (needs metrics-server)
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70
+
+route:
+  # -- Create a Gateway API HTTPRoute (needs the Gateway API CRDs and a Gateway)
+  enabled: false
+  hostname: brewbase.localtest.me
+  gatewayName: brewbase-gw
+  gatewayNamespace: infra
+
+migration:
+  # -- Run the idempotent migration Job before install and upgrade
+  enabled: true

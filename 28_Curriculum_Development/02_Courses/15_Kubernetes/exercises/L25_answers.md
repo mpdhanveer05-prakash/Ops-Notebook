@@ -1,0 +1,19 @@
+# C15-L25 Node autoscaling and managing disruption: knowledge check answers
+
+1. None: with 2 Ready replicas and `minAvailable: 2`, `ALLOWED DISRUPTIONS` is 0. `kubectl drain` cordons the node, then its eviction calls return 429 (`Cannot evict pod as it would violate the pod's disruption budget`) and it retries until `--timeout`; the node stays cordoned.
+
+2. Any three: a PDB with no allowed disruptions (`kubectl get pdb`); a Pod stuck Terminating (finalizer or long grace period: `kubectl get pods -o wide`, `kubectl describe pod`); a replacement that cannot schedule (`kubectl get pods`, `describe` for `FailedScheduling`); an unmanaged Pod or `emptyDir` Pod needing flags (read the drain error); a crash-looping Pod under `IfHealthyBudget` (check `unhealthyPodEvictionPolicy`).
+
+3. A PDB constrains **voluntary** disruption through the Eviction API: `kubectl drain`, Cluster Autoscaler or Karpenter node removal, consolidation. It does not constrain involuntary ones (node crash, hardware loss, kernel panic) or actions that bypass eviction (`kubectl delete pod`, `--disable-eviction`), and a Deployment rolling update is governed by its own `maxUnavailable`.
+
+4. Cluster Autoscaler adds nodes by growing predefined node groups after simulating a template node for each Pending Pod, and removes nodes that stay under a utilisation threshold (50 percent requested by default) for a delay (10 minutes) when their Pods can move; weakness: fixed instance shape per group, so capacity can be mismatched and wasted. Karpenter has no groups: it batches Pending Pods, computes the cheapest set of instance types within NodePool constraints and launches nodes directly, and consolidates by deleting empty nodes or replacing partly used ones within disruption budgets; weakness: provider coverage and the risk of aggressive disruption without budgets.
+
+5. `AlwaysAllow` lets Pods that are not Ready be evicted regardless of the budget; the default `IfHealthyBudget` evicts an unhealthy Pod only if the budget is healthy, so a crash-looping Pod can make the budget unhealthy and block a drain that would only remove broken Pods.
+
+6. Placeholder Pods have a negative or very low priority and request the headroom you want (for example 2 CPUs) while doing nothing. When real, higher-priority Pods arrive the scheduler preempts the placeholders at once, giving instant capacity; the evicted placeholders then become Pending, which triggers the node autoscaler to add a node in the background and restore the headroom.
+
+7. KWOK simulates nodes and Pod lifecycles at the API level (Ready conditions, phase changes, capacity, taints), so scheduling and autoscaler decisions can be evaluated, but it runs no containers, pulls no images and uses no real CPU, memory or network, so nothing about application behaviour is real.
+
+8. Four of: Pods without a controller (bare Pods) on those nodes; Pods with local storage or `emptyDir` that are not allowed to move; PDBs with no allowed disruptions; the `safe-to-evict: "false"` annotation (or Karpenter `do-not-disrupt`); the scale-down delay and utilisation threshold (it uses requests, not usage); node group minimum size; Pods that cannot fit elsewhere (selectors, anti-affinity, volumes); autoscaler logs naming the blocker.
+
+9. PDB for `orders-api`: `maxUnavailable: 1` with `unhealthyPodEvictionPolicy: AlwaysAllow`. Deployment: 3 replicas, readiness probe, hostname topology spread (`ScheduleAnyway`) or zone spread, a `preStop` sleep and `terminationGracePeriodSeconds` longer than the slowest request. Procedure: for each node, `kubectl drain NODE --ignore-daemonsets --delete-emptydir-data --timeout=300s`; wait until the Deployment is fully available again; upgrade the node; `kubectl uncordon NODE`; move to the next. Never drain two nodes at once, and watch the request loop or the error-rate dashboard.

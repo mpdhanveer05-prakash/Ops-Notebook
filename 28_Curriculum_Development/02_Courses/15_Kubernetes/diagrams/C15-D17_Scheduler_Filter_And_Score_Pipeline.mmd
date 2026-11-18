@@ -1,0 +1,20 @@
+%% C15-D17 Scheduler filter and score pipeline
+%% Used in: C15-L23. Alt text: A flow diagram of the kube-scheduler. A new pod with no node enters the scheduling queue. The filter phase removes nodes that fail resource, taint, affinity, topology spread or volume checks. If no node remains the scheduler tries preemption of lower-priority pods and otherwise records a FailedScheduling event and retries. If nodes remain, scoring ranks them, the highest score wins, and the binding step writes the node name so the kubelet starts the pod.
+flowchart TD
+    A["New Pod without spec.nodeName"] --> B["Scheduling queue (ordered by priority)"]
+    B --> C["Filter: run each plugin on each node"]
+    C --> C1["NodeResourcesFit: requests fit?"]
+    C --> C2["TaintToleration: untolerated NoSchedule taint?"]
+    C --> C3["NodeAffinity and InterPodAffinity"]
+    C --> C4["PodTopologySpread: maxSkew kept?"]
+    C --> C5["VolumeBinding and VolumeZone"]
+    C1 & C2 & C3 & C4 & C5 --> D{"Any node left?"}
+    D -->|"no"| E{"Would evicting lower-priority pods help?"}
+    E -->|"yes"| F["Preempt victims, retry"]
+    E -->|"no"| G["Event FailedScheduling: 0/N nodes are available ... Pod stays Pending and is retried"]
+    D -->|"yes"| H["Score: spread or pack, image locality, preferred rules, soft spread"]
+    H --> I["Pick the highest score (ties random)"]
+    I --> J["Bind: write spec.nodeName"]
+    J --> K["kubelet on that node starts the containers"]
+    F --> C
+    G --> B

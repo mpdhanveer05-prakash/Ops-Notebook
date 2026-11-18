@@ -1,0 +1,41 @@
+# The "teammate's change": default deny in both directions, a same-namespace ingress allow, and a tighter worker Role.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: brewbase
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-same-namespace-ingress
+  namespace: brewbase
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector: {}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: worker-config
+  namespace: brewbase
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["brewbase-config-v1"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: worker-config
+  namespace: brewbase
+subjects:
+  - {kind: ServiceAccount, name: worker, namespace: brewbase}
+roleRef: {kind: Role, name: worker-config, apiGroup: rbac.authorization.k8s.io}

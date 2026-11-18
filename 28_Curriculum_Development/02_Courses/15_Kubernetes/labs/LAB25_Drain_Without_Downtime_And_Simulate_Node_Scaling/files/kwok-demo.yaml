@@ -1,0 +1,82 @@
+# Three fake 8-CPU nodes and 30 Pods that each request 1 CPU: 24 fit, 6 stay Pending (the signal a node autoscaler acts on).
+apiVersion: v1
+kind: Node
+metadata:
+  name: kwok-node-0
+  annotations:
+    kwok.x-k8s.io/node: fake
+  labels:
+    type: kwok
+    kubernetes.io/hostname: kwok-node-0
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec:
+  taints:
+    - {key: kwok.x-k8s.io/node, value: fake, effect: NoSchedule}
+status:
+  allocatable: {cpu: "8", memory: 32Gi, pods: "110"}
+  capacity: {cpu: "8", memory: 32Gi, pods: "110"}
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: kwok-node-1
+  annotations:
+    kwok.x-k8s.io/node: fake
+  labels:
+    type: kwok
+    kubernetes.io/hostname: kwok-node-1
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec:
+  taints:
+    - {key: kwok.x-k8s.io/node, value: fake, effect: NoSchedule}
+status:
+  allocatable: {cpu: "8", memory: 32Gi, pods: "110"}
+  capacity: {cpu: "8", memory: 32Gi, pods: "110"}
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: kwok-node-2
+  annotations:
+    kwok.x-k8s.io/node: fake
+  labels:
+    type: kwok
+    kubernetes.io/hostname: kwok-node-2
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+spec:
+  taints:
+    - {key: kwok.x-k8s.io/node, value: fake, effect: NoSchedule}
+status:
+  allocatable: {cpu: "8", memory: 32Gi, pods: "110"}
+  capacity: {cpu: "8", memory: 32Gi, pods: "110"}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kwok-demo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: burst
+  namespace: kwok-demo
+spec:
+  replicas: 30
+  selector:
+    matchLabels: {app: burst}
+  template:
+    metadata:
+      labels: {app: burst}
+    spec:
+      nodeSelector:
+        type: kwok
+      tolerations:
+        - {key: kwok.x-k8s.io/node, operator: Equal, value: fake, effect: NoSchedule}
+      containers:
+        - name: burst
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: {cpu: "1", memory: 64Mi}

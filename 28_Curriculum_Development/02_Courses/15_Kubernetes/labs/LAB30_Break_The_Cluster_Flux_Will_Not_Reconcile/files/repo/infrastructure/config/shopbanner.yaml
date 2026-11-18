@@ -1,0 +1,7 @@
+apiVersion: brewbase.example.com/v1
+kind: ShopBanner
+metadata:
+  name: welcome
+  namespace: default
+spec:
+  text: Welcome to Brewbase

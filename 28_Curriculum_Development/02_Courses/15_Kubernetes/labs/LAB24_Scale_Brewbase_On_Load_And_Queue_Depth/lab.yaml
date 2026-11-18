@@ -1,0 +1,14 @@
+id: C15-LAB24
+lesson: C15-L24
+title: Scale Brewbase on load and queue depth
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 45
+# Needs Docker Engine, git, openssl and internet access. Pinned: kind v0.33.0, Kubernetes v1.37.0, metrics-server v0.8.0 (assumed to exist; check),
+# VPA 1.8.1 (git tag vertical-pod-autoscaler-1.8.1, installed with its hack/vpa-up.sh), KEDA 2.21.1 (release manifest).
+# Images: registry.k8s.io/hpa-example (the HPA walkthrough image, tag latest), busybox:1.36, rabbitmq:4-management, curlimages/curl:8.10.1.
+# AUTHORING NOTE: written on a Windows machine without Docker or a Linux VM. NOT RUN end to end: manifests parsed offline, scripts syntax-checked only.
+# Unverified: VPA 1.8.1 install script on Kubernetes 1.37, KEDA host/vhostName parameters for the RabbitMQ http protocol, timings of the load test.

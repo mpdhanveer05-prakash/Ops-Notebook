@@ -1,0 +1,24 @@
+%% C15-D26 Minor-version upgrade sequence for a kubeadm cluster
+%% Used in: C15-L34. Alt text: A sequence from the operator through preparation, the first control plane node upgrade with kubeadm apply, then for each worker a drain, package upgrade, kubeadm upgrade node, kubelet restart and uncordon, followed by add-on upgrades and verification while a load loop runs.
+sequenceDiagram
+  participant Op as Operator
+  participant CP as Control plane node
+  participant API as API server / PDBs
+  participant W as Worker node (one at a time)
+  participant L as Load loop (Brewbase)
+  Op->>CP: scan deprecated APIs, read notes, etcd snapshot
+  Op->>L: start load loop (records any failure)
+  Op->>CP: switch repo to v1.37, install kubeadm
+  Op->>CP: kubeadm upgrade plan, then apply v1.37.x
+  CP-->>CP: static pods replaced one by one, certs renewed
+  Op->>CP: upgrade kubelet + kubectl, restart kubelet
+  loop each worker
+    Op->>API: kubectl drain worker (cordon + evict)
+    API-->>W: evict pods; PDB refuses if availability would drop
+    Op->>W: upgrade kubeadm, kubeadm upgrade node, kubelet + kubectl
+    Op->>W: systemctl restart kubelet
+    Op->>API: kubectl uncordon worker
+  end
+  Op->>CP: upgrade CNI, CoreDNS check, metrics-server
+  Op->>L: stop loop: zero failed requests
+  Op->>CP: verify versions, certificates, runbook updated

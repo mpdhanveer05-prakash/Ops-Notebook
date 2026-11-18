@@ -1,0 +1,27 @@
+# Trimmed kube-prometheus-stack values for a laptop kind cluster (chart 93.3.1).
+fullnameOverride: kps
+grafana:
+  adminPassword: lab-only-not-a-secret
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+prometheus:
+  prometheusSpec:
+    retention: 6h
+    scrapeInterval: 15s
+    # select ServiceMonitors, PodMonitors and rules from every namespace, not only those labelled release=kps
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: {cpu: 100m, memory: 400Mi}
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests: {cpu: 10m, memory: 50Mi}
+# kind's control-plane components listen on localhost, so their monitors would only show DOWN targets
+kubeEtcd: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeControllerManager: {enabled: false}
+kubeProxy: {enabled: false}

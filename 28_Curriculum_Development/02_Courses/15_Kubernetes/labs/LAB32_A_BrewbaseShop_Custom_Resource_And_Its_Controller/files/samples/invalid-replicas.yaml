@@ -1,0 +1,8 @@
+apiVersion: shops.brewbase.example.com/v1
+kind: BrewbaseShop
+metadata:
+  name: too-big
+  namespace: default
+spec:
+  shopName: too-big
+  replicas: 50

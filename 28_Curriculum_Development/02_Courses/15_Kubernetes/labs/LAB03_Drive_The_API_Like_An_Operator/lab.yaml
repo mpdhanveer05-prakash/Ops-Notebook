@@ -1,0 +1,11 @@
+id: C15-LAB03
+lesson: C15-L03
+title: "Drive the API like an operator"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20
+# Needs Docker Engine and internet access (kind, kubectl, Docker Hub). Versions pinned in files/lib.sh: kind v0.33.0, Kubernetes v1.37.0.
+# AUTHORING NOTE: written on a Windows machine without Docker or a Linux VM. NOT RUN end to end: manifests are schema-validated offline and scripts are syntax-checked only.

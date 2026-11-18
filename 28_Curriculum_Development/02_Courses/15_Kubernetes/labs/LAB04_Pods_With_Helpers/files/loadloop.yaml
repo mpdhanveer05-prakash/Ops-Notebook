@@ -1,0 +1,19 @@
+# Request loop: calls orders-api every 200 ms and prints OK or FAIL with a timestamp.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: loadloop
+  namespace: lab04
+spec:
+  restartPolicy: Never
+  containers:
+    - name: loop
+      image: busybox:1.37.0
+      command:
+        - sh
+        - -c
+        - |
+          while true; do
+            if wget -q -T 2 -O /dev/null http://orders-api:3000/healthz; then echo "$(date +%T) OK"; else echo "$(date +%T) FAIL"; fi
+            sleep 0.2
+          done

@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brewbase
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: rabbitmq-cookie, namespace: brewbase}
+stringData:
+  cookie: lab-only-erlang-cookie-change-me
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: rabbitmq-conf, namespace: brewbase}
+data:
+  10-cluster.conf: |
+    cluster_formation.peer_discovery_backend = classic_config
+    cluster_formation.classic_config.nodes.1 = rabbit@rabbitmq-0.rabbitmq-headless.brewbase.svc.cluster.local
+    cluster_formation.classic_config.nodes.2 = rabbit@rabbitmq-1.rabbitmq-headless.brewbase.svc.cluster.local
+    cluster_formation.classic_config.nodes.3 = rabbit@rabbitmq-2.rabbitmq-headless.brewbase.svc.cluster.local
+---
+apiVersion: v1
+kind: Service
+metadata: {name: rabbitmq-headless, namespace: brewbase}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: {app: rabbitmq}
+  ports:
+    - {name: amqp, port: 5672}
+    - {name: epmd, port: 4369}
+    - {name: dist, port: 25672}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: rabbitmq, namespace: brewbase}
+spec:
+  serviceName: rabbitmq-headless
+  replicas: 3
+  podManagementPolicy: OrderedReady
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate: {partition: 0}
+  persistentVolumeClaimRetentionPolicy:
+    whenScaled: Delete
+    whenDeleted: Retain
+  selector: {matchLabels: {app: rabbitmq}}
+  template:
+    metadata: {labels: {app: rabbitmq}}
+    spec:
+      containers:
+        - name: rabbitmq
+          image: rabbitmq:4
+          env:
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - {name: RABBITMQ_USE_LONGNAME, value: "true"}
+            - {name: RABBITMQ_NODENAME, value: "rabbit@$(POD_NAME).rabbitmq-headless.brewbase.svc.cluster.local"}
+            - name: RABBITMQ_ERLANG_COOKIE
+              valueFrom: {secretKeyRef: {name: rabbitmq-cookie, key: cookie}}
+          ports: [{containerPort: 5672}]
+          readinessProbe:
+            exec: {command: ["rabbitmq-diagnostics", "-q", "ping"]}
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 10
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/rabbitmq}
+            - {name: conf, mountPath: /etc/rabbitmq/conf.d/10-cluster.conf, subPath: 10-cluster.conf}
+      volumes:
+        - name: conf
+          configMap: {name: rabbitmq-conf}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 500Mi}}

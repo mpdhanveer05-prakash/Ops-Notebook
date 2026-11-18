@@ -1,0 +1,31 @@
+%% C15-D03 From kubectl apply to a running container
+%% Used in: C15-L02. Alt text: A sequence diagram. kubectl sends a Deployment to the API server, which stores it in etcd. The Deployment controller creates a ReplicaSet, the ReplicaSet controller creates Pods, the scheduler binds each Pod to a node, and the kubelet on that node asks containerd to start the containers and reports the status back through the API server.
+sequenceDiagram
+    autonumber
+    participant K as kubectl
+    participant A as kube-apiserver
+    participant E as etcd
+    participant D as Deployment controller
+    participant R as ReplicaSet controller
+    participant S as kube-scheduler
+    participant L as kubelet (worker)
+    participant C as containerd
+    K->>A: POST/PATCH Deployment web (replicas 2)
+    Note over A: authenticate, authorise, admission, validate
+    A->>E: write /registry/deployments/default/web
+    A-->>K: 201 Created or 200 OK
+    A-->>D: watch event: Deployment changed
+    D->>A: create ReplicaSet web-hash (replicas 2)
+    A->>E: store ReplicaSet
+    A-->>R: watch event: new ReplicaSet
+    R->>A: create Pod web-hash-xxxxx (no nodeName)
+    A->>E: store Pod (phase Pending)
+    A-->>S: watch event: Pod without node
+    Note over S: filter nodes, score nodes, pick one
+    S->>A: bind Pod to node worker1 (sets spec.nodeName)
+    A->>E: update Pod
+    A-->>L: watch event: Pod assigned to my node
+    L->>C: CRI: create sandbox, pull image, create and start containers
+    C-->>L: containers running
+    L->>A: update Pod status (Running, Ready)
+    A->>E: store status

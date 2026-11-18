@@ -1,0 +1,12 @@
+id: C15-LAB16
+lesson: C15-L16
+title: Brewbase in three environments with Kustomize
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20
+# Needs Docker Engine and internet (Docker Hub: hashicorp/http-echo 0.2.3 and 1.0).
+# AUTHORING NOTE: written on a Windows machine without Docker, kind or kubectl; NOT RUN end to end. Run here: bash -n and YAML parsing only.
+# The Kustomize rendering (including the component, the generator merge and both patch kinds) was NOT executed; verify on first run.
