@@ -1,0 +1,9 @@
+id: C08-LAB13
+lesson: C08-L13
+title: A not-ready pod reporter on kind
+automation: manual
+reason: "Lab requires a live kind cluster, kubectl interaction and in-cluster deployment; Kubernetes API interactions cannot be fully mocked in a static CI environment for this lab tier."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 90

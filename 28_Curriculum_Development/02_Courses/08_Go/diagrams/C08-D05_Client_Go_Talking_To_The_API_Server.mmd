@@ -1,0 +1,45 @@
+%% C08-D05 client-go talking to the API server (kubeconfig, clientset, watch, informer cache)
+%% Used in: C08-L13
+%% Alt text: An architecture diagram showing two paths from a Go tool to the Kubernetes API
+%% server: (1) a laptop path using kubeconfig loaded with clientcmd, and (2) an in-cluster
+%% path using rest.InClusterConfig reading the mounted ServiceAccount token. The clientset
+%% sits above the REST client and issues typed calls. A separate informer path shows the
+%% SharedInformerFactory maintaining a local cache with a list+watch loop, and event
+%% handlers receiving Add/Update/Delete notifications.
+flowchart TD
+    subgraph Laptop["Laptop / external"]
+        kc["~/.kube/config\nclientcmd.BuildConfigFromFlags"]
+    end
+    subgraph Pod["Inside a Pod"]
+        sa["Mounted SA token + CA cert\n/var/run/secrets/.../token\nrest.InClusterConfig"]
+    end
+    subgraph GoTool["Go tool process"]
+        rc["rest.Config\n(URL + credentials + TLS)"]
+        cs["kubernetes.NewForConfig\n(typed clientset)"]
+        subgraph DirectCalls["Direct API calls"]
+            listCall["CoreV1().Pods(ns).List(ctx, opts)\nlabel/field selectors applied server-side"]
+            watchCall["CoreV1().Pods(ns).Watch(ctx, opts)\nlong-poll, event stream"]
+        end
+        subgraph InformerPath["Informer path (long-running tools)"]
+            factory["SharedInformerFactory\n(one factory per process)"]
+            cache["In-memory indexed cache\n(Pods, Deployments, ...)"]
+            handlers["Event handlers\nAdd / Update / Delete"]
+        end
+    end
+    apiserver["Kubernetes API server\nkube-apiserver:6443"]
+
+    kc --> rc
+    sa --> rc
+    rc --> cs
+    cs --> listCall
+    cs --> watchCall
+    cs --> factory
+    listCall -- "HTTPS GET /api/v1/.../pods" --> apiserver
+    watchCall -- "HTTPS GET ...?watch=true" --> apiserver
+    factory --> cache
+    cache -- "List then Watch loop\nauto-reconnect on drop" --> apiserver
+    cache --> handlers
+
+    style apiserver fill:#2a9d8f,color:#fff
+    style cache fill:#264653,color:#fff
+    style handlers fill:#457b9d,color:#fff

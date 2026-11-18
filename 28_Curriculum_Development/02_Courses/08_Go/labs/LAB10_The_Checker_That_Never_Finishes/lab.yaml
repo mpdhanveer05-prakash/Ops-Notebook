@@ -1,0 +1,9 @@
+id: C08-LAB10
+lesson: C08-L10
+title: The checker that never finishes
+automation: manual
+reason: "Troubleshooting lab requiring observation of goroutine leaks with pprof and race detector interactively. Timing-based assertions depend on machine speed."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: true
+timeout_minutes: 90

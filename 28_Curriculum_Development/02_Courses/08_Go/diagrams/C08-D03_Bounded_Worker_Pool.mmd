@@ -1,0 +1,26 @@
+%% C08-D03 Bounded worker pool (jobs, workers, results, errors)
+%% Used in: C08-L09. Alt text: A flow diagram showing a job generator sending to a buffered jobs channel, N worker goroutines reading from jobs and writing to results and errors channels, and a collector draining both channels into a final results slice.
+flowchart LR
+    gen["Job generator\n(range targets)"]
+    jobs["jobs\nchan Target\n(buffered)"]
+    w1["Worker 1"]
+    w2["Worker 2"]
+    w3["Worker N"]
+    results["results\nchan Result\n(buffered)"]
+    errors["errors\nchan error\n(buffered)"]
+    col["Collector\n(range results, errors)"]
+
+    gen -->|send| jobs
+    jobs -->|receive| w1
+    jobs -->|receive| w2
+    jobs -->|receive| w3
+    w1 -->|send| results
+    w1 -->|send on error| errors
+    w2 -->|send| results
+    w3 -->|send| results
+    results -->|drain| col
+    errors -->|drain| col
+
+    style jobs fill:#2a9d8f,color:#fff
+    style results fill:#264653,color:#fff
+    style errors fill:#e76f51,color:#fff

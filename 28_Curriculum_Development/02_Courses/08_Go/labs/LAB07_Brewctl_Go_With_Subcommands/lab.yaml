@@ -1,0 +1,9 @@
+id: C08-LAB07
+lesson: C08-L07
+title: brewctl-go with subcommands
+automation: manual
+reason: "Uses cobra and local Brewbase mocks; output depends on mock state and signal handling cannot be automatically tested in CI without a live process."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 90

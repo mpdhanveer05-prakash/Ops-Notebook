@@ -1,0 +1,9 @@
+id: C08-LAB09
+lesson: C08-L09
+title: Concurrent checker for 500 endpoints
+automation: manual
+reason: "Requires a mock HTTP server running locally; timing assertions depend on machine speed; concurrency limit verification needs a custom mock counter."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 90

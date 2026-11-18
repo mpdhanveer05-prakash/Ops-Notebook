@@ -1,0 +1,35 @@
+%% C08-D04 Request path through middleware, handler and graceful shutdown
+%% Used in: C08-L12
+%% Alt text: A sequence diagram showing an HTTP request arriving at a middleware chain
+%% (request-ID, logger, metrics), being forwarded to the handler, then the response
+%% flowing back through the chain. A separate sequence shows SIGTERM triggering context
+%% cancellation, the server refusing new connections, and the in-flight request
+%% completing before the process exits.
+sequenceDiagram
+    participant Client
+    participant MW as Middleware chain<br/>(requestID → logger → metrics)
+    participant H as Handler<br/>(POST /webhooks/deploy)
+    participant SD as Graceful shutdown<br/>(signal.NotifyContext)
+
+    Client->>MW: HTTP POST /webhooks/deploy
+    MW->>MW: inject request ID, start timer
+    MW->>H: ServeHTTP(w, r)
+    H->>H: verify HMAC, decode JSON, store event
+    H-->>MW: 202 Accepted
+    MW->>MW: log status=202 duration=4ms
+    MW->>MW: increment http_requests_total{method=POST,status=202}
+    MW->>MW: observe http_request_duration_seconds
+    MW-->>Client: 202 Accepted
+
+    Note over SD: SIGTERM received
+    SD->>SD: ctx.Done() fires, stop() called
+    SD->>MW: srv.Shutdown(shutCtx) — stop accepting new conns
+
+    Client->>MW: HTTP GET /events (in-flight)
+    Note over MW,H: shutdown waits for in-flight request
+    MW->>H: ServeHTTP(w, r)
+    H-->>MW: 200 OK with events JSON
+    MW-->>Client: 200 OK
+
+    SD->>SD: Shutdown returns
+    SD->>SD: process exits 0

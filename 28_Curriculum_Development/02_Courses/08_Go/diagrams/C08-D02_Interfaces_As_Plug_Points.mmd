@@ -1,0 +1,44 @@
+%% C08-D02 Interfaces as plug points (Checker and implementations)
+%% Used in: C08-L03. Alt text: A class diagram showing the Checker interface satisfied implicitly by HTTPChecker, TCPChecker, FileAgeChecker and FakeChecker, with a Runner holding a slice of Checker values and knowing nothing about the concrete types.
+classDiagram
+    class Checker {
+        <<interface>>
+        +Check(ctx context.Context) string, error
+    }
+
+    class HTTPChecker {
+        +Name string
+        +URL string
+        +Check(ctx context.Context) string, error
+    }
+
+    class TCPChecker {
+        +Name string
+        +Addr string
+        +Check(ctx context.Context) string, error
+    }
+
+    class FileAgeChecker {
+        +Name string
+        +Path string
+        +MaxAge time.Duration
+        +Check(ctx context.Context) string, error
+    }
+
+    class FakeChecker {
+        +Result string
+        +Err error
+        +Check(ctx context.Context) string, error
+    }
+
+    class Runner {
+        +Checkers []Checker
+        +Timeout time.Duration
+        +RunAll()
+    }
+
+    Checker <|.. HTTPChecker : satisfies
+    Checker <|.. TCPChecker : satisfies
+    Checker <|.. FileAgeChecker : satisfies
+    Checker <|.. FakeChecker : satisfies
+    Runner o-- Checker : holds

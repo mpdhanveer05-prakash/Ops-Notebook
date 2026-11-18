@@ -1,0 +1,9 @@
+id: C08-LAB04
+lesson: C08-L04
+title: Errors and logs for the health-check engine
+automation: manual
+reason: "Extends the learner's own health-check engine from C08-LAB03; output depends on the state of that prior lab. No automatable fixture baseline."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 60

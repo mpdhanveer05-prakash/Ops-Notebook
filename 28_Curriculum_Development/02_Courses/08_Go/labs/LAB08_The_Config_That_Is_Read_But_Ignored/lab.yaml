@@ -1,0 +1,9 @@
+id: C08-LAB08
+lesson: C08-L08
+title: The config that is read but ignored
+automation: manual
+reason: "Troubleshooting lab requiring the learner to identify four distinct YAML/JSON parsing bugs through inspection and testing. Output depends on learner's prior code state."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: true
+timeout_minutes: 90

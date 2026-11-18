@@ -1,0 +1,9 @@
+id: C08-LAB12
+lesson: C08-L12
+title: A deploy-event webhook service with metrics
+automation: manual
+reason: "Build lab requiring the learner to construct the service incrementally from scratch; a live load test and SIGTERM interaction cannot be automated without a running service under test."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 90

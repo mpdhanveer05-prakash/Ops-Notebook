@@ -1,0 +1,20 @@
+%% C08-D01 From go build to a single binary (toolchain pipeline)
+%% Used in: C08-L01. Alt text: A flowchart showing the Go toolchain stages from source files through the compiler, assembler and linker to a single executable binary, with go vet and gofmt as pre-build quality checks.
+flowchart LR
+    src["Source files\n(.go)"]
+    vet["go vet\n(static analysis)"]
+    fmt["gofmt\n(formatting)"]
+    compile["Compiler\n(gc)"]
+    asm["Assembler\n(.s files)"]
+    link["Linker"]
+    bin["Binary\n(single file)"]
+
+    src --> vet
+    src --> fmt
+    src --> compile
+    compile --> link
+    asm --> link
+    link --> bin
+
+    style bin fill:#2a9d8f,color:#fff
+    style src fill:#264653,color:#fff

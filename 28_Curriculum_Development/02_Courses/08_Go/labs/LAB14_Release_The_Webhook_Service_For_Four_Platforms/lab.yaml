@@ -1,0 +1,9 @@
+id: C08-LAB14
+lesson: C08-L14
+title: Release the webhook service for four platforms
+automation: manual
+reason: "Lab requires GoReleaser, a local Docker daemon for multi-arch buildx and git tag setup; the full release pipeline including image build and checksum verification cannot run in a sandboxed CI environment."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 75

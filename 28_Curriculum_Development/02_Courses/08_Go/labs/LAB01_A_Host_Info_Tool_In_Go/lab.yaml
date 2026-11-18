@@ -1,0 +1,9 @@
+id: C08-LAB01
+lesson: C08-L01
+title: A host-info tool in Go
+automation: manual
+reason: "Requires a local Go installation and shell environment; output varies by machine (hostname, CPU count, memory). No automatable assertion is possible without a known-good fixture machine."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 45

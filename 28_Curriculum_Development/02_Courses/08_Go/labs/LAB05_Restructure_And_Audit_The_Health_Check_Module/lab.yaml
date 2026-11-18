@@ -1,0 +1,9 @@
+id: C08-LAB05
+lesson: C08-L05
+title: Restructure and audit the health-check module
+automation: manual
+reason: "Requires govulncheck installed locally; vulnerable package version and upgrade path depend on the learner's existing module state from prior labs."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 60

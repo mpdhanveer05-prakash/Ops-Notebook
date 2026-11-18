@@ -1,0 +1,9 @@
+id: C08-LAB03
+lesson: C08-L03
+title: A pluggable health-check engine
+automation: manual
+reason: "Requires network access for HTTP/TCP checks; results depend on live endpoints."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 60

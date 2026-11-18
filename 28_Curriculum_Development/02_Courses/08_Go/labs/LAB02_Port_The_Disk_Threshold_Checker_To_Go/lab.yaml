@@ -1,0 +1,9 @@
+id: C08-LAB02
+lesson: C08-L02
+title: Port the disk threshold checker to Go
+automation: manual
+reason: "Uses syscall.Statfs which requires Linux; disk usage differs per machine. Output depends on live filesystem state which cannot be predetermined."
+platforms: [ubuntu-24.04, windows-wsl2]
+needs_root: false
+broken_start: false
+timeout_minutes: 60

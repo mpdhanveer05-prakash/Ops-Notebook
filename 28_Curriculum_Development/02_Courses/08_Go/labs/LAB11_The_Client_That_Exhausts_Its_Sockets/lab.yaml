@@ -1,0 +1,9 @@
+id: C08-LAB11
+lesson: C08-L11
+title: The client that exhausts its sockets
+automation: manual
+reason: "Troubleshooting lab requiring interactive observation of socket exhaustion with ss/lsof and httptrace; faults are only visible under a live mock server and cannot be fully reproduced in a static test harness."
+platforms: [ubuntu-24.04, macos, windows-wsl2]
+needs_root: false
+broken_start: true
+timeout_minutes: 60
