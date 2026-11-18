@@ -1,0 +1,14 @@
+id: C09-LAB10
+title: Ship v1.0.0, then a hotfix
+lesson: C09-L10
+tier: local
+cost: Free
+automation: manual
+reason: Lab requires human SemVer judgment (which version bump is correct for each change set) and a manually generated changelog; automated checking verifies the structural result but not the reasoning.
+broken_start: false
+estimated_minutes: 45
+tools:
+  - git 2.4x
+summary: >-
+  Learner decides SemVer versions for provided change sets, tags v1.0.0 with a generated changelog,
+  creates a release branch, applies a hotfix as v1.0.1, and cherry-picks it back to main.

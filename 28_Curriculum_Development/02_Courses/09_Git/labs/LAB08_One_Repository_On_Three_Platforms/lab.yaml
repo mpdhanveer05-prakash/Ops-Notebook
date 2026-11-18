@@ -1,0 +1,17 @@
+id: C09-LAB08
+title: One repository on three platforms
+lesson: C09-L08
+tier: saas-free
+cost: "Free personal accounts on GitHub, GitLab.com and Bitbucket Cloud; no payment card; repositories deleted at the end"
+automation: manual
+reason: Lab requires interaction with three external SaaS platforms (account creation, SSH key registration, repository creation) which cannot be automated without credentials.
+broken_start: false
+estimated_minutes: 50
+tools:
+  - git 2.4x
+  - gh CLI
+  - glab CLI
+  - Free accounts on github.com, gitlab.com, bitbucket.org
+summary: >-
+  Learner registers SSH keys on GitHub, GitLab.com and Bitbucket Cloud, creates private repositories
+  on each, pushes brewbase-ops to all three as separate remotes, and fills in a concept-mapping table.

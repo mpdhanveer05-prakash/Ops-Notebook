@@ -1,0 +1,21 @@
+%% C09-D11 Which undo command? A decision guide
+%% Used in: C09-L11. Alt text: A decision flow for undoing a Git mistake. It first asks whether the mistake is only in the working tree or staging area (use git restore), then whether the commit has been shared; unshared commits can be amended or reset (soft, mixed or hard), shared commits are undone with git revert (with -m 1 for a merge). Lost commits come back from the reflog, an unknown bad commit is found with git bisect, and a leaked secret is rotated first and only then removed from history.
+flowchart TD
+    S(["Something went wrong"]) --> Q0{"Is a secret<br/>involved?"}
+    Q0 -->|yes| SEC["1 ROTATE the secret now<br/>2 git filter-repo in a fresh clone<br/>3 force-push, everyone re-clones"]
+    Q0 -->|no| Q1{"Where is the mistake?"}
+    Q1 -->|"working tree only<br/>(unstaged edits)"| R1["git restore FILE<br/>(edits are discarded for good)"]
+    Q1 -->|"staged, not committed"| R2["git restore --staged FILE<br/>(edits stay in the working tree)"]
+    Q1 -->|"in a commit"| Q2{"Has the commit been<br/>pushed or shared?"}
+    Q1 -->|"commits or a branch<br/>have disappeared"| RL["git reflog<br/>git branch rescue HEAD@{n}"]
+    Q1 -->|"a bug appeared,<br/>commit unknown"| BI["git bisect start BAD GOOD<br/>git bisect run TEST"]
+    BI --> Q2
+    Q2 -->|"no, only local"| Q3{"What do you want<br/>to keep?"}
+    Q3 -->|"fix the last commit"| AM["git commit --amend"]
+    Q3 -->|"keep changes staged"| SO["git reset --soft TARGET"]
+    Q3 -->|"keep changes unstaged"| MI["git reset --mixed TARGET<br/>(the default)"]
+    Q3 -->|"throw changes away"| HA["git reset --hard TARGET<br/>(check git status first)"]
+    Q2 -->|"yes, others may have it"| Q4{"Is it a merge commit?"}
+    Q4 -->|no| RV["git revert COMMIT"]
+    Q4 -->|yes| RM["git revert -m 1 MERGE"]
+    HA -. "went too far?" .-> RL

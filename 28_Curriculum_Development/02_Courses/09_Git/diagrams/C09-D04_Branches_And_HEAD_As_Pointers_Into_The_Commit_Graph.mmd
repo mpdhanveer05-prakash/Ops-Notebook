@@ -1,0 +1,16 @@
+%% C09-D04 Branches and HEAD as pointers into the commit graph
+%% Used in: C09-L03 (Inside Git - objects, refs and the commit graph). Alt text: A flowchart with HEAD on the left pointing to refs/heads/main, which points to commit abc1234. A separate branch refs/heads/feature/x points to commit def5678. Both branches share commit ghi9012 as a common ancestor.
+flowchart LR
+    HEAD["HEAD<br/>(symbolic ref:<br/>ref: refs/heads/main)"]
+    main["refs/heads/main<br/>= abc1234 (branch pointer)"]
+    feature["refs/heads/feature/x<br/>= def5678"]
+    C3["commit abc1234<br/>parent: ghi9012"]
+    C2["commit ghi9012<br/>parent: jkl3456"]
+    C1["commit jkl3456<br/>(root commit)"]
+    CF["commit def5678<br/>parent: ghi9012"]
+    HEAD --> main
+    main --> C3
+    feature --> CF
+    C3 -->|parent| C2
+    CF -->|parent| C2
+    C2 -->|parent| C1

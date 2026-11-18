@@ -1,0 +1,19 @@
+%% C09-D13 Monorepo vs polyrepo layouts
+flowchart LR
+    subgraph Monorepo["Monorepo: brewbase/"]
+        direction TB
+        M_orders["services/orders-api/"]
+        M_inv["services/inventory-api/"]
+        M_worker["services/worker/"]
+        M_shared["libs/shared/"]
+        M_infra["infra/terraform/"]
+    end
+    subgraph Polyrepo["Polyrepo: five repositories"]
+        direction TB
+        P1["brewbase-orders-api"]
+        P2["brewbase-inventory-api"]
+        P3["brewbase-worker"]
+        P4["brewbase-shared-lib"]
+        P5["brewbase-infra"]
+    end
+    Monorepo ---|"one clone\none PR for cross-service changes\nshared CI configuration"| Polyrepo

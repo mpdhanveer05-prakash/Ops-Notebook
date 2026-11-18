@@ -1,0 +1,15 @@
+id: C09-LAB05
+title: The half-finished merge
+lesson: C09-L05
+tier: local
+cost: Free
+automation: manual
+reason: Lab requires human judgment to resolve conflict markers correctly; a scripted solution would bypass the learning objective of reading and understanding each conflict type.
+broken_start: true
+estimated_minutes: 45
+tools:
+  - git 2.4x
+  - nano or VS Code
+summary: >-
+  A setup script creates a brewbase-ops repository where a teammate left a merge half-finished.
+  Learner identifies, resolves and verifies all conflicts without losing any intended change.

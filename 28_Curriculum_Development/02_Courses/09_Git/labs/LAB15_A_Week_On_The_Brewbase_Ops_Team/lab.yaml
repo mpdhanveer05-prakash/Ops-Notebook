@@ -1,0 +1,18 @@
+id: C09-LAB15
+title: A week on the brewbase-ops team
+lesson: C09-L15
+tier: saas-free
+cost: "Free personal account on GitHub or GitLab.com; bot uses a second free account or token; no payment card"
+automation: manual
+reason: Lab requires interaction with a live hosted platform, a teammate-bot that simulates real collaboration incidents (force-push, bad merge), and human judgment for incident recovery and the retrospective.
+broken_start: true
+estimated_minutes: 80
+tools:
+  - git 2.4x
+  - gh CLI or glab CLI
+  - Protected repository from C09-LAB13
+  - teammate-bot script (provided)
+summary: >-
+  Learner runs the full protected team workflow for one week under the bot's simulated collaboration,
+  delivering features and a hotfix, recovering from a force-push and reverting a bad merge.
+  Produces all artefacts required for project P03.

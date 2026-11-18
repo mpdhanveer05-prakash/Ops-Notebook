@@ -1,0 +1,15 @@
+id: C09-LAB07
+title: Two developers, one server, one broken clone
+lesson: C09-L07
+tier: local-vm
+cost: Free
+automation: manual
+reason: Lab requires interaction with ubu1 VM over SSH and manual diagnosis of authentication and URL errors; a fully scripted setup cannot replicate the broken SSH configuration scenarios.
+broken_start: true
+estimated_minutes: 55
+tools:
+  - git 2.4x on host and ubu1
+  - SSH key pair from C02-L19
+summary: >-
+  Learner creates a bare repository on ubu1, operates two clones, introduces competing pushes,
+  then diagnoses and repairs a clone with a wrong URL, a missing upstream and a diverged history.

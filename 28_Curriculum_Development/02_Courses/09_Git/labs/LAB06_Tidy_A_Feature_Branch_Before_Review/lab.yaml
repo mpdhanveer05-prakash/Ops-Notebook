@@ -1,0 +1,10 @@
+id: C09-LAB06
+lesson: C09-L06
+title: Tidy a feature branch before review
+automation: full          # setup builds the repository; solution.sh drives the interactive rebase with
+                          # GIT_SEQUENCE_EDITOR/GIT_EDITOR scripts instead of an editor; check.sh reads the result.
+reason: ""
+platforms: [ubuntu-24.04] # also run in Git Bash (Git for Windows 2.56) while writing
+needs_root: false
+broken_start: false
+timeout_minutes: 5

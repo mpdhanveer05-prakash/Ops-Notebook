@@ -1,0 +1,13 @@
+%% C09-D10 Release branch and hotfix flow with tags
+gitGraph
+   commit id: "A: initial config"
+   commit id: "B: feat: orders retry"
+   commit id: "C: Release v1.0.0" tag: "v1.0.0"
+   branch release/1.0
+   checkout release/1.0
+   commit id: "D: fix timeout regression"
+   commit id: "E: Hotfix v1.0.1" tag: "v1.0.1"
+   checkout main
+   commit id: "F: feat: inventory pool"
+   commit id: "G: Release v1.1.0" tag: "v1.1.0"
+   commit id: "H: cherry-pick fix"

@@ -1,0 +1,11 @@
+id: C09-LAB11
+lesson: C09-L11
+title: A bad day in the repository
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false         # solution.sh uses sudo -n only to install git-filter-repo when it is missing
+broken_start: true        # setup produces four problems; check.sh fails after setup and passes after solution
+timeout_minutes: 10
+# Needs: git >= 2.34, git-filter-repo (apt install git-filter-repo / brew install git-filter-repo / pip install git-filter-repo), awk, tar.
+# Work directory: ~/c09-lab11 (override with C09_LAB11_DIR). Fixed author dates make the setup commit IDs identical everywhere.

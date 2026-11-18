@@ -1,0 +1,13 @@
+id: C09-LAB01
+lesson: C09-L01
+title: Configure Git on host and VM
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]   # also run with _tools/run_lab.sh in Git Bash (Git for Windows 2.56) on Windows 11, 2026-11-12
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# The learner runs the lab twice: on the host and on ubu1; check.sh prints the identity so both can be compared.
+# solution.sh changes the GLOBAL Git configuration (that is the lab's purpose) but keeps an identity or editor already set.
+# To test without touching your own ~/.gitconfig: GIT_CONFIG_GLOBAL=/tmp/test-gitconfig C09_WORK=/tmp/c09-work bash run_lab.sh <lab>
+# C09_WORK (default ~/c09-work) is where the test folder is created.

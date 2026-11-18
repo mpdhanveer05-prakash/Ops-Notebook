@@ -1,0 +1,22 @@
+%% C09-D03 Git objects - commit, tree and blob
+%% Used in: C09-L03 (Inside Git - objects, refs and the commit graph). Alt text: A class diagram showing three Git object types. CommitObject contains fields for tree SHA-1, zero-or-more parent SHA-1 values, author identity and timestamp, committer identity and timestamp, and a message string. TreeObject contains a list of entries each with a mode, type, SHA-1, and name. BlobObject contains only raw content bytes. CommitObject points to one TreeObject via a tree arrow. TreeObject points to zero or more BlobObjects and zero or more TreeObjects.
+classDiagram
+    class CommitObject {
+        +tree: SHA-1
+        +parent: SHA-1 (0..n)
+        +author: name email timestamp
+        +committer: name email timestamp
+        +message: text
+    }
+    class TreeObject {
+        +mode: 100644|100755|040000
+        +type: blob|tree
+        +sha1: object ID
+        +name: filename
+    }
+    class BlobObject {
+        +content: file bytes
+    }
+    CommitObject "1" --> "1" TreeObject : tree
+    TreeObject "1" --> "*" BlobObject : blob entries
+    TreeObject "1" --> "*" TreeObject : subtree entries

@@ -1,0 +1,10 @@
+id: C09-LAB03
+lesson: C09-L03
+title: Make a commit by hand
+automation: full
+reason: null
+platforms:
+  - local
+needs_root: false
+broken_start: false
+timeout_minutes: 45

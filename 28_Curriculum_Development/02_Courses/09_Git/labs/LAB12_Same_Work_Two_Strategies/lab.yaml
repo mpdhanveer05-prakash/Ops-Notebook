@@ -1,0 +1,14 @@
+id: C09-LAB12
+title: Same work, two strategies
+lesson: C09-L12
+tier: local
+cost: Free
+automation: manual
+reason: Lab requires human judgment to implement feature flags and to follow Gitflow conventions correctly; the written comparison is an assessment artifact requiring human reasoning.
+broken_start: false
+estimated_minutes: 60
+tools:
+  - git 2.4x
+summary: >-
+  Learner executes a three-feature one-hotfix scenario using trunk-based development and Gitflow,
+  compares the resulting graphs and merge counts, and writes a justified strategy recommendation.

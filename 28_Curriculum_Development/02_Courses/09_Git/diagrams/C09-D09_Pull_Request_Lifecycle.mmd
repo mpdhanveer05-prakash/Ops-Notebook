@@ -1,0 +1,12 @@
+%% C09-D09 Pull request lifecycle
+stateDiagram-v2
+    [*] --> Draft: open as draft
+    [*] --> Open: open ready for review
+    Draft --> Open: mark ready
+    Open --> ChangesRequested: reviewer requests changes
+    ChangesRequested --> Open: author pushes update
+    Open --> Approved: reviewer approves
+    Approved --> Merged: author or maintainer merges
+    Merged --> [*]
+    Open --> Closed: abandoned / closed without merging
+    Closed --> [*]

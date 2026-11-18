@@ -1,0 +1,26 @@
+%% C09-D08 Concept map across GitHub, GitLab and Bitbucket Cloud
+flowchart LR
+    subgraph GitHub
+        GH_Org[Organisation]
+        GH_Repo[Repository]
+        GH_PR[Pull request]
+        GH_CI[GitHub Actions]
+        GH_Org --> GH_Repo
+    end
+    subgraph GitLab
+        GL_Group["Group / Subgroup"]
+        GL_Project[Project]
+        GL_MR[Merge request]
+        GL_CI["GitLab CI/CD"]
+        GL_Group --> GL_Project
+    end
+    subgraph Bitbucket["Bitbucket Cloud"]
+        BB_WS[Workspace]
+        BB_Proj[Project]
+        BB_Repo[Repository]
+        BB_PR[Pull request]
+        BB_CI[Pipelines]
+        BB_WS --> BB_Proj --> BB_Repo
+    end
+    GH_PR -.->|"same concept"| GL_MR
+    GL_MR -.->|"same concept"| BB_PR

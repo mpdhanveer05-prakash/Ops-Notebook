@@ -1,0 +1,28 @@
+%% C09-D12 Trunk-based, GitHub flow and Gitflow compared
+flowchart TB
+    subgraph TBD["Trunk-based development"]
+        T_main["main (trunk)\nalways releasable"]
+        T_f1["feature (< 1 day)"]
+        T_f2["feature (< 1 day)"]
+        T_f1 -->|"PR + CI"| T_main
+        T_f2 -->|"PR + CI"| T_main
+    end
+    subgraph GHF["GitHub flow"]
+        G_main["main\nalways deployable"]
+        G_f1["feature/A (1-3 days)"]
+        G_f2["feature/B (1-3 days)"]
+        G_f1 -->|"PR"| G_main
+        G_f2 -->|"PR"| G_main
+    end
+    subgraph GFF["Gitflow"]
+        GF_main["main\n(releases only)"]
+        GF_dev["develop\n(integration)"]
+        GF_f["feature/*"]
+        GF_rel["release/*\n(stabilisation)"]
+        GF_hf["hotfix/*"]
+        GF_f --> GF_dev
+        GF_dev --> GF_rel
+        GF_rel --> GF_main
+        GF_hf --> GF_main
+        GF_hf -.->|"back-merge"| GF_dev
+    end

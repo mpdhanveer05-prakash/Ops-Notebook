@@ -1,0 +1,10 @@
+id: C09-LAB04
+lesson: C09-L04
+title: Two features, two kinds of merge
+automation: full
+reason: null
+platforms:
+  - local
+needs_root: false
+broken_start: false
+timeout_minutes: 30

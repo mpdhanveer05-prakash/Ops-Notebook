@@ -1,0 +1,33 @@
+%% C09-D06 Merge vs rebase on the same history
+%% Used in: C09-L06. Alt text: Side-by-side comparison of merge and rebase applied to the same feature branch; left shows the original history, centre shows the merge result with a merge commit, right shows the rebase result with replayed commits carrying new SHAs.
+
+flowchart LR
+  subgraph ORIG["Original history"]
+    direction TB
+    A1(A) --> B1(B) --> C1(C)
+    B1 --> D1(D) --> E1(E)
+    note1["feature branched\nfrom B"]
+  end
+
+  subgraph MERGE["After git merge"]
+    direction TB
+    A2(A) --> B2(B) --> C2(C) --> M(M)
+    B2 --> D2(D) --> E2(E) --> M
+    note2["M has two parents:\nC and E\nHistory preserved"]
+  end
+
+  subgraph REBASE["After git rebase main"]
+    direction TB
+    A3(A) --> B3(B) --> C3(C) --> D3("D'") --> E3("E'")
+    note3["D' and E' are new\ncommit objects with\nnew SHAs\nLinear history"]
+  end
+
+  ORIG -->|"git merge feature"| MERGE
+  ORIG -->|"git rebase main"| REBASE
+
+  style M fill:#f4a261,stroke:#e76f51,color:#000
+  style D3 fill:#2a9d8f,stroke:#264653,color:#fff
+  style E3 fill:#2a9d8f,stroke:#264653,color:#fff
+  style note1 fill:#f8f9fa,stroke:#dee2e6,color:#495057
+  style note2 fill:#f8f9fa,stroke:#dee2e6,color:#495057
+  style note3 fill:#f8f9fa,stroke:#dee2e6,color:#495057

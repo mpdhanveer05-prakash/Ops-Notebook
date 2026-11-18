@@ -1,0 +1,17 @@
+id: C09-LAB14
+title: Make a heavy repository fast and safe
+lesson: C09-L14
+tier: local
+cost: Free
+automation: manual
+reason: Lab requires measurement of real clone sizes and timings, hands-on Git LFS migration, and pre-commit framework setup which involve system-level tool installation (git-lfs, pip, pre-commit) that varies by platform.
+broken_start: false
+estimated_minutes: 60
+tools:
+  - git 2.4x
+  - git-lfs
+  - Python and pip (for pre-commit)
+  - pre-commit framework
+summary: >-
+  Learner applies partial clone, sparse checkout, Git LFS migration, submodules and pre-commit hooks
+  to a generated large repository, measuring size improvements and proving hooks block bad commits.

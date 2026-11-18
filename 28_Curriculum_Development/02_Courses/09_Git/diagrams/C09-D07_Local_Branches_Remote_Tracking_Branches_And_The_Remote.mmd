@@ -1,0 +1,38 @@
+%% C09-D07 Local branches, remote-tracking branches and the remote
+%% Used in: C09-L07. Alt text: Architecture diagram showing two developer clones connected to a bare server; each clone has a local branch and a remote-tracking branch; arrows show fetch updates remote-tracking refs only while push requires the local to be ahead.
+
+flowchart TB
+  subgraph SERVER["Server — bare repository (ubu1)"]
+    SR["refs/heads/main\nSHA: abc123"]
+  end
+
+  subgraph DEVALPHA["Developer A clone"]
+    direction TB
+    AL["refs/heads/main\n(local branch)\nSHA: abc123"]
+    AT["refs/remotes/origin/main\n(remote-tracking ref)\nSHA: abc123"]
+    AL -.->|"local commits move\nthis forward"| AL
+    AT -.->|"updated only by\ngit fetch / git pull"| AT
+  end
+
+  subgraph DEVBETA["Developer B clone"]
+    direction TB
+    BL["refs/heads/main\n(local branch)\nSHA: abc123"]
+    BT["refs/remotes/origin/main\n(remote-tracking ref)\nSHA: abc123"]
+    BL -.->|"local commits move\nthis forward"| BL
+    BT -.->|"updated only by\ngit fetch / git pull"| BT
+  end
+
+  AT -->|"git push\n(requires local ahead)"| SR
+  SR -->|"git fetch\n(updates tracking ref\nNOT local branch)"| AT
+
+  BT -->|"git push"| SR
+  SR -->|"git fetch"| BT
+
+  note1["IMPORTANT: git fetch updates\nrefs/remotes/origin/main only.\ngit merge or git rebase is\nneeded to update local branch."]
+
+  style SR fill:#e9c46a,stroke:#f4a261,color:#000
+  style AL fill:#2a9d8f,stroke:#264653,color:#fff
+  style AT fill:#457b9d,stroke:#1d3557,color:#fff
+  style BL fill:#2a9d8f,stroke:#264653,color:#fff
+  style BT fill:#457b9d,stroke:#1d3557,color:#fff
+  style note1 fill:#f8f9fa,stroke:#dee2e6,color:#495057

@@ -1,0 +1,17 @@
+id: C09-LAB09
+title: The same change through three review flows
+lesson: C09-L09
+tier: saas-free
+cost: "Free personal accounts on GitHub, GitLab.com and Bitbucket Cloud; uses repositories from C09-LAB08; no payment card"
+automation: manual
+reason: Lab requires human review interaction (line comments, suggestions, approvals) on three external platforms; this cannot be automated without a second authenticated account per platform.
+broken_start: false
+estimated_minutes: 60
+tools:
+  - git 2.4x
+  - gh CLI
+  - glab CLI
+  - Repositories from C09-LAB08
+summary: >-
+  Learner opens PRs/MRs on GitHub, GitLab and Bitbucket Cloud, reviews them, responds to feedback,
+  and merges with a different merge method on each platform. Observes how each method shapes git log.

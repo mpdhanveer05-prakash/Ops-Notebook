@@ -1,0 +1,13 @@
+id: C09-LAB02
+lesson: C09-L02
+title: Version the Brewbase ops folder
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]   # also run with _tools/run_lab.sh in Git Bash (Git for Windows 2.56) on Windows 11, 2026-11-12
+needs_root: false
+broken_start: false
+timeout_minutes: 5
+# setup.sh builds ~/c09-work/lab02/brewbase-ops (not yet a repository) with scripts, config, logs, a .env secret and a swap file.
+# afternoon.sh (run by the learner after the import commit) changes three files at once; one file holds two unrelated hunks.
+# check.sh verifies: 4 commits, the fix/feat/docs split, ignore rules, nothing secret ever committed, message format, answers.txt.
+# C09_WORK (default ~/c09-work) moves the work folder. solution.sh sets a repository-local identity only if none is configured.

@@ -1,0 +1,17 @@
+id: C09-LAB13
+title: Lock down main
+lesson: C09-L13
+tier: saas-free
+cost: "Free personal accounts and free organisation/group features only; no payment card"
+automation: manual
+reason: Lab requires interaction with three external SaaS platforms to configure branch protection, SSH signing keys and PR templates; cannot be automated without credentials and org-admin access.
+broken_start: false
+estimated_minutes: 60
+tools:
+  - git 2.4x
+  - gh CLI
+  - glab CLI
+  - Free accounts on github.com and gitlab.com
+summary: >-
+  Learner creates a protected GitHub organisation repository with CODEOWNERS and PR templates,
+  proves three blocked attempts, merges a signed reviewed PR, and documents Bitbucket free-plan limits.

@@ -1,0 +1,24 @@
+%% C09-D01 Centralised vs distributed version control
+%% Used in: C09-L01. Alt text: Two side-by-side models. On the left, a central server holds the only full history and three workstations hold only a working copy each, so commit and log need the network. On the right, every workstation and the shared hosting server hold a complete repository with full history; commits and history are local and push and pull exchange commits.
+flowchart LR
+    subgraph CVCS["Centralised (Subversion, Perforce)"]
+      direction TB
+      S1[("Central server<br/>the only full history")]
+      A1["Asha's workstation<br/>working copy only"]
+      B1["Ben's workstation<br/>working copy only"]
+      C1["Build server<br/>working copy only"]
+      A1 <-->|"1. commit / update<br/>(network needed)"| S1
+      B1 <-->|"commit / update"| S1
+      C1 -->|"checkout"| S1
+    end
+    subgraph DVCS["Distributed (Git, Mercurial)"]
+      direction TB
+      S2[("Shared repository<br/>GitHub, GitLab, Bitbucket or ubu1<br/>full history")]
+      A2[("Asha's laptop<br/>full history")]
+      B2[("Ben's laptop<br/>full history")]
+      C2[("Build server<br/>full history")]
+      A2 -->|"2. commit, log, diff, branch<br/>(local, no network)"| A2
+      A2 <-->|"3. push / fetch"| S2
+      B2 <-->|"push / fetch"| S2
+      C2 -->|"clone / fetch"| S2
+    end

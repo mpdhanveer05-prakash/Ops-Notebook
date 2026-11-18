@@ -1,0 +1,17 @@
+%% C09-D02 Working tree, index and repository
+%% Used in: C09-L02. Alt text: Three areas side by side - the working tree (files you edit), the index or staging area (the next commit being prepared) and the repository (committed snapshots in .git). Arrows show git add moving changes from the working tree to the index, git commit recording the index as a snapshot, git restore --staged copying the committed version back into the index, git restore copying the index version back over a working file, and the two diff commands comparing neighbouring areas.
+flowchart LR
+    WT["Working tree<br/>the files you edit<br/>(bin/, config/, README.md)"]
+    IX["Index (staging area)<br/>.git/index<br/>the next commit, being prepared"]
+    RP[("Repository<br/>.git/objects + refs<br/>committed snapshots: HEAD, history")]
+    IGN["Ignored files<br/>(.gitignore: logs/, .env)<br/>never enter the index"]
+
+    WT -->|"1. git add file / git add -p"| IX
+    IX -->|"2. git commit"| RP
+    RP -->|"3. git restore --staged file<br/>(unstage: copy HEAD's version into the index)"| IX
+    IX -->|"4. git restore file<br/>(discard an edit: copy the index version over the file)"| WT
+    RP -->|"5. git switch / git restore --source<br/>(write a snapshot into the folder)"| WT
+    IGN -.->|"live in the folder but git add . skips them"| WT
+
+    WT -. "git diff<br/>(working vs index)" .- IX
+    IX -. "git diff --staged<br/>(index vs HEAD)" .- RP
