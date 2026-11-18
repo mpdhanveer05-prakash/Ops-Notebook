@@ -1,0 +1,22 @@
+%% C14-D04
+sequenceDiagram
+    participant P as Playbook serial=1
+    participant LB as HAProxy
+    participant H1 as api-01
+    participant H2 as api-02
+    Note over P,H2: Batch 1 - api-01
+    P->>LB: delegate_to: disable api-01
+    P->>H1: stop orders-api
+    P->>H1: deploy new binary
+    P->>H1: start orders-api
+    P->>H1: until health OK (retries)
+    alt health check passes
+        P->>LB: delegate_to: enable api-01
+    else health check fails
+        P->>H1: rescue: restore previous binary
+        P->>P: max_fail_percentage exceeded - abort
+    end
+    Note over P,H2: Batch 2 - api-02
+    P->>LB: delegate_to: disable api-02
+    P->>H2: stop / deploy / start / health check
+    P->>LB: delegate_to: enable api-02

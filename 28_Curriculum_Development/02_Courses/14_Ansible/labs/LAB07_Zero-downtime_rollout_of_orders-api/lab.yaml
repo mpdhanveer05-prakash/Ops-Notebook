@@ -1,0 +1,10 @@
+id: C14-LAB07
+lesson: C14-L07
+title: Zero-downtime rollout of orders-api
+automation: manual
+reason: Requires locally running VMs; rolling update with health checks requires interactive observation of serial execution.
+platforms:
+  - ubuntu-24.04
+needs_root: true
+broken_start: false
+timeout_minutes: 45

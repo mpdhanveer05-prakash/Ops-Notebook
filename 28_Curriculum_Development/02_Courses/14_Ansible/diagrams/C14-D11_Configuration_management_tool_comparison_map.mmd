@@ -1,0 +1,25 @@
+%% C14-D11
+graph TD
+    subgraph Pull["Pull model (Puppet, Chef)"]
+        PS[Puppet Server / Chef Server]
+        A1[Agent node 1]
+        A2[Agent node 2]
+        PS -->|catalog / cookbook| A1
+        PS -->|catalog / cookbook| A2
+        A1 -->|facts / check-in| PS
+        A2 -->|facts / check-in| PS
+    end
+    subgraph Push["Push model (Ansible)"]
+        CN[Control Node]
+        M1[Managed node 1]
+        M2[Managed node 2]
+        CN -->|SSH playbook| M1
+        CN -->|SSH playbook| M2
+    end
+    subgraph Hybrid["Push+Pull model (Salt)"]
+        SM[Salt Master]
+        MIN1[Minion 1 ZeroMQ]
+        MIN2[Minion 2 ZeroMQ]
+        SM <-->|event bus| MIN1
+        SM <-->|event bus| MIN2
+    end

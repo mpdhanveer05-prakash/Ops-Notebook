@@ -1,0 +1,11 @@
+id: C14-LAB01
+lesson: C14-L01
+title: Build the lab estate and compare script vs desired state
+automation: manual
+reason: Requires creating local VMs with Multipass, VirtualBox, or Hyper-V; VM provisioning cannot be automated in the CI environment.
+platforms:
+  - ubuntu-24.04
+  - rocky-9
+needs_root: true
+broken_start: false
+timeout_minutes: 45

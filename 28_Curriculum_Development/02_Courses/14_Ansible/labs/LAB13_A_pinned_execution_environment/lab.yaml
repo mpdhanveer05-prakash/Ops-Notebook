@@ -1,0 +1,10 @@
+id: C14-LAB13
+lesson: C14-L13
+title: A pinned execution environment for Brewbase automation
+automation: manual
+reason: Requires locally running VMs and container build capability; EE build times are environment-specific.
+platforms:
+  - ubuntu-24.04
+needs_root: false
+broken_start: false
+timeout_minutes: 60

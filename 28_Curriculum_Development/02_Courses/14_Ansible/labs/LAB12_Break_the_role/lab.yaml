@@ -1,0 +1,11 @@
+id: C14-LAB12
+lesson: C14-L12
+title: "Break the role: it passes once and fails the second time"
+automation: manual
+reason: Requires locally running Docker for Molecule; role-fixing and test-writing are interactive learning exercises.
+platforms:
+  - ubuntu-24.04
+  - rocky-9
+needs_root: false
+broken_start: true
+timeout_minutes: 90

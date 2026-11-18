@@ -1,0 +1,11 @@
+id: C14-LAB10
+lesson: C14-L10
+title: Protect the Brewbase database credentials
+automation: manual
+reason: Requires interactive vault password entry and a local container for OpenBao; cannot be automated without storing vault passwords.
+platforms:
+  - ubuntu-24.04
+  - rocky-9
+needs_root: false
+broken_start: false
+timeout_minutes: 45

@@ -1,0 +1,16 @@
+%% C14-D06
+graph TD
+    SY[site.yml]
+    COL[brewbase.platform collection<br/>galaxy.yml]
+    WS[roles/webserver<br/>defaults vars tasks handlers<br/>templates files meta]
+    API[roles/brewbase_api<br/>defaults vars tasks handlers]
+    PG[roles/postgresql<br/>defaults vars tasks]
+    REQ[requirements.yml<br/>pinned versions]
+    GAL[Ansible Galaxy<br/>community.general<br/>ansible.posix]
+    SY -->|import_role| WS
+    SY -->|import_role| API
+    SY -->|import_role| PG
+    WS --> COL
+    API --> COL
+    PG --> COL
+    REQ -->|ansible-galaxy install -r| GAL

@@ -1,0 +1,10 @@
+id: C14-LAB15
+lesson: C14-L15
+title: "Break the handoff: provisioned but never configured"
+automation: manual
+reason: Requires locally running Docker and OpenTofu; handoff debugging requires interactive diagnosis of seeded faults.
+platforms:
+  - ubuntu-24.04
+needs_root: false
+broken_start: true
+timeout_minutes: 60

@@ -1,0 +1,17 @@
+%% C14-D10
+graph LR
+    TF[OpenTofu / Terraform<br/>provision VMs]
+    STATE[terraform.tfstate]
+    PLUGIN[cloud.terraform<br/>inventory plugin]
+    WFC[wait_for_connection]
+    ANS[Ansible<br/>configure software]
+    PACKER[Packer<br/>build image]
+    IMAGE[Baked image<br/>with pre-installed software]
+    TF --> STATE
+    STATE --> PLUGIN
+    PLUGIN --> WFC
+    WFC -->|SSH ready| ANS
+    ANS -->|configure| HOSTS[Running hosts]
+    PACKER -->|ansible provisioner| ANS
+    ANS --> IMAGE
+    IMAGE -->|base for new VMs| TF

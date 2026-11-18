@@ -1,0 +1,11 @@
+id: C14-LAB09
+lesson: C14-L09
+title: Refactor Brewbase automation into roles
+automation: manual
+reason: Requires locally running VMs; refactoring exercise requires hands-on editing and verification.
+platforms:
+  - ubuntu-24.04
+  - rocky-9
+needs_root: true
+broken_start: false
+timeout_minutes: 60

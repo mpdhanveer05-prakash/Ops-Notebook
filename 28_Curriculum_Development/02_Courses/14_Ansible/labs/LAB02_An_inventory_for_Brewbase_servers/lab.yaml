@@ -1,0 +1,11 @@
+id: C14-LAB02
+lesson: C14-L02
+title: An inventory for Brewbase servers
+automation: manual
+reason: Requires locally running VMs from LAB01; IP addresses are environment-specific and cannot be predetermined.
+platforms:
+  - ubuntu-24.04
+  - rocky-9
+needs_root: false
+broken_start: false
+timeout_minutes: 30

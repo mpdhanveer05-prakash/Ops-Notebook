@@ -1,0 +1,25 @@
+%% C14-D07
+graph TD
+    START[molecule test]
+    CREATE[create<br/>start containers]
+    PREPARE[prepare<br/>optional pre-setup]
+    CONVERGE[converge<br/>run the role]
+    IDEM[idempotence<br/>run role again<br/>assert changed=0]
+    SIDE[side-effect<br/>optional changes]
+    VERIFY[verify<br/>run assertion tests]
+    CLEANUP[cleanup<br/>optional teardown]
+    DESTROY[destroy<br/>remove containers]
+    PASS{All passed?}
+    OK[CI: GREEN]
+    FAIL[CI: RED<br/>show which step failed]
+    START --> CREATE
+    CREATE --> PREPARE
+    PREPARE --> CONVERGE
+    CONVERGE --> IDEM
+    IDEM --> SIDE
+    SIDE --> VERIFY
+    VERIFY --> CLEANUP
+    CLEANUP --> DESTROY
+    DESTROY --> PASS
+    PASS -->|yes| OK
+    PASS -->|no| FAIL

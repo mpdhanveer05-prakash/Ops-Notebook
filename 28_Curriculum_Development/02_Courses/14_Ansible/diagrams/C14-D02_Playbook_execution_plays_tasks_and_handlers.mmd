@@ -1,0 +1,16 @@
+%% C14-D02
+graph TD
+    P[ansible-playbook site.yml]
+    PL[Play: hosts=web become=true]
+    T1[Task 1: Install nginx<br/>package module]
+    T2[Task 2: Deploy config<br/>template module]
+    T3[Task 3: Ensure started<br/>service module]
+    H[Handler: reload nginx<br/>service state=reloaded]
+    RECAP[PLAY RECAP<br/>ok=3 changed=1]
+    P --> PL
+    PL --> T1
+    T1 --> T2
+    T2 -->|notify if changed| H
+    T2 --> T3
+    T3 --> RECAP
+    H -->|runs once at play end if notified| RECAP

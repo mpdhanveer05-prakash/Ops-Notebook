@@ -1,0 +1,10 @@
+id: C14-LAB06
+lesson: C14-L06
+title: Template an NGINX reverse proxy with TLS
+automation: manual
+reason: Requires locally running VMs with nginx; certificate generation and proxy verification are environment-specific.
+platforms:
+  - ubuntu-24.04
+needs_root: true
+broken_start: false
+timeout_minutes: 45

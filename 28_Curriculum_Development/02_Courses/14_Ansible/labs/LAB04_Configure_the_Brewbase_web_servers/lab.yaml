@@ -1,0 +1,10 @@
+id: C14-LAB04
+lesson: C14-L04
+title: Configure the Brewbase web servers
+automation: manual
+reason: Requires locally running web VMs; interactive handler and idempotence verification is part of the learning objective.
+platforms:
+  - ubuntu-24.04
+needs_root: true
+broken_start: false
+timeout_minutes: 40

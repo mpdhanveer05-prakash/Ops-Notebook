@@ -1,0 +1,15 @@
+%% C14-D09
+graph LR
+    CN[Control Node<br/>Linux / macOS / WSL2<br/>ansible.windows collection]
+    WINRM[WinRM HTTPS<br/>port 5986<br/>NTLM or Kerberos auth]
+    SSH[OpenSSH<br/>port 22<br/>key-based auth]
+    WIN[Windows Server 2025<br/>WinRM service<br/>OpenSSH service]
+    PS[PowerShell 5/7<br/>module execution]
+    IIS[IIS / .NET<br/>inventory-api]
+    CN -->|winrm transport| WINRM
+    CN -->|ssh transport| SSH
+    WINRM --> WIN
+    SSH --> WIN
+    WIN --> PS
+    PS -->|JSON result| CN
+    PS --> IIS

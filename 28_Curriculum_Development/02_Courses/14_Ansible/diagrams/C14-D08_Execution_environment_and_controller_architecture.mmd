@@ -1,0 +1,19 @@
+%% C14-D08
+graph TD
+    EEY[execution-environment.yml<br/>ansible-core + collections + Python]
+    AB[ansible-builder build]
+    REG[Container Registry<br/>brewbase-ee:1.0.0]
+    DEV[Developer<br/>ansible-navigator]
+    CI[CI pipeline<br/>ansible-navigator]
+    CTRL[Automation controller<br/>AWX / AAP / Semaphore]
+    HOSTS[Managed hosts]
+    ART[Run artefact<br/>JSON replay]
+    EEY --> AB
+    AB --> REG
+    REG --> DEV
+    REG --> CI
+    REG --> CTRL
+    DEV -->|SSH| HOSTS
+    CI -->|SSH| HOSTS
+    CTRL -->|SSH / WinRM| HOSTS
+    DEV --> ART

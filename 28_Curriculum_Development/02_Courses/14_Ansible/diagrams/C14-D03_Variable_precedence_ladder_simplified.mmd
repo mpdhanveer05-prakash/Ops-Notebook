@@ -1,0 +1,13 @@
+%% C14-D03
+graph BT
+    RD["1. Role defaults<br/>(defaults/main.yml)"]
+    GV["2. group_vars"]
+    HV["3. host_vars"]
+    PV["4. Play vars"]
+    TV["5. Task vars"]
+    SF["6. set_fact / register"]
+    IV["7. include_vars"]
+    EV["8. Extra vars -e<br/>(HIGHEST)"]
+    RD --> GV --> HV --> PV --> TV --> SF --> IV --> EV
+    style EV fill:#e74c3c,color:#fff
+    style RD fill:#95a5a6,color:#fff

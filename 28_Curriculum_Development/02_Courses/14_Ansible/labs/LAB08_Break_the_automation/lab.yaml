@@ -1,0 +1,11 @@
+id: C14-LAB08
+lesson: C14-L08
+title: "Break the automation: the Friday release playbook fails"
+automation: manual
+reason: Troubleshooting scenario requires faults seeded in a local VM environment; diagnosis and fix steps are interactive.
+platforms:
+  - ubuntu-24.04
+  - rocky-9
+needs_root: true
+broken_start: true
+timeout_minutes: 60

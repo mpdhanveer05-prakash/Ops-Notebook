@@ -1,0 +1,11 @@
+id: C14-LAB05
+lesson: C14-L05
+title: Let the API servers find the database
+automation: manual
+reason: Requires locally running VMs; precedence verification is an interactive learning exercise.
+platforms:
+  - ubuntu-24.04
+  - rocky-9
+needs_root: true
+broken_start: false
+timeout_minutes: 35

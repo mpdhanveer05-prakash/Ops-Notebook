@@ -1,0 +1,11 @@
+id: C14-LAB03
+lesson: C14-L03
+title: First changes across the estate
+automation: manual
+reason: Requires locally running VMs from LAB01; interactive --check/--diff review is part of the learning objective.
+platforms:
+  - ubuntu-24.04
+  - rocky-9
+needs_root: true
+broken_start: false
+timeout_minutes: 30

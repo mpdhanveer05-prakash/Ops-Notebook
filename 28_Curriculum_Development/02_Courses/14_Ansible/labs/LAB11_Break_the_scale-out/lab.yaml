@@ -1,0 +1,10 @@
+id: C14-LAB11
+lesson: C14-L11
+title: "Break the scale-out: twelve hosts, half missing, forty minutes"
+automation: manual
+reason: Requires locally running Docker containers; timing comparison is environment-specific and requires interactive measurement.
+platforms:
+  - ubuntu-24.04
+needs_root: false
+broken_start: true
+timeout_minutes: 60

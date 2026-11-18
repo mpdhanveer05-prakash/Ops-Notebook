@@ -1,0 +1,10 @@
+id: C14-LAB14
+lesson: C14-L14
+title: Configure IIS for the Brewbase inventory API on Windows Server
+automation: manual
+reason: Requires a locally running Windows Server evaluation VM; WinRM setup and IIS configuration are environment-specific.
+platforms:
+  - windows-server-2025
+needs_root: true
+broken_start: false
+timeout_minutes: 90

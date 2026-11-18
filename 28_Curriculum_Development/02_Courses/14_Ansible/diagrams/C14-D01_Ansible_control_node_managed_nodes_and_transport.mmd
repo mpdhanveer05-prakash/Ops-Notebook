@@ -1,0 +1,17 @@
+%% C14-D01
+graph TD
+    CN[Control Node<br/>ansible-core + collections]
+    I[Inventory<br/>hosts.yml]
+    M1[web-01<br/>Ubuntu 24.04]
+    M2[web-02<br/>Ubuntu 24.04]
+    M3[db-01<br/>Rocky Linux 9]
+    WIN[win-01<br/>Windows Server 2025]
+    CN -->|reads| I
+    CN -->|SSH port 22 + Python modules| M1
+    CN -->|SSH port 22 + Python modules| M2
+    CN -->|SSH port 22 + Python modules| M3
+    CN -->|WinRM HTTPS port 5986| WIN
+    I -.->|group: web| M1
+    I -.->|group: web| M2
+    I -.->|group: db| M3
+    I -.->|group: windows| WIN
