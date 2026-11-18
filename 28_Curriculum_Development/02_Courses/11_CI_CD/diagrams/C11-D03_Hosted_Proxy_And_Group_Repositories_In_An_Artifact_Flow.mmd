@@ -1,0 +1,55 @@
+%% C11-D03 Hosted, proxy and group repositories in an artifact flow
+graph LR
+    subgraph "Build tools"
+        NPM[npm install]
+        PIP[pip install]
+        DOT[dotnet restore]
+        DKR[docker pull]
+    end
+
+    subgraph "Nexus CE — group repositories"
+        NG[npm-group]
+        YG[pypi-group]
+        UG[nuget-group]
+        DG[docker-group]
+    end
+
+    subgraph "Nexus CE — hosted repositories"
+        NH[npm-hosted\ninternal packages]
+        YH[pypi-hosted\ninternal packages]
+        UH[nuget-hosted\ninternal packages]
+        DH[docker-hosted\nbuilt images]
+    end
+
+    subgraph "Nexus CE — proxy repositories"
+        NP[npm-proxy\nregistry.npmjs.org]
+        YP[pypi-proxy\npypi.org]
+        UP[nuget-proxy\napi.nuget.org]
+        DP[docker-proxy\nregistry-1.docker.io]
+    end
+
+    subgraph "Upstream registries"
+        NPMUP([registry.npmjs.org])
+        PYUP([pypi.org])
+        NUUP([api.nuget.org])
+        DKUP([Docker Hub])
+    end
+
+    NPM --> NG
+    PIP --> YG
+    DOT --> UG
+    DKR --> DG
+
+    NG --> NH
+    NG --> NP
+    YG --> YH
+    YG --> YP
+    UG --> UH
+    UG --> UP
+    DG --> DH
+    DG --> DP
+
+    NP -->|cache miss| NPMUP
+    YP -->|cache miss| PYUP
+    UP -->|cache miss| NUUP
+    DP -->|cache miss| DKUP

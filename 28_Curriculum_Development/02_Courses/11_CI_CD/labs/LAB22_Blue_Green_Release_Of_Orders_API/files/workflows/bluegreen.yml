@@ -1,0 +1,24 @@
+# Optional wiring for the self-hosted runner from C11-LAB18 (manual: needs a GitHub repository and the runner).
+# Copy to .github/workflows/bluegreen.yml in your own repository. Pin third-party actions to full commit SHAs
+# when you use them for real (C11-L25); actions/checkout is shown by major version here for readability.
+name: bluegreen-orders-api
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: "Image tag to release, for example v2", required: true, type: string}
+      action: {description: "release or rollback", required: true, default: release, type: choice, options: [release, rollback]}
+concurrency: {group: orders-api-production-switch, cancel-in-progress: false}   # never two switches at once
+permissions: {contents: read}
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux, brewbase-deploy]
+    environment: staging
+    steps:
+      - uses: actions/checkout@v5
+      - name: Release to the idle colour (refuses to switch if the smoke test fails)
+        if: inputs.action == 'release'
+        env: {TAG: "${{ inputs.tag }}"}          # untrusted-looking input goes through an environment variable
+        run: ./bluegreen.sh release "$TAG"
+      - name: Roll back by switching to the previous colour
+        if: inputs.action == 'rollback'
+        run: ./bluegreen.sh rollback

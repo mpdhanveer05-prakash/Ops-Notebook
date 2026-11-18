@@ -1,0 +1,25 @@
+%% C11-D11 Deployment strategies compared (traffic over time)
+%% Used in: C11-L21. Alt text: Four rows show how traffic moves from the old version v1 to the new version v2 over time. Recreate stops v1 and then starts v2 with a gap of no service. Rolling replaces replicas one at a time so both versions serve for a while. Blue-green runs v2 beside v1 with no traffic and then switches all traffic at once. Canary sends a small and growing share of traffic to v2 with analysis between steps.
+flowchart LR
+    subgraph RE["Recreate"]
+        direction LR
+        R1["100% v1"] --> R2["0% (outage)"] --> R3["100% v2"]
+    end
+    subgraph RO["Rolling"]
+        direction LR
+        O1["3 x v1"] --> O2["2 x v1 + 1 x v2"] --> O3["1 x v1 + 2 x v2"] --> O4["3 x v2"]
+    end
+    subgraph BG["Blue-green"]
+        direction LR
+        B1["100% v1, v2 idle and smoke-tested"] --> B2["switch: 100% v2, v1 kept warm"] --> B3["v1 retired or rolled back to"]
+    end
+    subgraph CA["Canary"]
+        direction LR
+        C1["95% v1 / 5% v2"] --> C2{"analysis passes?"}
+        C2 -- yes --> C3["75 / 25, then 50 / 50, then 0 / 100"]
+        C2 -- no --> C4["back to 100% v1"]
+    end
+    classDef bad fill:#fecaca,stroke:#b91c1c,color:#1c1917
+    classDef gate fill:#fde68a,stroke:#92400e,color:#1c1917
+    class R2,C4 bad
+    class C2 gate

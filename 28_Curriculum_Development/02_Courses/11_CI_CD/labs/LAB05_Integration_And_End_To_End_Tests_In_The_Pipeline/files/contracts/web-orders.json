@@ -1,0 +1,19 @@
+{
+  "consumer": "web",
+  "provider": "orders-api",
+  "interactions": [
+    {
+      "name": "create order",
+      "request": { "method": "POST", "path": "/orders", "body": { "item": "latte", "quantity": 1 } },
+      "response": {
+        "status": 201,
+        "fields": { "id": "number", "item": "string", "quantity": "number", "status": "string" }
+      }
+    },
+    {
+      "name": "list orders",
+      "request": { "method": "GET", "path": "/orders" },
+      "response": { "status": 200, "array_of": { "id": "number", "status": "string" } }
+    }
+  ]
+}

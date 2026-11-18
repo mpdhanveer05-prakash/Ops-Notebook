@@ -1,0 +1,20 @@
+%% C11-D07 Complete Jenkins CI/CD flow for orders-api
+%% Used in: C11-L13. Alt text: A left-to-right flow of the orders-api Jenkins pipeline: a commit to main starts the build, tests run, the image is built, scanned by Trivy and pushed to Nexus where its digest is captured; the same digest is deployed to the staging VM over SSH and smoke tested, a named approver approves, the same digest is deployed to production and smoke tested, and a webhook receives a deployment record; a lock keeps two releases from overlapping and a failed scan or smoke test stops the flow.
+flowchart LR
+    commit["Commit to main in Gitea"] --> test["Test on agent-node"]
+    test --> build["Build image once<br/>on agent-docker"]
+    build --> scan{"Trivy scan<br/>HIGH or CRITICAL?"}
+    scan -->|"findings"| stop1["Stop: nothing published"]
+    scan -->|"clean"| push["Push to Nexus<br/>capture digest sha256"]
+    push --> lockstart
+    subgraph lock["lock: orders-api-deploy (one release at a time)"]
+        lockstart(("start")) --> stg["Deploy digest to staging VM<br/>over SSH (sshagent)"]
+        stg --> smoke1{"Smoke test:<br/>/version = digest?"}
+        smoke1 -->|"no"| stop2["Stop: staging failed"]
+        smoke1 -->|"yes"| appr["input: approval by alice<br/>timeout 30 min"]
+        appr -->|"refused or timed out"| stop3["Stop: not released"]
+        appr -->|"approved"| prod["Deploy the SAME digest<br/>to production VM"]
+        prod --> smoke2{"Smoke test"}
+    end
+    smoke2 -->|"yes"| notify["Webhook: deployment record<br/>archived as an artifact"]
+    smoke2 -->|"no"| stop4["Fail: redeploy previous digest"]

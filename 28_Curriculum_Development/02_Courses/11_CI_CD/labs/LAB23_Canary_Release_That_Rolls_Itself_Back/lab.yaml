@@ -1,0 +1,12 @@
+id: C11-LAB23
+lesson: C11-L23
+title: Canary release that rolls itself back
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 25
+# Needs Docker Engine with Compose v2 and the images python:3.12-slim, nginx:stable-alpine, grafana/k6 and prom/prometheus (default tag v3.5.0, override with PROM_IMAGE).
+# AUTHORING NOTE: written on a Windows machine without Docker; NOT RUN end to end. Run here: analyze.py --selftest (decision logic and HTTP parsing against a fake Prometheus), canary_stats.py, bash -n on every script.
+# Unverified: that the PromQL in analyze.py returns data against the stand-in's metrics on a real Prometheus; the pull of the prom/prometheus tag.

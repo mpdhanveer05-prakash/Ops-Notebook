@@ -1,0 +1,107 @@
+{
+ "jobs": {
+  "setup": {
+   "minutes": 1,
+   "needs": [],
+   "component": "all"
+  },
+  "orders-install": {
+   "minutes": 2,
+   "needs": [
+    "setup"
+   ],
+   "component": "all"
+  },
+  "orders-lint": {
+   "minutes": 1,
+   "needs": [
+    "orders-install"
+   ],
+   "component": "all"
+  },
+  "orders-test": {
+   "minutes": 3,
+   "needs": [
+    "orders-lint"
+   ],
+   "component": "all"
+  },
+  "orders-image": {
+   "minutes": 4,
+   "needs": [
+    "orders-test"
+   ],
+   "component": "all"
+  },
+  "inventory-restore": {
+   "minutes": 1,
+   "needs": [
+    "orders-image"
+   ],
+   "component": "all"
+  },
+  "inventory-build": {
+   "minutes": 2,
+   "needs": [
+    "inventory-restore"
+   ],
+   "component": "all"
+  },
+  "inventory-test": {
+   "minutes": 2,
+   "needs": [
+    "inventory-build"
+   ],
+   "component": "all"
+  },
+  "inventory-image": {
+   "minutes": 3,
+   "needs": [
+    "inventory-test"
+   ],
+   "component": "all"
+  },
+  "web-install": {
+   "minutes": 1,
+   "needs": [
+    "inventory-image"
+   ],
+   "component": "all"
+  },
+  "web-test": {
+   "minutes": 1,
+   "needs": [
+    "web-install"
+   ],
+   "component": "all"
+  },
+  "web-build": {
+   "minutes": 1,
+   "needs": [
+    "web-test"
+   ],
+   "component": "all"
+  },
+  "worker-install": {
+   "minutes": 1,
+   "needs": [
+    "web-build"
+   ],
+   "component": "all"
+  },
+  "worker-test": {
+   "minutes": 1,
+   "needs": [
+    "worker-install"
+   ],
+   "component": "all"
+  },
+  "smoke": {
+   "minutes": 1,
+   "needs": [
+    "worker-test"
+   ],
+   "component": "all"
+  }
+ }
+}

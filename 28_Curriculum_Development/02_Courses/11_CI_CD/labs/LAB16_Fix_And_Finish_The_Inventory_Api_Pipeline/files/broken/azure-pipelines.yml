@@ -1,0 +1,23 @@
+# Starting pipeline for C11-LAB16. It "works" on the author's laptop. Find out why it does not in the pipeline.
+trigger:
+  branches:
+    include: [main]
+
+pool:
+  name: BrewbaseLocal
+
+steps:
+  - script: dotnet restore
+    displayName: Restore
+
+  - script: dotnet build -c Release --no-restore
+    displayName: Build
+
+  - script: dotnet test -c Release --no-build --logger trx --results-directory $(Agent.TempDirectory)/results
+    displayName: Test
+
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: '**/*.trx'
+      searchFolder: $(Agent.TempDirectory)/results

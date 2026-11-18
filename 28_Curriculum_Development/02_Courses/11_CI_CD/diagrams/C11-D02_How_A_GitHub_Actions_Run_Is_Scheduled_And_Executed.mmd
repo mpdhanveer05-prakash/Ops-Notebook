@@ -1,0 +1,24 @@
+%% C11-D02 How a GitHub Actions run is scheduled and executed
+%% Used in: C11-L02. Alt text: A sequence diagram with a developer, the repository, the Actions service and a runner. A push event reaches the Actions service, which reads the workflow files at that commit, creates a run and queues each job. A runner connects outward to the service, receives a job, downloads the actions it needs, executes the steps while streaming logs, and reports the result. The service then posts the status back to the commit or pull request.
+sequenceDiagram
+    autonumber
+    actor Dev as Developer
+    participant Repo as Repository
+    participant Svc as Actions service
+    participant Run as Runner
+    Dev->>Repo: git push / open pull request
+    Repo->>Svc: event (push, pull_request, ...)
+    Svc->>Repo: read .github/workflows/*.yml at that commit
+    Svc->>Svc: match events and filters, create a run
+    Svc->>Svc: queue jobs whose needs are satisfied
+    Run->>Svc: poll for work (outbound HTTPS)
+    Svc-->>Run: job definition, steps and a short-lived GITHUB_TOKEN
+    Run->>Repo: download actions and check out code
+    loop each step
+        Run->>Run: execute step in the workspace
+        Run-->>Svc: stream log lines and outputs
+    end
+    Run-->>Svc: job result (success, failure, cancelled)
+    Svc->>Svc: start dependent jobs (needs)
+    Svc-->>Repo: post check status on the commit or pull request
+    Repo-->>Dev: green check or red cross

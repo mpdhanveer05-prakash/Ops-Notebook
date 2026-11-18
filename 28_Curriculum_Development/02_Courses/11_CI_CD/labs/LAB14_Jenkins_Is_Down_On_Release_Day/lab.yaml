@@ -1,0 +1,9 @@
+id: C11-LAB14
+lesson: C11-L14
+title: Jenkins is down on release day
+automation: partial
+reason: "Needs the running C11-LAB11 stack (Docker, about 3 GB RAM). The fault injection and the reference recovery are scripted, but the diagnosis steps and the incident note are the learner's work, and nothing has been executed: written on a Windows machine without Docker (bash -n only). Deviations from the syllabus: the old agent runs Java 11 (not 17), because the Java floor of the current agent program was not verified and Java 11 is certain to fail; the disk problem is a 300 MB hog, not a full volume, to keep the lab safe on a learner's machine."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 40

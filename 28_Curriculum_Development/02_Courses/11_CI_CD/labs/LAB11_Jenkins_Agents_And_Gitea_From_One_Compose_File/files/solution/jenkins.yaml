@@ -1,0 +1,64 @@
+jenkins:
+  systemMessage: "Brewbase CI - configured by JCasC, do not edit in the UI"
+  numExecutors: 0
+  mode: EXCLUSIVE
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${JENKINS_ADMIN_PASSWORD}
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  crumbIssuer:
+    standard:
+      excludeClientIPFromCrumb: false
+  nodes:
+    - permanent:
+        name: agent-node
+        remoteFS: /home/jenkins/agent
+        labelString: node
+        numExecutors: 2
+        launcher:
+          inbound:
+            webSocket: true
+    - permanent:
+        name: agent-dotnet
+        remoteFS: /home/jenkins/agent
+        labelString: dotnet
+        numExecutors: 2
+        launcher:
+          inbound:
+            webSocket: true
+unclassified:
+  location:
+    url: http://jenkins:8080/
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              scope: GLOBAL
+              id: gitea-brewadmin
+              username: brewadmin
+              password: ${GITEA_PASSWORD}
+jobs:
+  - script: >
+      pipelineJob('orders-api-test') {
+        authenticationToken('brewbase-lab')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('http://gitea:3000/brewadmin/orders-api.git')
+                  credentials('gitea-brewadmin')
+                }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }

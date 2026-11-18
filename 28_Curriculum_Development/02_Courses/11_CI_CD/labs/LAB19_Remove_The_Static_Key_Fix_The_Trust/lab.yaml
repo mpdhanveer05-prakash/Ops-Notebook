@@ -1,0 +1,9 @@
+id: C11-LAB19
+lesson: C11-L19
+title: Remove the static key, fix the trust
+automation: manual
+reason: "Requires a GitHub account, an OpenBao container running locally, and the ephemeral self-hosted runner from C11-LAB18. The setup script injects a debug-log leak and a broken OIDC JWT role; learners diagnose and fix interactively. Full automation is not feasible because OIDC token exchange requires live GitHub project credentials and a running OpenBao instance."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 120

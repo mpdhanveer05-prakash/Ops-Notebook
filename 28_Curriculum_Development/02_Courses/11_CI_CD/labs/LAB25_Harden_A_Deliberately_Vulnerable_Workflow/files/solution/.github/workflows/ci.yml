@@ -1,0 +1,29 @@
+# Hardened version for C11-LAB25. The SHA below is a PLACEHOLDER: replace each with the real commit SHA of the
+# release you checked (look it up on the action's releases page and keep the version in the comment).
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x (placeholder SHA)
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@0000000000000000000000000000000000000002 # v4.x (placeholder SHA)
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Notify chat
+        uses: example-org/notify-action@0000000000000000000000000000000000000003 # v1.x (placeholder SHA)
+        with:
+          message: "CI finished for ${{ github.sha }}"

@@ -1,0 +1,11 @@
+id: C11-LAB01
+lesson: C11-L01
+title: Be the pipeline - build orders-api by hand
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs Node.js 22+, npm, GNU make, git, python3 and npm registry access (npm ci). A vanilla ubuntu-24.04 runner needs actions/setup-node first.
+# AUTHORING NOTE: written on Windows without GNU make; make itself was NOT run. Run here: every recipe command from the Makefile by hand with Node.js 26 (lint, prettier, coverage test, build, pack), the planted lint and test failures (both exit 1), pipeline_model.py, bash -n and shellcheck on the scripts.

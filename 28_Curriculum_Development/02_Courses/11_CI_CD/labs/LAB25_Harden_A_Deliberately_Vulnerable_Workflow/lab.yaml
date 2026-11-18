@@ -1,0 +1,11 @@
+id: C11-LAB25
+lesson: C11-L25
+title: Harden a deliberately vulnerable workflow
+automation: partial
+reason: "Exploiting one weakness safely and confirming that the exploit pull request no longer runs privileged code needs a GitHub account, a fork of a public repository and the GitHub UI, so those steps are manual. The six static rules, zizmor and actionlint run unattended against the workflow files."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# check.sh uses grep and awk only; zizmor and actionlint are optional (SKIP when not installed). The SHAs in files/solution are placeholders.
+# AUTHORING NOTE: the six static rules were run here against both folders in Git Bash (vulnerable: 6 rules fail; solution: all pass). zizmor and actionlint were not run (not installed).

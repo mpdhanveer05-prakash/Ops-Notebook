@@ -1,0 +1,20 @@
+%% C11-D09 Promoting one artifact through environments
+%% Used in: C11-L18. Alt text: A left-to-right flow diagram: a CI step builds and pushes the image, capturing the digest. The same digest is then deployed automatically to dev, then to staging after a gate, and finally to production after a required reviewer approves. Each environment box shows its protection: dev has no protection, staging requires branch=main, production requires a reviewer and a 5-minute wait timer. All three environments use the same ephemeral self-hosted runner and receive their own scoped variables and secrets.
+graph LR
+    CI["CI: build once\ndocker buildx + push\ndigest = sha256:abc123"]
+    DIGEST[("Artifact\ndigest: sha256:abc123")]
+    DEV["Deploy to dev\nAutomatic\nNo protection\nvars from env: dev"]
+    DEVCHECK{"Dev smoke test\npassed?"}
+    STAGING["Deploy to staging\nGate: branch = main\nvars from env: staging"]
+    STAGINGCHECK{"Staging smoke test\npassed?"}
+    PROD["Deploy to production\nRequired reviewer approval\nWait timer: 5 min\nvars from env: production"]
+    DONE["All three environments\nrun the same digest"]
+
+    CI --> DIGEST --> DEV
+    DEV --> DEVCHECK
+    DEVCHECK -->|pass| STAGING
+    DEVCHECK -->|fail| DEV
+    STAGING --> STAGINGCHECK
+    STAGINGCHECK -->|pass| PROD
+    STAGINGCHECK -->|fail| STAGING
+    PROD --> DONE

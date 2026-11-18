@@ -1,0 +1,31 @@
+# C11-LAB24: the blue-green + canary environment of LAB22 and LAB23 in one stack, with a local registry.
+name: c11lab24
+services:
+  registry:
+    image: registry:2
+    ports: ["127.0.0.1:5000:5000"]
+  blue: &app
+    image: ${BLUE_IMAGE:-localhost:5000/orders-api:v1}
+    pull_policy: always
+    environment: {INSTANCE: blue}
+    ports: ["127.0.0.1:3201:3000"]
+    stop_grace_period: 15s
+    depends_on: [registry]
+  green:
+    <<: *app
+    image: ${GREEN_IMAGE:-localhost:5000/orders-api:v1}
+    environment: {INSTANCE: green}
+    ports: ["127.0.0.1:3202:3000"]
+  nginx:
+    image: ${NGINX_IMAGE:-nginx:stable-alpine}
+    command: ["nginx", "-c", "/etc/nginx/main/nginx.conf", "-g", "daemon off;"]
+    ports: ["127.0.0.1:8080:80"]
+    volumes:
+      - ./nginx/main:/etc/nginx/main:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on: [blue, green]
+  prometheus:
+    image: ${PROM_IMAGE:-prom/prometheus:v3.5.0}
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2h"]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]

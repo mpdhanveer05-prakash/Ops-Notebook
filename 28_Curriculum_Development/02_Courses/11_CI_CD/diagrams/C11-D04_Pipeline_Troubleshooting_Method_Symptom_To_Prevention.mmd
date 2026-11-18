@@ -1,0 +1,15 @@
+%% C11-D04 Pipeline troubleshooting method (symptom to prevention)
+%% Used in: C11-L07. Alt text: A top-to-bottom flow diagram showing six steps: start at Symptom (find the first error at the top of the log), move to Scope (is this one job, one runner, or all pipelines?), then Recent Change (what changed since the last green build?), then Reproduce (run the failing step in the same container image locally), then Fix (apply the minimal change that addresses the root cause), and finally Prevent (write an incident note, add an alert or test). Two branches from Scope separate job-level faults from runner-level and shared infrastructure faults, converging again at Recent Change.
+graph TD
+    A([Symptom\nFind the first error — scroll up not down]) --> B{Scope\nHow many jobs/runners/pipelines fail?}
+    B -->|One job| C[Job-level fault\nimage · env · cache key]
+    B -->|One runner| D[Runner-level fault\ndisk · network · Docker daemon]
+    B -->|All pipelines| E[Shared infra fault\nNexus · DNS · TLS cert]
+    C & D & E --> F{Recent change?\nSince last green build}
+    F -->|Yes| G[Examine the diff\ncommits · deps · secrets rotation\nrunner upgrades · Nexus migration]
+    F -->|No| H[Check infra\ntoken expiry · disk · upstream health]
+    G & H --> I{Reproduce locally\nSame Docker image, same env}
+    I -->|Reproduces| J[Debug inside runner image\nFix root cause]
+    I -->|Does not reproduce| K[Environmental fault\nCheck runner logs · Nexus health]
+    J & K --> L[Fix\nMinimal change, no masking with retries]
+    L --> M([Prevent\nIncident note · alert · test · runbook update])

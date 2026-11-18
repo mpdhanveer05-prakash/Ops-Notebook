@@ -1,0 +1,114 @@
+name: orders-api-ci
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "orders-api/**"
+      - ".github/workflows/orders-api-ci.yml"
+  pull_request:
+    paths:
+      - "orders-api/**"
+      - ".github/workflows/orders-api-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orders-api-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+    working-directory: orders-api
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Node.js with the npm cache
+        id: node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: orders-api/package-lock.json
+      - name: Report cache result
+        env:
+          CACHE_HIT: ${{ steps.node.outputs.cache-hit }}
+        run: echo "npm cache hit - $CACHE_HIT"
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run format:check
+
+  unit:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: orders-api/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Unit tests with coverage gate (80 percent lines)
+        run: npm run test:ci
+      - name: Annotate failures and write the summary
+        if: failure()
+        run: node scripts/report-failures.js reports/junit.xml
+      - name: Upload the JUnit report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-node${{ matrix.node }}
+          path: orders-api/reports/junit.xml
+          if-no-files-found: warn
+          retention-days: 7
+
+  integration:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:ci-only-password@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: orders-api/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:integration
+
+  # One stable name to mark as the required check, whatever the matrix looks like.
+  ci-success:
+    if: always()
+    needs: [lint, unit, integration]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fail unless every needed job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          for r in $RESULTS; do
+            [ "$r" = "success" ] || { echo "a required job did not succeed"; exit 1; }
+          done

@@ -1,0 +1,9 @@
+id: C11-LAB12
+lesson: C11-L12
+title: Multibranch CI for orders-api and inventory-api
+automation: partial
+reason: "Needs the C11-LAB11 stack (Docker, about 3 GB RAM). The Gitea organisation folder is created in the Jenkins UI because its configuration is not scripted here. The scripts were only syntax-checked (bash -n) on a machine without Docker; the .NET project and the Node.js stand-in were run locally (restore --locked-mode, build, test, format check, junit and coverage output)."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 40

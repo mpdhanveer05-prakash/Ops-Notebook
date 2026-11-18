@@ -1,0 +1,61 @@
+pipeline {
+  agent { label 'dotnet' }
+
+  options {
+    timeout(time: 20, unit: 'MINUTES')
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '5'))
+    disableConcurrentBuilds(abortPrevious: true)
+  }
+
+  environment {
+    DOTNET_CLI_HOME = "${WORKSPACE}/.dotnet"
+    NUGET_PACKAGES  = "${WORKSPACE}/.nuget"
+  }
+
+  stages {
+    stage('Restore') {
+      steps {
+        sh 'dotnet --version'
+        sh 'dotnet restore --locked-mode'
+      }
+    }
+
+    stage('Format check') {
+      steps { sh 'dotnet format --verify-no-changes --no-restore' }
+    }
+
+    stage('Build') {
+      steps { sh 'dotnet build -c Release --no-restore' }
+    }
+
+    stage('Test') {
+      steps {
+        sh '''
+          dotnet test -c Release --no-build \
+            --logger "junit;LogFilePath=$WORKSPACE/results/junit.xml" \
+            --collect:"XPlat Code Coverage" \
+            --results-directory "$WORKSPACE/results"
+        '''
+      }
+      post {
+        always {
+          junit allowEmptyResults: false, testResults: 'results/junit.xml'
+          recordCoverage tools: [[parser: 'COBERTURA', pattern: 'results/**/coverage.cobertura.xml']]
+        }
+      }
+    }
+
+    stage('Publish') {
+      steps {
+        sh 'dotnet publish src/InventoryApi -c Release --no-build -o out'
+        sh 'tar czf "inventory-api-$BUILD_NUMBER.tgz" -C out .'
+        archiveArtifacts artifacts: '*.tgz', fingerprint: true, onlyIfSuccessful: true
+      }
+    }
+  }
+
+  post {
+    cleanup { cleanWs() }
+  }
+}

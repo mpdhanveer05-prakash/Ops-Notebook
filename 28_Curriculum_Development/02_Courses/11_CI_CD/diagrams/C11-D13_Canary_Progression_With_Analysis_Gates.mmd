@@ -1,0 +1,27 @@
+%% C11-D13 Canary progression with analysis gates
+%% Used in: C11-L23. Alt text: A flowchart of a canary release. The new version starts with no traffic, then receives 5, 25, 50 and 100 percent in steps. After each step the pipeline waits for the bake time and runs the analysis. A pass moves to the next step, an inconclusive result extends the bake a limited number of times, and a fail aborts the release and returns all traffic to the stable version. After the final step passes the canary is promoted to stable.
+flowchart TD
+    S["Start canary: new version ready, 0% traffic"] --> W5["Set weight 5%"]
+    W5 --> B5["Bake time, then analysis"]
+    B5 --> D5{"Verdict?"}
+    D5 -- pass --> W25["Set weight 25%"]
+    D5 -- inconclusive --> E5["Extend bake (limited)"] --> B5
+    D5 -- fail --> A["ABORT: weight 0%, canary stopped, stable serves 100%"]
+    W25 --> B25["Bake time, then analysis"]
+    B25 --> D25{"Verdict?"}
+    D25 -- pass --> W50["Set weight 50%"]
+    D25 -- fail --> A
+    W50 --> B50["Bake time, then analysis"]
+    B50 --> D50{"Verdict?"}
+    D50 -- pass --> W100["Set weight 100%"]
+    D50 -- fail --> A
+    W100 --> B100["Bake time, then analysis"]
+    B100 --> D100{"Verdict?"}
+    D100 -- pass --> P["Promote: canary version becomes stable"]
+    D100 -- fail --> A
+    classDef gate fill:#fde68a,stroke:#92400e,color:#1c1917
+    classDef bad fill:#fecaca,stroke:#b91c1c,color:#1c1917
+    classDef good fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class D5,D25,D50,D100 gate
+    class A bad
+    class P good

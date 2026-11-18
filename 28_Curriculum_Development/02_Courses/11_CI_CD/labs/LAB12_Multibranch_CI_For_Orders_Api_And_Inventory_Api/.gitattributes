@@ -1,0 +1,6 @@
+*.sh text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+Jenkinsfile* text eol=lf
+*.cs text eol=lf
+*.csproj text eol=lf

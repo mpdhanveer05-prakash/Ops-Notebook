@@ -1,0 +1,24 @@
+%% C11-D06 Jenkins controller, agents, Gitea and Nexus on one host
+%% Used in: C11-L11. Alt text: One Docker host drawn as a box containing a Jenkins controller with zero executors, two inbound agents that connect to it over WebSocket, a Gitea server that sends a push webhook to Jenkins, and an optional Nexus repository that the agents publish to; a named volume holds the controller state and a mounted folder supplies the configuration as code.
+flowchart LR
+    dev["Developer"] -->|"git push"| gitea
+    subgraph host["Docker host (Ubuntu 24.04), ports bound to 127.0.0.1"]
+        gitea["Gitea<br/>repository orders-api"]
+        subgraph ctl["Jenkins controller (jdk21, 0 executors)"]
+            jenkins["Jenkins<br/>plugins from plugins.txt"]
+        end
+        casc[("casc/jenkins.yaml<br/>read-only mount")]
+        home[("jenkins_home<br/>named volume")]
+        agentn["agent-node<br/>label node, Node.js"]
+        agentd["agent-dotnet<br/>label dotnet, .NET SDK"]
+        nexus["Nexus CE (optional, C11-L06)"]
+    end
+    gitea -->|"push webhook (authorised POST)"| jenkins
+    casc -->|"loaded at every start"| jenkins
+    jenkins --- home
+    agentn -->|"WebSocket, outbound from agent"| jenkins
+    agentd -->|"WebSocket, outbound from agent"| jenkins
+    jenkins -.->|"assigns builds by label"| agentn
+    jenkins -.->|"assigns builds by label"| agentd
+    agentn -->|"git clone"| gitea
+    agentn -.->|"publish artifacts"| nexus

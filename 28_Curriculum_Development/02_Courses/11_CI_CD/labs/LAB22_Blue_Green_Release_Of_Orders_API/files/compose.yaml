@@ -1,0 +1,20 @@
+# C11-LAB22: two identical stacks (blue and green) and one router. Tags come from .env.
+name: c11lab22
+services:
+  blue: &app
+    image: orders-api:${BLUE_TAG:-v1}
+    environment: {INSTANCE: blue}
+    ports: ["127.0.0.1:3201:3000"]        # private port: smoke tests reach the idle colour here
+    stop_grace_period: 15s
+    restart: unless-stopped
+  green:
+    <<: *app
+    image: orders-api:${GREEN_TAG:-v1}
+    environment: {INSTANCE: green}
+    ports: ["127.0.0.1:3202:3000"]
+  nginx:
+    image: ${NGINX_IMAGE:-nginx:stable-alpine}
+    ports: ["127.0.0.1:8080:80"]
+    volumes: ["./nginx/conf.d:/etc/nginx/conf.d:ro"]    # a directory: replaced files are visible inside
+    depends_on: [blue, green]
+    restart: unless-stopped

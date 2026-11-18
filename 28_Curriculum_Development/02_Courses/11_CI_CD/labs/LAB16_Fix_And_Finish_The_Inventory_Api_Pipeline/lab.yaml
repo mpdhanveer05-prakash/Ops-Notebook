@@ -1,0 +1,9 @@
+id: C11-LAB16
+lesson: C11-L16
+title: Fix and finish the inventory-api pipeline
+automation: partial
+reason: "The Azure DevOps part (repository, pipeline run, test and coverage tabs, feed authentication) needs the learner's account and is manual. The scripted part runs the pipeline's .NET steps locally and passed on the authoring machine (.NET SDK 10.0.403, Git Bash on Windows): setup.sh then check.sh fails (13 failures), solution.sh then check.sh passes. It needs the .NET 10 SDK, git and access to nuget.org. The 401 symptom of a private feed cannot be reproduced locally: the stand-in fault is an unreachable feed, which fails restore with a service-index error instead. The container image step and the NuGet package push were not run (no Docker host, no feed)."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 60

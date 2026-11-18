@@ -1,0 +1,9 @@
+id: C11-LAB11
+lesson: C11-L11
+title: Jenkins, agents and Gitea from one Compose file
+automation: partial
+reason: "Needs Docker Engine and about 3 GB of RAM, builds three images and pulls public images. Written on a Windows machine without Docker, so the scripts were only syntax-checked (bash -n); partial until a run on ubuntu-24.04 proves setup, solution, check, cleanup. The learner part (writing jenkins.yaml) is manual by design."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30

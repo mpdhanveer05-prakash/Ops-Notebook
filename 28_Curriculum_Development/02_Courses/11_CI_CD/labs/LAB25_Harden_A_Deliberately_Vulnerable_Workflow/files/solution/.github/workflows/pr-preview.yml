@@ -1,0 +1,15 @@
+# Untrusted code is built WITHOUT secrets and with a read-only token, in a plain pull_request workflow.
+name: pr-preview
+on:
+  pull_request:
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x (placeholder SHA)
+        with:
+          persist-credentials: false
+      - run: npm ci && npm run build

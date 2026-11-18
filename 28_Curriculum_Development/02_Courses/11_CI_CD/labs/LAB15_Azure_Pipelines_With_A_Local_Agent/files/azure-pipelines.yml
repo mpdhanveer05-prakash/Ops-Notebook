@@ -1,0 +1,59 @@
+# Two-stage hello pipeline for C11-LAB15. Replace BrewbaseLocal if your pool has another name.
+trigger:
+  branches:
+    include: [main]
+
+parameters:
+  - name: greeting
+    displayName: Greeting to print
+    type: string
+    default: hello from Brewbase
+  - name: runDemandTest
+    displayName: Add a job whose demand no agent can meet
+    type: boolean
+    default: false
+
+variables:
+  - group: brewbase-lab          # contains LAB_MESSAGE (a normal variable)
+  - name: buildConfiguration
+    value: Release
+
+stages:
+  - stage: Build
+    displayName: Build
+    jobs:
+      - job: Hello
+        pool:
+          name: BrewbaseLocal
+        steps:
+          - script: |
+              echo "${{ parameters.greeting }}"
+              echo "agent name:      $(Agent.Name)"
+              echo "agent OS:        $(Agent.OS)"
+              echo "build number:    $(Build.BuildNumber)"
+              echo "source branch:   $(Build.SourceBranchName)"
+              echo "configuration:   $(buildConfiguration)"
+            displayName: Print predefined variables
+          - script: echo "variable group value is $(LAB_MESSAGE)"
+            displayName: Use the variable group
+
+  - stage: Report
+    displayName: Report
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - job: Linux
+        pool:
+          name: BrewbaseLocal
+          demands:
+            - Agent.OS -equals Linux
+        steps:
+          - script: echo "second stage ran on $(Agent.Name)"
+      - ${{ if eq(parameters.runDemandTest, true) }}:
+        - job: NeverRuns
+          pool:
+            name: BrewbaseLocal
+            demands:
+              - Brewbase.NotInstalled
+          steps:
+            - script: echo "this job waits because no agent has the capability Brewbase.NotInstalled"

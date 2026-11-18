@@ -1,0 +1,8 @@
+{"event": "listening", "instance": "PFBA-LAP-SE-33", "version": "v9", "port": 3999}
+{"time": "2026-11-17T10:10:54", "instance": "PFBA-LAP-SE-33", "version": "v9", "method": "GET", "path": "/version", "status": 200, "ms": 0}
+{"time": "2026-11-17T10:10:54", "instance": "PFBA-LAP-SE-33", "version": "v9", "method": "POST", "path": "/orders", "status": 201, "ms": 0}
+{"time": "2026-11-17T10:10:54", "instance": "PFBA-LAP-SE-33", "version": "v9", "method": "GET", "path": "/readyz", "status": 200, "ms": 0}
+{"time": "2026-11-17T10:10:56", "instance": "PFBA-LAP-SE-33", "version": "v9", "method": "GET", "path": "/events?n=2", "status": 200, "ms": 1001}
+{"time": "2026-11-17T10:11:30", "instance": "PFBA-LAP-SE-33", "version": "v9", "method": "GET", "path": "/readyz", "status": 200, "ms": 1}
+{"time": "2026-11-17T10:11:31", "instance": "PFBA-LAP-SE-33", "version": "v9", "method": "GET", "path": "/events?n=4", "status": 200, "ms": 2006}
+{"time": "2026-11-17T10:11:34", "instance": "PFBA-LAP-SE-33", "version": "v9", "method": "GET", "path": "/version", "status": 200, "ms": 1}

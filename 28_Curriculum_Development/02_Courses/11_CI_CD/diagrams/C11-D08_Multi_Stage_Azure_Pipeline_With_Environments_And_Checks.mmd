@@ -1,0 +1,14 @@
+%% C11-D08 Multi-stage Azure pipeline with environments and checks
+%% Used in: C11-L17. Alt text: A left-to-right flow of an Azure Pipelines run: a Build stage creates one drop artifact; the Dev stage deploys it automatically to the dev environment; before the Staging stage a branch control check allows only the main branch; before the Production stage a manual approval is required; each deployment job runs on the virtual machine registered in its environment and deploys the same artifact version; a failed deployment triggers the on-failure hook and a redeploy of an earlier run restores the previous version.
+flowchart LR
+    push["Push to main or a feature branch"] --> build["Stage Build<br/>test, version, package once<br/>publish artifact drop"]
+    build --> dev["Stage Dev<br/>deployment job on the dev VM"]
+    dev --> bc{"Environment staging:<br/>Branch control check<br/>refs/heads/main only?"}
+    bc -->|"feature branch"| blocked["Stage fails the check:<br/>cannot reach staging"]
+    bc -->|"main"| stg["Stage Staging<br/>same artifact, staging VM"]
+    stg --> appr{"Environment production:<br/>Approval by a named group"}
+    appr -->|"rejected or timed out"| notrel["Not released"]
+    appr -->|"approved"| prod["Stage Production<br/>same artifact, production VM"]
+    prod --> hist["Environment deployment history<br/>run, version, who approved"]
+    hist -.->|"failure or bad release"| redeploy["Rerun an earlier run's deploy stage:<br/>its artifact restores the previous version"]
+    redeploy -.-> prod

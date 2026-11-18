@@ -1,0 +1,128 @@
+{
+ "jobs": {
+  "setup": {
+   "minutes": 0.5,
+   "needs": [],
+   "component": "all"
+  },
+  "orders-install": {
+   "minutes": 0.5,
+   "needs": [
+    "setup"
+   ],
+   "component": "orders"
+  },
+  "orders-lint": {
+   "minutes": 1,
+   "needs": [
+    "orders-install"
+   ],
+   "component": "orders"
+  },
+  "orders-test-shard-1": {
+   "minutes": 1,
+   "needs": [
+    "orders-install"
+   ],
+   "component": "orders"
+  },
+  "orders-test-shard-2": {
+   "minutes": 1,
+   "needs": [
+    "orders-install"
+   ],
+   "component": "orders"
+  },
+  "orders-test-shard-3": {
+   "minutes": 1,
+   "needs": [
+    "orders-install"
+   ],
+   "component": "orders"
+  },
+  "orders-image": {
+   "minutes": 1.5,
+   "needs": [
+    "orders-lint",
+    "orders-test-shard-1",
+    "orders-test-shard-2",
+    "orders-test-shard-3"
+   ],
+   "component": "orders"
+  },
+  "inventory-restore": {
+   "minutes": 0.5,
+   "needs": [
+    "setup"
+   ],
+   "component": "inventory"
+  },
+  "inventory-build": {
+   "minutes": 1.5,
+   "needs": [
+    "inventory-restore"
+   ],
+   "component": "inventory"
+  },
+  "inventory-test": {
+   "minutes": 2,
+   "needs": [
+    "inventory-build"
+   ],
+   "component": "inventory"
+  },
+  "inventory-image": {
+   "minutes": 1.5,
+   "needs": [
+    "inventory-test"
+   ],
+   "component": "inventory"
+  },
+  "web-install": {
+   "minutes": 0.5,
+   "needs": [
+    "setup"
+   ],
+   "component": "web"
+  },
+  "web-test": {
+   "minutes": 1,
+   "needs": [
+    "web-install"
+   ],
+   "component": "web"
+  },
+  "web-build": {
+   "minutes": 1,
+   "needs": [
+    "web-install"
+   ],
+   "component": "web"
+  },
+  "worker-install": {
+   "minutes": 0.5,
+   "needs": [
+    "setup"
+   ],
+   "component": "worker"
+  },
+  "worker-test": {
+   "minutes": 1,
+   "needs": [
+    "worker-install"
+   ],
+   "component": "worker"
+  },
+  "smoke": {
+   "minutes": 1,
+   "needs": [
+    "orders-image",
+    "inventory-image",
+    "web-build",
+    "web-test",
+    "worker-test"
+   ],
+   "component": "all"
+  }
+ }
+}

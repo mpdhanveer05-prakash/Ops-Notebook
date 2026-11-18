@@ -1,0 +1,94 @@
+@Library('brewbase-lib@v1') _
+
+import org.brewbase.ImageRef
+
+pipeline {
+  agent none
+
+  options {
+    timeout(time: 90, unit: 'MINUTES')
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '30', artifactNumToKeepStr: '10'))
+  }
+
+  environment {
+    REGISTRY    = 'nexus.lab.test:8082'
+    IMAGE_NAME  = 'brewbase/orders-api'
+    VERSION     = "1.0.${BUILD_NUMBER}"
+    STAGING_URL = 'http://192.168.56.11:8081'
+    PROD_URL    = 'http://192.168.56.12:8081'
+    WEBHOOK_URL = 'http://webhook:9000/hook'
+  }
+
+  stages {
+    stage('Test') {
+      agent { label 'node' }
+      steps {
+        sh 'npm test'
+      }
+    }
+
+    stage('Build once') {
+      when { branch 'main' }
+      agent { label 'docker' }
+      steps {
+        sh 'docker build --build-arg APP_VERSION="$VERSION" -t "$REGISTRY/$IMAGE_NAME:$VERSION" .'
+        // Scan before publishing. Trivy tag checked 2026-11-17; depth is C21.
+        sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.76.2 image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "$REGISTRY/$IMAGE_NAME:$VERSION"'
+        withCredentials([usernamePassword(credentialsId: 'nexus-docker', usernameVariable: 'NX_USER', passwordVariable: 'NX_PASS')]) {
+          sh 'echo "$NX_PASS" | docker login "$REGISTRY" -u "$NX_USER" --password-stdin'
+        }
+        sh 'docker push "$REGISTRY/$IMAGE_NAME:$VERSION"'
+        script {
+          String repoDigest = sh(script: 'docker inspect --format "{{index .RepoDigests 0}}" "$REGISTRY/$IMAGE_NAME:$VERSION"', returnStdout: true).trim()
+          env.IMAGE_PINNED = ImageRef.fromRepoDigest(repoDigest).pinned()
+          env.IMAGE_DIGEST = ImageRef.fromRepoDigest(repoDigest).digest
+        }
+        echo "published ${env.IMAGE_PINNED}"
+      }
+    }
+
+    stage('Release') {
+      when { branch 'main' }
+      options { lock(resource: 'orders-api-deploy') }
+      stages {
+        stage('Deploy staging') {
+          agent { label 'node' }
+          steps {
+            milestone(ordinal: 1, label: 'before staging')
+            deployToHost(host: '192.168.56.11', user: 'deploy', credentialsId: 'staging-ssh', app: 'orders-api', image: env.IMAGE_PINNED, port: 8081)
+            smokeTest(url: env.STAGING_URL, expectDigest: env.IMAGE_DIGEST)
+            notifyDeployment(env: 'staging', image: env.IMAGE_PINNED, result: 'success', webhookUrl: env.WEBHOOK_URL)
+          }
+        }
+
+        stage('Approve production') {
+          agent none
+          options { timeout(time: 30, unit: 'MINUTES') }
+          input {
+            message 'Deploy this exact image to production?'
+            ok 'Deploy'
+            submitter 'alice'
+            submitterParameter 'APPROVER'
+            parameters { string(name: 'CHANGE_REF', defaultValue: '', description: 'Ticket or reference') }
+          }
+          steps {
+            // Input values live only in this stage; copy what later stages need into env.
+            script { env.APPROVED_BY = env.APPROVER; env.CHANGE_TICKET = env.CHANGE_REF }
+            echo "approved by ${env.APPROVED_BY}; change reference: ${env.CHANGE_TICKET}"
+          }
+        }
+
+        stage('Deploy production') {
+          agent { label 'node' }
+          steps {
+            milestone(ordinal: 2, label: 'before production')
+            deployToHost(host: '192.168.56.12', user: 'deploy', credentialsId: 'prod-ssh', app: 'orders-api', image: env.IMAGE_PINNED, port: 8081)
+            smokeTest(url: env.PROD_URL, expectDigest: env.IMAGE_DIGEST)
+            notifyDeployment(env: 'production', image: env.IMAGE_PINNED, result: 'success', approver: env.APPROVED_BY, webhookUrl: env.WEBHOOK_URL)
+          }
+        }
+      }
+    }
+  }
+}

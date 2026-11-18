@@ -1,0 +1,9 @@
+# Inbound agent with the .NET 10 SDK. Tag checked on Docker Hub on 2026-11-17.
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS dotnet
+FROM jenkins/inbound-agent:3395.v6e5377b_0fb_3c-5-jdk21
+USER root
+COPY --from=dotnet /usr/share/dotnet /usr/share/dotnet
+RUN ln -s /usr/share/dotnet/dotnet /usr/local/bin/dotnet \
+ && apt-get update && apt-get install -y --no-install-recommends libicu-dev && rm -rf /var/lib/apt/lists/*
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+USER jenkins

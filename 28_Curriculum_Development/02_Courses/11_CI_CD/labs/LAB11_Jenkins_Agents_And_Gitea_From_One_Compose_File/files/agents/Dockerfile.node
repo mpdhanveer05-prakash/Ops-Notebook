@@ -1,0 +1,9 @@
+# Inbound agent with Node.js. Tag checked on Docker Hub on 2026-11-17.
+FROM node:24-bookworm-slim AS node
+FROM jenkins/inbound-agent:3395.v6e5377b_0fb_3c-5-jdk21
+USER root
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+ && ln -s /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+USER jenkins

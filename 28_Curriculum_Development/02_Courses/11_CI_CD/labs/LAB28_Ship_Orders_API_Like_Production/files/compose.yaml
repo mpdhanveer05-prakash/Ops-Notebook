@@ -1,0 +1,50 @@
+# C11-LAB28: dev, staging (blue/green) and production (stable/canary) on one host, plus a registry and Prometheus.
+# On two VMs, split the staging and production services into two Compose projects; the release script is the same.
+name: c11lab28
+services:
+  registry:
+    image: registry:2
+    ports: ["127.0.0.1:5000:5000"]
+  dev: &app
+    image: ${DEV_IMAGE:-localhost:5000/orders-api:v1}
+    pull_policy: always
+    environment: {INSTANCE: dev}
+    ports: ["127.0.0.1:3401:3000"]
+    stop_grace_period: 15s
+    depends_on: [registry]
+  s-blue:
+    <<: *app
+    image: ${S_BLUE_IMAGE:-localhost:5000/orders-api:v1}
+    environment: {INSTANCE: staging-blue}
+    ports: ["127.0.0.1:3411:3000"]
+  s-green:
+    <<: *app
+    image: ${S_GREEN_IMAGE:-localhost:5000/orders-api:v1}
+    environment: {INSTANCE: staging-green}
+    ports: ["127.0.0.1:3412:3000"]
+  s-nginx:
+    image: ${NGINX_IMAGE:-nginx:stable-alpine}
+    ports: ["127.0.0.1:8081:80"]
+    volumes: ["./nginx/staging:/etc/nginx/conf.d:ro"]
+    depends_on: [s-blue, s-green]
+  p-stable:
+    <<: *app
+    image: ${P_STABLE_IMAGE:-localhost:5000/orders-api:v1}
+    environment: {INSTANCE: prod-stable}
+    ports: ["127.0.0.1:3421:3000"]
+  p-canary:
+    <<: *app
+    image: ${P_CANARY_IMAGE:-localhost:5000/orders-api:v1}
+    environment: {INSTANCE: prod-canary}
+    ports: ["127.0.0.1:3422:3000"]
+    profiles: [canary]
+  p-nginx:
+    image: ${NGINX_IMAGE:-nginx:stable-alpine}
+    ports: ["127.0.0.1:8082:80"]
+    volumes: ["./nginx/prod:/etc/nginx/conf.d:ro"]
+    depends_on: [p-stable]
+  prometheus:
+    image: ${PROM_IMAGE:-prom/prometheus:v3.5.0}
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2h"]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]

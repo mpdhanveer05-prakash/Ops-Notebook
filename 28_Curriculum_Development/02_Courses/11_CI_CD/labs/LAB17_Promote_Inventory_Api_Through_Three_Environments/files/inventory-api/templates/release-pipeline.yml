@@ -1,0 +1,30 @@
+# The governed pipeline: build once, then promote the same artifact dev -> staging -> production.
+# Staging and production are limited to main in two independent ways: the stage condition here, and the
+# 'Branch control' check on the environments (which still applies if someone edits this file on a feature branch).
+parameters:
+  - name: mainOnly
+    type: string
+    default: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+
+stages:
+  - template: build-stage.yml
+
+  - template: deploy-stage.yml
+    parameters:
+      name: Dev
+      environment: dev
+      dependsOn: Build
+
+  - template: deploy-stage.yml
+    parameters:
+      name: Staging
+      environment: staging
+      dependsOn: Dev
+      condition: ${{ parameters.mainOnly }}
+
+  - template: deploy-stage.yml
+    parameters:
+      name: Production
+      environment: production
+      dependsOn: Staging
+      condition: ${{ parameters.mainOnly }}

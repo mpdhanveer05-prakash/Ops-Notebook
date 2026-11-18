@@ -1,0 +1,9 @@
+id: C11-LAB09
+lesson: C11-L09
+title: Worker CI on Bitbucket with a self-hosted runner
+automation: manual
+reason: "Requires a Bitbucket Cloud account, a self-hosted runner registered to a Bitbucket workspace, and local Docker Engine. Steps are user-driven: register runner, push pipeline, observe parallel steps, verify deployment record. No automated check is feasible without live Bitbucket credentials."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 60

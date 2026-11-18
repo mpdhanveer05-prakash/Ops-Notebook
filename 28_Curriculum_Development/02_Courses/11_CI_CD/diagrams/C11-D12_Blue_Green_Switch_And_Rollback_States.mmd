@@ -1,0 +1,18 @@
+%% C11-D12 Blue-green switch and rollback states
+%% Used in: C11-L22. Alt text: A state diagram of a blue-green release. Blue is live and green is idle. Deploying puts the new version on green, a smoke test decides whether to switch, a switch makes green live while blue stays warm, and a rollback switches back to blue. A failed smoke test refuses the release and leaves blue live. After bake time the old colour is retired and the next release repeats the cycle with the colours swapped.
+stateDiagram-v2
+    [*] --> BlueLive
+    BlueLive: Blue live v1, green idle
+    BlueLive --> GreenDeployed: deploy v2 to idle green
+    GreenDeployed: Green has v2, no user traffic
+    GreenDeployed --> GreenVerified: smoke tests pass on private port
+    GreenDeployed --> Refused: smoke tests fail
+    Refused: Release refused, blue still live
+    Refused --> BlueLive: fix and redeploy
+    GreenVerified: Green verified, ready to switch
+    GreenVerified --> GreenLive: atomic switch, nginx -t, reload
+    GreenLive: Green live v2, blue warm v1
+    GreenLive --> BlueLive: rollback by switching back
+    GreenLive --> Retired: bake time over
+    Retired: Old colour stopped or reused
+    Retired --> [*]: next release swaps the colours

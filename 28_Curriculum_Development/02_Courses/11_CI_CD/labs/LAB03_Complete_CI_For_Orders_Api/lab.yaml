@@ -1,0 +1,11 @@
+id: C11-LAB03
+lesson: C11-L03
+title: Complete CI for orders-api
+automation: partial
+reason: "Needs a GitHub account (saas-free tier): the hosted run, cache hit, required check and merge blocking cannot be automated without real credentials. The scripts install the workflow and run, locally, the same npm commands the jobs run, plus static checks of the workflow YAML."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Free-plan facts checked 2026-11-17: public repositories free on standard hosted runners; GitHub Free private repositories use the monthly allowance. Branch protection or rulesets on private repositories depend on the plan (not verified here).
+# AUTHORING NOTE: setup, solution and check ran end to end on Windows (Git Bash, Node.js 26, Python 3.13); the workflow also passes actionlint 1.7.12. NOT run on GitHub or Ubuntu. node:test coverage flags need Node.js 22.8 or newer.

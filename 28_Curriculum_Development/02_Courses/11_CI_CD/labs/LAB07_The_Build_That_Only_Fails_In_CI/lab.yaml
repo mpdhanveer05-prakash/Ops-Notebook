@@ -1,0 +1,9 @@
+id: C11-LAB07
+lesson: C11-L07
+title: The build that only fails in CI
+automation: manual
+reason: "Requires the broken C11-LAB06 Nexus CE environment (expired token, wrong group member order, full blob store). The failures are injected by a setup script that modifies live Nexus state; diagnosis and fixes involve Nexus UI/API and pipeline re-runs. Full automation cannot replicate the interactive debugging experience the troubleshooting scenario requires."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 90

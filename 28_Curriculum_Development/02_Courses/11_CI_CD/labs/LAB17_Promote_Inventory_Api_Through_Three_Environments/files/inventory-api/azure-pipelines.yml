@@ -1,0 +1,11 @@
+# Entry pipeline. All real structure lives in a template that the 'Required template' check can enforce.
+trigger:
+  branches:
+    include:
+      - main
+      - feature/*
+  tags:
+    include: ['v*']
+
+extends:
+  template: templates/release-pipeline.yml

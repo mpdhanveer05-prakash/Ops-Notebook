@@ -1,0 +1,11 @@
+id: C11-LAB21
+lesson: C11-L21
+title: Rolling update with health gating
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20
+# Needs Docker Engine with Compose v2 and the images python:3.12-slim, nginx:stable-alpine, grafana/k6.
+# AUTHORING NOTE: written on a Windows machine without Docker; NOT RUN end to end. Run here: migrate.py and compat_test.py, bash -n on every script.

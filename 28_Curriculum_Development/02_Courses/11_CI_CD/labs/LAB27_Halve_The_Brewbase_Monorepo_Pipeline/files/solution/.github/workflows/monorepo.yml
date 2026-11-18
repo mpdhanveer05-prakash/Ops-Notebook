@@ -1,0 +1,146 @@
+# OPTIMISED: change detection, per-component jobs (a DAG), dependency caches, Docker layer cache, test sharding,
+# concurrency cancellation, timeouts. The SHAs are PLACEHOLDERS: replace them with real commit SHAs (C11-L25).
+name: monorepo
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: monorepo-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}   # cancel superseded PR runs, never main
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      orders: ${{ steps.diff.outputs.orders }}
+      inventory: ${{ steps.diff.outputs.inventory }}
+      web: ${{ steps.diff.outputs.web }}
+      worker: ${{ steps.diff.outputs.worker }}
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          files="$(git diff --name-only "$BASE" "$GITHUB_SHA" 2>/dev/null || echo ALL)"
+          for c in orders-api:orders inventory-api:inventory web:web worker:worker; do
+            dir="${c%%:*}"; out="${c##*:}"
+            if [ "$files" = "ALL" ] || echo "$files" | grep -q "^$dir/"; then echo "$out=true" >> "$GITHUB_OUTPUT"; else echo "$out=false" >> "$GITHUB_OUTPUT"; fi
+          done
+  orders-test:
+    needs: changes
+    if: needs.changes.outputs.orders == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@0000000000000000000000000000000000000002 # v4.x placeholder SHA
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: orders-api/package-lock.json
+      - run: npm ci
+        working-directory: orders-api
+      - run: npx jest --shard=${{ matrix.shard }}/3
+        working-directory: orders-api
+  orders-lint:
+    needs: changes
+    if: needs.changes.outputs.orders == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@0000000000000000000000000000000000000002 # v4.x placeholder SHA
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: orders-api/package-lock.json
+      - run: npm ci && npm run lint
+        working-directory: orders-api
+  orders-image:
+    needs: [orders-test, orders-lint]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@0000000000000000000000000000000000000006 # v3.x placeholder SHA
+      - uses: docker/build-push-action@0000000000000000000000000000000000000007 # v6.x placeholder SHA
+        with:
+          context: orders-api
+          push: false
+          tags: orders-api:ci
+          cache-from: type=gha,scope=orders-api
+          cache-to: type=gha,scope=orders-api,mode=max
+  inventory:
+    needs: changes
+    if: needs.changes.outputs.inventory == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0000000000000000000000000000000000000008 # v4.x placeholder SHA
+        with:
+          dotnet-version: 8.0.x
+          cache: true
+          cache-dependency-path: inventory-api/packages.lock.json
+      - run: dotnet restore --locked-mode && dotnet build --no-restore -c Release && dotnet test --no-build -c Release
+        working-directory: inventory-api
+  web:
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@0000000000000000000000000000000000000002 # v4.x placeholder SHA
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npm test && npm run build
+        working-directory: web
+  worker:
+    needs: changes
+    if: needs.changes.outputs.worker == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@0000000000000000000000000000000000000009 # v5.x placeholder SHA
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt && python -m pytest
+        working-directory: worker
+  smoke:
+    needs: [orders-image, inventory, web, worker]
+    if: always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - run: ./scripts/smoke.sh

@@ -1,0 +1,9 @@
+id: C11-LAB17
+lesson: C11-L17
+title: Promote inventory-api through three environments
+automation: manual
+reason: "Needs an Azure DevOps organisation (browser sign-in), a PAT for registering agents on the VMs, and three Ubuntu 24.04 VMs created in a hypervisor; checks and approvals are configured in the portal. No script may hold the account or token. Free: Azure DevOps free organisation with one self-hosted parallel job (deployment jobs on environment VM resources use the self-hosted agents of those VMs), no Azure subscription. check.sh only compares the /version endpoints of the VMs. The pipeline and templates parse as YAML and the shell scripts pass bash -n; nothing was run against Azure DevOps or on a VM, including the self-contained linux-x64 publish."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 150

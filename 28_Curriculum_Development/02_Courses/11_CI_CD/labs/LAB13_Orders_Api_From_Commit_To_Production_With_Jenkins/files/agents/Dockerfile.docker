@@ -1,0 +1,6 @@
+# Inbound agent with the Docker CLI, for image builds. It talks to the HOST's Docker daemon through the mounted socket:
+# anything that can run builds on this agent can control the host. Lab only; see the lesson's security note.
+FROM jenkins/inbound-agent:3395.v6e5377b_0fb_3c-5-jdk21
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends docker-cli curl && rm -rf /var/lib/apt/lists/*
+USER jenkins

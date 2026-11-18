@@ -1,0 +1,12 @@
+id: C11-LAB02
+lesson: C11-L02
+title: A first workflow on Brewbase
+automation: partial
+reason: "The hosted part needs a GitHub account (saas-free tier): pushing the repository, watching the run graph and opening a pull request cannot be scripted without real credentials. The scripted part (setup, solution, check) validates the workflow file locally with PyYAML, runs the compute step with a fake GITHUB_OUTPUT, and runs actionlint when installed."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Free-plan facts checked 2026-11-17 (GitHub billing docs for Actions): public repositories free on standard hosted runners;
+# GitHub Free private repositories get USD 12 of usage per month (about 2,000 Linux minutes at USD 0.006/min, a calculation), 500 MB storage, 10 GB cache.
+# AUTHORING NOTE: the workflow files pass actionlint 1.7.12 and check_workflow.py on Windows (Git Bash, Python 3.13); the lab scripts ran there with LAB_DIR set; NOT run on GitHub and NOT run on Ubuntu.

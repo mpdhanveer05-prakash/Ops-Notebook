@@ -1,0 +1,44 @@
+name: hello-brewbase
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Least privilege: the token may read repository contents and nothing else.
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    outputs:
+      build_version: ${{ steps.compute.outputs.build_version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Environment information
+        run: |
+          echo "event:   $GITHUB_EVENT_NAME"
+          echo "ref:     $GITHUB_REF"
+          echo "sha:     $GITHUB_SHA"
+          echo "runner:  $RUNNER_OS / $RUNNER_ARCH"
+          echo "image:   $ImageOS $ImageVersion"
+          uname -a
+
+      - name: Compute the build version
+        id: compute
+        run: |
+          base="0.1.0"
+          short_sha="${GITHUB_SHA::7}"
+          echo "build_version=${base}+${short_sha}" >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: version
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Show the version computed by the first job
+        env:
+          BUILD_VERSION: ${{ needs.version.outputs.build_version }}
+        run: echo "The first job computed version $BUILD_VERSION"

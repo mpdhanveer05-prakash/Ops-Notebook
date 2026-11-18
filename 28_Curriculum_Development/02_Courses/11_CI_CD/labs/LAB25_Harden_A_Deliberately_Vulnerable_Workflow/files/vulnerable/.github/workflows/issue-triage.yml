@@ -1,0 +1,11 @@
+# DELIBERATELY VULNERABLE: training material for C11-LAB25.
+name: issue-triage
+on:
+  issues:
+    types: [opened]
+jobs:
+  label:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Log the title
+        run: echo "New issue: ${{ github.event.issue.title }}"

@@ -1,0 +1,53 @@
+parameters:
+  - name: pool
+    type: string
+    default: BrewbaseLocal
+
+stages:
+  - stage: Build
+    displayName: Build and test once
+    jobs:
+      - job: BuildTest
+        pool:
+          name: ${{ parameters.pool }}
+        steps:
+          - checkout: self
+            fetchDepth: 0
+
+          - task: UseDotNet@2
+            inputs:
+              useGlobalJson: true
+
+          - script: dotnet restore --locked-mode
+            displayName: Restore (locked)
+
+          - script: dotnet build -c Release --no-restore
+            displayName: Build
+
+          - script: >-
+              dotnet test -c Release --no-build
+              --logger "trx;LogFileName=results.trx"
+              --results-directory "$(Agent.TempDirectory)/results"
+            displayName: Test
+
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: VSTest
+              testResultsFiles: '**/*.trx'
+              searchFolder: $(Agent.TempDirectory)/results
+              failTaskOnFailedTests: true
+              failTaskOnMissingResultsFile: true
+
+          - script: |
+              VERSION=$(bash scripts/version.sh)
+              echo "version is $VERSION"
+              mkdir -p "$(Build.ArtifactStagingDirectory)"
+              echo "$VERSION" > "$(Build.ArtifactStagingDirectory)/version.txt"
+              dotnet publish src/InventoryApi -c Release --no-restore -r linux-x64 --self-contained -o "$(Build.BinariesDirectory)/publish"
+              tar -czf "$(Build.ArtifactStagingDirectory)/inventory-api-$VERSION.tar.gz" -C "$(Build.BinariesDirectory)/publish" .
+              cp deploy/deploy.sh "$(Build.ArtifactStagingDirectory)/deploy.sh"
+            displayName: Package one release artifact
+
+          - publish: $(Build.ArtifactStagingDirectory)
+            artifact: drop

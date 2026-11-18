@@ -1,0 +1,11 @@
+id: C11-LAB26
+lesson: C11-L26
+title: Security gates for orders-api and inventory-api
+automation: partial
+reason: "Adding the security stage to the service pipelines, planting issues on a branch and seeing SARIF alerts on pull requests need a public GitHub repository and the GitHub UI, so those steps are manual. The gating policy (severity thresholds, fixed-only rule, expiring exceptions) runs locally against a synthetic Trivy-format report and is checked unattended."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# check.sh runs policy_gate.py (Python 3 standard library only). gitleaks, semgrep and trivy are optional (SKIP if absent).
+# AUTHORING NOTE: policy_gate.py and the setup, solution and check scripts were run here in Git Bash; the real scanners and the workflow were not run (not installed, no GitHub). The sample report is synthetic (IDs SYNTH-xxxx).

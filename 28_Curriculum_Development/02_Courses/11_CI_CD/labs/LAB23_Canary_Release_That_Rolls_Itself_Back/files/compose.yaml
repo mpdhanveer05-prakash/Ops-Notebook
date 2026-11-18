@@ -1,0 +1,24 @@
+# C11-LAB23: stable and canary orders-api behind a weighted NGINX, scraped by Prometheus.
+name: c11lab23
+services:
+  stable: &app
+    image: orders-api:${STABLE_TAG:-v1}
+    environment: {INSTANCE: stable}
+    ports: ["127.0.0.1:3301:3000"]
+    stop_grace_period: 15s
+  canary:
+    <<: *app
+    image: orders-api:${CANARY_TAG:-v1}
+    environment: {INSTANCE: canary}
+    ports: ["127.0.0.1:3302:3000"]
+    profiles: [canary]                  # started only by canary.sh
+  nginx:
+    image: ${NGINX_IMAGE:-nginx:stable-alpine}
+    ports: ["127.0.0.1:8080:80"]
+    volumes: ["./nginx/conf.d:/etc/nginx/conf.d:ro"]
+    depends_on: [stable]
+  prometheus:
+    image: ${PROM_IMAGE:-prom/prometheus:v3.5.0}
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2h"]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"]

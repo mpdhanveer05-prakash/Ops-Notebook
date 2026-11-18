@@ -1,0 +1,11 @@
+id: C11-LAB04
+lesson: C11-L04
+title: Build and publish the orders-api image
+automation: partial
+reason: "Pushing to GitHub Container Registry and verifying the multi-platform index and digest needs a GitHub account (saas-free tier). The scripts check the workflow and Dockerfile statically, run the tag-policy script, and build and run the image locally when a Docker engine is available."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Facts checked 2026-11-17: Docker action majors (setup-qemu v4, setup-buildx v4, login v4, metadata v6, build-push v7) declare node24; Docker Hub anonymous 100 / authenticated 200 pulls per 6 hours (DEP-42); Automated Builds end 2027-04-01 (DEP-53).
+# AUTHORING NOTE: workflow passes actionlint 1.7.12; setup, solution and check ran on Windows (Git Bash); the Docker engine was not running, so the image build, the label read and the /version request in check.sh were NOT run. NOT run on GitHub.

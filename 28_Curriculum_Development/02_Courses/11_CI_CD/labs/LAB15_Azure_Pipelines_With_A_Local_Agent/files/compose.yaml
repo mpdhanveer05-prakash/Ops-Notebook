@@ -1,0 +1,11 @@
+name: c11lab15
+services:
+  azp-agent:
+    build: .
+    # AZP_URL, AZP_TOKEN, AZP_POOL come from your shell or an untracked .env file. Never commit the token.
+    environment:
+      AZP_URL: ${AZP_URL:?set AZP_URL, for example https://dev.azure.com/yourorg}
+      AZP_TOKEN: ${AZP_TOKEN:?set AZP_TOKEN (a PAT with Agent Pools Read and manage)}
+      AZP_POOL: ${AZP_POOL:-BrewbaseLocal}
+      AZP_AGENT_NAME: ${AZP_AGENT_NAME:-brewbase-agent-1}
+    restart: unless-stopped

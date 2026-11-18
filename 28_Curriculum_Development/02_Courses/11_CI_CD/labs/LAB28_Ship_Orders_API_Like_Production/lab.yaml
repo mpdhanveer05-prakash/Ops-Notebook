@@ -1,0 +1,9 @@
+id: C11-LAB28
+lesson: C11-L28
+title: Ship orders-api like production
+automation: manual
+reason: "Requires a public GitHub repository, ephemeral self-hosted runner, two local Ubuntu 24.04 VMs with NGINX and Compose, and a local Prometheus container. The lab runs a full canary + rollback cycle with live traffic analysis. Full automation is not feasible without a live environment stack and Prometheus; this is stage 1 of project P07."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 300

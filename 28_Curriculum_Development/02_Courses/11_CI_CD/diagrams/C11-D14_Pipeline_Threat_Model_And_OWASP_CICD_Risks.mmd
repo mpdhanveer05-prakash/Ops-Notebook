@@ -1,0 +1,28 @@
+%% C11-D14 Pipeline threat model and OWASP CI/CD risks
+%% Used in: C11-L25. Alt text: An architecture diagram of a delivery pipeline with six zones: source control, the CI system, runners, dependencies, artifacts and deployment credentials. Arrows show how code, workflow definitions and secrets flow between them. Each zone is annotated with the OWASP Top 10 CI/CD risks that apply, for example poisoned pipeline execution at the CI system, dependency chain abuse at dependencies, insufficient credential hygiene at deployment credentials and improper artifact integrity validation at artifacts.
+flowchart LR
+    DEV["Developers and external contributors"] -->|"push, pull request, issue"| SCM
+    subgraph SCM["Source control (SEC-1 flow control, SEC-2 identity and access)"]
+        REPO["Repository, branches, workflow files"]
+    end
+    SCM -->|"event triggers workflow"| CI
+    subgraph CI["CI system (SEC-4 poisoned pipeline execution, SEC-5 pipeline access controls, SEC-7 insecure configuration)"]
+        WF["Workflow run: jobs, token permissions, secrets"]
+    end
+    CI -->|"schedules job"| RUN
+    subgraph RUN["Runners (SEC-5, SEC-7)"]
+        R1["Hosted or self-hosted runner"]
+    end
+    DEPS["Dependencies, actions, base images (SEC-3 dependency chain abuse, SEC-8 third-party services)"] -->|"fetched during build"| RUN
+    RUN -->|"build output"| ART
+    subgraph ART["Artifacts (SEC-9 artifact integrity)"]
+        REG["Registry: images, packages, digests"]
+    end
+    SECRETS["Deployment credentials and secrets (SEC-6 credential hygiene)"] -.->|"injected into jobs"| WF
+    ART -->|"promote by digest"| ENV["Staging and production environments"]
+    SECRETS -.->|"used to deploy"| ENV
+    LOG["Logs and audit trail (SEC-10 logging and visibility)"] -.-> CI
+    classDef risk fill:#fecaca,stroke:#b91c1c,color:#1c1917
+    classDef ctl fill:#bbf7d0,stroke:#166534,color:#1c1917
+    class DEPS,SECRETS risk
+    class LOG ctl

@@ -1,0 +1,38 @@
+parameters:
+  - name: name
+    type: string
+  - name: environment
+    type: string
+  - name: dependsOn
+    type: string
+  - name: condition
+    type: string
+    default: succeeded()
+
+stages:
+  - stage: ${{ parameters.name }}
+    displayName: Deploy to ${{ parameters.environment }}
+    dependsOn: ${{ parameters.dependsOn }}
+    condition: ${{ parameters.condition }}
+    jobs:
+      - deployment: Deploy
+        displayName: Deploy inventory-api to ${{ parameters.environment }}
+        environment:
+          name: ${{ parameters.environment }}
+          resourceType: VirtualMachine
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: drop
+                - script: |
+                    VERSION=$(cat "$(Pipeline.Workspace)/drop/version.txt")
+                    echo "deploying $VERSION to ${{ parameters.environment }}"
+                    bash "$(Pipeline.Workspace)/drop/deploy.sh" "$(Pipeline.Workspace)/drop/inventory-api-$VERSION.tar.gz" "$VERSION" 8082
+                  displayName: Deploy the artifact from this run
+            on:
+              failure:
+                steps:
+                  - script: echo "deployment to ${{ parameters.environment }} failed; deploy.sh reverted to the previous release if there was one"
+                    displayName: Report failure

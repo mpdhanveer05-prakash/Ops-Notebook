@@ -1,0 +1,72 @@
+# Ephemeral Brewbase test environment for CI (stand-in services). No published ports except
+# what the test runner needs on localhost. Start with: docker compose up -d --build --wait
+name: brewbase-ci
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ci-only-password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  queue:
+    image: rabbitmq:4
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  orders-api:
+    build: ./orders-api
+    environment:
+      DATABASE_URL: postgres://postgres:ci-only-password@postgres:5432/postgres
+      DROP_READINESS: ${DROP_READINESS:-false}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  inventory-api:
+    build: ./inventory-api
+    ports:
+      - "127.0.0.1:5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/readyz').status==200 else 1)"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    build: ./worker
+    environment:
+      ORDERS_URL: http://orders-api:3000
+      INVENTORY_URL: http://inventory-api:5000
+    depends_on:
+      orders-api:
+        condition: service_healthy
+      inventory-api:
+        condition: service_healthy
+      queue:
+        condition: service_healthy
+
+  web:
+    image: nginx:stable-alpine
+    volumes:
+      - ./web/index.html:/usr/share/nginx/html/index.html:ro
+      - ./web/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      orders-api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"

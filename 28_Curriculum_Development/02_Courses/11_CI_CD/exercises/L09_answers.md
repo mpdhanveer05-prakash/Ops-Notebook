@@ -1,0 +1,17 @@
+# C11-L09 Bitbucket Pipelines for the Python worker: knowledge check answers
+
+1. The four section types under `pipelines:` are **default** (runs on every push to any branch not matched by another section), **branches** (runs on pushes to matched branch patterns), **pull-requests** (runs on pull request events), and **tags** (runs on tag pushes). A fifth section, **custom**, defines pipelines that can only be triggered manually or via the API. If both `default:` and `branches:` match a push, `branches:` takes priority.
+
+2. The free plan provides **50 build minutes per month** when jobs run on Atlassian's cloud infrastructure (the default). Self-hosted runners on your own machine do not consume these minutes. For a team doing frequent development, the 50-minute quota runs out quickly. The practical solution is to register a self-hosted Linux Docker runner and use `runs-on: self.hosted` (or the runner's label) in the pipeline steps.
+
+3. Bitbucket Pipelines caches directories between pipeline runs. To cache Python dependencies: add `caches: [pip]` to a step or define a custom cache for the virtual environment. The built-in `pip` cache caches `~/.cache/pip`. Alternatively, define a custom cache for a `.venv/` directory. Caches are keyed per-step and per-branch; a cache miss simply re-installs the packages without failing.
+
+4. A **Pipe** is a reusable step published as a Docker image. It encapsulates a CI task (for example pushing to AWS S3, sending a Slack message, or running a security scan) so you do not write the shell commands yourself. You pin a Pipe version with `pipe: atlassian/something:1.2.3` — do not use `latest`. Pipes are Bitbucket's equivalent of GitHub Actions marketplace actions or GitLab CI components.
+
+5. **Repository variables** are available to all pipelines in one repository. **Workspace variables** are available to all repositories in a Bitbucket workspace (equivalent to an organisation). **Deployment variables** are available only to steps that target a named deployment environment (defined under Settings > Deployments). A deployment variable overrides a repository variable of the same name. Secured (masked) variables cannot be read in the UI after saving.
+
+6. Bitbucket Server has been **retired** (end-of-life February 2024). The current self-managed product is **Bitbucket Data Center**, which is a paid, clustered version. Teams migrating from Bitbucket Server should move to Bitbucket Data Center or evaluate alternatives (GitLab self-managed, Gitea). Do not write pipelines that assume Bitbucket Server is an option.
+
+7. Parallel steps in Bitbucket Pipelines run inside a `parallel:` block within a `step:` sequence. Each parallel sub-step gets its own container and runs at the same time. File artifacts from parallel steps are merged — if two parallel steps produce different artifacts they are both available to the next step, but if they produce the same path the result is undefined. Parallel steps share the same repository clone.
+
+8. `ruff` is a Python linter and formatter written in Rust, dramatically faster than `flake8` or `pylint`. `mypy` is a static type checker that uses Python type annotations to find type errors before runtime. In a pipeline, run `ruff check .` (and optionally `ruff format --check .`) in one step and `mypy --strict .` in another. Both are good candidates for the pull-request pipeline because they give fast, deterministic feedback without needing a database or service container.

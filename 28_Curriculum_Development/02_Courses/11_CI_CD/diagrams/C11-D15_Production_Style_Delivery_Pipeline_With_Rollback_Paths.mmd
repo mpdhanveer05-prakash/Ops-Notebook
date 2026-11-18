@@ -1,0 +1,33 @@
+%% C11-D15 Production-style delivery pipeline with rollback paths
+%% Used in: C11-L28. Alt text: A left-to-right architecture diagram showing a full delivery pipeline. A pull request triggers PR checks (lint + unit tests). On merge to main, the build stage produces a versioned image pushed to a registry by digest. The security stage runs SAST and image scanning. The schema stage applies an expand-only migration. Staging uses a blue-green deployment with smoke tests; a failed smoke test triggers rollback. Production uses a canary deployment with a Prometheus analysis window; exceeding error rate or latency thresholds triggers automated rollback using the last known-good digest stored in a known-good.json artifact. Notifications are emitted on success and rollback.
+graph LR
+    PR["PR checks\nlint + unit tests\n< 3 min"]
+    BUILD["Build stage\ndocker buildx + push\ndigest captured"]
+    REG[("Artifact registry\nimmutable tag + digest")]
+    SEC["Security stage\nSAST · image scan\nSBOM · fail on critical CVE"]
+    SCHEMA["Schema stage\nexpand migration only\ncheck-migrations gate"]
+    KG[("known-good.json\nlast good digest + run ID")]
+
+    STAGING_BG["Staging: blue-green\ndeploy to idle slot\nsmoke test idle slot"]
+    STAGING_SW["Switch NGINX\nto new slot"]
+    STAGING_FAIL["Rollback staging\nswitch NGINX back\nto old slot"]
+
+    CANARY["Production: canary 10 %\n10-min analysis window\nPrometheus: error rate + p99"]
+    PROMOTE["Promote to 100 %\nupdate known-good.json\nemit success event"]
+    ROLLBACK["Automated rollback\nread known-good.json\ndeploy previous digest\nemit rollback event"]
+    NOTIFY["Notify Slack\nstarted / success / rollback"]
+
+    PR -->|merge to main| BUILD
+    BUILD --> REG
+    REG --> SEC
+    SEC --> SCHEMA
+    SCHEMA --> STAGING_BG
+    STAGING_BG -->|smoke test pass| STAGING_SW
+    STAGING_BG -->|smoke test fail| STAGING_FAIL
+    STAGING_SW --> CANARY
+    CANARY -->|within thresholds| PROMOTE
+    CANARY -->|exceeds threshold| ROLLBACK
+    PROMOTE --> KG
+    PROMOTE --> NOTIFY
+    ROLLBACK --> NOTIFY
+    KG -.->|previous digest| ROLLBACK

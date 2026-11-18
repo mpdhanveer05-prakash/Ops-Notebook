@@ -1,0 +1,9 @@
+id: C11-LAB18
+lesson: C11-L18
+title: dev, staging and production for orders-api
+automation: manual
+reason: "Requires a GitHub account with an ephemeral self-hosted runner on a local Ubuntu 24.04 VM and three configured GitHub environments (dev, staging, production) with environment-scoped secrets and variables. The lab involves interactive approvals. Full automation is not feasible with ephemeral runners and environment approval gates."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 90

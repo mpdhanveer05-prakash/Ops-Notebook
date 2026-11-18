@@ -1,0 +1,11 @@
+id: C11-LAB22
+lesson: C11-L22
+title: Blue-green release of orders-api
+automation: partial
+reason: "The scripted release, switch, rollback and checks run unattended with Docker. Wiring the same script into a GitHub Actions workflow on the C11-LAB18 self-hosted runner (files/workflows/bluegreen.yml) needs a GitHub account and the runner from that lab, so that step is manual."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20
+# Needs Docker Engine with Compose v2 and the images python:3.12-slim, nginx:stable-alpine, grafana/k6.
+# AUTHORING NOTE: written on a Windows machine without Docker; NOT RUN end to end. Run here: bash -n on every script and the python stub.

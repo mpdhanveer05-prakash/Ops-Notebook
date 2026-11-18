@@ -1,0 +1,17 @@
+[Unit]
+Description=Brewbase inventory-api
+After=network.target
+
+[Service]
+User=inventory
+WorkingDirectory=/opt/inventory-api/current
+EnvironmentFile=/opt/inventory-api/current/version.env
+Environment=ASPNETCORE_URLS=http://0.0.0.0:8082
+ExecStart=/opt/inventory-api/current/InventoryApi
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

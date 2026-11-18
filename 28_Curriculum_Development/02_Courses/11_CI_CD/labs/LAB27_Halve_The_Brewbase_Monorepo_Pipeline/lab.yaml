@@ -1,0 +1,11 @@
+id: C11-LAB27
+lesson: C11-L27
+title: Halve the Brewbase monorepo pipeline
+automation: partial
+reason: "Measuring the real before and after durations needs workflow runs on GitHub (a public practice repository and the Actions UI), so the measurement and the run links are manual. The workflow structure checks and the job-graph (critical path) model run locally and unattended."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# check.sh uses grep and Python 3 standard library only.
+# AUTHORING NOTE: critical_path.py, the setup, solution and check scripts were run here in Git Bash. The workflows and the 25-minute baseline are NOT measured: the model's minutes are teaching assumptions, not measurements. Placeholder SHAs in files/solution must be replaced.

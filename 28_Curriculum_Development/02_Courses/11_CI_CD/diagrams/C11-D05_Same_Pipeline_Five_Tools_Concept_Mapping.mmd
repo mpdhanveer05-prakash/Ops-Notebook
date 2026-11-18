@@ -1,0 +1,85 @@
+%% C11-D05 Same pipeline, five tools (concept mapping)
+%% Used in: C11-L10. Alt text: A left-to-right concept map showing how the same pipeline concept maps to five CI/CD tools. Each column is one tool: GitHub Actions, GitLab CI/CD, Jenkins, Azure Pipelines, Bitbucket Pipelines. Each row is a concept: pipeline definition file, trigger, unit of work, grouping, runner, environment variables, artifact, cache, reusable task, conditional, named deployment target. Lines connect equivalent items across tools.
+graph LR
+    subgraph CONCEPT["Pipeline concept"]
+        C1[Pipeline file]
+        C2[Trigger]
+        C3[Unit of work]
+        C4[Grouping]
+        C5[Runner / agent]
+        C6[Artifact between jobs]
+        C7[Cache]
+        C8[Reusable task]
+        C9[Conditional]
+        C10[Named deploy target]
+    end
+    subgraph GHA["GitHub Actions"]
+        G1[".github/workflows/*.yml"]
+        G2["on:"]
+        G3["job"]
+        G4["workflow"]
+        G5["runner"]
+        G6["upload/download-artifact"]
+        G7["cache"]
+        G8["uses: action@sha"]
+        G9["if:"]
+        G10["environment:"]
+    end
+    subgraph GL["GitLab CI/CD"]
+        L1[".gitlab-ci.yml"]
+        L2["workflow: / rules:"]
+        L3["job"]
+        L4["stage"]
+        L5["runner"]
+        L6["artifacts:"]
+        L7["cache:"]
+        L8["include: / component"]
+        L9["rules: when:"]
+        L10["environment:"]
+    end
+    subgraph JK["Jenkins"]
+        J1["Jenkinsfile"]
+        J2["triggers{}"]
+        J3["stage / step"]
+        J4["stage"]
+        J5["agent / node"]
+        J6["stash/unstash · archive"]
+        J7["cache step"]
+        J8["@Library shared lib"]
+        J9["when{}"]
+        J10["(none built-in)"]
+    end
+    subgraph AZ["Azure Pipelines"]
+        A1["azure-pipelines.yml"]
+        A2["trigger: / pr:"]
+        A3["job / step"]
+        A4["stage"]
+        A5["agent (pool)"]
+        A6["publish / download artifact"]
+        A7["Cache task"]
+        A8["template"]
+        A9["condition:"]
+        A10["environment:"]
+    end
+    subgraph BB["Bitbucket Pipelines"]
+        B1["bitbucket-pipelines.yml"]
+        B2["pipelines: sections"]
+        B3["step"]
+        B4["(pipeline section)"]
+        B5["runner"]
+        B6["artifacts:"]
+        B7["caches:"]
+        B8["Pipe"]
+        B9["when: in step"]
+        B10["deployment environment"]
+    end
+    C1 --- G1 & L1 & J1 & A1 & B1
+    C2 --- G2 & L2 & J2 & A2 & B2
+    C3 --- G3 & L3 & J3 & A3 & B3
+    C4 --- G4 & L4 & J4 & A4 & B4
+    C5 --- G5 & L5 & J5 & A5 & B5
+    C6 --- G6 & L6 & J6 & A6 & B6
+    C7 --- G7 & L7 & J7 & A7 & B7
+    C8 --- G8 & L8 & J8 & A8 & B8
+    C9 --- G9 & L9 & J9 & A9 & B9
+    C10 --- G10 & L10 & J10 & A10 & B10

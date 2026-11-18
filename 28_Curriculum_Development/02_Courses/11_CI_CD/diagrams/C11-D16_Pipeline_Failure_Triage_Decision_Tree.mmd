@@ -1,0 +1,16 @@
+%% C11-D16 Pipeline failure triage decision tree
+%% Used in: C11-L29. Alt text: A top-to-bottom decision tree for triaging pipeline failures. From the root node "Pipeline failure", a first diamond asks "Did the pipeline start at all?". No leads to "YAML parse error — check platform lint output". Yes leads to "Did the right jobs run?". No leads to "Rule/filter never matched — check skipped jobs tab, test condition manually". Yes leads to "Did the job reach the failing step?". No leads to "Job dependency or condition failed — check dependsOn and when conditions". Yes leads to "What kind of failure?". Branches cover: authentication error (check token / secret rotation), environment error (check runner disk / network / Docker), test failure (check log and test report), timeout (check job timeout setting and hanging process), and permission error (check token permissions / protected variable scope). Each leaf node ends with a prevention action.
+graph TD
+    START([Pipeline failure]) --> Q1{Did the pipeline start?}
+    Q1 -->|No| YAML["YAML parse error\nCheck platform lint output\nactionlint / GitLab CI Lint / Azure validate\nPrevention: lint locally before push"]
+    Q1 -->|Yes| Q2{Did the right jobs run?}
+    Q2 -->|No — jobs skipped| FILTER["Rule or filter never matched\nCheck skipped jobs tab\nTest condition / path filter manually\nPrevention: add a no-filter debug run"]
+    Q2 -->|Yes| Q3{Did the job reach\nthe failing step?}
+    Q3 -->|No| COND["Job dependency or condition failed\nCheck dependsOn and condition expressions\nCheck prior stage exit code\nPrevention: add explicit conditions"]
+    Q3 -->|Yes| Q4{What kind of failure?}
+    Q4 -->|401 / 403| AUTH["Authentication error\nCheck token rotation · secret scope · realm\nReproduce: curl with the same token\nPrevention: rotation checklist + alert"]
+    Q4 -->|Network / connection refused| INFRA["Infrastructure error\nCheck runner disk · Docker daemon · DNS\nScope: does it fail on all runners?\nPrevention: Nexus health alert"]
+    Q4 -->|Test assertion failed| TEST["Test failure\nRead log and test report artifact\nReproduce locally in runner image\nPrevention: flaky test quarantine policy"]
+    Q4 -->|Timeout / hung| HANG["Job timed out or hung\nCheck job timeout setting\nLook for hanging process / blocked port\nPrevention: explicit timeout on every integration test"]
+    Q4 -->|403 on GITHUB_TOKEN\nor empty protected variable| PERM["Permission or variable scope error\nCheck token permissions block\nCheck protected variable and branch protection\nPrevention: test on a non-protected branch"]
+    Q4 -->|Platform change| PLAT["Platform drift\nCheck runner image changelog\nCheck action version Node runtime retirement\nPrevention: subscribe to deprecation notices"]

@@ -1,0 +1,9 @@
+id: C11-LAB15
+lesson: C11-L15
+title: Azure Pipelines with a local agent
+automation: manual
+reason: "Needs an Azure DevOps Services account and organisation (created in a browser with a Microsoft or GitHub identity) and a personal access token that only the learner may create; no script may hold those. Free limits as documented on 2026-11-17: one self-hosted parallel job is granted automatically with no time limit; the Microsoft-hosted free grant now requires linking an Azure subscription for billing, so this lab uses only the self-hosted agent and needs no subscription. start.sh and the pipeline YAML were checked locally (bash -n, YAML parse) but never run against Azure DevOps."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 90

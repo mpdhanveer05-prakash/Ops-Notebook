@@ -1,0 +1,9 @@
+id: C11-LAB13
+lesson: C11-L13
+title: orders-api from commit to production with Jenkins
+automation: manual
+reason: "Needs two Ubuntu 24.04 VMs (staging and production) created in a hypervisor, a Nexus Repository CE from C11-LAB06 with a Docker registry, a Docker-socket agent, and a Docker host; none of this can be provisioned by a script here. setup.sh, cleanup.sh and check.sh automate the controller side and the final evidence check. Scripts and the webhook receiver were only run locally (bash -n; the receiver was exercised with curl); Jenkins, Nexus and VM steps have not been executed."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 120

@@ -1,0 +1,9 @@
+id: C11-LAB29
+lesson: C11-L29
+title: The broken-pipeline bank
+automation: manual
+reason: "Requires active GitHub, GitLab, Jenkins, Azure DevOps and Bitbucket accounts with runners/agents from earlier labs. Each broken pipeline is on a live hosted platform; fixes are verified by observing pipeline runs. Full automation is not feasible across five separate CI platforms with live credentials."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 180

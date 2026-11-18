@@ -1,0 +1,56 @@
+name: c11lab11
+services:
+  gitea:
+    image: gitea/gitea:1.27.3
+    environment:
+      GITEA__security__INSTALL_LOCK: "true"
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__server__ROOT_URL: http://localhost:3000/
+      GITEA__server__HTTP_PORT: "3000"
+      # Allow webhooks to the private Jenkins address (blocked by default).
+      GITEA__webhook__ALLOWED_HOST_LIST: private
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["gitea_data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:3000/api/healthz || exit 1"]
+      interval: 5s
+      retries: 20
+  jenkins:
+    build: ./jenkins
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:?run setup.sh first}
+      GITEA_PASSWORD: ${GITEA_PASSWORD:?run setup.sh first}
+      DEPLOY_TOKEN: ${DEPLOY_TOKEN:-not-set}   # used by C11-LAB12; a lab-only value
+      ALICE_PASSWORD: ${ALICE_PASSWORD:-not-set}   # used by C11-LAB13 (approver)
+      BOB_PASSWORD: ${BOB_PASSWORD:-not-set}       # used by C11-LAB13 (not an approver)
+      NEXUS_PASSWORD: ${NEXUS_PASSWORD:-not-set}   # used by C11-LAB13
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./casc:/var/jenkins_conf/casc:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://127.0.0.1:8080/login >/dev/null || exit 1"]
+      interval: 10s
+      retries: 30
+      start_period: 40s
+  agent-node:
+    build: { context: ./agents, dockerfile: Dockerfile.node }
+    profiles: [agents]
+    environment:
+      JENKINS_URL: http://jenkins:8080
+      JENKINS_AGENT_NAME: agent-node
+      JENKINS_SECRET: ${AGENT_NODE_SECRET:-unset}
+      JENKINS_WEB_SOCKET: "true"
+    depends_on: { jenkins: { condition: service_healthy } }
+  agent-dotnet:
+    build: { context: ./agents, dockerfile: Dockerfile.dotnet }
+    profiles: [agents]
+    environment:
+      JENKINS_URL: http://jenkins:8080
+      JENKINS_AGENT_NAME: agent-dotnet
+      JENKINS_SECRET: ${AGENT_DOTNET_SECRET:-unset}
+      JENKINS_WEB_SOCKET: "true"
+    depends_on: { jenkins: { condition: service_healthy } }
+volumes:
+  jenkins_home:
+  gitea_data:

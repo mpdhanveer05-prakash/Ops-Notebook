@@ -1,0 +1,17 @@
+# Plugin IDs only: the plugin installation manager resolves dependencies.
+# To PIN, write id:version (see freeze_plugins.sh, which records the versions a running controller has).
+configuration-as-code
+job-dsl
+workflow-aggregator
+git
+gitea
+credentials-binding
+timestamper
+ws-cleanup
+build-timeout
+pipeline-stage-view
+pipeline-utility-steps
+ssh-agent
+lockable-resources
+docker-workflow
+coverage

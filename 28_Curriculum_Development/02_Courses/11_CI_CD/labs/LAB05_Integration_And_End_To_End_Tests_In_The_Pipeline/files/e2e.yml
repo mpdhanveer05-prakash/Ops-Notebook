@@ -1,0 +1,69 @@
+name: brewbase-e2e
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      drop_readiness:
+        description: "Set DROP_READINESS=true to see a readable failure"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brewbase-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DROP_READINESS: ${{ inputs.drop_readiness && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Start the ephemeral environment
+        run: docker compose up -d --build --wait --wait-timeout 180
+
+      - name: API integration tests and contract check
+        run: |
+          node --test tests/api/
+          node tests/contract_check.js
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install Playwright
+        working-directory: e2e
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Playwright smoke test
+        working-directory: e2e
+        run: npx playwright test
+
+      - name: Upload traces and the report on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces
+          path: |
+            e2e/test-results/
+            e2e/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Show service logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail=200
+
+      - name: Tear the environment down
+        if: always()
+        run: docker compose down -v --remove-orphans

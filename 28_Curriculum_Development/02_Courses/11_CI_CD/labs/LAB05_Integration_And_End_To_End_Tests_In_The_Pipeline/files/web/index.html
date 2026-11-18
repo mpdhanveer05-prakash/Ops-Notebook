@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Brewbase</title>
+  </head>
+  <body>
+    <h1>Brewbase menu</h1>
+    <label>Item
+      <select id="item">
+        <option>espresso</option>
+        <option>latte</option>
+        <option>cappuccino</option>
+        <option>flat-white</option>
+        <option>mocha</option>
+      </select>
+    </label>
+    <label>Quantity <input id="quantity" type="number" value="1" min="1" max="20" /></label>
+    <button id="place">Place order</button>
+    <p id="status" data-testid="status">no order yet</p>
+    <script>
+      async function poll(id) {
+        for (let i = 0; i < 40; i++) {
+          const o = await (await fetch(`/api/orders/${id}`)).json();
+          document.getElementById("status").textContent = `order ${o.id}: ${o.status}`;
+          if (o.status !== "PENDING") return;
+          await new Promise((r) => setTimeout(r, 500));
+        }
+      }
+      document.getElementById("place").addEventListener("click", async () => {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            item: document.getElementById("item").value,
+            quantity: Number(document.getElementById("quantity").value),
+          }),
+        });
+        const order = await res.json();
+        if (!res.ok) {
+          document.getElementById("status").textContent = `error: ${order.errors.join(", ")}`;
+          return;
+        }
+        poll(order.id);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: orders-api
+    static_configs:
+      - targets: ["p-stable:3000"]
+        labels: {track: stable, env: production}
+      - targets: ["p-canary:3000"]
+        labels: {track: canary, env: production}
+      - targets: ["s-blue:3000", "s-green:3000"]
+        labels: {track: staging, env: staging}

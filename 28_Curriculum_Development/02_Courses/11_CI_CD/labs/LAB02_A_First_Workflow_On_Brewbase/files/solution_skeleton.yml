@@ -1,0 +1,63 @@
+name: skeleton
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why is this run started by hand?"
+        type: choice
+        options: [routine, hotfix]
+        default: routine
+
+permissions:
+  contents: read
+
+# A newer run for the same branch or pull request makes the older one pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lint-workflows:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run actionlint from its container image
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color
+
+  version:
+    runs-on: ubuntu-24.04
+    outputs:
+      build_version: ${{ steps.compute.outputs.build_version }}
+    steps:
+      - name: Compute the build version
+        id: compute
+        run: |
+          base="0.1.0"
+          short_sha="${GITHUB_SHA::7}"
+          echo "build_version=${base}+${short_sha}" >> "$GITHUB_OUTPUT"
+      - name: Write the job summary
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BUILD_VERSION: ${{ steps.compute.outputs.build_version }}
+        run: |
+          echo "Build version **${BUILD_VERSION}** computed for event \`${EVENT_NAME}\`." >> "$GITHUB_STEP_SUMMARY"
+
+  report:
+    needs: [lint-workflows, version]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print the version
+        env:
+          BUILD_VERSION: ${{ needs.version.outputs.build_version }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          echo "event: $EVENT_NAME"
+          echo "version: $BUILD_VERSION"

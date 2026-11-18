@@ -1,0 +1,11 @@
+# STARTER: the controller starts, but it still has executors and no agents.
+# Complete it (or compare with files/solution/jenkins.yaml after your attempt).
+jenkins:
+  systemMessage: "TODO"
+  # TODO 1: zero executors on the controller
+  # TODO 2: local security realm with the admin user, password from ${JENKINS_ADMIN_PASSWORD}
+  # TODO 3: no anonymous access
+  # TODO 4: two permanent inbound (WebSocket) agents named agent-node (label node) and agent-dotnet (label dotnet)
+unclassified:
+  location:
+    url: http://jenkins:8080/

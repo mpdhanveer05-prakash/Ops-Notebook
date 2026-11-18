@@ -1,0 +1,23 @@
+# DELIBERATELY VULNERABLE: training material for C11-LAB25. Do not copy into a real repository.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions: write-all
+jobs:
+  test:
+    runs-on: [self-hosted, linux]
+    env:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - name: Notify chat
+        uses: example-org/notify-action@v1
+        with:
+          message: "CI finished for ${{ github.sha }}"

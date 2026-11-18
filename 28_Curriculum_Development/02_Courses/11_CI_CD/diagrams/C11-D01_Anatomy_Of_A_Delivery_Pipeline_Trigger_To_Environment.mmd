@@ -1,0 +1,21 @@
+%% C11-D01 Anatomy of a delivery pipeline (trigger to environment)
+%% Used in: C11-L01. Alt text: A flowchart from left to right. A trigger starts a pipeline on a runner. Cheap checks (lint and unit tests) run in parallel, then one build job creates a versioned artifact stored in an artifact repository. Slower integration tests use that artifact, and the same artifact is then deployed to dev, staging behind an approval gate, and production.
+flowchart LR
+    T["Trigger<br/>push, pull request,<br/>tag, schedule, manual"] --> P["Pipeline starts<br/>(definition read from the repository)"]
+    P --> C["Checkout<br/>on a runner"]
+    subgraph FAST["Fast feedback (fail fast)"]
+        direction TB
+        L["Lint and format"]
+        U["Unit tests<br/>+ coverage gate"]
+    end
+    C --> L
+    C --> U
+    L --> B["Build once<br/>version = semver + SHA"]
+    U --> B
+    B --> A[("Artifact repository<br/>immutable, by digest")]
+    A --> I["Integration tests<br/>against the same artifact"]
+    I --> D1["Deploy: dev"]
+    D1 --> D2{"Approval gate"}
+    D2 --> S["Deploy: staging"]
+    S --> D3{"Approval gate"}
+    D3 --> PR["Deploy: production"]

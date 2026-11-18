@@ -1,0 +1,68 @@
+pipeline {
+  agent { label 'node' }
+
+  options {
+    timeout(time: 15, unit: 'MINUTES')
+    timestamps()
+    buildDiscarder(logRotator(numToKeepStr: '20', artifactNumToKeepStr: '5'))
+    disableConcurrentBuilds(abortPrevious: true)
+  }
+
+  parameters {
+    booleanParam(name: 'VERBOSE_TESTS', defaultValue: false, description: 'Print every test name')
+  }
+
+  environment {
+    APP_NAME = 'orders-api'
+  }
+
+  stages {
+    stage('Where am I') {
+      steps {
+        sh 'echo "running on $NODE_NAME, job $JOB_NAME, build $BUILD_NUMBER"; node --version'
+      }
+    }
+
+    stage('Verify') {
+      failFast true
+      parallel {
+        stage('Lint') {
+          steps { sh 'node --check server.js' }
+        }
+        stage('Unit tests') {
+          steps {
+            sh 'node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=junit.xml test/'
+          }
+          post { always { junit allowEmptyResults: false, testResults: 'junit.xml' } }
+        }
+      }
+    }
+
+    stage('Credential check') {
+      steps {
+        withCredentials([string(credentialsId: 'deploy-token', variable: 'DEPLOY_TOKEN')]) {
+          // Single quotes: Groovy does not interpolate, the shell reads the variable, Jenkins masks it in the log.
+          sh 'test -n "$DEPLOY_TOKEN" && echo "deploy token is present (length ${#DEPLOY_TOKEN})"'
+        }
+      }
+    }
+
+    stage('Pull request only') {
+      when { changeRequest() }
+      steps { echo "Pull request ${env.CHANGE_ID}: ${env.CHANGE_BRANCH} into ${env.CHANGE_TARGET}" }
+    }
+
+    stage('Package') {
+      steps {
+        sh 'tar czf "$APP_NAME-$BUILD_NUMBER.tgz" server.js package.json'
+        archiveArtifacts artifacts: '*.tgz', fingerprint: true, onlyIfSuccessful: true
+      }
+    }
+  }
+
+  post {
+    success { echo 'orders-api verified' }
+    failure { echo 'orders-api failed: read the first error above' }
+    cleanup { cleanWs() }
+  }
+}

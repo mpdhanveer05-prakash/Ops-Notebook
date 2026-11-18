@@ -1,0 +1,9 @@
+id: C11-LAB10
+lesson: C11-L10
+title: Three pipelines, three silent failures
+automation: manual
+reason: "Requires active GitHub, GitLab and Bitbucket accounts with runners registered from C11-LAB03, C11-LAB08 and C11-LAB09. The three broken branches must be pushed to live hosted repositories and the pipeline runs observed on each platform. Automated verification is not feasible across three separate hosted CI systems."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 120

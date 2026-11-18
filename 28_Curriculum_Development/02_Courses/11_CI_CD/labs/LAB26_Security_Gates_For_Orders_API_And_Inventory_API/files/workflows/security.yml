@@ -1,0 +1,86 @@
+# Security stage for orders-api, as a GitHub Actions workflow. Manual wiring (needs a public GitHub repository).
+# The SHAs are PLACEHOLDERS: look up the real commit SHA of the release you choose and keep the version in a comment (C11-L25).
+name: security
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          fetch-depth: 0               # gitleaks scans history, so it needs it
+          persist-credentials: false
+      - name: Gitleaks (install the release binary from the project's releases page, pinned and checksum-verified)
+        run: |
+          gitleaks git --redact --report-format sarif --report-path gitleaks.sarif .
+      - uses: github/codeql-action/upload-sarif@0000000000000000000000000000000000000004 # v3.x placeholder SHA
+        if: always()
+        with:
+          sarif_file: gitleaks.sarif
+          category: gitleaks
+    permissions:
+      contents: read
+      security-events: write
+  sast:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - name: Semgrep Community Edition (pin the version you install)
+        run: |
+          python3 -m pip install "semgrep==${SEMGREP_VERSION:?set the pinned version}"
+          semgrep scan --config p/default --sarif --output semgrep.sarif --error .
+        env:
+          SEMGREP_VERSION: ""
+      - uses: github/codeql-action/upload-sarif@0000000000000000000000000000000000000004 # v3.x placeholder SHA
+        if: always()
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep
+  dependencies:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - name: npm audit (fails on high or critical)
+        run: npm audit --audit-level=high
+      - name: Trivy filesystem scan (installed from the official release, pinned)
+        run: trivy fs --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --ignorefile .trivyignore.yaml .
+  image:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@0000000000000000000000000000000000000001 # v4.x placeholder SHA
+        with:
+          persist-credentials: false
+      - run: docker build -t orders-api:${{ github.sha }} .
+      - name: Trivy image scan (SARIF for code scanning, then a gating run)
+        run: |
+          trivy image --format sarif --output trivy.sarif --severity HIGH,CRITICAL --ignore-unfixed orders-api:${{ github.sha }}
+          trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed --ignorefile .trivyignore.yaml orders-api:${{ github.sha }}
+      - name: SBOM (CycloneDX JSON), kept with the build
+        run: trivy image --format cyclonedx --output sbom.cdx.json orders-api:${{ github.sha }}
+      - uses: github/codeql-action/upload-sarif@0000000000000000000000000000000000000004 # v3.x placeholder SHA
+        if: always()
+        with:
+          sarif_file: trivy.sarif
+          category: trivy-image
+      - uses: actions/upload-artifact@0000000000000000000000000000000000000005 # v4.x placeholder SHA
+        with:
+          name: sbom
+          path: sbom.cdx.json

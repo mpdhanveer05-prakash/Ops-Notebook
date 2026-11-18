@@ -1,0 +1,9 @@
+id: C11-LAB06
+lesson: C11-L06
+title: Run Nexus CE as Brewbase's artifact repository
+automation: manual
+reason: "Requires a running Nexus CE container with ~4 GB RAM, configured repositories, user tokens stored locally, and a network isolation test. The lab involves interactive UI steps (admin bootstrap, repository creation via UI or REST) and a live Docker Compose environment. Full automation is not feasible without a pre-provisioned Nexus instance and cannot be validated headlessly."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 90
