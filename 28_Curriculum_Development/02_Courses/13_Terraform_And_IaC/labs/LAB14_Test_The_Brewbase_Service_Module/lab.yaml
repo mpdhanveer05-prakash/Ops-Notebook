@@ -1,0 +1,14 @@
+id: C13-LAB14
+lesson: C13-L14
+title: Test the Brewbase service module
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Tool versions pinned in README (Terraform 1.17.2, OpenTofu 1.13.9, TFLint 0.66.0).
+# check.sh runs the plan-mode tests with every IaC tool it finds (terraform, tofu), a mutation check,
+# and the Docker apply-mode test only when a Docker daemon answers (otherwise it prints SKIP).
+# STATUS: plan-mode tests and the mutation check were run on Windows (Git Bash) with Terraform 1.17.2,
+# OpenTofu 1.13.9 and TFLint 0.66.0; the apply-mode test and the scripts on Ubuntu 24.04 were NOT run.

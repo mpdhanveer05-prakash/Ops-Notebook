@@ -1,0 +1,12 @@
+id: C13-LAB18
+lesson: C13-L18
+title: One design, three languages
+automation: manual
+reason: "Requires cfn-lint, AWS CDK and Bicep CLI; local synth and lint only. Cloud deployment is optional and would require an AWS or Azure account."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 40
+# Needs cfn-lint 1.20+, AWS CDK 2.170+ (Node.js 22+), Bicep CLI 0.30+ (az bicep install).
+# AWS CLI and Azure CLI are optional (for the stretch deploy steps).
+# STATUS: templates written and validated with cfn-lint, cdk synth and bicep build on a local machine; not run end-to-end on Ubuntu 24.04.

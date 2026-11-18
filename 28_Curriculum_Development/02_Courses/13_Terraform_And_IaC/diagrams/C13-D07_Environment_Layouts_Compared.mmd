@@ -1,0 +1,34 @@
+%% C13-D07 Environment layouts compared
+graph TD
+    subgraph WS["Workspace approach (single backend)"]
+        WB["backend: s3\nkey = brewbase.tfstate"]
+        WD["workspace: dev"]
+        WST["workspace: staging"]
+        WP["workspace: prod"]
+        WB --> WD
+        WB --> WST
+        WB --> WP
+    end
+
+    subgraph DIR["Directory-per-environment"]
+        DEV["environments/dev\nbackend key: dev/brewbase.tfstate\ndev.tfvars"]
+        STG["environments/staging\nbackend key: staging/brewbase.tfstate\nstaging.tfvars"]
+        PRD["environments/prod\nbackend key: prod/brewbase.tfstate\nprod.tfvars"]
+        MOD["modules/\nbrewbase-service"]
+        DEV -->|calls| MOD
+        STG -->|calls| MOD
+        PRD -->|calls| MOD
+    end
+
+    subgraph ORC["Orchestration layer (Terragrunt)"]
+        TG["terragrunt.hcl\ngenerates backend block\ninjects common inputs"]
+        TGDEV["environments/dev/terragrunt.hcl\nunique inputs only"]
+        TGSTG["environments/staging/terragrunt.hcl"]
+        TGPRD["environments/prod/terragrunt.hcl"]
+        TG --> TGDEV
+        TG --> TGSTG
+        TG --> TGPRD
+    end
+
+    WS -.->|"risk: shared credentials\nwrong-workspace mistake"| DIR
+    DIR -.->|"boilerplate across envs"| ORC

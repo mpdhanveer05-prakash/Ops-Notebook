@@ -1,0 +1,14 @@
+id: C13-LAB12
+lesson: C13-L12
+title: "Break the platform stack: the cluster came back empty"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false          # the user must be able to run docker
+broken_start: true
+timeout_minutes: 25
+# Needs Docker, kind v0.33.0 (latest release read on 2026-11-17), kubectl, Terraform 1.9+ or OpenTofu 1.9+.
+# Providers: tehcyx/kind ~> 0.9, hashicorp/kubernetes ~> 2.38, hashicorp/helm ~> 2.17 (the helm provider 3.x changed its configuration syntax).
+# STATUS: the Terraform files were checked only with `terraform fmt -check` and the chart/manifests parsed as YAML.
+# NOTHING in this lab was run against Docker or kind (no container engine was available when it was written):
+# the scripts passed `bash -n` only, and the exact provider error messages described in the README are the expected kind, not captured output.

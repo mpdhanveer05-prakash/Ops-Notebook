@@ -1,0 +1,12 @@
+id: C13-LAB08
+lesson: C13-L08
+title: "Break the estate: someone fixed it by hand"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 15
+# Needs Docker Engine, jq, provider registries and Docker Hub (nginx:1.27-alpine). check.sh must FAIL after setup.sh and PASS after solution.sh.
+# Deviations from the syllabus summary (documented, not edited there): (1) the by-hand change is a restart-policy change (docker update --restart=always) because a container's environment cannot be edited in place; (2) the unmanaged object is a Docker volume, whose import ID is simply its name, instead of a cache container whose import and plan output are harder to predict; (3) a stale lock cannot be reproduced with the local backend (locks are OS file locks), so it is covered in the lesson text and C13-L07 only; (4) a removed-block fault (legacy network that another team now owns) is added.
+# AUTHORING NOTE: written on a Windows machine with no Terraform, OpenTofu or Docker. NOT RUN end to end; only bash -n was run on the scripts. The docker_volume import ID and the restart-policy drift behaviour are unverified here.

@@ -1,0 +1,12 @@
+id: C13-LAB13
+lesson: C13-L13
+title: A golden image for the Brewbase worker
+automation: manual
+reason: "Packer build lab: Packer CLI and Docker Engine required. Build times vary by hardware; automated verification of the resulting image requires Docker."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 25
+# Needs Packer 1.11+, Docker Engine. Optional: Ansible 10+ for the Ansible provisioner section.
+# No cloud account needed for the core lab (Docker builder only).
+# STATUS: Packer template written and validated with packer validate; not run end-to-end.

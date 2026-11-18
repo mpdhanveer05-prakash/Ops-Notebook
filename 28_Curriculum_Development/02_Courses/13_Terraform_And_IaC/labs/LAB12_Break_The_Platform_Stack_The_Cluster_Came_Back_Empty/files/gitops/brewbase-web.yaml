@@ -1,0 +1,21 @@
+# Stand-in for what a GitOps agent (Argo CD or Flux, C15-L29) would sync from Git.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: brewbase-web
+  namespace: brewbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: brewbase-web
+  template:
+    metadata:
+      labels:
+        app: brewbase-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27-alpine
+          ports:
+            - containerPort: 80

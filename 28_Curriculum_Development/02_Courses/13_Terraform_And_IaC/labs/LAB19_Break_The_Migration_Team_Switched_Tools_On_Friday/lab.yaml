@@ -1,0 +1,12 @@
+id: C13-LAB19
+lesson: C13-L19
+title: "Break the migration: the team switched tools on Friday"
+automation: manual
+reason: "Troubleshooting lab: requires both Terraform and OpenTofu installed side by side. Automated verification needs both binaries and a known key to test encryption recovery."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 30
+# Needs Terraform 1.9+ and OpenTofu 1.9+ installed side by side (tenv recommended).
+# State encryption key is seeded in the lab environment (see setup.sh comment).
+# STATUS: Terraform and OpenTofu files validated with fmt and validate; full end-to-end migration not run.

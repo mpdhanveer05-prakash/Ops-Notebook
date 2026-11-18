@@ -1,0 +1,12 @@
+id: C13-LAB06
+lesson: C13-L06
+title: Look inside the state
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs Docker Engine, jq, provider registries, Docker Hub (postgres:17-alpine). The state-encryption part needs OpenTofu (Terraform has no equivalent); when only Terraform is installed check.sh prints SKIP for it.
+# The syllabus says to inspect the LAB04 state; this lab builds its own small stack so that it is self-contained for CI (a network, a volume and a PostgreSQL container with a throwaway password).
+# AUTHORING NOTE: written on a Windows machine with no Terraform, OpenTofu or Docker. NOT RUN end to end; only bash -n was run on the scripts. The docker_volume import ID (the volume name) is from provider documentation knowledge and unverified here.

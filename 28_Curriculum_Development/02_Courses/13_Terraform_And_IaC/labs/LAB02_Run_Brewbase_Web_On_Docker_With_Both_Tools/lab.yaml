@@ -1,0 +1,13 @@
+id: C13-LAB02
+lesson: C13-L02
+title: Run Brewbase web on Docker with both tools
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs Docker Engine, network access to the provider registries and Docker Hub (nginx:1.27-alpine), Terraform 1.16.x and OpenTofu 1.12.x.
+# CI sets INSTALL_TOOLS=1 so setup.sh downloads the pinned versions (see files/lib.sh). Port 8082 on localhost must be free.
+# The published Brewbase web image does not exist yet (syllabus open question), so an nginx stand-in serves a one-page "Brewbase web" site.
+# AUTHORING NOTE: written on a Windows machine with no Terraform, OpenTofu or Docker. NOT RUN end to end; only `bash -n` was run on the scripts.

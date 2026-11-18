@@ -1,0 +1,12 @@
+id: C13-LAB16
+lesson: C13-L16
+title: A reviewed pipeline for the Brewbase infrastructure
+automation: manual
+reason: "GitHub Actions pipeline lab: requires a public GitHub repository and hosted runners; cannot be fully automated in a local CI environment."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 45
+# Needs GitHub account, public repository, GitHub Actions (hosted runners).
+# Pipeline targets a kind cluster inside the runner; no cloud account required.
+# STATUS: pipeline YAML written and validated with yamllint; not run end-to-end on GitHub Actions.

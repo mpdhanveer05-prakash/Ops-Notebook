@@ -1,0 +1,18 @@
+%% C13-D05 Remote state and locking with two engineers
+%% Used in: C13-L07. Alt text: A sequence diagram with Asha, Ravi and a backend. Asha gets the lock; Ravi is refused; Asha reads, applies, writes state and releases; Ravi then gets the lock and reads the updated state.
+sequenceDiagram
+    participant A as Asha (laptop)
+    participant B as Ravi (laptop)
+    participant L as Backend (state plus lock)
+    A->>L: acquire lock
+    L-->>A: lock granted
+    B->>L: acquire lock
+    L-->>B: refused: held by Asha (ID, operation, started)
+    Note over B: apply stops with "Error acquiring the state lock"
+    A->>L: read state
+    A->>A: plan and apply changes
+    A->>L: write new state (serial + 1)
+    A->>L: release lock
+    B->>L: acquire lock (retry)
+    L-->>B: lock granted
+    B->>L: read state (includes Asha's changes)

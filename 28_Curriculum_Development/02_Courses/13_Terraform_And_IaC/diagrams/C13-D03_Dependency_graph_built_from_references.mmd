@@ -1,0 +1,22 @@
+%% C13-D03 Dependency graph built from references
+%% Used in: C13-L03. Alt text: A top-down graph with the network, volume and three image resources at the bottom, three containers above them each pointing to what they use, and an output at the top pointing to all containers.
+flowchart TD
+    net["docker_network.net"]
+    vol["docker_volume.db"]
+    imgdb["docker_image.svc[db]"]
+    imgcache["docker_image.svc[cache]"]
+    imgorders["docker_image.svc[orders]"]
+    cdb["docker_container.svc[db]"]
+    ccache["docker_container.svc[cache]"]
+    corders["docker_container.svc[orders]"]
+    out["output container_names"]
+    cdb -->|"image_id"| imgdb
+    cdb -->|"name"| net
+    cdb -->|"volume_name"| vol
+    ccache -->|"image_id"| imgcache
+    ccache -->|"name"| net
+    corders -->|"image_id"| imgorders
+    corders -->|"name"| net
+    out --> cdb
+    out --> ccache
+    out --> corders

@@ -1,0 +1,13 @@
+id: C13-LAB03
+lesson: C13-L03
+title: A network of Brewbase containers
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs Docker Engine, jq, network access to the provider registries and Docker Hub (postgres:17-alpine, valkey/valkey:8-alpine, nginx:1.27-alpine).
+# Uses one tool per run: the first of terraform/tofu on PATH, or TOOL=tofu. CI runs it once per tool.
+# The real orders-api image is not published yet; an nginx container stands in for it.
+# AUTHORING NOTE: written on a Windows machine with no Terraform, OpenTofu or Docker. NOT RUN end to end; only bash -n was run on the scripts.

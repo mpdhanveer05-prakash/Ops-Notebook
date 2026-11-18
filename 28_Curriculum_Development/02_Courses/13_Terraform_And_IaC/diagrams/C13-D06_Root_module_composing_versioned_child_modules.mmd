@@ -1,0 +1,16 @@
+%% C13-D06 Root module composing versioned child modules
+%% Used in: C13-L09. Alt text: A root module box with a network, a module call using for_each and an output, pointing to a Git module repository with tagged versions; the provider configured in the root is inherited by the module.
+flowchart TB
+    subgraph root["Root module: environments/dev (runs init, plan, apply)"]
+        net["docker_network.net"]
+        call["module svc, for_each = services"]
+        out["output containers"]
+    end
+    subgraph pkg["Module repository (Git), tags v1.0.0 and v1.1.0"]
+        mod["brewbase-service: variables.tf, main.tf, outputs.tf, versions.tf, README, CHANGELOG"]
+    end
+    prov["provider docker: configured once, in the root"]
+    net -->|"network name"| call
+    call -->|"source = git::...?ref=v1.1.0"| mod
+    mod -->|"container_name, container_id"| out
+    prov -.->|"inherited by the module"| mod

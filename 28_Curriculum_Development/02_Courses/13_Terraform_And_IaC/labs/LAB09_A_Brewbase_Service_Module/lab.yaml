@@ -1,0 +1,13 @@
+id: C13-LAB09
+lesson: C13-L09
+title: A Brewbase service module
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 15
+# Needs Docker Engine, git, jq, provider registries and Docker Hub (postgres:17-alpine, valkey/valkey:8-alpine, nginx:1.27-alpine).
+# The module "registry" is a local Git repository addressed as git::file:///...?ref=vX.Y.Z (no hosting account needed).
+# Host ports 8091 and 8092 must be free.
+# AUTHORING NOTE: written on a Windows machine with no Terraform, OpenTofu, Docker or a Linux git. NOT RUN end to end; only bash -n was run on the scripts. The git::file:// module source form is unverified here.

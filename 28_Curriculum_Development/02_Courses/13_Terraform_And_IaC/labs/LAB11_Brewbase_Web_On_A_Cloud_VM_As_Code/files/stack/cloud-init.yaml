@@ -1,0 +1,15 @@
+#cloud-config
+# Installs Docker, writes a stand-in Brewbase page and serves it with nginx on port 80.
+package_update: true
+packages:
+  - docker
+write_files:
+  - path: /srv/brewbase/index.html
+    permissions: "0644"
+    content: |
+      <!doctype html>
+      <title>Brewbase</title>
+      <h1>Brewbase web, provisioned as code</h1>
+runcmd:
+  - systemctl enable --now docker
+  - docker run -d --name brewbase-web --restart unless-stopped -p 80:80 -v /srv/brewbase:/usr/share/nginx/html:ro nginx:1.27-alpine

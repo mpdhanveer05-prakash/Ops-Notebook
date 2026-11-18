@@ -1,0 +1,14 @@
+%% C13-D02 The core workflow: write, init, plan, apply, destroy
+%% Used in: C13-L02. Alt text: A left-to-right flow from writing files through init, format and validate, plan and a review decision to apply; apply loops back to plan, and destroy ends the loop. The state file connects to plan and apply, and the lock file connects to init.
+flowchart LR
+    w["Write or edit .tf files"] --> i["init: download providers, write lock file and .terraform"]
+    i --> f["fmt and validate: style and consistency, no API calls"]
+    f --> p["plan: refresh, compare, show changes"]
+    p --> r{"Reviewed and approved?"}
+    r -->|"no: change the code"| w
+    r -->|"yes"| a["apply: call provider APIs in dependency order, write state"]
+    a --> p
+    a -.->|"when finished with it"| d["destroy: remove everything in state"]
+    st[("State file")] <--> p
+    st <--> a
+    lock[("Lock file: committed")] --- i

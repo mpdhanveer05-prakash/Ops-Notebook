@@ -1,0 +1,23 @@
+%% C13-D01 Provisioning, configuration, images and GitOps: who does what
+%% Used in: C13-L01. Alt text: Four boxes labelled image building, provisioning, configuration management and GitOps are fed by one Git repository; image IDs flow to provisioning, and provisioning outputs flow to configuration management and GitOps.
+flowchart TB
+    git[("Git repository: the source of truth")]
+    subgraph img["Image building (Packer, container builds)"]
+        i1["Builds a VM image or container image with software baked in"]
+    end
+    subgraph prov["Provisioning (Terraform, OpenTofu)"]
+        p1["Creates networks, VMs, databases, DNS from the image and declared inputs"]
+    end
+    subgraph conf["Configuration management (Ansible)"]
+        c1["Adjusts what is inside a running machine"]
+    end
+    subgraph gitops["GitOps (Argo CD, Flux)"]
+        g1["Keeps a Kubernetes cluster equal to the manifests in Git"]
+    end
+    git --> i1
+    git --> p1
+    git --> c1
+    git --> g1
+    i1 -->|"image ID"| p1
+    p1 -->|"hosts and addresses"| c1
+    p1 -->|"cluster endpoint"| g1

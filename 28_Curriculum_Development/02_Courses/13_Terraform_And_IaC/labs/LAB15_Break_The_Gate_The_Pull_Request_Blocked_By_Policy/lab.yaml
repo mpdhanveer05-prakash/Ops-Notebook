@@ -1,0 +1,13 @@
+id: C13-LAB15
+lesson: C13-L15
+title: "Break the gate: the pull request blocked by policy"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 20
+# Pinned tools (see README): Terraform 1.17.2 or OpenTofu 1.13.9, Trivy 0.76.2, Checkov 3.4.5, Conftest 0.71.1.
+# No cloud account is needed: the AWS provider is configured with fake keys and skip flags, and only `plan` is run.
+# STATUS: the baseline findings and the solution passing all gates were run on Windows (Git Bash) with the tool
+# versions above; the scripts themselves (setup/check/solution/cleanup) were NOT run end to end and were not run on Ubuntu 24.04.

@@ -1,0 +1,12 @@
+id: C13-LAB01
+lesson: C13-L01
+title: Script versus declaration
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 10
+# Needs Docker Engine, network access to registry.terraform.io / registry.opentofu.org (provider download) and one of Terraform 1.16.x or OpenTofu 1.12.x.
+# CI sets INSTALL_TOOLS=1 so setup.sh downloads the pinned versions (see files/lib.sh). Learners install the tools themselves.
+# AUTHORING NOTE: written on a Windows machine with no Terraform, OpenTofu or Docker. NOT RUN end to end; only `bash -n` was run on the scripts.

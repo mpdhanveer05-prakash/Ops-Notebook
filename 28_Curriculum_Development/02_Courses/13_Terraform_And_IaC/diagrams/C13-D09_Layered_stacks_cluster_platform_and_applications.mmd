@@ -1,0 +1,30 @@
+%% C13-D09 Layered stacks - cluster platform and applications
+%% Used in: C13-L12. Alt text: Three stacked layers, each with its own state. The cluster layer creates a cluster and writes a kubeconfig; the platform layer reads that kubeconfig path to install namespaces, RBAC and add-ons; the applications layer is owned by a GitOps agent that Terraform only bootstraps. Arrows show the dependency from cluster to platform to applications and a dashed line shows that the platform layer reads outputs, never resources, from the layer below.
+flowchart TB
+    subgraph L1["Layer 1: cluster stack (Terraform state A)"]
+        c1["kind_cluster / managed cluster"]
+        c2["Node pools, networking, identity"]
+        kc["Output: kubeconfig path or endpoint + CA"]
+        c1 --> c2
+        c2 --> kc
+    end
+    subgraph L2["Layer 2: platform stack (Terraform state B)"]
+        p1["kubernetes and helm providers<br/>configured from a kubeconfig path"]
+        p2["Namespaces, RBAC, quotas"]
+        p3["Add-ons: ingress, metrics, policy"]
+        p4["GitOps agent bootstrap (only)"]
+        p1 --> p2
+        p1 --> p3
+        p3 --> p4
+    end
+    subgraph L3["Layer 3: applications (owned by Git, not by Terraform)"]
+        a1["Argo CD or Flux syncs manifests from Git"]
+        a2["Brewbase web, orders-api, worker"]
+        a1 --> a2
+    end
+    kc -. "read as plain values" .-> p1
+    p4 --> a1
+    classDef tf fill:#e0f2fe,stroke:#0369a1,color:#1c1917
+    classDef git fill:#dcfce7,stroke:#15803d,color:#1c1917
+    class c1,c2,kc,p1,p2,p3,p4 tf
+    class a1,a2 git

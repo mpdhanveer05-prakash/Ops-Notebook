@@ -1,0 +1,6 @@
+apiVersion: v2
+name: addon-echo
+description: Stand-in platform add-on for the lab (a tiny nginx Deployment)
+type: application
+version: 0.1.0
+appVersion: "1.27"

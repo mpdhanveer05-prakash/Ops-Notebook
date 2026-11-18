@@ -1,0 +1,41 @@
+%% C13-D11 Pull-request driven IaC pipeline with drift detection
+graph LR
+    PR["Pull request\nopened / updated"]
+
+    subgraph Gates["PR gates (parallel)"]
+        FMT["terraform fmt -check"]
+        VAL["terraform validate"]
+        LINT["tflint"]
+        TEST["terraform test\nmock providers"]
+        SCAN["trivy + checkov\nplan JSON"]
+        PLAN["terraform plan -out plan.bin\npost summary to PR"]
+    end
+
+    REV["Human review\napprove plan summary"]
+    MERGE["Merge to main"]
+    APPLY["terraform apply plan.bin\nsaved plan only"]
+    DONE["Infrastructure updated"]
+
+    subgraph Drift["Scheduled drift detection (nightly)"]
+        SCHED["cron trigger"]
+        DPLAN["terraform plan -detailed-exitcode"]
+        OK["exit 0 → no drift"]
+        ALERT["exit 2 → open issue\nor send alert"]
+        ERR["exit 1 → plan error\nalert on-call"]
+    end
+
+    PR --> FMT
+    PR --> VAL
+    PR --> LINT
+    PR --> TEST
+    PR --> SCAN
+    PR --> PLAN
+    FMT & VAL & LINT & TEST & SCAN & PLAN -->|"all pass"| REV
+    REV -->|"approved"| MERGE
+    MERGE --> APPLY
+    APPLY --> DONE
+
+    SCHED --> DPLAN
+    DPLAN --> OK
+    DPLAN --> ALERT
+    DPLAN --> ERR

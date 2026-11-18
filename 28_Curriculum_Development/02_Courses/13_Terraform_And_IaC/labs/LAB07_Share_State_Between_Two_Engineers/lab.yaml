@@ -1,0 +1,13 @@
+id: C13-LAB07
+lesson: C13-L07
+title: Share state between two engineers
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 20
+# Needs Docker Engine, provider registries, Docker Hub (postgres:17-alpine, nginx:1.27-alpine). PostgreSQL listens on 127.0.0.1:5433 (must be free).
+# The optional S3/Blob backend stretch is account-based and described in the README only.
+# Syllabus problem: the pg backend uses PostgreSQL advisory locks tied to the database session, so a killed process releases its lock automatically; a "stale lock" that needs force-unlock does not occur with pg. The lab shows that behaviour and the lock error; force-unlock is taught for backends that store lock records (S3 lockfile, azurerm, gcs).
+# AUTHORING NOTE: written on a Windows machine with no Terraform, OpenTofu or Docker. NOT RUN end to end; only bash -n was run on the scripts. The pg backend table layout (schema = schema_name, table states) is from documentation memory and unverified here.

@@ -1,0 +1,28 @@
+%% C13-D10 Golden image pipeline from template to running instance
+graph LR
+    T["Packer template\n(HCL2)\nsource + build blocks"]
+    INIT["packer init\ndownload plugins"]
+    BUILD["packer build\n-var-file=1.0.0.pkrvars.hcl"]
+
+    subgraph Provision["Provisioning steps"]
+        SHELL["shell provisioner\npip install, smoke test"]
+        FILE["file provisioner\nupload app/"]
+    end
+
+    ART["Artifact\nDocker image: brewbase-worker:1.0.0\nor AMI / Azure image"]
+    REG["Registry\nDocker Hub / ECR / ACR"]
+    MAN["manifest.json\nartifact_id, build_time"]
+
+    TF["Terraform\ndata source or\nvar.worker_image"]
+    VM["Running instance\nVM / container\nusing golden image"]
+
+    T --> INIT --> BUILD
+    BUILD --> SHELL
+    BUILD --> FILE
+    SHELL --> ART
+    FILE --> ART
+    ART -->|"docker-tag\npost-processor"| REG
+    ART -->|"manifest\npost-processor"| MAN
+    REG -->|"image reference"| TF
+    MAN -->|"artifact_id"| TF
+    TF -->|"apply"| VM

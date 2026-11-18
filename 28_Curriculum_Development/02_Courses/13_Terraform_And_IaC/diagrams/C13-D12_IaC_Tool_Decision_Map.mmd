@@ -1,0 +1,34 @@
+%% C13-D12 IaC tool decision map
+graph TD
+    START(["Start: choose IaC tool"])
+
+    Q1{"Single cloud\nor multi-cloud?"}
+    Q2{"Open-source\nlicence required\nMPL-2.0 or Apache?"}
+    Q3{"General-purpose\nlanguage preferred?"}
+    Q4{"Which cloud?"}
+    Q5{"Team size\nand maturity?"}
+
+    TF["Terraform\nBSL licence\nHCP Terraform managed service\nmore job postings"]
+    OTF["OpenTofu\nMPL-2.0, CNCF\nstate encryption\nProvider for_each"]
+    PULUMI["Pulumi\nPython / TypeScript / Go\nunit testing native\nlocal or Pulumi Cloud backend"]
+    CFN["CloudFormation / CDK\nAWS-native\nday-one new services\nStackSets for multi-account"]
+    BICEP["Bicep / ARM\nAzure-native\nDeployment Stacks\nno external state file"]
+    CROSS["Crossplane\nKubernetes-native\nCRD-based\nGitOps reconciler"]
+
+    NOTE1["Note: Terraform and OpenTofu\nare compatible today;\ndivergence risk grows over time"]
+
+    START --> Q1
+    Q1 -->|"multi-cloud"| Q2
+    Q1 -->|"single cloud"| Q4
+    Q2 -->|"yes"| OTF
+    Q2 -->|"no"| Q3
+    Q3 -->|"yes"| PULUMI
+    Q3 -->|"no"| TF
+    Q4 -->|"AWS"| CFN
+    Q4 -->|"Azure"| BICEP
+    Q4 -->|"GCP or multi"| Q5
+    Q5 -->|"platform/ops team"| CROSS
+    Q5 -->|"app team"| Q3
+
+    TF -.->|"BSL vs MPL"| NOTE1
+    OTF -.->|"BSL vs MPL"| NOTE1

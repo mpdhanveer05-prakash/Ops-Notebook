@@ -1,0 +1,14 @@
+%% C13-D04 Configuration, state and real infrastructure
+%% Used in: C13-L06. Alt text: Configuration, state and real infrastructure feed into a plan node; the plan leads to apply, which changes the real infrastructure and records the outcome in state. A dashed arrow shows hand changes to real infrastructure that the next refresh will notice.
+flowchart LR
+    cfg["Configuration: .tf files in Git"]
+    st[("State: addresses, real IDs, attributes, serial, lineage")]
+    real["Real infrastructure: containers, networks, volumes"]
+    plan{"plan"}
+    cfg -->|"desired"| plan
+    st -->|"last known"| plan
+    real -->|"refresh: ask the provider"| plan
+    plan -->|"actions: create, update, replace, destroy"| apply["apply"]
+    apply -->|"API calls"| real
+    apply -->|"record results"| st
+    real -.->|"changed by hand: drift"| real

@@ -1,0 +1,11 @@
+id: C13-LAB11
+lesson: C13-L11
+title: Brewbase web on a cloud VM, as code
+automation: manual
+reason: "Needs a real cloud account (AWS by default) with SSO/CLI login, a budget and billable resources; never automated with real credentials in this project."
+platforms: []
+needs_root: false
+broken_start: false
+timeout_minutes: 120
+# STATUS: files/budget and files/stack were checked with `terraform fmt -check` and `terraform validate` (Terraform 1.17.2,
+# hashicorp/aws 6.x). They were NOT applied to a real account; the apply, the web page and the destroy verification are unrun.

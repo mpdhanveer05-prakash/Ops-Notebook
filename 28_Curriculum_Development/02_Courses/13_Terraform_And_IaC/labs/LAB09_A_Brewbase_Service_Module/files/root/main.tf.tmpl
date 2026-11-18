@@ -1,0 +1,60 @@
+# Root module: four Brewbase services from one versioned module. __REPO__ is replaced by setup.sh.
+terraform {
+  required_providers {
+    docker = {
+      source  = "kreuzwerker/docker"
+      version = "~> 4.0"
+    }
+  }
+}
+
+provider "docker" {}
+
+variable "services" {
+  type = map(object({
+    image       = string
+    env         = optional(list(string), [])
+    port        = optional(number)
+    health_test = optional(list(string))
+  }))
+  default = {
+    db = {
+      image       = "postgres:17-alpine"
+      env         = ["POSTGRES_PASSWORD=lab-only-password"]
+      health_test = ["CMD-SHELL", "pg_isready -U postgres"]
+    }
+    cache = {
+      image       = "valkey/valkey:8-alpine"
+      health_test = ["CMD", "valkey-cli", "ping"]
+    }
+    orders = {
+      image = "nginx:1.27-alpine"
+      port  = 8091
+    }
+    web = {
+      image = "nginx:1.27-alpine"
+      port  = 8092
+    }
+  }
+}
+
+resource "docker_network" "net" {
+  name = "c13-lab09-net"
+}
+
+module "svc" {
+  source   = "git::file://__REPO__?ref=v1.0.0"
+  for_each = var.services
+
+  name        = "c13-lab09-${each.key}"
+  image       = each.value.image
+  env         = each.value.env
+  port        = each.value.port
+  health_test = each.value.health_test
+  network     = docker_network.net.name
+  labels      = { service = each.key }
+}
+
+output "containers" {
+  value = { for k, m in module.svc : k => m.container_name }
+}

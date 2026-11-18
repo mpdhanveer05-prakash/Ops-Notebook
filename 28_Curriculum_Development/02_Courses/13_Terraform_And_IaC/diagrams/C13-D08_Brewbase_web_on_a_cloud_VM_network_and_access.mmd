@@ -1,0 +1,28 @@
+%% C13-D08 Brewbase web on a cloud VM - network and access
+%% Used in: C13-L11. Alt text: A VPC with two availability zones, each with a public and a private subnet. The web VM in the public subnet is protected by a security group allowing HTTP from one address, reached through an internet gateway, and administered through Session Manager; the private subnets have no route out.
+flowchart TB
+    user["Learner browser<br/>one /32 address"]
+    ssm["AWS Systems Manager<br/>Session Manager"]
+    igw["Internet gateway"]
+    subgraph vpc["VPC 10.42.0.0/16 (tags: project, owner, purpose)"]
+        subgraph az1["Availability zone A"]
+            pub1["Public subnet 10.42.0.0/24"]
+            vm["Web VM<br/>cloud-init: Docker + nginx<br/>IAM role for SSM"]
+            sg{{"Security group<br/>in: tcp 80 from learner /32<br/>no port 22"}}
+            priv1["Private subnet 10.42.10.0/24<br/>no route to internet"]
+        end
+        subgraph az2["Availability zone B"]
+            pub2["Public subnet 10.42.1.0/24"]
+            priv2["Private subnet 10.42.11.0/24<br/>no route to internet"]
+        end
+        rtpub["Public route table<br/>0.0.0.0/0 to internet gateway"]
+    end
+    user -->|"HTTP 80"| igw
+    igw --> rtpub
+    rtpub --> pub1
+    pub1 --- sg
+    sg --> vm
+    vm -. "HTTPS out: package and image pulls, SSM agent" .-> igw
+    ssm -. "shell session via agent" .-> vm
+    classDef cost fill:#fef3c7,stroke:#b45309,color:#1c1917
+    class vm,igw cost

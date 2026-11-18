@@ -1,0 +1,13 @@
+id: C13-LAB05
+lesson: C13-L05
+title: "Break the configuration: six reasons the plan fails"
+automation: full
+reason: ""
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 15
+# Needs only the provider registries (hashicorp/random, hashicorp/local) and one or two of Terraform 1.16.x / OpenTofu 1.12.12; no Docker is required.
+# Syllabus summary says tier local-containers; the faults are reproducible without containers, so no Docker is used. check.sh must FAIL after setup.sh and PASS after solution.sh.
+# Fault 4 simulates a lock file recorded on another platform with deliberately wrong h1 checksums for both registry addresses (unverified: exact error text may differ by tool version).
+# AUTHORING NOTE: written on a Windows machine with no Terraform or OpenTofu. NOT RUN end to end; only bash -n was run on the scripts.

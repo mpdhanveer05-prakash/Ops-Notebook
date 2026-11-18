@@ -1,0 +1,12 @@
+id: C13-LAB17
+lesson: C13-L17
+title: Brewbase containers in Pulumi Python
+automation: manual
+reason: "Pulumi CLI required; uses a local backend and Docker Engine. Automation scripts depend on pulumi CLI availability, which is not guaranteed in all CI environments."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: false
+timeout_minutes: 30
+# Needs Pulumi CLI 3.x, Python 3.12, Docker Engine, pulumi-docker provider.
+# Uses local backend (pulumi login --local); no Pulumi Cloud account needed.
+# STATUS: Pulumi program written and validated with pulumi preview (dry run); not run end-to-end.

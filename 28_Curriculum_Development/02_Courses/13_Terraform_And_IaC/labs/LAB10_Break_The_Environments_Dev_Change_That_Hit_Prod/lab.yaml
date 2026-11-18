@@ -1,0 +1,12 @@
+id: C13-LAB10
+lesson: C13-L10
+title: "Break the environments: the dev change that hit prod"
+automation: manual
+reason: "Multi-cluster troubleshooting lab: requires kind, kubectl and Helm, and involves deliberate state corruption that is safer to demonstrate manually."
+platforms: [ubuntu-24.04]
+needs_root: false
+broken_start: true
+timeout_minutes: 35
+# Needs Docker, kind 0.33.0, kubectl, Helm 3.17+, Terraform 1.9+ or OpenTofu 1.9+.
+# Providers: tehcyx/kind ~> 0.9, hashicorp/helm ~> 2.17, hashicorp/kubernetes ~> 2.38.
+# STATUS: Terraform files validated with terraform fmt -check; not run end-to-end.
