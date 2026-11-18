@@ -40,18 +40,18 @@
 | C01 IT Fundamentals | draft | **18/18 (draft)** | 15/15 written (full 8, manual 4, partial 3) | 15 | designed | Pilot course complete in draft; Linux labs await CI run; brewbase-mini v1/v2 in labs/_shared |
 | C02 Linux Administration | draft | **25/25 (draft)** | 24/24 written (full 13, partial 11) | 16 | designed | Complete in draft; scripts pass bash -n/shellcheck; Linux runs await CI |
 | C03 Windows Server | draft | 0/21 | 0/19 | 0 | designed | Evaluation VMs only |
-| C04 Networking | draft | 0/25 | 0/24 | 0 | designed | Needs netlab scripts |
+| C04 Networking | draft | **25/25 (draft)** | 25/25 written | 27 | designed | Complete in draft (committed a6fc61f); netlab scripts not run; labs draft |
 | C05 Python | draft | 22/22 | 22/22 | 0 | drafted | Labs run on Windows Git Bash only; Linux, systemd (LAB21) and cloud parts unvalidated |
 | C06 Bash | draft | **22/22 (draft)** | 22/22 written (full 22) | 8 | designed | Complete in draft; jq/yq/systemd/cron labs first run in CI; LAB16 GitHub Action major versions to confirm |
-| C07 PowerShell | draft | 0/20 | 0/20 | 0 | designed | |
-| C08 Go | draft | 0/15 | 0/15 | 0 | designed | |
-| C09 Git | draft | 0/15 | 0/15 | 0 | designed | Q4 (second accounts), R2 |
+| C07 PowerShell | draft | **20/20 (draft)** | 20/20 written | 10 | designed | Complete in draft (committed 13deb98); runs on Windows/PS 5.1; not validated on PS 7 or Linux |
+| C08 Go | draft | **15/15 (draft)** | 15/15 written | 5 | designed | Complete in draft (committed d49d141); no Go commands run; labs draft |
+| C09 Git | draft | **15/15 (draft)** | 15/15 written | 13 | designed | Complete in draft (committed 10111d8); no git commands run against a live repo; labs draft |
 | C10 DevOps Fundamentals | draft | 12/12 | 9/9 | 0 | drafted | Labs run on Windows Git Bash only; research citations written from memory, unchecked |
-| C11 CI/CD | draft | 0/29 | 0/29 | 0 | designed | Q4 (runners); all 10 brief practicals mapped |
+| C11 CI/CD | draft | **29/29 (draft)** | 29/29 written | 16 | designed | Complete in draft (committed 001eb0e); covers GitHub Actions, GitLab CI, Jenkins, Azure Pipelines, Bitbucket; not validated against live runners |
 | C12 Docker | draft | 20/20 | 20/20 | 0 | drafted | Docker not installed here: no docker/buildx/compose command was run; static checks only |
-| C13 Terraform & IaC | draft | 0/19 | 0/19 | 0 | designed | |
+| C13 Terraform & IaC | draft | **19/19 (draft)** | 19/19 written | 12 | designed | Complete in draft (committed 7891906); no Terraform/Packer/Pulumi commands run |
 | C14 Ansible | draft | 0/16 | 0/15 | 0 | designed | |
-| C15 Kubernetes | draft | 0/37 | 0/37 | 0 | designed | R1 object store |
+| C15 Kubernetes | draft | **37/37 (draft)** | 37/37 written | 29 | designed | Complete in draft (committed 3257e81); not validated against a real cluster |
 | C16 Cloud Fundamentals | draft | 27/27 | 27/27 | 0 | drafted | No real cloud or Linux validation; provider facts hedged, namespace/nftables labs never run |
 | C17 AWS | draft | 0/32 | 0/32 | 0 | designed | Free-tier rules re-check (R5) |
 | C18 Azure | draft | 0/28 | 0/28 | 0 | designed | Q3 (India free offer) |
