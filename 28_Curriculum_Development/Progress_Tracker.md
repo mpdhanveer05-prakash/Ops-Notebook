@@ -39,7 +39,7 @@
 |---|---|---|---|---|---|---|
 | C01 IT Fundamentals | draft | **18/18 (draft)** | 15/15 written (full 8, manual 4, partial 3) | 15 | designed | Pilot course complete in draft; Linux labs await CI run; brewbase-mini v1/v2 in labs/_shared |
 | C02 Linux Administration | draft | **25/25 (draft)** | 24/24 written (full 13, partial 11) | 16 | designed | Complete in draft; scripts pass bash -n/shellcheck; Linux runs await CI |
-| C03 Windows Server | draft | 0/21 | 0/19 | 0 | designed | Evaluation VMs only |
+| C03 Windows Server | draft | **21/21 (draft)** | 21/21 written | 22 | designed | Complete in draft (committed 89d3804); eval VMs not run; labs draft |
 | C04 Networking | draft | **25/25 (draft)** | 25/25 written | 27 | designed | Complete in draft (committed a6fc61f); netlab scripts not run; labs draft |
 | C05 Python | draft | 22/22 | 22/22 | 0 | drafted | Labs run on Windows Git Bash only; Linux, systemd (LAB21) and cloud parts unvalidated |
 | C06 Bash | draft | **22/22 (draft)** | 22/22 written (full 22) | 8 | designed | Complete in draft; jq/yq/systemd/cron labs first run in CI; LAB16 GitHub Action major versions to confirm |
