@@ -1,0 +1,10 @@
+id: C03-LAB20
+lesson: C03-L20
+title: Write and run the idempotent app server build script
+automation: manual
+reason: The lab's objective is for the learner to write and test idempotent PowerShell automation; this cannot itself be automated without defeating the learning objective.
+platforms:
+  - windows-server-2025-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 120

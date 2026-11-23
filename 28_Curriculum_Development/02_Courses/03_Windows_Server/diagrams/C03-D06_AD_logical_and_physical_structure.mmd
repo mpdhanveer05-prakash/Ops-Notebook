@@ -1,0 +1,16 @@
+%% C03-D06
+graph TD
+    subgraph "Forest: corp.brewbase.test"
+        subgraph "Domain: corp.brewbase.test"
+            DC1["DC01\n(PDC Emulator, RID Master,\nInfrastructure Master)"]
+            DC2["DC02\n(Global Catalog)"]
+            subgraph "Organizational Units"
+                OU1["OU=Shops"]
+                OU2["OU=Head Office"]
+                OU3["OU=Servers"]
+                OU4["OU=Service Accounts"]
+            end
+        end
+        SM["Schema Master\nDomain Naming Master\n(also on DC01)"]
+    end
+    DC1 <-->|"AD Replication\n(NTDS.dit sync)"| DC2

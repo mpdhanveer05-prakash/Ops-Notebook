@@ -1,0 +1,11 @@
+id: C03-LAB13
+lesson: C03-L13
+title: DHCP scope handing out wrong addresses
+automation: partial
+reason: DHCP scope creation and failover setup can be scripted but fault diagnosis requires interactive client-side lease inspection and event log investigation.
+platforms:
+  - windows-server-2025-eval
+  - windows-11-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 90

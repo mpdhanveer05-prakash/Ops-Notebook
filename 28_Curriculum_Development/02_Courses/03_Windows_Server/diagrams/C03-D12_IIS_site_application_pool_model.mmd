@@ -1,0 +1,13 @@
+%% C03-D12
+graph TD
+    CL["Client (browser / API caller)"]
+    HS["HTTP.sys\n(kernel driver)"]
+    W3SVC["W3SVC\n(service manager)"]
+    WP1["w3wp.exe\nAppPool: BrewInventory"]
+    WP2["w3wp.exe\nAppPool: DefaultAppPool"]
+    CL -->|"HTTP/HTTPS"| HS
+    HS -->|"Route by binding"| W3SVC
+    W3SVC -->|"Activate pool"| WP1
+    W3SVC -->|"Activate pool"| WP2
+    WP1 -->|"Response"| HS
+    HS -->|"Response"| CL

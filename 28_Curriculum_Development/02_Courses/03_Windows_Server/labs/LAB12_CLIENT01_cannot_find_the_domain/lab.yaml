@@ -1,0 +1,11 @@
+id: C03-LAB12
+lesson: C03-L12
+title: CLIENT01 cannot find the domain
+automation: partial
+reason: DNS zone creation and record management can be scripted but fault injection and name-resolution diagnosis require interactive client-side investigation.
+platforms:
+  - windows-server-2025-eval
+  - windows-11-eval
+needs_root: false
+broken_start: true
+timeout_minutes: 120

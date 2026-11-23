@@ -1,0 +1,13 @@
+%% C03-D07
+sequenceDiagram
+    participant U as Client (User)
+    participant KDC as KDC on DC
+    participant SRV as Resource Server
+    U->>KDC: AS-REQ (username + encrypted timestamp)
+    KDC-->>U: AS-REP (TGT encrypted with KDC key)
+    Note over U: User now holds TGT — proof of identity
+    U->>KDC: TGS-REQ (TGT + target service name)
+    KDC-->>U: TGS-REP (Service Ticket for target server)
+    U->>SRV: AP-REQ (Service Ticket)
+    SRV-->>U: AP-REP (access granted)
+    Note over U,SRV: Password never crosses the network

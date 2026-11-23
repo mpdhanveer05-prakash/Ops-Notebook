@@ -1,0 +1,11 @@
+%% C03-D02
+graph LR
+    subgraph "Internal Switch (LabSwitch) — 192.168.10.0/24"
+        DC01["DC01\n192.168.10.10\nServer Core 2025"]
+        DC02["DC02\n192.168.10.11\nServer Core 2025"]
+        APP01["APP01\n192.168.10.20\nDesktop Exp. 2025"]
+        CLIENT01["CLIENT01\n192.168.10.100\nWindows 11 Eval"]
+    end
+    NAT["Host NAT Gateway\n192.168.10.1"]
+    INET[Internet]
+    DC01 & DC02 & APP01 & CLIENT01 --> NAT --> INET

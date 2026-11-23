@@ -1,0 +1,10 @@
+id: C03-LAB18
+lesson: C03-L18
+title: APP01 is missing the latest security patch
+automation: manual
+reason: Windows Update operations require internet access or a connected WSUS server and cannot be fully automated in an offline lab environment. PSWindowsUpdate installation and patch scanning require interactive execution.
+platforms:
+  - windows-server-2025-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 90

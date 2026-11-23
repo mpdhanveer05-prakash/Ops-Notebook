@@ -1,0 +1,11 @@
+id: C03-LAB10
+lesson: C03-L10
+title: Onboard 40 shop staff and fix three logon failures
+automation: partial
+reason: User import can be scripted but logon failure diagnosis requires interactive investigation on the domain controller.
+platforms:
+  - windows-server-2025-eval
+  - windows-11-eval
+needs_root: false
+broken_start: true
+timeout_minutes: 120

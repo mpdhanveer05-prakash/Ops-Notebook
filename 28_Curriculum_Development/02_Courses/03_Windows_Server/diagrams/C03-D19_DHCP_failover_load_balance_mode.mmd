@@ -1,0 +1,12 @@
+%% C03-D19
+flowchart TD
+    CL["Client\n(DHCP Discover broadcast)"]
+    DC1["DC01\nDHCP Server\n(50% of scope)"]
+    DC2["DC02\nDHCP Server\n(50% of scope)"]
+    SYNC["Failover sync\nTCP 647"]
+    CL -->|"Discover"| DC1
+    CL -->|"Discover"| DC2
+    DC1 -->|"Offer (wins coin flip)"| CL
+    DC1 <-->|"Lease sync"| SYNC
+    DC2 <-->|"Lease sync"| SYNC
+    DC1 -->|"Acknowledge"| CL

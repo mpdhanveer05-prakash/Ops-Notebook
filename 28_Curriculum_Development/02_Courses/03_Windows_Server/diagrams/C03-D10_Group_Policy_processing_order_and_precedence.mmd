@@ -1,0 +1,15 @@
+%% C03-D10
+flowchart TD
+    LOCAL["Local GPO\n(machine-local)"]
+    SITE["Site-linked GPOs"]
+    DOM["Domain-linked GPOs\n(Default Domain Policy)"]
+    POU["Parent OU GPOs\n(OU=Shops)"]
+    COU["Child OU GPOs\n(OU=North,OU=South)"]
+    RSoP["Resultant Set of Policy\n(last writer wins per setting)"]
+    LOCAL -->|"lower precedence"| SITE
+    SITE --> DOM
+    DOM --> POU
+    POU --> COU
+    COU -->|"higher precedence"| RSoP
+    note1["Enforced: wins over Block Inheritance"]
+    note2["Block Inheritance: stops parent GPOs"]

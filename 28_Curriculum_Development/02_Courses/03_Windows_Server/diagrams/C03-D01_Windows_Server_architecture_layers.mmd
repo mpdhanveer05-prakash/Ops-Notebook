@@ -1,0 +1,15 @@
+%% C03-D01
+graph TD
+    HW[Hardware]
+    HAL[Hardware Abstraction Layer]
+    KRN[Windows Kernel + Executive]
+    DRV[Drivers]
+    SCM[Service Control Manager]
+    SVC[Services<br/>AD DS · DNS · IIS · etc.]
+    APP[User Applications<br/>PowerShell · Server Manager · WAC]
+    HW --> HAL --> KRN
+    KRN --> DRV
+    KRN --> SCM
+    SCM --> SVC
+    KRN --> APP
+    SVC --> APP

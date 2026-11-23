@@ -1,0 +1,9 @@
+%% C03-D17
+graph LR
+    CMD["Get-Service\n(source cmdlet)"]
+    WO["Where-Object\n(filter)"]
+    SO["Select-Object\n(property picker)"]
+    EC["Export-Csv\n(sink)"]
+    CMD -->|"ServiceController\nobjects"| WO
+    WO -->|"filtered\nobjects"| SO
+    SO -->|"selected\nproperties"| EC

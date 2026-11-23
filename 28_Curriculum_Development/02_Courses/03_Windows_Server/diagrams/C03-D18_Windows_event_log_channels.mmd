@@ -1,0 +1,14 @@
+%% C03-D18
+graph TD
+    SRC["Event Sources\n(Applications, Services, Kernel, OS)"]
+    ETW["Event Tracing for Windows\n(ETW — high-performance buffer)"]
+    EVTSVC["Windows Event Log Service\n(writes .evtx files)"]
+    SYS["System Log\n(services, drivers, kernel)"]
+    APP["Application Log\n(applications, third-party)"]
+    SEC["Security Log\n(logon, audit, privilege)"]
+    AAS["Applications and Services Logs\n(AD DS, DNS, IIS, PowerShell…)"]
+    SRC --> ETW --> EVTSVC
+    EVTSVC --> SYS
+    EVTSVC --> APP
+    EVTSVC --> SEC
+    EVTSVC --> AAS

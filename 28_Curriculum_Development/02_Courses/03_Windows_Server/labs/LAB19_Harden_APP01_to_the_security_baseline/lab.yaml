@@ -1,0 +1,10 @@
+id: C03-LAB19
+lesson: C03-L19
+title: Harden APP01 to the security baseline
+automation: manual
+reason: Security hardening steps require interactive verification of audit policy, certificate store, and AD LAPS attribute permissions that cannot be fully scripted without domain-specific configuration values.
+platforms:
+  - windows-server-2025-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 90

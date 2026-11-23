@@ -1,0 +1,11 @@
+%% C03-D09
+graph LR
+    A["User Accounts\n(alice, bob, charlie)"]
+    G["Global Group\nGG-Managers\n(role: who they are)"]
+    DL["Domain Local Group\nDL-Managers-Share-Modify\n(resource: what they access)"]
+    P["NTFS Permission\nModify on D:\\Managers"]
+    A -->|"Members of"| G
+    G -->|"Nested in"| DL
+    DL -->|"Assigned"| P
+    style G fill:#d4e6f1
+    style DL fill:#d5f5e3

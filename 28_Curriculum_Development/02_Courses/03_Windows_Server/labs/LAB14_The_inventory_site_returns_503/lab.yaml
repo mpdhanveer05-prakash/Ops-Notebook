@@ -1,0 +1,10 @@
+id: C03-LAB14
+lesson: C03-L14
+title: The inventory site returns 503
+automation: partial
+reason: IIS installation and site creation can be scripted but application pool diagnosis and Failed Request Tracing analysis require interactive IIS investigation.
+platforms:
+  - windows-server-2025-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 90

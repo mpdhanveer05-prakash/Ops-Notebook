@@ -1,0 +1,12 @@
+%% C03-D15
+flowchart TD
+    SCRIPT["Build script\n(idempotent PowerShell)"]
+    CHECK["Check: is state already correct?\n(Test-Path, Get-WindowsFeature, etc.)"]
+    APPLY["Apply change\n(Install-WindowsFeature, New-Item, etc.)"]
+    SKIP["Skip (already correct)"]
+    LOG["Write-Progress / Write-Host\n(operator feedback)"]
+    SCRIPT --> CHECK
+    CHECK -->|"No"| APPLY
+    CHECK -->|"Yes"| SKIP
+    APPLY --> LOG
+    SKIP --> LOG

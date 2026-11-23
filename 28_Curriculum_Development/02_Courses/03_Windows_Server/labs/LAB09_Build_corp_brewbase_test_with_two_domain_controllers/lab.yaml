@@ -1,0 +1,11 @@
+id: C03-LAB09
+lesson: C03-L09
+title: Build corp.brewbase.test with two domain controllers
+automation: manual
+reason: Requires interactive VM operations to promote domain controllers, configure DNS, and join machines to the domain.
+platforms:
+  - windows-server-2025-eval
+  - windows-11-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 120

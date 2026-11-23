@@ -1,0 +1,11 @@
+id: C03-LAB15
+lesson: C03-L15
+title: The inventory API is unreachable on HTTPS
+automation: partial
+reason: App deployment and IIS configuration can be scripted but certificate binding and trust chain diagnosis require interactive certificate store inspection.
+platforms:
+  - windows-server-2025-eval
+  - windows-11-eval
+needs_root: false
+broken_start: true
+timeout_minutes: 120

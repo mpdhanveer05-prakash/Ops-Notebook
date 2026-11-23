@@ -1,0 +1,13 @@
+%% C03-D14
+graph LR
+    CL["Admin client\n(Windows/Linux/macOS)"]
+    SRV["Windows Server\n(Server Core or Desktop Experience)"]
+    RDP["RDP :3389\n(GUI session, NLA)"]
+    WRM["WinRM :5985/:5986\n(PowerShell / CIM)"]
+    SSH["OpenSSH :22\n(shell, file copy, CI/CD)"]
+    CL -->|"mstsc.exe / Remote Desktop"| RDP
+    CL -->|"Enter-PSSession / Invoke-Command"| WRM
+    CL -->|"ssh / scp / sftp"| SSH
+    RDP --> SRV
+    WRM --> SRV
+    SSH --> SRV

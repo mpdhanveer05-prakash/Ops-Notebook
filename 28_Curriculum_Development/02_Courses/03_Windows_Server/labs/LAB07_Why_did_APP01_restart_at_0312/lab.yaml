@@ -1,0 +1,10 @@
+id: C03-LAB07
+lesson: C03-L07
+title: "Why did APP01 restart at 03:12?"
+automation: partial
+reason: Fault injection script can be automated but diagnosis requires interactive event log investigation.
+platforms:
+  - windows-server-2025-eval
+needs_root: false
+broken_start: true
+timeout_minutes: 60

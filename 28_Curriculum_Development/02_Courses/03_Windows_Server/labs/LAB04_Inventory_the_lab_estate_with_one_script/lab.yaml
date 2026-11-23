@@ -1,0 +1,10 @@
+id: C03-LAB04
+lesson: C03-L04
+title: Inventory the lab estate with one script
+automation: manual
+reason: Requires a running four-VM lab estate with remote PowerShell access; estate cannot be simulated in CI.
+platforms:
+  - windows-server-2025-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 60

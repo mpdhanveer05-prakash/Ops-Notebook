@@ -1,0 +1,11 @@
+id: C03-LAB21
+lesson: C03-L21
+title: The Brewbase inventory API is down
+automation: partial
+reason: Multi-layer fault injection and systematic diagnosis require interactive investigation across DNS, IIS, and firewall layers.
+platforms:
+  - windows-server-2025-eval
+  - windows-11-eval
+needs_root: false
+broken_start: true
+timeout_minutes: 180

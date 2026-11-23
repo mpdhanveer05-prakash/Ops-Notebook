@@ -1,0 +1,12 @@
+%% C03-D13
+sequenceDiagram
+    participant CL as Client (browser)
+    participant IIS as IIS (HTTP.sys)
+    participant ANCM as ANCM Module
+    participant APP as inventory-api (w3wp.exe)
+    CL->>IIS: HTTPS :443 (TLS)
+    IIS->>ANCM: Decrypted request
+    ANCM->>APP: In-process invoke
+    APP-->>ANCM: Response
+    ANCM-->>IIS: Response
+    IIS-->>CL: TLS-encrypted response

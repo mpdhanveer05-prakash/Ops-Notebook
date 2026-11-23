@@ -1,0 +1,9 @@
+%% C03-D03
+graph LR
+    CL["CLIENT01\nWindows 11\n(RSAT + Browser)"]
+    APP["APP01\nDesktop Experience\n(Windows Admin Center)"]
+    DC2["DC02\nServer Core\n(Target Server)"]
+    CL -->|"HTTPS :443\n(WAC browser)"| APP
+    CL -->|"WinRM :5985-5986\n(PSRemoting / MMC)"| DC2
+    CL -->|"RSAT MMC snap-ins\n(AD, DNS, etc.)"| DC2
+    APP -->|"WinRM :5985-5986\n(WAC backend)"| DC2

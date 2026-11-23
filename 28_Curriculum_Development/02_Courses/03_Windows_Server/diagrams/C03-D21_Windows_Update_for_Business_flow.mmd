@@ -1,0 +1,11 @@
+%% C03-D21
+flowchart LR
+    MS["Microsoft Update\nor WSUS"]
+    GPO["WUfB GPO\n(defer N days, maintenance window)"]
+    SRV1["DC01\n(install after defer period)"]
+    SRV2["APP01\n(install after defer period)"]
+    CL["CLIENT01"]
+    MS -->|"Cumulative updates"| GPO
+    GPO -->|"Policy"| SRV1
+    GPO -->|"Policy"| SRV2
+    GPO -->|"Policy"| CL

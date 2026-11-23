@@ -1,0 +1,13 @@
+%% C03-D05
+graph TD
+    NET[Network Client]
+    LOCAL[Local User / Process]
+    SHARE["Share Permissions\n(e.g. Everyone: Full Control)"]
+    NTFS["NTFS Permissions\n(e.g. Managers: Modify)"]
+    EFF["Effective Access\n= Most Restrictive of\nShare ∩ NTFS"]
+    FILE[File / Folder]
+    NET -->|Over SMB| SHARE
+    SHARE --> EFF
+    LOCAL -->|Skips share check| NTFS
+    NTFS --> EFF
+    EFF --> FILE

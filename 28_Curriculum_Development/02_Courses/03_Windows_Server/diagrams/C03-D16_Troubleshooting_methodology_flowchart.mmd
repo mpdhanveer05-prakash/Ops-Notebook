@@ -1,0 +1,10 @@
+%% C03-D16
+flowchart TD
+    PROB["Problem reported\n(user: 'API is down')"]
+    DEF["Define: when, who, what changed"]
+    GATHER["Gather evidence\n(events, counters, service status, network)"]
+    ANALYSE["Analyse: layer-by-layer\n(network → OS → service → app → config)"]
+    FIX["Fix: smallest change addressing root cause"]
+    VERIFY["Verify: problem resolved?\nMonitor for recurrence"]
+    REPORT["Write incident report"]
+    PROB --> DEF --> GATHER --> ANALYSE --> FIX --> VERIFY --> REPORT

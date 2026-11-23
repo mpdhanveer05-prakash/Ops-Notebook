@@ -1,0 +1,11 @@
+%% C03-D20
+flowchart TD
+    CL["Client connection\nattempt"]
+    WFP["Windows Filtering Platform\n(kernel)"]
+    RULES["Firewall rules\n(Domain/Private/Public profile)"]
+    APP["Application\n(e.g. IIS :443)"]
+    LOG["Firewall log\npfirewall.log"]
+    CL -->|"TCP SYN"| WFP
+    WFP -->|"Match rules"| RULES
+    RULES -->|"Allow"| APP
+    RULES -->|"Block (drop)"| LOG

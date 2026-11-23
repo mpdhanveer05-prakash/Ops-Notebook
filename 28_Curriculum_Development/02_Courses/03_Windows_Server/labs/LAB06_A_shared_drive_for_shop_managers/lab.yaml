@@ -1,0 +1,11 @@
+id: C03-LAB06
+lesson: C03-L06
+title: A shared drive for shop managers
+automation: manual
+reason: Requires attaching a virtual disk to a lab VM and testing network access from a client VM; interactive VM operations cannot be automated in CI.
+platforms:
+  - windows-server-2025-eval
+  - windows-11-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 90

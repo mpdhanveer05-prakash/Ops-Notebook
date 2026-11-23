@@ -1,0 +1,17 @@
+# L19 Knowledge Check — Answers
+
+1. Windows LAPS solves the problem of shared local Administrator passwords: when every server has the same local Admin password, an attacker who compromises one machine can move laterally to all others using that credential. LAPS generates a unique, random password for the local Administrator account on each machine, rotates it on a schedule (default 30 days), and stores it in an encrypted AD attribute (`ms-LAPS-Password`) on the computer object. Only AD users with explicit read permission on that attribute can retrieve it.
+
+2. The Microsoft Security Compliance Toolkit (SCT) is a collection of Group Policy Object backups representing Microsoft's recommended security configurations for Windows versions and applications. The Windows Server 2025 SCT baseline GPO includes settings for: requiring NTLMv2 (disabling LM and NTLMv1), requiring SMB signing, disabling TLS 1.0/1.1, enabling advanced audit policy, UAC elevation settings, Credential Guard, screen saver lock timeout, and many registry-based security controls. Import with the LGPO.exe tool included in the SCT download.
+
+3. `Get-LapsADPassword -Identity APP01 -AsPlainText`. This requires the caller to have Read permission on the `ms-LAPS-Password` AD attribute for APP01. Without `-AsPlainText`, the password is returned as a SecureString. To force an immediate rotation: `Invoke-LapsPolicyProcessing -ComputerName APP01` or locally on APP01: `Invoke-LapsPolicyProcessing`.
+
+4. `Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force`. Verify: `Get-SmbServerConfiguration | Select-Object EnableSMB1Protocol`. SMBv1 is the protocol exploited by EternalBlue (used in WannaCry and NotPetya ransomware). It should be disabled on all Windows machines that do not have legacy clients that require it. Modern Windows clients use SMB 2.x/3.x.
+
+5. The Print Spooler service runs as SYSTEM and has historically had critical vulnerabilities (PrintNightmare — CVE-2021-34527, CVE-2021-1675 — allowed remote code execution and local privilege escalation). On servers that are not print servers, there is no legitimate reason to run the Print Spooler. Disabling it removes the attack surface without affecting any service on a web or domain controller server.
+
+6. The "Logon" subcategory under Account Logon and Logon/Logoff audit policy categories. Enable failure auditing for Logon to record failed login attempts (brute force, credential stuffing). Enable: `auditpol /set /subcategory:"Logon" /failure:enable`. Failed logons generate Event ID 4625 in the Security event log. Also enable "Account Lockout" subcategory for lockout events (Event ID 4740).
+
+7. `auditpol /get /category:*`. This lists all audit policy categories and subcategories with their current settings (No Auditing / Success / Failure / Success and Failure). Filter for enabled: `auditpol /get /category:* | Select-String "Success|Failure"`. PowerShell alternative: `Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Lsa -Name "SCENoApplyLegacyAuditPolicy"`.
+
+8. SMB signing. When required (`RequireSecuritySignature $true`), every SMB packet is digitally signed with the session key established during Kerberos or NTLM authentication. This prevents an attacker who is performing a relay attack (intercepting SMB authentication and replaying it to another server) from injecting or modifying SMB traffic. Enable server-side: `Set-SmbServerConfiguration -RequireSecuritySignature $true -Force`. Enable client-side: `Set-SmbClientConfiguration -RequireSecuritySignature $true -Force`.

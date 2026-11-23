@@ -1,0 +1,14 @@
+%% C03-D11
+flowchart LR
+    CL["Client\n(CLIENT01)"]
+    DC1["DC01\nDNS Server\n(AD-integrated zone)"]
+    FWD["Forwarder\n(8.8.8.8)"]
+    INET["Internet DNS"]
+    CL -->|"Query: www.example.com"| DC1
+    DC1 -->|"Not in zone — forward"| FWD
+    FWD -->|"Recursive query"| INET
+    INET -->|"Answer"| FWD
+    FWD -->|"Answer"| DC1
+    DC1 -->|"Answer"| CL
+    CL2["Client\n(internal query)"]
+    DC1 -->|"Authoritative answer\ndc01.corp.brewbase.test"| CL2

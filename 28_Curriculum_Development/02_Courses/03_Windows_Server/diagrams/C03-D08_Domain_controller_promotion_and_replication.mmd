@@ -1,0 +1,14 @@
+%% C03-D08
+sequenceDiagram
+    participant DC1 as DC01 (first DC)
+    participant DC2 as DC02 (second DC)
+    participant APP as APP01
+    participant CL as CLIENT01
+    DC1->>DC1: Install-ADDSForest\nCreates NTDS.dit, DNS, SYSVOL\nAll 5 FSMO roles here
+    Note over DC1: Reboot after promotion
+    DC2->>DC1: Install-ADDSDomainController\nRequests replication
+    DC1-->>DC2: Initial replication\n(NTDS.dit + SYSVOL + DNS zone)
+    Note over DC1,DC2: Both DCs now serving authentication
+    APP->>DC1: Add-Computer -DomainName corp.brewbase.test
+    CL->>DC1: Add-Computer -DomainName corp.brewbase.test
+    DC1<-->DC2: Ongoing replication (every 15 seconds intra-site)

@@ -1,0 +1,11 @@
+id: C03-LAB02
+lesson: C03-L02
+title: Stand up the Brewbase Windows lab
+automation: manual
+reason: Requires creating local Hyper-V or VirtualBox VMs from evaluation ISOs; VM provisioning and OS installation cannot be automated in a CI environment.
+platforms:
+  - windows-server-2025-eval
+  - windows-11-eval
+needs_root: false
+broken_start: false
+timeout_minutes: 180
