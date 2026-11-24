@@ -1,6 +1,6 @@
 # Progress Tracker
 
-> Updated 2026-11-24. Persistent record of where the curriculum stands, so work can continue across sessions.
+> Updated 2026-11-24 (C21 complete). Persistent record of where the curriculum stands, so work can continue across sessions.
 > Status vocabulary: `planned` → `draft` → `reviewed` → `validated` (every command executed) → `ready`. Nothing in this folder has been executed yet, so nothing is `validated`.
 
 ## Phases
@@ -11,7 +11,7 @@
 | 2 | Reference website analysis | **Done** (draft) | `00_Research_Analysis/Reference_Website_Analysis.md` |
 | 3 | Master curriculum design | **Done** (draft) | `00_Research_Analysis/Curriculum_Design_Principles.md`, `01_Master_Curriculum/*` |
 | 4 | Course syllabuses (28) | **Done** (draft; all pass validation) | `02_Courses/*/syllabus.yaml` + README, overview, prerequisites, generated syllabus, objectives, further reading |
-| 5 | Original theory content (lessons) | **In progress**: C01–C09, C11, C13–C15, C17–C20 complete in draft (370 lessons written) | `02_Courses/*/lessons/` |
+| 5 | Original theory content (lessons) | **In progress**: C01–C09, C11, C13–C15, C17–C21 complete in draft (399 lessons written) | `02_Courses/*/lessons/` |
 | 6 | Practical labs | Designed in syllabuses (603) plus browser practice for 148 lessons; not written | `02_Courses/*/labs/`, `03_Practical_Labs/` (incl. `Browser_Practice_Catalogue.md`) |
 | 7 | Projects (P01-P24) | Index only | `04_Projects/README.md` |
 | 8 | Career roadmaps (7) | Stage mapping only | `01_Master_Curriculum/Learning_Progression.md`; `07_Career_Roadmaps/` empty |
@@ -24,7 +24,7 @@
 |---|---|
 | Courses | 28 (all with syllabuses) |
 | Modules | 195 |
-| Lessons designed | 629 (370 written as draft) |
+| Lessons designed | 629 (399 written as draft) |
 | Labs designed | 603: local-vm 151 · local-containers 114 · local 111 · local-k8s 111 · cloud-free 64 · cloud-paid 25 (all optional) · saas-free 21 · browser 6 |
 | Broken-environment (troubleshooting) labs | 184 |
 | Lessons with browser practice (free, serverless) | 148: 59 fully in the browser, 89 practice companions (linux 54 · simulation 41 · drill 21 · python 20 · checker 5 · linux-net 5 · sql 2) |
@@ -57,7 +57,7 @@
 | C18 Azure | draft | **28/28 (draft)** | 28/28 written | 13 | drafted | Complete in draft (committed e6bb6fb); no Azure commands run; labs draft only; all lessons under word-count target |
 | C19 Google Cloud | draft | **24/24 (draft)** | 0/24 | 0 | designed | Complete in draft; no GCP commands run; labs draft only; covers IAM/VPC/Compute/Cloud SQL/Cloud Run/GKE/BigQuery/SCC/KMS/HA capstone |
 | C20 Multi-Cloud | draft | **22/22 (draft)** | 0/20 | 0 | designed | Complete in draft; no cloud commands run; labs draft only; covers architecture, migration, networking, identity, portability, governance, observability, cost, resilience, DNS failover |
-| C21 DevSecOps | draft | 0/29 | 0/28 | 0 | designed | Needs vulnerable Brewbase build |
+| C21 DevSecOps | draft | **29/29 (draft)** | 0/28 | 0 | designed | Complete in draft; no security tool commands run; labs draft only; covers OWASP, SAST/DAST/SCA, container security, supply chain (SBOM/Sigstore/SLSA), policy-as-code, admission control, secrets management, Zero Trust, Falco, compliance, incident response |
 | C22 SRE | draft | 0/22 | 0/20 | 0 | designed | |
 | C23 Platform Engineering | draft | 0/25 | 0/22 | 0 | designed | |
 | C24 Infrastructure Engineering | draft | 0/22 | 0/20 | 0 | designed | Q1 (32 GB), Q5 (AD CS) |
