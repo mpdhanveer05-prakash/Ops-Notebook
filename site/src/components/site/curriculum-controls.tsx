@@ -42,3 +42,29 @@ export function LessonsProgress({ ids, label }: { ids: string[]; label: string }
     </div>
   )
 }
+
+export function CourseProgress({ ids }: { ids: string[] }) {
+  const p = useProgress()
+  const done = countLessonsDone(p, ids)
+  const pct = ids.length ? Math.round((done / ids.length) * 100) : 0
+  const complete = pct === 100
+  const started = done > 0
+  const label = complete ? "Complete" : started ? `${done}/${ids.length}` : "Not started"
+  const color = complete ? "var(--ll-check-ink)" : started ? "var(--ll-marker)" : "var(--ll-pencil-text)"
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <div style={{ flex: 1 }}>
+        <Progress value={pct} aria-label={label} />
+      </div>
+      <span style={{ fontFamily: "var(--font-mono)", fontSize: 13, color, minWidth: 76, textAlign: "right", flexShrink: 0 }}>
+        {label}
+      </span>
+    </div>
+  )
+}
+
+export function ProgressTotal({ ids }: { ids: string[] }) {
+  const p = useProgress()
+  const done = countLessonsDone(p, ids)
+  return <span>{done} done</span>
+}

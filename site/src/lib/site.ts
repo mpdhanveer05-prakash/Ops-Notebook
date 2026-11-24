@@ -6,8 +6,7 @@ export const SITE = {
 }
 
 export const NAV = [
-  { href: "/", label: "Home", icon: "house" },
   { href: "/courses/", label: "Courses", icon: "list" },
-  { href: "/paths/", label: "Career paths", icon: "map" },
-  { href: "/catalog/", label: "Resource library", icon: "table" },
+  { href: "/paths/", label: "Paths", icon: "map" },
+  { href: "/catalog/", label: "Catalog", icon: "table" },
 ] as const

@@ -5,39 +5,68 @@ import { usePathname } from "next/navigation"
 import * as React from "react"
 
 import { SearchButton } from "@/components/site/search"
-import { SettingsMenu } from "@/components/site/settings-menu"
 import { NAV, SITE } from "@/lib/site"
+import { type Theme, updateSettings, useSettings } from "@/lib/settings"
 import { cn } from "@/lib/utils"
 
-export interface ShellModule {
-  id: string
-  title: string
-  href: string
-  ids: string[]
-  kind: "lessons" | "resources"
-}
-export interface ShellZone {
-  id: string
-  title: string
-  modules: ShellModule[]
-}
+export interface ShellModule { id: string; title: string; href: string; ids: string[]; kind: "lessons" | "resources" }
+export interface ShellZone { id: string; title: string; modules: ShellModule[] }
 
 function OpsLogo() {
   return (
     <span
       aria-hidden="true"
-      className="inline-flex items-center justify-center rounded-sm text-xs font-bold tracking-tight leading-none select-none"
       style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
         width: 28,
         height: 28,
-        background: "var(--ll-marker)",
-        color: "var(--ll-slip)",
+        borderRadius: 5,
+        background: "var(--ll-ink)",
+        color: "var(--ll-desk)",
         fontFamily: "var(--font-mono)",
+        fontSize: 12,
+        fontWeight: 600,
+        letterSpacing: "-0.02em",
         flexShrink: 0,
+        userSelect: "none",
       }}
     >
       ON
     </span>
+  )
+}
+
+function ThemeToggle() {
+  const { theme } = useSettings()
+  const isDark = theme === "night"
+  const toggle = () => updateSettings({ theme: isDark ? "notebook" : "night" } as { theme: Theme })
+  return (
+    <button
+      onClick={toggle}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "0.3rem",
+        height: 36,
+        padding: "0 10px",
+        border: "1px solid var(--ll-pencil-mark)",
+        borderRadius: 6,
+        background: "transparent",
+        cursor: "pointer",
+        fontFamily: "var(--font-mono)",
+        fontSize: 12.5,
+        fontWeight: 500,
+        color: "var(--ll-ink-soft)",
+        letterSpacing: "0.01em",
+        flexShrink: 0,
+      }}
+    >
+      <span aria-hidden="true">{isDark ? "◑" : "◐"}</span>
+      {isDark ? "Dark" : "Light"}
+    </button>
   )
 }
 
@@ -52,9 +81,9 @@ function SiteHeader() {
       style={{
         position: "sticky",
         top: 0,
-        zIndex: 50,
-        height: "var(--header-height, 56px)",
-        background: "var(--background)",
+        zIndex: 40,
+        height: 56,
+        background: "var(--ll-desk)",
         borderBottom: "1px solid var(--ll-pencil-mark)",
         display: "flex",
         alignItems: "center",
@@ -65,25 +94,25 @@ function SiteHeader() {
         style={{
           display: "flex",
           alignItems: "center",
-          gap: "0.5rem",
+          gap: 12,
           width: "100%",
           maxWidth: 1320,
           margin: "0 auto",
-          padding: "0 1rem",
+          padding: "0 20px",
         }}
       >
         {/* Logo + wordmark */}
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus"
-          style={{ marginRight: "1rem", textDecoration: "none", flexShrink: 0 }}
+          style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", flexShrink: 0, marginRight: 4 }}
+          className="rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus"
         >
           <OpsLogo />
           <span
             style={{
               fontFamily: "var(--font-serif)",
               fontWeight: 600,
-              fontSize: "1.0625rem",
+              fontSize: 19,
               color: "var(--ll-ink)",
               letterSpacing: "-0.01em",
             }}
@@ -93,19 +122,27 @@ function SiteHeader() {
         </Link>
 
         {/* Primary nav */}
-        <nav aria-label="Site" style={{ display: "flex", alignItems: "center", gap: "0.125rem" }}>
+        <nav aria-label="Site" style={{ display: "flex", alignItems: "stretch", height: 56 }}>
           {NAV.map((n) => {
             const active = current === norm(n.href) || (n.href !== "/" && current.startsWith(norm(n.href)))
             return (
               <Link
                 key={n.href}
                 href={n.href}
-                className={cn(
-                  "rounded-sm px-3 py-1.5 text-sm font-medium transition-colors outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus",
-                  active
-                    ? "bg-[var(--ll-paper-shade)] text-[var(--ll-ink)]"
-                    : "text-[var(--ll-ink-soft)] hover:text-[var(--ll-ink)] hover:bg-[var(--ll-paper-shade)]"
-                )}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  padding: "0 12px",
+                  fontFamily: "var(--font-text)",
+                  fontSize: 14,
+                  fontWeight: 500,
+                  color: active ? "var(--ll-ink)" : "var(--ll-ink-soft)",
+                  textDecoration: "none",
+                  boxShadow: active ? "inset 0 -2px 0 var(--ll-marker)" : "none",
+                  transition: "color 0.1s",
+                }}
+                onMouseEnter={e => { if (!active) (e.currentTarget as HTMLElement).style.color = "var(--ll-ink)" }}
+                onMouseLeave={e => { if (!active) (e.currentTarget as HTMLElement).style.color = "var(--ll-ink-soft)" }}
               >
                 {n.label}
               </Link>
@@ -117,9 +154,9 @@ function SiteHeader() {
         <div style={{ flex: 1 }} />
 
         {/* Actions */}
-        <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <SearchButton />
-          <SettingsMenu />
+          <ThemeToggle />
         </div>
       </div>
     </header>
@@ -128,7 +165,7 @@ function SiteHeader() {
 
 export function AppShell({ children }: { zones?: ShellZone[]; children: React.ReactNode }) {
   return (
-    <div style={{ ["--header-height" as string]: "56px" }}>
+    <div>
       <a
         href="#main"
         className="skip-link"
@@ -143,17 +180,7 @@ export function AppShell({ children }: { zones?: ShellZone[]; children: React.Re
         style={{ outline: "none", minHeight: "calc(100svh - 56px)" }}
         data-pagefind-body
       >
-        <div
-          style={{
-            maxWidth: 1080,
-            margin: "0 auto",
-            padding: "2rem 1rem",
-            width: "100%",
-            minWidth: 0,
-          }}
-        >
-          {children}
-        </div>
+        {children}
       </main>
     </div>
   )
