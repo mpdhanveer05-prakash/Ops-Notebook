@@ -1,0 +1,30 @@
+%% C18-D11 — AKS with Entra ID RBAC and workload identity
+graph TD
+    subgraph Entra["Microsoft Entra ID"]
+        Group["brewbase-cluster-admins\n(Entra group)"]
+        MI["brewbase-orders-wi\n(managed identity)"]
+        FedCred["Federated credential\n(OIDC issuer trust)"]
+        MI -->|"has"| FedCred
+    end
+
+    subgraph AKS["AKS Cluster (Standard tier, Azure CNI Overlay)"]
+        OIDC["OIDC Issuer\n(cluster-specific URL)"]
+        SA["orders-api-sa\n(service account)\nannotated: client-id=MI_CLIENT_ID"]
+        Pod["orders-api pod\n(label: azure.workload.identity/use=true)"]
+        Pod -->|"uses"| SA
+    end
+
+    subgraph Azure["Azure Resources"]
+        KV["Key Vault"]
+        SB["Service Bus"]
+    end
+
+    Group -->|"Azure RBAC: Cluster Admin"| AKS
+    OIDC <-->|"issues token for"| SA
+    FedCred -->|"trusts OIDC issuer"| OIDC
+    MI -->|"Key Vault Secrets User"| KV
+    MI -->|"Service Bus Data Sender"| SB
+
+    style Entra fill:#f0f4ff
+    style AKS fill:#e6f4ea
+    style Azure fill:#ffd966

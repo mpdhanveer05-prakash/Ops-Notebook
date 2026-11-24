@@ -1,0 +1,28 @@
+%% C18-D02 — App registration, service principal, and managed identity
+graph TD
+    subgraph Entra["Microsoft Entra ID"]
+        AR["App Registration\n(global definition)"]
+        SP["Service Principal\n(per-tenant instance)"]
+        MI["Managed Identity\n(system/user-assigned)"]
+        AR -->|"creates"| SP
+    end
+
+    subgraph Resource["Azure Resource"]
+        VM["VM / App Service\n/ Container App"]
+        MI_VM["System-assigned MI"]
+        VM -->|"has"| MI_VM
+    end
+
+    subgraph RBAC["RBAC Assignment"]
+        RA["Role Assignment\n(principal + role + scope)"]
+    end
+
+    SP -->|"used by"| RA
+    MI -->|"used by"| RA
+    MI_VM -->|"is a type of"| MI
+    RA -->|"grants access to"| KV["Key Vault / Storage\n/ Database"]
+
+    style Entra fill:#f0f4ff
+    style Resource fill:#f0fff4
+    style RBAC fill:#fff4f0
+    style KV fill:#ffe6cc

@@ -1,0 +1,11 @@
+id: C18-LAB16
+title: "Inventory API on App Service with secrets from Key Vault"
+course: C18
+lesson: C18-L16
+tier: cloud-free
+cost_usd_estimate: "App Service P1v3 (required for VNet integration): about USD 0.19/hr. Delete within 2 hours to minimise charges. Verify current pricing."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "VNet integration, Key Vault references, and slot swaps must be verified in a live App Service deployment."
+status: draft

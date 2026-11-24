@@ -1,0 +1,11 @@
+id: C18-LAB26
+title: "Design and price the Brewbase Azure reference architecture"
+course: C18
+lesson: C18-L26
+tier: browser
+cost_usd_estimate: "No Azure resources deployed. Uses Azure Pricing Calculator (free web tool) only."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Architecture design and pricing are done in a browser using the Azure Pricing Calculator; no CLI steps required."
+status: draft

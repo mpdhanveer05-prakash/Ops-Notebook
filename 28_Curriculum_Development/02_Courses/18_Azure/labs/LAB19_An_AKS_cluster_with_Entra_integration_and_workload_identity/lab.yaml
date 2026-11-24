@@ -1,0 +1,11 @@
+id: C18-LAB19
+title: "An AKS cluster with Entra integration and workload identity"
+course: C18
+lesson: C18-L19
+tier: cloud-paid
+cost_usd_estimate: "AKS Standard tier with 3×D4s_v3 nodes: about USD 0.90/hr for compute + Standard tier uptime SLA. Delete within 2 hours to minimise charges. Verify current pricing."
+estimated_minutes: 120
+broken_start: false
+automation: manual
+reason: "AKS cluster creation, OIDC issuer, workload identity federation, and Azure RBAC Kubernetes mode must be verified in a live cluster."
+status: draft

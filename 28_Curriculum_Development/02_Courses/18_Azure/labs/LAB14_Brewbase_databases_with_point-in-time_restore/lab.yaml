@@ -1,0 +1,11 @@
+id: C18-LAB14
+title: "Brewbase databases with point-in-time restore"
+course: C18
+lesson: C18-L14
+tier: cloud-free
+cost_usd_estimate: "PostgreSQL Flexible Server D2s_v3 (cheapest GP): about USD 0.17/hr. Zone-redundant HA doubles the compute cost. Delete within 2 hours to minimise charges. Verify current pricing."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "PITR restore creates a new server in a live subscription; zone-redundant HA cannot be verified without a running cluster."
+status: draft

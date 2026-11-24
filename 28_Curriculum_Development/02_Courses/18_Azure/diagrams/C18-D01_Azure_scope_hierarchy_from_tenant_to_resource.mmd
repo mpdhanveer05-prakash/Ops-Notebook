@@ -1,0 +1,29 @@
+%% C18-D01 — Azure scope hierarchy from tenant to resource
+graph TD
+    A["Microsoft Entra ID Tenant\n(brewbase.onmicrosoft.com)"]
+    A --> B["Root Management Group"]
+    B --> C["brewbase-mg\n(management group)"]
+    C --> D["brewbase-dev\n(subscription)"]
+    C --> E["brewbase-prod\n(subscription)"]
+    D --> F["brewbase-dev-network-rg\n(resource group)"]
+    D --> G["brewbase-dev-app-rg\n(resource group)"]
+    D --> H["brewbase-dev-data-rg\n(resource group)"]
+    D --> I["brewbase-dev-shared-rg\n(resource group)"]
+    F --> J["brewbase-dev-vnet\n(resource)"]
+    G --> K["brewbase-dev-app-vm01\n(resource)"]
+    H --> L["brewbase-dev-pg\n(resource)"]
+    I --> M["brewbase-dev-kv\n(resource)"]
+
+    style A fill:#0078d4,color:#fff
+    style B fill:#50e6ff,color:#000
+    style C fill:#50e6ff,color:#000
+    style D fill:#a9d18e
+    style E fill:#a9d18e
+    style F fill:#ffd966
+    style G fill:#ffd966
+    style H fill:#ffd966
+    style I fill:#ffd966
+    style J fill:#f0f0f0
+    style K fill:#f0f0f0
+    style L fill:#f0f0f0
+    style M fill:#f0f0f0

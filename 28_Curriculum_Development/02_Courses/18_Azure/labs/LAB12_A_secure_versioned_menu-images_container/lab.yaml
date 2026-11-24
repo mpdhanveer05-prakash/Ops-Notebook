@@ -1,0 +1,11 @@
+id: C18-LAB12
+title: "A secure, versioned menu-images container"
+course: C18
+lesson: C18-L12
+tier: cloud-free
+cost_usd_estimate: "Storage account: about USD 0.02-0.05 per month for a few MB of images. Free-tier accounts may use free storage credit. Verify current pricing."
+estimated_minutes: 60
+broken_start: false
+automation: manual
+reason: "Storage account network rules, SAS tokens, and lifecycle policies must be configured and tested in a live subscription."
+status: draft

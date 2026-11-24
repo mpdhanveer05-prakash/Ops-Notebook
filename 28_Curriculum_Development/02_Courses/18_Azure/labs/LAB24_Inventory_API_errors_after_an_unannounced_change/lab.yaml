@@ -1,0 +1,11 @@
+id: C18-LAB24
+title: "Inventory API errors after an unannounced change"
+course: C18
+lesson: C18-L24
+tier: cloud-free
+cost_usd_estimate: "About USD 0.05-0.15 for a one-hour lab (Log Analytics queries, App Service already running). Verify current pricing."
+estimated_minutes: 60
+broken_start: true
+automation: manual
+reason: "Activity Log and Resource Graph change history must be queried against a live subscription with injected changes."
+status: draft

@@ -1,0 +1,11 @@
+id: C18-LAB18
+title: "orders-api on Container Apps from a private registry"
+course: C18
+lesson: C18-L18
+tier: cloud-free
+cost_usd_estimate: "Container Apps Environment: about USD 0.028/vCPU/hr + USD 0.003/GiB/hr (scales to zero). ACR Standard: about USD 0.167/day. Build minutes: about USD 0.0001/sec. Verify current pricing."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "ACR build, Container Apps traffic splitting, and managed identity AcrPull must be verified with live resources."
+status: draft

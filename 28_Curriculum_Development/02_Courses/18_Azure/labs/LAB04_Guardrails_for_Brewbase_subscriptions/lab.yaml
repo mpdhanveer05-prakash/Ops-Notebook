@@ -1,0 +1,11 @@
+id: C18-LAB04
+title: "Guardrails for Brewbase subscriptions"
+course: C18
+lesson: C18-L04
+tier: cloud-free
+cost_usd_estimate: "$0.00 — Azure Policy and resource locks have no cost."
+estimated_minutes: 45
+broken_start: false
+automation: manual
+reason: "Steps require Policy Contributor; students must configure their own subscription and wait for policy propagation."
+status: draft

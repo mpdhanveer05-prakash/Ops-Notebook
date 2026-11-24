@@ -1,0 +1,11 @@
+id: C18-LAB05
+title: "Five Brewbase deployments that fail"
+course: C18
+lesson: C18-L05
+tier: cloud-free
+cost_usd_estimate: "$0.00 — All failures are blocked before resources are created."
+estimated_minutes: 60
+broken_start: true
+automation: manual
+reason: "Students must observe real Azure error messages and diagnose root causes in their own subscription."
+status: draft

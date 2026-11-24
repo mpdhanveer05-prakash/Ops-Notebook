@@ -1,0 +1,11 @@
+id: C18-LAB15
+title: "Three Brewbase components, three failures"
+course: C18
+lesson: C18-L15
+tier: cloud-free
+cost_usd_estimate: "About USD 0.10-0.30 for a two-hour lab (one VM, storage account, PostgreSQL Flexible Server for one hour). Verify current pricing."
+estimated_minutes: 90
+broken_start: true
+automation: manual
+reason: "Setup script injects three faults; diagnosing boot, storage, and database failures requires a live subscription."
+status: draft

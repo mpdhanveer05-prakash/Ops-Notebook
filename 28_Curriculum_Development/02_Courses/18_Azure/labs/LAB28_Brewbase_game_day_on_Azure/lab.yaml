@@ -1,0 +1,11 @@
+id: C18-LAB28
+title: "Brewbase game day on Azure"
+course: C18
+lesson: C18-L28
+tier: cloud-paid
+cost_usd_estimate: "About USD 1.00-3.00 for a 90-minute game day (App Service P1v3, Container App, PostgreSQL Flexible Server, Key Vault). Verify current pricing. Delete all resource groups when done."
+estimated_minutes: 90
+broken_start: true
+automation: manual
+reason: "Three live faults are injected simultaneously; diagnosis requires live Azure tools and cannot be simulated offline."
+status: draft

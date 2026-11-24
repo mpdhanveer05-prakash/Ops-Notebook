@@ -1,0 +1,11 @@
+id: C18-LAB23
+title: "Deploy the inventory API from Azure Pipelines without secrets"
+course: C18
+lesson: C18-L23
+tier: cloud-free
+cost_usd_estimate: "Azure DevOps: free for up to 5 users and 1 Microsoft-hosted agent. App Service P1v3: about USD 0.19/hr. Pipeline run: about USD 0.004/minute for Microsoft-hosted agents. Verify current pricing."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Azure DevOps service connection with workload identity federation and pipeline environments require a live Azure DevOps organisation."
+status: draft

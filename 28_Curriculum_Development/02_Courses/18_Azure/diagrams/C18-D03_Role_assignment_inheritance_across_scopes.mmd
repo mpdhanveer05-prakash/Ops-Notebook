@@ -1,0 +1,22 @@
+%% C18-D03 — Role assignment inheritance across scopes
+graph TD
+    MG["Management Group scope\nRole: Billing Reader → all subscriptions"]
+    SUB["Subscription scope\nRole: Contributor → all resource groups"]
+    RG["Resource Group scope\nRole: Key Vault Secrets User → this RG only"]
+    RES["Resource scope\nRole: Storage Blob Data Reader → one container"]
+
+    MG -->|"inherits down"| SUB
+    SUB -->|"inherits down"| RG
+    RG -->|"inherits down"| RES
+
+    DENY["Deny assignment\n(overrides Allow at any scope)"]
+    DENY -.->|"blocks"| RES
+
+    NOTE1["Principle of\nleast privilege:\nassign at the\nlowest scope"]
+
+    style MG fill:#0078d4,color:#fff
+    style SUB fill:#50e6ff,color:#000
+    style RG fill:#a9d18e
+    style RES fill:#ffd966
+    style DENY fill:#ff4444,color:#fff
+    style NOTE1 fill:#fffff0,stroke-dasharray:5

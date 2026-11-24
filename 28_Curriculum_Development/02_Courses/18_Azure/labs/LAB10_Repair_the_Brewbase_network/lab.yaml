@@ -1,0 +1,11 @@
+id: C18-LAB10
+title: "Repair the Brewbase network"
+course: C18
+lesson: C18-L10
+tier: cloud-paid
+cost_usd_estimate: "About USD 0.20-0.50 for a two-hour lab (two VMs, Standard LB, private endpoint). Verify current pricing."
+estimated_minutes: 90
+broken_start: true
+automation: manual
+reason: "Setup script injects four faults; learner must diagnose and repair each in a live subscription."
+status: draft

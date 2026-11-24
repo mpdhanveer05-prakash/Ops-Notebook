@@ -1,0 +1,26 @@
+%% C18-D06 — Private endpoint DNS resolution path
+sequenceDiagram
+    participant App as App VM (10.10.2.4)
+    participant DNS as Azure DNS (168.63.129.16)
+    participant PrivDNS as Private DNS Zone<br/>privatelink.postgres.database.azure.com
+    participant PubDNS as Azure Public DNS
+    participant PE as Private Endpoint (10.10.3.5)
+    participant PG as PostgreSQL Flexible Server
+
+    Note over App,PG: DNS zone linked to VNet → private resolution
+
+    App->>DNS: nslookup brewbase-dev-pg.postgres.database.azure.com
+    DNS->>PrivDNS: query privatelink.postgres.database.azure.com
+    PrivDNS-->>DNS: A record → 10.10.3.5
+    DNS-->>App: 10.10.3.5 (private IP)
+    App->>PE: TCP connect :5432 / :6432
+    PE->>PG: forwarded connection
+    PG-->>App: connection accepted
+
+    Note over App,PG: DNS zone NOT linked → public resolution (broken)
+    App->>DNS: nslookup (zone not linked)
+    DNS->>PubDNS: fallback to public DNS
+    PubDNS-->>DNS: A record → 20.x.x.x (public IP)
+    DNS-->>App: 20.x.x.x
+    App->>PubDNS: TCP connect :5432 to public IP
+    Note over App: Connection refused (public access disabled)

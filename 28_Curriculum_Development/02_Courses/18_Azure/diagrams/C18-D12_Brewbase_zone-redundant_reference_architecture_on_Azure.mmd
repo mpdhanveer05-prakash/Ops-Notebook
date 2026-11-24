@@ -1,0 +1,60 @@
+%% C18-D12 — Brewbase zone-redundant reference architecture on Azure
+graph TD
+    subgraph Internet["Internet"]
+        Client["Client"]
+    end
+
+    subgraph FrontEnd["Azure Front Door (global)"]
+        FD["Front Door + WAF\n(optional premium tier)"]
+    end
+
+    subgraph Region["East US (primary region)"]
+        subgraph LB["Standard Load Balancer (zone-redundant)"]
+            SLB["Zone-redundant frontend\n(zones 1, 2, 3)"]
+        end
+
+        subgraph Web["Web Tier (web-subnet)"]
+            VMSS["VMSS Flexible\nzone 1 | zone 2 | zone 3"]
+        end
+
+        subgraph App["App Tier (app-subnet)"]
+            AS["App Service\n(inventory-api)"]
+            CA["Container Apps\n(orders-api)"]
+            FN["Functions\n(notifications)"]
+        end
+
+        subgraph Data["Data Tier (data-subnet)"]
+            PG["PostgreSQL\nZone-Redundant HA\nprimary(Z1) standby(Z2)"]
+            Redis["Redis\nStandard C2"]
+            SB["Service Bus\nStandard"]
+        end
+
+        subgraph Shared["Shared Services"]
+            KV["Key Vault"]
+            ACR["Container Registry"]
+            LAW["Log Analytics\n+ App Insights"]
+        end
+    end
+
+    subgraph DR["West US 2 (DR region)"]
+        PITR["PostgreSQL\nGeo-Replica\n(manual promote)"]
+    end
+
+    Client --> FD
+    FD --> SLB
+    SLB --> VMSS
+    VMSS --> AS
+    VMSS --> CA
+    CA --> SB
+    SB --> FN
+    AS --> PG
+    CA --> PG
+    AS --> Redis
+    PG -->|"async replication"| PITR
+    AS --> KV
+    CA --> KV
+
+    style Region fill:#f0f4ff
+    style DR fill:#fce8e6
+    style Data fill:#e6f4ea
+    style Shared fill:#fff4f0

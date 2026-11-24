@@ -1,0 +1,26 @@
+%% C18-D08 — Azure SQL and PostgreSQL HA and DR options
+graph TD
+    subgraph Zonal["Zone-Redundant HA (same region)"]
+        P["Primary (Zone 1)"]
+        S["Standby (Zone 2)"]
+        P -->|"synchronous replication"| S
+        S -->|"auto-failover ~30s"| P2["Promoted Primary"]
+    end
+
+    subgraph GeoReplica["Geo-Replica (cross-region)"]
+        P3["Primary\n(eastus)"]
+        R["Read Replica\n(westus2)"]
+        P3 -->|"async replication\nRPO: 1-2 min"| R
+        R -->|"manual promote\nRTO: 5-10 min"| P4["New Primary\n(westus2)"]
+    end
+
+    subgraph GeoRestore["Geo-Restore (last resort)"]
+        BACKUP["Automated Backup\n(geo-replicated)"]
+        P5["Primary\n(eastus)"]
+        P5 -->|"backup every 5 min\nRPO: up to 35 min"| BACKUP
+        BACKUP -->|"restore to new server\nRTO: hours"| NEW["New Server\n(westus2)"]
+    end
+
+    style Zonal fill:#e6f4ea
+    style GeoReplica fill:#e8f0fe
+    style GeoRestore fill:#fce8e6

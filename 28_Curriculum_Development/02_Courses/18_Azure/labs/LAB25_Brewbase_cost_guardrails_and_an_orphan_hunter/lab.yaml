@@ -1,0 +1,11 @@
+id: C18-LAB25
+title: "Brewbase cost guardrails and an orphan hunter"
+course: C18
+lesson: C18-L25
+tier: cloud-free
+cost_usd_estimate: "Cost Management: free service. Daily export storage: about USD 0.001/month for a few MB. Verify current pricing."
+estimated_minutes: 60
+broken_start: false
+automation: manual
+reason: "Azure budgets, cost exports, and Resource Graph orphan queries must be configured and tested in a live subscription."
+status: draft

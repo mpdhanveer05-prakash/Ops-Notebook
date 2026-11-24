@@ -1,0 +1,11 @@
+id: C18-LAB13
+title: "The Brewbase database password lives in Key Vault"
+course: C18
+lesson: C18-L13
+tier: cloud-free
+cost_usd_estimate: "Key Vault: about USD 0.03 per 10,000 operations. Redis Standard C0 (dev size): about USD 0.02/hr. Service Bus Standard: about USD 0.01/million operations. Verify current pricing."
+estimated_minutes: 75
+broken_start: false
+automation: manual
+reason: "Key Vault secret creation, managed identity assignment, and Redis/Service Bus provisioning require a live subscription."
+status: draft

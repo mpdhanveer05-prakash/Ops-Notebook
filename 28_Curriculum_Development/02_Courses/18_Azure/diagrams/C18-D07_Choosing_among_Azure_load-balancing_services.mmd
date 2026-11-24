@@ -1,0 +1,27 @@
+%% C18-D07 — Choosing among Azure load-balancing services
+flowchart TD
+    Start["Load-balancing requirement"]
+    Q1{"Global or\nRegional?"}
+    Q2{"HTTP/HTTPS\nor TCP/UDP?"}
+    Q3{"Layer 7\nrouting needed?"}
+    Q4{"WAF or\nglobal PoP needed?"}
+
+    FD["Azure Front Door\nGlobal CDN + WAF + L7\nBest for: web apps, API geo-distribution"]
+    TM["Azure Traffic Manager\nDNS-based global load balancing\nBest for: non-HTTP, multi-region failover"]
+    AG["Application Gateway v2\nRegional L7, TLS termination\nBest for: path/host routing + WAF"]
+    LB["Standard Load Balancer\nRegional L4, zone-redundant\nBest for: TCP/UDP, internal services"]
+
+    Start --> Q1
+    Q1 -->|"Global"| Q4
+    Q1 -->|"Regional"| Q2
+    Q4 -->|"Yes"| FD
+    Q4 -->|"No"| TM
+    Q2 -->|"HTTP/HTTPS"| Q3
+    Q2 -->|"TCP/UDP"| LB
+    Q3 -->|"Yes"| AG
+    Q3 -->|"No"| LB
+
+    style FD fill:#0078d4,color:#fff
+    style TM fill:#50e6ff,color:#000
+    style AG fill:#a9d18e
+    style LB fill:#ffd966

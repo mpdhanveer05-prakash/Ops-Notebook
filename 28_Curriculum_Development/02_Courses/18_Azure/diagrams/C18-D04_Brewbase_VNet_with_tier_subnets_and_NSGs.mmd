@@ -1,0 +1,35 @@
+%% C18-D04 — Brewbase VNet with tier subnets and NSGs
+graph TD
+    subgraph VNet["brewbase-dev-vnet (10.10.0.0/16)"]
+        subgraph web["web-subnet 10.10.1.0/24"]
+            WebNSG["web-nsg\nAllow: 80,443 in\nDeny: direct-to-db"]
+            WebVM["VMSS web tier"]
+        end
+        subgraph app["app-subnet 10.10.2.0/24"]
+            AppNSG["app-nsg\nAllow: 8080 from web-subnet\nAllow: outbound to data-subnet"]
+            AppVM["orders-api / inventory-api"]
+        end
+        subgraph data["data-subnet 10.10.3.0/24"]
+            DataNSG["data-nsg\nAllow: 5432,6380,5671 from app-subnet\nDenyAll other inbound at 4096"]
+            PG["PostgreSQL\nFlexible Server"]
+            Redis["Azure Cache\nfor Redis"]
+        end
+        subgraph mgmt["mgmt-subnet 10.10.4.0/24"]
+            MgmtNSG["mgmt-nsg"]
+            Admin["Admin VM\n(no public IP)"]
+        end
+        subgraph bastion["AzureBastionSubnet 10.10.5.0/27"]
+            Bastion["Azure Bastion\n(managed by Azure)"]
+        end
+    end
+
+    Internet["Internet"] -->|"HTTPS"| WebNSG
+    Bastion -->|"secure RDP/SSH"| Admin
+    WebNSG --> AppNSG
+    AppNSG --> DataNSG
+
+    style web fill:#e6f4ea
+    style app fill:#e8f0fe
+    style data fill:#fce8e6
+    style mgmt fill:#fef9e7
+    style bastion fill:#f3e5f5

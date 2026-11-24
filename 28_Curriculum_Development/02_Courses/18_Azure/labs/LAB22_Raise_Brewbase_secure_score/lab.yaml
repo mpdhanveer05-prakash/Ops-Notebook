@@ -1,0 +1,11 @@
+id: C18-LAB22
+title: "Raise Brewbase's secure score"
+course: C18
+lesson: C18-L22
+tier: cloud-free
+cost_usd_estimate: "Foundational CSPM (Defender for Cloud free tier): no cost. Defender for Servers: about USD 0.02/hr per VM if enabled. Prowler: open-source, no cost. Verify current pricing."
+estimated_minutes: 60
+broken_start: false
+automation: manual
+reason: "Secure Score and recommendations must be evaluated against live subscription resources."
+status: draft

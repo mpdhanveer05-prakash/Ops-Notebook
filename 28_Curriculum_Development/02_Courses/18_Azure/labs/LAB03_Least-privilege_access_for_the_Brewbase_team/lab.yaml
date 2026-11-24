@@ -1,0 +1,11 @@
+id: C18-LAB03
+title: "Least-privilege access for the Brewbase team"
+course: C18
+lesson: C18-L03
+tier: cloud-free
+cost_usd_estimate: "$0.00 — RBAC assignments and custom role definitions have no cost."
+estimated_minutes: 45
+broken_start: false
+automation: manual
+reason: "Steps require Owner or User Access Administrator; students must configure their own subscription."
+status: draft

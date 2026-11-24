@@ -1,0 +1,11 @@
+id: C18-LAB07
+title: "Hub-and-spoke for Brewbase"
+course: C18
+lesson: C18-L07
+tier: cloud-free
+cost_usd_estimate: "NAT Gateway: ~$0.045/hr + $0.045/GB processed. 1hr lab: ~$0.05."
+estimated_minutes: 60
+broken_start: false
+automation: manual
+reason: "Steps require Azure CLI; NAT Gateway and VNet peering need students to verify state in their own subscription."
+status: draft

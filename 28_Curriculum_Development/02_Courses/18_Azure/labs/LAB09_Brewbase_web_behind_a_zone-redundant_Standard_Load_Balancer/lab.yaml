@@ -1,0 +1,11 @@
+id: C18-LAB09
+title: "Brewbase web behind a zone-redundant Standard Load Balancer"
+course: C18
+lesson: C18-L09
+tier: cloud-paid
+cost_usd_estimate: "About USD 0.10-0.40 for a two-hour lab (Standard LB rules, Standard public IP, two B-series VMs). Optional 30-minute Application Gateway v2 demo adds about USD 0.20-0.40. Verify current pricing."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Load Balancer and VM health probe state must be observed in a live Azure subscription."
+status: draft

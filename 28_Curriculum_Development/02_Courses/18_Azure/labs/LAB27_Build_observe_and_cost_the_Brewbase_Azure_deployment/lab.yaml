@@ -1,0 +1,11 @@
+id: C18-LAB27
+title: "Build, observe and cost the Brewbase Azure deployment"
+course: C18
+lesson: C18-L27
+tier: cloud-paid
+cost_usd_estimate: "Full Brewbase stack for 2-3 hours: about USD 2.00-6.00 (VMs, PostgreSQL ZR-HA, App Service P1v3, Container Apps, Load Balancer, Log Analytics). Verify current pricing. Delete all resource groups when done."
+estimated_minutes: 240
+broken_start: false
+automation: manual
+reason: "Full capstone lab requiring all services deployed together; zone resilience test requires live VMs across zones."
+status: draft

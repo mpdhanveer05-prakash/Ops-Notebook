@@ -1,0 +1,11 @@
+id: C18-LAB11
+title: "Brewbase web on a VM and then a scale set"
+course: C18
+lesson: C18-L11
+tier: cloud-free
+cost_usd_estimate: "Within free-account credit or 12-month free B-series hours for one VM; two-instance scale-set step for one hour is a few cents. Verify current pricing."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "VM and VMSS deployment requires Azure CLI; AMA DCR enrollment must be observed in the portal."
+status: draft

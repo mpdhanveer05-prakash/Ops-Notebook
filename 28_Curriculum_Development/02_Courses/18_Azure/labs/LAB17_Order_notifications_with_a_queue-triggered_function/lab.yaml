@@ -1,0 +1,11 @@
+id: C18-LAB17
+title: "Order notifications with a queue-triggered function"
+course: C18
+lesson: C18-L17
+tier: cloud-free
+cost_usd_estimate: "Flex Consumption Function App: scales to zero; first 100K executions free. Storage account: about USD 0.02/month. Service Bus Standard: about USD 0.01/million ops. Verify current pricing."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Function App identity-based connections and Service Bus trigger must be tested with live Azure resources."
+status: draft

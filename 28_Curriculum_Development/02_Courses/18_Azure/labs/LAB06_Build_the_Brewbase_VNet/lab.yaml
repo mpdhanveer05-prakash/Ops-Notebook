@@ -1,0 +1,11 @@
+id: C18-LAB06
+title: "Build the Brewbase VNet"
+course: C18
+lesson: C18-L06
+tier: cloud-free
+cost_usd_estimate: "$0.00 — VNets, subnets, and NSGs have no cost."
+estimated_minutes: 45
+broken_start: false
+automation: manual
+reason: "Steps require Azure CLI and subscription access; students verify NSG rules in their own environment."
+status: draft

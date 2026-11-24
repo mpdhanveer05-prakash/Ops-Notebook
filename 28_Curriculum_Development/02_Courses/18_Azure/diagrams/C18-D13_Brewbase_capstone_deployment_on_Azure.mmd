@@ -1,0 +1,52 @@
+%% C18-D13 — Brewbase capstone deployment on Azure
+graph TD
+    subgraph Stage1["Stage 1: Network Foundation"]
+        S1A["VNet 10.10.0.0/16\n5 subnets + NSGs"]
+        S1B["Hub VNet 10.0.0.0/16\n+ VNet Peering"]
+        S1C["Bastion (AzureBastionSubnet)"]
+        S1A --> S1B --> S1C
+    end
+
+    subgraph Stage2["Stage 2: Data Layer"]
+        S2A["PostgreSQL ZR-HA\n(Zone 1 primary, Zone 2 standby)"]
+        S2B["Redis Standard C2"]
+        S2C["Service Bus Standard\norders queue + order-events topic"]
+        S2D["Key Vault\n(pg-connection-string, redis-connection-string)"]
+        S2A --> S2D
+        S2B --> S2D
+        S2C --> S2D
+    end
+
+    subgraph Stage3["Stage 3: Application Platform"]
+        S3A["ACR Standard\n+ ACR Tasks (CI builds)"]
+        S3B["Container Apps Environment\n(app-subnet)"]
+        S3C["orders-api Container App\n(AcrPull, Key Vault Secrets User)"]
+        S3D["App Service P1v3\ninventory-api + staging slot"]
+        S3E["Flex Consumption Function\nnotifications (identity-based SB)"]
+        S3A --> S3B --> S3C
+        S3D --> S3E
+    end
+
+    subgraph Stage4["Stage 4: Observability & Zone Test"]
+        S4A["Log Analytics + App Insights\ndiagnostic settings on all services"]
+        S4B["Metric alerts + action groups"]
+        S4C["Zone resilience test\n(deallocate Zone 1 → < 1% errors)"]
+        S4A --> S4B --> S4C
+    end
+
+    subgraph Stage5["Stage 5: Teardown"]
+        S5A["az group delete (all 4 RGs)"]
+        S5B["Verify: empty group list"]
+        S5A --> S5B
+    end
+
+    Stage1 --> Stage2
+    Stage2 --> Stage3
+    Stage3 --> Stage4
+    Stage4 --> Stage5
+
+    style Stage1 fill:#e6f4ea
+    style Stage2 fill:#e8f0fe
+    style Stage3 fill:#fff4f0
+    style Stage4 fill:#fef9e7
+    style Stage5 fill:#fce8e6

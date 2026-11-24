@@ -1,0 +1,32 @@
+%% C18-D05 — Hub-and-spoke with peering and UDRs
+graph TD
+    subgraph Hub["brewbase-hub-vnet (10.0.0.0/16)"]
+        Firewall["Azure Firewall\n(10.0.1.0/26)"]
+        HubBastion["Azure Bastion\n(10.0.2.0/27)"]
+    end
+
+    subgraph DevSpoke["brewbase-dev-vnet (10.10.0.0/16)"]
+        DevSubnets["web / app / data / mgmt\nsubnets"]
+        NATGw["NAT Gateway\n(outbound internet)"]
+    end
+
+    subgraph ProdSpoke["brewbase-prod-vnet (10.20.0.0/16)"]
+        ProdSubnets["web / app / data\nsubnets"]
+    end
+
+    Hub <-->|"VNet Peering\n(hub↔dev)"| DevSpoke
+    Hub <-->|"VNet Peering\n(hub↔prod)"| ProdSpoke
+
+    UDR1["UDR on dev app-subnet\n0.0.0.0/0 → Firewall"]
+    UDR2["UDR on prod app-subnet\n0.0.0.0/0 → Firewall"]
+
+    UDR1 -.->|"routes via"| Firewall
+    UDR2 -.->|"routes via"| Firewall
+
+    Internet["Internet"]
+    NATGw -->|"outbound NAT"| Internet
+    Firewall -->|"inspected egress"| Internet
+
+    style Hub fill:#0078d4,color:#fff
+    style DevSpoke fill:#e6f4ea
+    style ProdSpoke fill:#fce8e6

@@ -1,0 +1,11 @@
+id: C18-LAB20
+title: "Three Brewbase services that will not start"
+course: C18
+lesson: C18-L20
+tier: cloud-free
+cost_usd_estimate: "About USD 0.10-0.30 for a two-hour lab (App Service P1v3, Container App, Function App). Verify current pricing."
+estimated_minutes: 90
+broken_start: true
+automation: manual
+reason: "Three startup faults are injected by a setup script; diagnosis requires checking live App Service, Container Apps, and Functions logs."
+status: draft

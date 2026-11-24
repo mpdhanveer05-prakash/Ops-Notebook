@@ -1,0 +1,31 @@
+%% C18-D09 — App Service plan, app, slot, and identity
+graph TD
+    subgraph Plan["App Service Plan (Premium P1v3)"]
+        Worker["Compute workers\n(Azure-managed VMs)"]
+    end
+
+    subgraph App["App Service (brewbase-dev-inventory-api)"]
+        Prod["Production slot\n(100% traffic)"]
+        Staging["Staging slot\n(0% traffic during build)"]
+        Prod <-->|"slot swap\n(zero downtime)"| Staging
+    end
+
+    subgraph Identity["Managed Identity"]
+        MI["System-assigned MI\n(principalId)"]
+    end
+
+    subgraph Secrets["Key Vault"]
+        KVRef["@Microsoft.KeyVault(SecretUri=...)"]
+        Secret["pg-connection-string"]
+        KVRef -->|"resolved at runtime"| Secret
+    end
+
+    Plan --> App
+    App --> MI
+    MI -->|"Key Vault Secrets User"| Secrets
+    App -->|"VNet integration\n(app-subnet)"| VNet["brewbase-dev-vnet"]
+
+    style Plan fill:#0078d4,color:#fff
+    style App fill:#50e6ff,color:#000
+    style Identity fill:#a9d18e
+    style Secrets fill:#ffd966

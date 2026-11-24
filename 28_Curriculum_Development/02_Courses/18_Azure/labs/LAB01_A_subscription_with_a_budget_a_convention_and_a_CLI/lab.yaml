@@ -1,0 +1,11 @@
+id: C18-LAB01
+title: "A subscription with a budget, a convention and a CLI"
+course: C18
+lesson: C18-L01
+tier: cloud-free
+cost_usd_estimate: "$0.00 — resource groups and budgets have no cost."
+estimated_minutes: 30
+broken_start: false
+automation: manual
+reason: "Steps require Azure CLI authentication and portal navigation; students must use their own subscription."
+status: draft
