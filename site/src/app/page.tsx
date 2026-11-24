@@ -2,8 +2,6 @@ import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
 import { Highlight } from "@/components/ui/highlight"
-import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
-import { Lettering } from "@/components/ui/lettering"
 import { H2 } from "@/components/ui/typography"
 import { Density } from "@/components/site/density"
 import { PARTS, careerPaths, courses, lessonHref, totals } from "@/lib/curriculum"
@@ -24,9 +22,9 @@ export default function HomePage() {
       <div className="grid gap-14 [&>*]:min-w-0">
         <section className="grid gap-5 pt-4 [&>*]:min-w-0">
           <p className="font-mono text-sm text-pencil-text">DEVOPS · SRE · CLOUD · PLATFORM · DEVSECOPS · INFRASTRUCTURE</p>
-          <Lettering as="h1" size="lg" className="break-words">
+          <h1 className="font-serif text-6xl font-bold leading-tight tracking-tight text-balance text-ink break-words">
             {SITE.name}
-          </Lettering>
+          </h1>
           <p className="prose-text max-w-2xl text-lg">
             Learn infrastructure engineering <Highlight>from zero to job-ready, for free</Highlight>. Original lessons that explain how
             things work, labs you actually run, and troubleshooting from deliberately broken systems. The order follows what{" "}
@@ -40,19 +38,17 @@ export default function HomePage() {
               <Link href="/paths/">Choose a career path</Link>
             </Button>
           </div>
-          <p className="font-hand text-sm text-pencil-text">
+          <p className="text-sm text-pencil-text">
             {t.written} of {t.lessons} lessons published so far; every course shows its full syllabus while it is being written.
           </p>
         </section>
 
         <section aria-label="By the numbers" className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {counts.map((c, i) => (
-            <IndexCard key={c.label} seed={`count-${i}`}>
-              <IndexCardContent className="grid gap-1 py-2">
-                <span className="font-mono text-3xl">{c.n}</span>
-                <span className="font-hand">{c.label}</span>
-              </IndexCardContent>
-            </IndexCard>
+          {counts.map((c) => (
+            <div key={c.label} className="rounded-lg border border-pencil-mark bg-slip flex flex-col gap-1 p-6">
+              <span className="font-mono text-3xl text-ink">{c.n}</span>
+              <span className="text-sm text-ink-soft">{c.label}</span>
+            </div>
           ))}
         </section>
 
@@ -71,31 +67,27 @@ export default function HomePage() {
           <H2 id="curriculum">The curriculum</H2>
           <div className="grid gap-5 md:grid-cols-2">
             {Object.entries(PARTS).map(([part, name]) => (
-              <IndexCard key={part} seed={`part-${part}`} className="max-w-none">
-                <IndexCardHeader>
-                  <IndexCardTitle>
-                    Part {part}: {name}
-                  </IndexCardTitle>
-                </IndexCardHeader>
-                <IndexCardContent>
-                  <ul className="grid gap-1">
-                    {courses
-                      .filter((c) => c.part === part)
-                      .map((c) => (
-                        <li key={c.id}>
-                          <Link href={`/courses/${c.slug}/`} className="font-hand hover:underline">
-                            <span className="font-mono text-xs text-pencil-text">{c.id}</span> {c.syllabus.title}
-                          </Link>
-                        </li>
-                      ))}
-                  </ul>
-                </IndexCardContent>
-              </IndexCard>
+              <div key={part} className="rounded-lg border border-pencil-mark bg-slip p-6 flex flex-col gap-3">
+                <h3 className="font-serif text-lg font-semibold text-ink">
+                  Part {part}: {name}
+                </h3>
+                <ul className="grid gap-1">
+                  {courses
+                    .filter((c) => c.part === part)
+                    .map((c) => (
+                      <li key={c.id}>
+                        <Link href={`/courses/${c.slug}/`} className="text-sm hover:underline text-ink-soft hover:text-ink">
+                          <span className="font-mono text-xs text-pencil-text">{c.id}</span> {c.syllabus.title}
+                        </Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
             ))}
           </div>
         </section>
 
-        <p className="font-hand text-sm text-pencil-text">
+        <p className="text-sm text-pencil-text">
           Built on {stats.core_verified} independently verified free resources (see the{" "}
           <Link href="/catalog/" className="underline">
             resource library

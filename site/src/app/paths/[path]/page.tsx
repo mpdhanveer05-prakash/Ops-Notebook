@@ -3,7 +3,6 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { Badge } from "@/components/ui/badge"
-import { Lettering } from "@/components/ui/lettering"
 import { H2 } from "@/components/ui/typography"
 import { LessonsProgress } from "@/components/site/curriculum-controls"
 import { Density } from "@/components/site/density"
@@ -68,9 +67,9 @@ export default async function PathPage({ params }: PageProps<"/paths/[path]">) {
               ← All career paths
             </Link>
           </p>
-          <Lettering as="h1" size="md" className="break-words hyphens-auto">
+          <h1 className="font-serif text-5xl font-bold leading-tight tracking-tight text-balance text-ink break-words hyphens-auto">
             {name}
-          </Lettering>
+          </h1>
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="outline">{core.length} core courses</Badge>
             {choice.length > 0 && <Badge variant="outline">+ one first cloud</Badge>}
