@@ -1,0 +1,11 @@
+id: C17-LAB12
+title: "Attach, format and snapshot an EBS volume"
+course: C17
+lesson: C17-L12
+tier: cloud-paid
+cost_usd_estimate: "20 GB gp3 at $0.08/GB-month ≈ $0.11 for 2 hours; snapshots < $0.01 for lab duration. Total < $0.15."
+estimated_minutes: 60
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

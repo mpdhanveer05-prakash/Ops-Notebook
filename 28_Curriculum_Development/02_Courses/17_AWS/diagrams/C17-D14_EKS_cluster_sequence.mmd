@@ -1,0 +1,24 @@
+%% C17-D14 — EKS cluster sequence: kubectl apply triggers control plane → node → pod scheduling for Brewbase
+sequenceDiagram
+    participant Dev as Developer
+    participant KC as kubectl
+    participant API as EKS API Server<br/>(control plane)
+    participant ETCD as etcd
+    participant Sched as Scheduler
+    participant Node as Managed Node<br/>(EC2 Worker)
+    participant Pod as Pod<br/>(orders-api)
+    participant LB as AWS Load Balancer<br/>(NLB)
+
+    Dev->>KC: kubectl apply -f deployment.yaml
+    KC->>API: POST /apis/apps/v1/deployments
+    API->>ETCD: Store deployment spec
+    API->>Sched: Notify (new pods needed)
+    Sched->>API: Assign pods to nodes
+    API->>Node: Kubelet notified (pod spec)
+    Node->>Node: Pull image from ECR
+    Node->>Pod: Start container
+    Pod->>API: Register as Running
+    Dev->>KC: kubectl apply -f service.yaml (type: LoadBalancer)
+    KC->>API: POST /apis/v1/services
+    API->>LB: Create NLB via AWS Cloud Provider
+    LB->>Pod: Route traffic to pods

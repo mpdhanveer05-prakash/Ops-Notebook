@@ -1,0 +1,11 @@
+id: C17-LAB02
+title: "Least-privilege roles for the Brewbase team"
+course: C17
+lesson: C17-L02
+tier: cloud-free
+cost_usd_estimate: "No charge: IAM and IAM Access Analyzer policy validation are free. Verify for unused-access analysers, which are charged."
+estimated_minutes: 60
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

@@ -1,0 +1,11 @@
+id: C17-LAB26
+title: "Configure a Site-to-Site VPN for Brewbase"
+course: C17
+lesson: C17-L26
+tier: cloud-paid
+cost_usd_estimate: "VPN connection: $0.05/hr x 2hr = $0.10."
+estimated_minutes: 75
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

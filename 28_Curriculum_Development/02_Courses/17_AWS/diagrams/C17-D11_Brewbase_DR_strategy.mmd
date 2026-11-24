@@ -1,0 +1,25 @@
+%% C17-D11 — Brewbase DR strategy: pilot light in ap-southeast-1 with RDS snapshot replication and Route 53 failover
+flowchart LR
+    Primary["ap-south-1\n(Mumbai)\nProduction"]
+    DR["ap-southeast-1\n(Singapore)\nPilot Light"]
+
+    subgraph Primary["ap-south-1 — Production"]
+        P_ALB["ALB + CloudFront"]
+        P_ASG["ASG 2–4 instances\n(active)"]
+        P_RDS["RDS PostgreSQL\nMulti-AZ"]
+        P_S3["S3 Assets\n(versioned)"]
+        P_Trail["CloudTrail\n+ Config logs"]
+    end
+
+    subgraph DR["ap-southeast-1 — Pilot Light"]
+        DR_Route53["Route 53\nHealth Check\n+ DNS failover"]
+        DR_ASG["ASG 0 instances\n(scale to 2 on failover)"]
+        DR_RDS["RDS Read Replica\n→ promote on failover"]
+        DR_S3["S3 CRR replica\n(read-only)"]
+    end
+
+    P_RDS -->|"async replication"| DR_RDS
+    P_S3 -->|"CRR"| DR_S3
+    P_ALB -->|"health check: /health"| DR_Route53
+    DR_Route53 -->|"failover DNS"| DR_ASG
+```

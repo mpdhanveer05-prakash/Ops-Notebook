@@ -1,0 +1,11 @@
+id: C17-LAB17
+title: "Deploy CloudFront in front of the Brewbase S3 origin with WAF"
+course: C17
+lesson: C17-L17
+tier: cloud-paid
+cost_usd_estimate: "WAF web ACL $5/month + 1 managed rule group $1/month + rate-based rule $1/month = $7/month pro-rated to 2 hours ≈ $0.02. CloudFront data transfer free under 1 TB free tier. Total ≈ $0.02."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

@@ -1,0 +1,103 @@
+%% C17-D15 — Brewbase full production architecture: all tiers from DNS to data, security, CI/CD, and observability
+flowchart TD
+    subgraph Internet
+        User["End User"]
+        OnPrem["On-premises\noffice"]
+    end
+
+    subgraph DNS_CDN["DNS and CDN"]
+        R53["Route 53\nbrewbase.io\nlatency routing\nhealth checks"]
+        CF["CloudFront\nstatic assets CDN\nap-south-1 origin"]
+    end
+
+    subgraph Security["Security and Identity"]
+        WAF["AWS WAF\nSQL injection\nrate limiting"]
+        IAM["IAM\nroles and SCPs\nIRSA for EKS"]
+        KMS["KMS CMK\nRDS, S3, EBS,\nSecrets Manager"]
+        SM["Secrets Manager\nDB creds, API keys\nauto-rotation 30d"]
+        SCPs["Organizations SCPs\nregion lock\nno public S3"]
+    end
+
+    subgraph Network["ap-south-1 VPC 10.0.0.0/16"]
+        subgraph Public["Public Subnets (AZ-a, AZ-b, AZ-c)"]
+            ALB["ALB\nHTTPS:443\ntarget groups"]
+            NGW["NAT Gateways\nx3 AZs"]
+        end
+        subgraph App["Private App Subnets"]
+            ECS["ECS Fargate\norders-api\nASG: 2-10 tasks\nblue/green deploy"]
+            Worker["ECS Fargate\nPython worker\nSQS consumer"]
+            EKS["EKS Node Group\nAL2023 m5.large\nIRSA + OIDC"]
+        end
+        subgraph Data["Private Data Subnets"]
+            RDS["RDS PostgreSQL\nMulti-AZ\nencrypted KMS\nread replica DR"]
+            EC["ElastiCache Valkey\nreplication group\n2 replicas"]
+            SQS["SQS\nbrewbase-orders\nFIFO + DLQ"]
+        end
+        subgraph VPCEndpoints["VPC Endpoints"]
+            VPCE["Interface: ECR, SSM,\nSecrets Manager,\nS3 Gateway"]
+        end
+    end
+
+    subgraph Storage["Storage"]
+        S3["S3\nassets bucket\nCRR to ap-southeast-1\nversioning + lifecycle"]
+    end
+
+    subgraph CICD["CI/CD"]
+        CP["CodePipeline\nSource→Build→\nApprove→Deploy"]
+        CB["CodeBuild\nDocker build\nECR push"]
+        ECR["ECR\nbrewbase/orders-api\nbrewbase/worker"]
+    end
+
+    subgraph Observability["Observability"]
+        CW["CloudWatch\nmetrics + alarms\ndashboards"]
+        Logs["CloudWatch Logs\n/ecs/orders-api\n/aws/lambda"]
+        XRay["X-Ray\ndistributed traces"]
+        CT["CloudTrail\nAPI audit all regions"]
+    end
+
+    subgraph DR["ap-southeast-1 DR"]
+        RDS_DR["RDS Read Replica\npromote on failover"]
+        S3_DR["S3 CRR replica"]
+    end
+
+    subgraph SSM["Operations"]
+        SSMSvc["Systems Manager\nSession Manager\nPatch Manager\nParameter Store"]
+    end
+
+    User --> R53
+    User --> CF
+    R53 --> ALB
+    CF --> S3
+    OnPrem -->|"Site-to-Site VPN\n2 tunnels BGP"| ALB
+
+    WAF --> ALB
+    ALB --> ECS
+    ALB --> EKS
+    ECS --> RDS
+    ECS --> EC
+    ECS --> SQS
+    Worker --> SQS
+    Worker --> RDS
+    EKS --> RDS
+    ECS --> SM
+    ECS --> VPCE
+    Worker --> VPCE
+
+    CP --> CB
+    CB --> ECR
+    CP --> ECS
+
+    ECS --> CW
+    ECS --> Logs
+    ECS --> XRay
+    Worker --> CW
+    CW --> SNS["SNS alerts"]
+
+    RDS --> RDS_DR
+    S3 --> S3_DR
+
+    SSMSvc --> ECS
+    KMS --> RDS
+    KMS --> S3
+    KMS --> SM
+    SCPs --> IAM

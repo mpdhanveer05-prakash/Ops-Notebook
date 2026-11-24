@@ -1,0 +1,11 @@
+id: C17-LAB30
+title: "Build the Brewbase Observability Dashboard"
+course: C17
+lesson: C17-L30
+tier: cloud-paid
+cost_usd_estimate: "CloudWatch dashboard: ~$0.004/hr. Logs Insights: ~$0.005/GB scanned. Total: ~$0.01."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

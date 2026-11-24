@@ -1,0 +1,56 @@
+%% C17-D01 — Brewbase AWS journey from one instance to multi-AZ
+graph TD
+    subgraph M1["M1: Secure foundation"]
+        A1["Root MFA + Budgets"] --> A2["IAM roles & policies"]
+        A2 --> A3["Workload identities"]
+        A3 --> A4["Organizations & SCPs"]
+    end
+
+    subgraph M2["M2: Network"]
+        B1["Multi-AZ VPC"] --> B2["Security groups & NACLs"]
+        B2 --> B3["Route 53 private DNS"]
+        B3 --> B4["VPC peering"]
+    end
+
+    subgraph M3["M3: Compute & Storage"]
+        C1["EC2 launch templates"] --> C2["EBS snapshots & AMIs"]
+        C2 --> C3["S3 for assets & backups"]
+        C3 --> C4["AWS Backup policies"]
+    end
+
+    subgraph M4["M4: High Availability"]
+        D1["ALB with health checks"] --> D2["Auto Scaling groups"]
+        D2 --> D3["RDS Multi-AZ + Secrets Manager"]
+        D3 --> D4["HA design & DR patterns"]
+    end
+
+    subgraph M5["M5: Containers & Serverless"]
+        E1["ECR + ECS Fargate"] --> E2["Lambda + SQS + DynamoDB"]
+        E2 --> E3["EKS with Pod Identity"]
+    end
+
+    subgraph M6["M6: Operations & Security"]
+        F1["CloudWatch alarms"] --> F2["CloudTrail + Config"]
+        F2 --> F3["Systems Manager fleet"]
+        F3 --> F4["KMS + GuardDuty"]
+    end
+
+    subgraph M7["M7: Cost & Capstone"]
+        G1["Cost Explorer & Budgets"] --> G2["Capstone HA build"]
+        G2 --> G3["Game day: 3 faults"]
+    end
+
+    M1 --> M2
+    M2 --> M3
+    M3 --> M4
+    M4 --> M5
+    M5 --> M6
+    M6 --> M7
+
+    style M1 fill:#f0f4ff
+    style M2 fill:#f0fff4
+    style M3 fill:#fff4f0
+    style M4 fill:#f4f0ff
+    style M5 fill:#f0fff4
+    style M6 fill:#fff0f4
+    style M7 fill:#fffff0

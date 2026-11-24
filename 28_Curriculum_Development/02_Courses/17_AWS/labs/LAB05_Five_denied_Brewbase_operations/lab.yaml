@@ -1,0 +1,11 @@
+id: C17-LAB05
+title: "Five denied Brewbase operations"
+course: C17
+lesson: C17-L05
+tier: cloud-free
+cost_usd_estimate: "No charge: IAM simulator, Access Analyzer, and CloudTrail history are all free. The KMS key created incurs $1/month if not scheduled for deletion; cleanup removes it within 7 days."
+estimated_minutes: 50
+broken_start: true
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

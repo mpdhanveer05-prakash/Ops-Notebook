@@ -1,0 +1,23 @@
+%% C17-D10 — Brewbase HA architecture: multi-AZ active/active design for the application tier
+flowchart TD
+    CloudFront["CloudFront\n+ WAF"]
+    ALB["ALB\n(internet-facing)\npublic subnets a+b"]
+    ASG_A["ASG App Instance\nap-south-1a\n(private subnet)"]
+    ASG_B["ASG App Instance\nap-south-1b\n(private subnet)"]
+    SG_ALB["SG-ALB"]
+    SG_APP["SG-APP\n(allow from SG-ALB)"]
+    Valkey_Primary["Valkey Primary\n(ElastiCache)\nap-south-1a"]
+    Valkey_Replica["Valkey Replica\nap-south-1b\n(read)"]
+    RDS_Primary["RDS Primary\nPostgreSQL 15\nap-south-1a"]
+    RDS_Standby["RDS Standby\n(Multi-AZ)\nap-south-1b"]
+
+    CloudFront --> ALB
+    ALB --> SG_ALB
+    SG_ALB --> ASG_A
+    SG_ALB --> ASG_B
+    ASG_A --> SG_APP
+    ASG_B --> SG_APP
+    SG_APP --> Valkey_Primary
+    Valkey_Primary --> Valkey_Replica
+    SG_APP --> RDS_Primary
+    RDS_Primary -->|"synchronous"| RDS_Standby

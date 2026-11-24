@@ -1,0 +1,11 @@
+id: C17-LAB11
+title: "Deploy a self-healing Brewbase app tier with an ASG"
+course: C17
+lesson: C17-L11
+tier: cloud-free
+cost_usd_estimate: "2 × t3.micro at $0.0104/hr (free under Free Tier) for ~1 hour. No other charges."
+estimated_minutes: 70
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

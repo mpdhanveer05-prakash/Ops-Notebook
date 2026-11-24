@@ -1,0 +1,11 @@
+id: C17-LAB14
+title: "Build a Brewbase CloudWatch observability stack"
+course: C17
+lesson: C17-L14
+tier: cloud-free
+cost_usd_estimate: "3 alarms × $0.10 + 1 composite alarm × $0.50 + 1 dashboard × $3.00 = $3.80/month pro-rated to seconds of lab usage < $0.01. Log storage and metric filters free at lab scale."
+estimated_minutes: 60
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

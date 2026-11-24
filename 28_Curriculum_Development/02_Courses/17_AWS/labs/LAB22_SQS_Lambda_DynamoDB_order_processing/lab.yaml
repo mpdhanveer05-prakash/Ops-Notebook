@@ -1,0 +1,11 @@
+id: C17-LAB22
+title: "Wire up SQS, Lambda and DynamoDB for order processing"
+course: C17
+lesson: C17-L22
+tier: cloud-paid
+cost_usd_estimate: "Free — SQS, Lambda, and DynamoDB on-demand all within free tier for lab volume."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

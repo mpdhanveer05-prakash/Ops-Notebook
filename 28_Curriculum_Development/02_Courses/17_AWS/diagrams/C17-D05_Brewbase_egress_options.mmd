@@ -1,0 +1,18 @@
+%% C17-D05 — Brewbase egress options: NAT Gateway vs VPC Endpoints vs PrivateLink
+graph LR
+    subgraph VPC["Brewbase VPC"]
+        App["App (ECS/EC2)\nprivate subnet"]
+        NATGW["NAT Gateway\n$0.045/hr + $0.045/GB"]
+        GWE["Gateway VPC Endpoint\nS3 / DynamoDB\n(free)"]
+        IFCE["Interface VPC Endpoint\nSSM / ECR / others\n$0.01/hr/AZ"]
+        PL["PrivateLink\nSaaS / internal\nservice"]
+    end
+    Internet["Internet\n(public APIs)"]
+    S3["S3 / DynamoDB\n(AWS backbone)"]
+    SSM["SSM / ECR\nSecrets Manager etc"]
+    SaaS["Internal SaaS\nService"]
+
+    App -->|"Default route\n0.0.0.0/0"| NATGW --> Internet
+    App -->|"S3/DynamoDB\nroute in RT"| GWE --> S3
+    App -->|"Private DNS\nresolution"| IFCE --> SSM
+    App -->|"Service Consumer"| PL --> SaaS

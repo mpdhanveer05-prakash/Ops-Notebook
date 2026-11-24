@@ -1,0 +1,28 @@
+%% C17-D08 — ALB request flow: listener rules, target groups, health checks, and stickiness
+flowchart TD
+    Client["Client\n(browser / mobile)"]
+    ACM["ACM Certificate\n*.brewbase.io"]
+    ALB["ALB\nap-south-1\n(public subnets)"]
+    ListenerHTTPS["Listener :443\nSSL termination"]
+    ListenerHTTP["Listener :80\nRedirect to HTTPS"]
+    Rule1["Rule: /api/*\n→ TG-API"]
+    Rule2["Rule: /ws/*\n→ TG-WS"]
+    RuleDefault["Default: /*\n→ TG-Frontend"]
+    TGAPI["Target Group: TG-API\nEC2 / ECS\nHealth: GET /health 200"]
+    TGWS["Target Group: TG-WS\nEC2 (WebSocket)\nStickiness: 1 day"]
+    TGFront["Target Group: TG-Frontend\nEC2 / ECS\nHealth: GET / 200"]
+    SG_ALB["SG-ALB\nInbound: 443 from 0.0.0.0/0"]
+
+    Client -->|"HTTPS :443"| SG_ALB
+    Client -->|"HTTP :80"| ALB
+    ALB --> ListenerHTTP
+    ListenerHTTP -->|"301 redirect"| Client
+    SG_ALB --> ALB
+    ALB --> ACM
+    ALB --> ListenerHTTPS
+    ListenerHTTPS --> Rule1
+    ListenerHTTPS --> Rule2
+    ListenerHTTPS --> RuleDefault
+    Rule1 --> TGAPI
+    Rule2 --> TGWS
+    RuleDefault --> TGFront

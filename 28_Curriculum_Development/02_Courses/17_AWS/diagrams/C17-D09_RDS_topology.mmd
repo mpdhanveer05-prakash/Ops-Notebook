@@ -1,0 +1,19 @@
+%% C17-D09 — RDS Multi-AZ topology with read replica and parameter group for Brewbase PostgreSQL
+flowchart TD
+    App["App Tier\nEC2 / ECS\n(private subnet)"]
+    PG["Parameter Group\nbrewbase-pg\nmax_connections=200\nshared_buffers=25%RAM"]
+    SubnetGroup["DB Subnet Group\ndata-a (ap-south-1a)\ndata-b (ap-south-1b)"]
+    Primary["RDS Primary\nPostgreSQL 15\ndb.t3.micro\nap-south-1a"]
+    Standby["RDS Standby\n(Multi-AZ)\nap-south-1b\nSynchronous replication"]
+    ReadReplica["Read Replica\nPostgreSQL 15\ndb.t3.micro\nap-south-1b"]
+    S3Backup["S3 Automated Backups\n7-day retention\n(managed by RDS)"]
+
+    App -->|":5432 write"| Primary
+    App -->|":5432 read"| ReadReplica
+    PG -->|"applies to"| Primary
+    SubnetGroup --> Primary
+    SubnetGroup --> Standby
+    Primary -->|"synchronous"| Standby
+    Primary -->|"async replication"| ReadReplica
+    Primary -->|"automated backup"| S3Backup
+    Standby -->|"failover ~60s"| Primary

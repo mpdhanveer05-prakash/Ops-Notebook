@@ -1,0 +1,11 @@
+id: C17-LAB01
+title: "Lock down the account and set a USD 5 budget"
+course: C17
+lesson: C17-L01
+tier: cloud-free
+cost_usd_estimate: "No charge: IAM, Budgets (at this count) and CLI use are free. Verify current Budgets pricing."
+estimated_minutes: 45
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

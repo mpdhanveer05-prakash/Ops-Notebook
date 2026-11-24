@@ -1,0 +1,11 @@
+id: C17-LAB25
+title: "Encrypt Brewbase resources with KMS and store credentials in Secrets Manager"
+course: C17
+lesson: C17-L25
+tier: cloud-paid
+cost_usd_estimate: "KMS key: $1/month prorated to lab duration (~$0.00). Secrets Manager: $0.40/month prorated (~$0.00). Effectively free for a 2-hour lab."
+estimated_minutes: 75
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

@@ -1,0 +1,17 @@
+%% C17-D13 — SQS Lambda DynamoDB event flow: order placed → SQS queue → Lambda → DynamoDB write for Brewbase
+sequenceDiagram
+    participant API as Orders API
+    participant SQS as SQS Queue<br/>(brewbase-orders)
+    participant DLQ as Dead-Letter Queue<br/>(brewbase-orders-dlq)
+    participant Lambda as Lambda Function<br/>(process-order)
+    participant DDB as DynamoDB<br/>(Orders table)
+    participant CW as CloudWatch Logs
+
+    API->>SQS: SendMessage (order JSON)
+    Note over SQS: Visibility timeout: 30s<br/>Retention: 4 days<br/>maxReceiveCount: 3
+    SQS->>Lambda: Event (batch of 10 messages)
+    Lambda->>DDB: PutItem (order record)
+    Lambda->>CW: Log success
+    Lambda-->>SQS: Delete message (implicit on success)
+    Note over SQS,DLQ: On failure after 3 retries:<br/>message → DLQ
+    SQS->>DLQ: Move failed message

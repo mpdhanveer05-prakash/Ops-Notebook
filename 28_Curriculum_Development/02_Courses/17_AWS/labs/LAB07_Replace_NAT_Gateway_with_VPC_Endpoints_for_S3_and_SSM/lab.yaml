@@ -1,0 +1,11 @@
+id: C17-LAB07
+title: "Replace NAT Gateway with VPC Endpoints for S3 and SSM"
+course: C17
+lesson: C17-L07
+tier: cloud-paid
+cost_usd_estimate: "~$0.14 for 2 hours of interface endpoints (3 endpoints × $0.01/hr × 2 AZs = $0.06/hr). No NAT Gateway charge after deletion."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

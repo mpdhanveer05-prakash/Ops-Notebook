@@ -1,0 +1,11 @@
+id: C17-LAB23
+title: "Deploy Brewbase on EKS with IRSA and the AWS Load Balancer Controller"
+course: C17
+lesson: C17-L23
+tier: cloud-paid
+cost_usd_estimate: "EKS control plane $0.10/hr + 2x t3.medium $0.0416/hr each + NAT $0.045/hr x 2hr = ~$0.46."
+estimated_minutes: 120
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

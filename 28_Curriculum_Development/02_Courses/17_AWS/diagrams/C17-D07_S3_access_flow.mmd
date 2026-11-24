@@ -1,0 +1,22 @@
+%% C17-D07 — S3 access flow: request evaluation order for bucket policy, ACL, and VPC endpoint policy
+flowchart TD
+    Request["S3 Request\n(GetObject / PutObject)"]
+    SCP["SCP Check\n(Allow action?)"]
+    ExplicitDeny["Explicit Deny?\n(bucket policy or identity policy)"]
+    BucketPolicy["Bucket Policy\n(resource-based)"]
+    VPCEPolicy["VPC Endpoint Policy\n(if via Gateway EP)"]
+    IdentityPolicy["Identity Policy\n(IAM role / user)"]
+    Allow["ALLOW\nRequest served"]
+    Deny["DENY\n403 AccessDenied"]
+
+    Request --> SCP
+    SCP -->|"No"| Deny
+    SCP -->|"Yes"| ExplicitDeny
+    ExplicitDeny -->|"Yes"| Deny
+    ExplicitDeny -->|"No"| BucketPolicy
+    BucketPolicy -->|"Explicit Allow"| VPCEPolicy
+    BucketPolicy -->|"No Allow"| IdentityPolicy
+    IdentityPolicy -->|"Allow"| VPCEPolicy
+    IdentityPolicy -->|"No Allow"| Deny
+    VPCEPolicy -->|"Allow or not restricted"| Allow
+    VPCEPolicy -->|"Explicit Deny"| Deny

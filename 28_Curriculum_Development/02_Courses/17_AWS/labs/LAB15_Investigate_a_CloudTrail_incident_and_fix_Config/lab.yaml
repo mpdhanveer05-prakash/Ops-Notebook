@@ -1,0 +1,11 @@
+id: C17-LAB15
+title: "Investigate a CloudTrail incident and fix a Config violation"
+course: C17
+lesson: C17-L15
+tier: cloud-free
+cost_usd_estimate: "Config recorder: ~$0.09 for 2 hours across ~30 resources. Config rule evaluations: ~$0.01. Total < $0.15."
+estimated_minutes: 70
+broken_start: true
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

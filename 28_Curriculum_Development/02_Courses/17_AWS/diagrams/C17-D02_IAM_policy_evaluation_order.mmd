@@ -1,0 +1,34 @@
+%% C17-D02 — IAM policy evaluation order in AWS
+flowchart TD
+    REQ["API Request\n(Principal + Action + Resource)"]
+    REQ --> SCP
+
+    SCP{"1. SCP / RCP\ndenies?"}
+    SCP -->|"Yes"| DENY["❌ Denied"]
+    SCP -->|"No"| EXPLDENY
+
+    EXPLDENY{"2. Explicit Deny\nin any policy?"}
+    EXPLDENY -->|"Yes"| DENY
+    EXPLDENY -->|"No"| RBPOLICY
+
+    RBPOLICY{"3. Resource-based\npolicy allows?"}
+    RBPOLICY -->|"Yes (same account)"| BOUNDARY
+    RBPOLICY -->|"Cross-account: needs\nboth RB + identity allow"| IDENTITY
+    RBPOLICY -->|"No"| BOUNDARY
+
+    BOUNDARY{"4. Permissions\nboundary set?"}
+    BOUNDARY -->|"Restricts action"| DENY
+    BOUNDARY -->|"Permits or absent"| SESSION
+
+    SESSION{"5. Session\npolicy set?"}
+    SESSION -->|"Restricts action"| DENY
+    SESSION -->|"Permits or absent"| IDENTITY
+
+    IDENTITY{"6. Identity policy\nhas explicit Allow?"}
+    IDENTITY -->|"Yes"| ALLOW["✅ Allowed"]
+    IDENTITY -->|"No"| IMPLICITDENY["❌ Implicit Deny\n(default)"]
+
+    style DENY fill:#ffe0e0,color:#800000
+    style IMPLICITDENY fill:#ffe8e0,color:#800000
+    style ALLOW fill:#e0ffe0,color:#006000
+    style REQ fill:#e0e8ff

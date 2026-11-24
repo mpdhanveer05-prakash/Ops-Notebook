@@ -1,0 +1,24 @@
+%% C17-D06 — VPC peering vs Transit Gateway: when to use each for Brewbase multi-account networking
+graph TB
+    subgraph "VPC Peering (N-to-N)"
+        P_VPC_A["VPC A\nProduction"]
+        P_VPC_B["VPC B\nStaging"]
+        P_VPC_C["VPC C\nShared Svcs"]
+        P_VPC_A <-->|"Peering"| P_VPC_B
+        P_VPC_A <-->|"Peering"| P_VPC_C
+        P_VPC_B <-->|"Peering"| P_VPC_C
+        note1["3 VPCs = 3 peerings\n10 VPCs = 45 peerings\nNon-transitive!"]
+    end
+
+    subgraph "Transit Gateway (hub-and-spoke)"
+        TGW["Transit Gateway\n$0.05/hr + $0.02/GB"]
+        T_VPC_A["VPC A\nProduction"]
+        T_VPC_B["VPC B\nStaging"]
+        T_VPC_C["VPC C\nShared Svcs"]
+        T_VPN["VPN/Direct Connect\nOn-premises"]
+        T_VPC_A <-->|"Attachment"| TGW
+        T_VPC_B <-->|"Attachment"| TGW
+        T_VPC_C <-->|"Attachment"| TGW
+        T_VPN <-->|"Attachment"| TGW
+        note2["N VPCs = N attachments\nTransitive routing\nSupports VPN + DX"]
+    end

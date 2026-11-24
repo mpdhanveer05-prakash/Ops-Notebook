@@ -1,0 +1,11 @@
+id: C17-LAB08
+title: "Secure Brewbase tiers with chained security groups"
+course: C17
+lesson: C17-L08
+tier: cloud-paid
+cost_usd_estimate: "~$0.02 for 1 hour: 2 × t3.micro at $0.0104/hr (free if Free Tier active). S3 flow log storage negligible at this scale."
+estimated_minutes: 75
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

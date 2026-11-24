@@ -1,0 +1,11 @@
+id: C17-LAB31
+title: "Deploy the Complete Brewbase Stack"
+course: C17
+lesson: C17-L31
+tier: cloud-paid
+cost_usd_estimate: "RDS Multi-AZ db.t3.micro 3hr: ~$0.12. ECS Fargate 2 tasks 3hr: ~$0.06. NAT Gateways x3 3hr: ~$0.14. ElastiCache cache.t3.micro 3hr: ~$0.05. Total: ~$0.37-0.50."
+estimated_minutes: 240
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

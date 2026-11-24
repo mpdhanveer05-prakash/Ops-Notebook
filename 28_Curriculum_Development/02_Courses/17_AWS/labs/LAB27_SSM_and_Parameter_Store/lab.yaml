@@ -1,0 +1,11 @@
+id: C17-LAB27
+title: "Manage Brewbase Instances with SSM and Parameter Store"
+course: C17
+lesson: C17-L27
+tier: cloud-paid
+cost_usd_estimate: "EC2 t3.micro: ~$0.01. VPC endpoints (3): ~$0.06. Total: ~$0.07."
+estimated_minutes: 60
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

@@ -1,0 +1,27 @@
+%% C17-D03 — Brewbase AWS organisation and OU layout
+graph TD
+    ROOT["🏛️ Root\n(management account)\nSCPs: deny-leave-org\ndeny-disable-audit"]
+
+    ROOT --> SEC["🔒 Security OU"]
+    ROOT --> INFRA["🔧 Infrastructure OU"]
+    ROOT --> WORK["⚙️ Workloads OU\nSCPs: region-lock\nrequire-tags"]
+    ROOT --> SAND["🧪 Sandbox OU\nSCPs: region-lock\nspend-limit"]
+
+    SEC --> SECTOOL["security-tools\nGuardDuty delegate\nSecurity Hub admin\nAccess Analyzer"]
+    SEC --> LOGAR["log-archive\nCloudTrail org trail\nVPC flow logs\nS3 access logs"]
+
+    INFRA --> SHARED["shared-services\nTransit Gateway\nRoute 53 Resolver\nShared ECR"]
+
+    WORK --> STAGING["staging\nBrewbase staging env\nAll dev testing"]
+    WORK --> PROD["prod\nBrewbase production\nStrict access controls"]
+
+    SAND --> DEV1["dev-alice"]
+    SAND --> DEV2["dev-bob"]
+    SAND --> DEVN["dev-... (Account Factory)"]
+
+    style ROOT fill:#fff3cd
+    style SEC fill:#f8d7da
+    style INFRA fill:#d1ecf1
+    style WORK fill:#d4edda
+    style SAND fill:#e2d9f3
+    style PROD fill:#f8d7da

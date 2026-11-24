@@ -1,0 +1,11 @@
+id: C17-LAB13
+title: "Configure a Brewbase S3 bucket with policies, versioning and lifecycle"
+course: C17
+lesson: C17-L13
+tier: cloud-free
+cost_usd_estimate: "S3 Standard storage is free under the 5 GB Free Tier. All objects < 1 MB. Total < $0.01."
+estimated_minutes: 70
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

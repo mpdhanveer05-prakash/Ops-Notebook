@@ -1,0 +1,11 @@
+id: C17-LAB19
+title: "Design the Brewbase DR runbook"
+course: C17
+lesson: C17-L19
+tier: browser-based
+cost_usd_estimate: "Free — no resources created; console exploration and documentation exercise only."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

@@ -1,0 +1,11 @@
+id: C17-LAB10
+title: "Route 53 private zone for Brewbase service discovery"
+course: C17
+lesson: C17-L10
+tier: cloud-free
+cost_usd_estimate: "~$0.01 or less: Route 53 private hosted zone $0.50/month pro-rated to lab duration, plus negligible query charges."
+estimated_minutes: 50
+broken_start: true
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

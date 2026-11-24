@@ -1,0 +1,32 @@
+%% C17-D04 — Brewbase VPC topology: public, private and data subnets across two AZs
+graph TB
+    subgraph VPC["VPC 10.0.0.0/16 — ap-south-1"]
+        subgraph AZ_A["Availability Zone ap-south-1a"]
+            PubA["Public Subnet\n10.0.1.0/24\nALB, NAT Gateway"]
+            PrivA["Private Subnet\n10.0.11.0/24\nECS tasks, EC2"]
+            DataA["Data Subnet\n10.0.21.0/24\nRDS primary, Valkey"]
+        end
+        subgraph AZ_B["Availability Zone ap-south-1b"]
+            PubB["Public Subnet\n10.0.2.0/24\nALB (second AZ)"]
+            PrivB["Private Subnet\n10.0.12.0/24\nECS tasks, EC2"]
+            DataB["Data Subnet\n10.0.22.0/24\nRDS standby"]
+        end
+        IGW["Internet Gateway"]
+        NATGW["NAT Gateway\n(in PubA)"]
+        RoutePublic["Public Route Table\n0.0.0.0/0 → IGW"]
+        RoutePrivate["Private Route Table\n0.0.0.0/0 → NAT GW"]
+        RouteData["Data Route Table\n(no 0.0.0.0/0)"]
+    end
+
+    Internet["Internet"] --> IGW
+    IGW --> RoutePublic
+    RoutePublic --> PubA
+    RoutePublic --> PubB
+    PubA --> NATGW
+    NATGW --> RoutePrivate
+    RoutePrivate --> PrivA
+    RoutePrivate --> PrivB
+    RouteData --> DataA
+    RouteData --> DataB
+    PrivA -->|"App traffic"| DataA
+    PrivB -->|"App traffic"| DataB

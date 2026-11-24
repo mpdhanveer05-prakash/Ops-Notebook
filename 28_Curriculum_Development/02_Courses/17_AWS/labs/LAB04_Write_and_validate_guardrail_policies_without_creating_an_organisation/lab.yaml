@@ -1,0 +1,11 @@
+id: C17-LAB04
+title: "Write and validate guardrail policies without creating an organisation"
+course: C17
+lesson: C17-L04
+tier: cloud-free
+cost_usd_estimate: "No charge: Access Analyzer validate-policy is free. Creating an organisation is optional and upgrades a Free plan account to the Paid plan (credits are lost)."
+estimated_minutes: 40
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

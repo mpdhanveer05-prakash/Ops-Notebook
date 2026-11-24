@@ -1,0 +1,11 @@
+id: C17-LAB32
+title: "Enable GuardDuty, Config, and Security Hub"
+course: C17
+lesson: C17-L32
+tier: cloud-paid
+cost_usd_estimate: "GuardDuty/Config/Security Hub: free for first 30 days. Ongoing: ~$1-3/month. Lab cost: ~$0.00-0.01."
+estimated_minutes: 90
+broken_start: true
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

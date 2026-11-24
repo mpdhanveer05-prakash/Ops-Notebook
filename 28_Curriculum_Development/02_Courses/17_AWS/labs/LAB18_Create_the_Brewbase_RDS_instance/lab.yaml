@@ -1,0 +1,11 @@
+id: C17-LAB18
+title: "Create the Brewbase RDS PostgreSQL instance with Multi-AZ"
+course: C17
+lesson: C17-L18
+tier: cloud-paid
+cost_usd_estimate: "db.t3.micro Multi-AZ PostgreSQL 15: $0.034/hr × 2 hours = $0.07. gp3 storage 20 GB: negligible for 2 hours. Total ≈ $0.07–$0.10."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+

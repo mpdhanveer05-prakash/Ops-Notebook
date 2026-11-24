@@ -1,0 +1,22 @@
+%% C17-D12 — ECS Fargate service topology: task definition, service, ALB integration, and ECR image pull for Brewbase
+flowchart TD
+    ECR["ECR\nbrewbase/orders-api:latest"]
+    TaskDef["Task Definition\norders-api\nCPU: 256 Memory: 512\nPort: 3000"]
+    ECSService["ECS Service\nDesired: 2 tasks\nFargate launch type"]
+    ALB["ALB\nListener :80/:443"]
+    TG["Target Group\nbrewbase-orders-fargate\nPort 3000"]
+    Task1["Fargate Task 1\nap-south-1a\nENI: private IP"]
+    Task2["Fargate Task 2\nap-south-1b\nENI: private IP"]
+    CW["CloudWatch\nContainer Insights\nCPU + memory metrics"]
+    SG_Task["SG-Task\nallow 3000 from SG-ALB"]
+
+    ECR -->|"image pull"| TaskDef
+    TaskDef --> ECSService
+    ECSService --> Task1
+    ECSService --> Task2
+    ALB --> TG
+    TG --> Task1
+    TG --> Task2
+    Task1 --> SG_Task
+    Task2 --> SG_Task
+    ECSService --> CW

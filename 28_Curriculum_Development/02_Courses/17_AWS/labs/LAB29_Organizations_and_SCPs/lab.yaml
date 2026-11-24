@@ -1,0 +1,11 @@
+id: C17-LAB29
+title: "AWS Organizations and SCPs"
+course: C17
+lesson: C17-L29
+tier: cloud-paid
+cost_usd_estimate: "$0.00 — Organizations and SCPs have no cost."
+estimated_minutes: 60
+broken_start: true
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

@@ -1,0 +1,11 @@
+id: C17-LAB21
+title: "Deploy the Brewbase Python worker on ECS Fargate"
+course: C17
+lesson: C17-L21
+tier: cloud-paid
+cost_usd_estimate: "2x Fargate tasks (256 CPU / 512 MB) for 2 hours: ~$0.07–$0.10."
+estimated_minutes: 90
+broken_start: false
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft

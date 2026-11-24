@@ -1,0 +1,11 @@
+id: C17-LAB20
+title: "Deploy the Brewbase ASG with target-tracking scaling"
+course: C17
+lesson: C17-L20
+tier: cloud-paid
+cost_usd_estimate: "2x t3.small On-Demand: $0.023/hr x 2 x 2 hours = ~$0.09."
+estimated_minutes: 90
+broken_start: true
+automation: manual
+reason: "Steps require AWS CLI and console interaction; students must observe resource state changes in real-time."
+status: draft
