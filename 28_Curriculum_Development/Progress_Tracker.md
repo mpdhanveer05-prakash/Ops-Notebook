@@ -53,7 +53,7 @@
 | C14 Ansible | draft | **16/16 (draft)** | 16/16 written | 11 | designed | Complete in draft (committed 3269837); no Ansible commands run; labs draft |
 | C15 Kubernetes | draft | **37/37 (draft)** | 37/37 written | 29 | designed | Complete in draft (committed 3257e81); not validated against a real cluster |
 | C16 Cloud Fundamentals | draft | 27/27 | 27/27 | 0 | drafted | No real cloud or Linux validation; provider facts hedged, namespace/nftables labs never run |
-| C17 AWS | draft | 0/32 | 0/32 | 0 | designed | Free-tier rules re-check (R5) |
+| C17 AWS | draft | **32/32 (draft)** | 32/32 written | 15 | designed | Complete in draft (committed 778622c); no AWS commands run; labs draft only; L28/L29 under word-count target |
 | C18 Azure | draft | 0/28 | 0/28 | 0 | designed | Q3 (India free offer) |
 | C19 Google Cloud | draft | 0/24 | 0/24 | 0 | designed | |
 | C20 Multi-Cloud | draft | 0/22 | 0/20 | 0 | designed | |
