@@ -6,45 +6,45 @@
 
 html[data-theme="night"] {
   color-scheme: dark;
-  --ll-desk: #1c2622;
-  --ll-desk-deep: #151d1a;
-  --ll-paper: #2a2824;
-  --ll-paper-shade: #34312c;
-  --ll-slip: #2f2c27;
-  --ll-card: #2d2a25;
-  --ll-graph: #272a26;
-  --ll-kraft: #4a3f2e;
-  --ll-check: #26302a;
-  --ll-pad: #2b2822;
-  --ll-photo: #302d28;
-  --ll-rule-blue: #3f5675;
-  --ll-rule-red: #8a4a42;
-  --ll-pad-rule: #44526a;
-  --ll-check-rule: #4c6a4a;
-  --ll-sticky-yellow: #6b5d22;
-  --ll-sticky-green: #4a5a32;
-  --ll-sticky-orange: #6e4a2a;
-  --ll-sticky-pink: #6b3f3b;
-  --ll-sticky-blue: #34506a;
-  --ll-ink: #ece6da;
-  --ll-ink-soft: #d6cfc2;
-  --ll-ink-muted: #c4bcae;
-  --ll-ink-you: #9db8f0;
-  --ll-pencil: #a8a196;
-  --ll-pencil-text: #b3ac9f;
-  --ll-pencil-mark: #7d776d;
+  --ll-desk: #111418;
+  --ll-desk-deep: #0d1013;
+  --ll-paper: #171b21;
+  --ll-paper-shade: #1f2429;
+  --ll-slip: #1d222a;
+  --ll-card: #171b21;
+  --ll-graph: #131720;
+  --ll-kraft: #2a2418;
+  --ll-check: #182420;
+  --ll-pad: #111418;
+  --ll-photo: #1a1e26;
+  --ll-rule-blue: #2d4260;
+  --ll-rule-red: #6b3830;
+  --ll-pad-rule: #2f353e;
+  --ll-check-rule: #2a4535;
+  --ll-sticky-yellow: #3d3410;
+  --ll-sticky-green: #1e3020;
+  --ll-sticky-orange: #3c2010;
+  --ll-sticky-pink: #3c1e1e;
+  --ll-sticky-blue: #1a2e44;
+  --ll-ink: #e8e3d7;
+  --ll-ink-soft: #b8b3a8;
+  --ll-ink-muted: #938f86;
+  --ll-ink-you: #f08a5d;
+  --ll-pencil: #6e7480;
+  --ll-pencil-text: #938f86;
+  --ll-pencil-mark: #2f353e;
   --ll-red: #ef8a78;
-  --ll-green: #8cc79a;
-  --ll-marker: #e07a4f;
+  --ll-green: #7cc49d;
+  --ll-marker: #f08a5d;
   --ll-orange-text: #f0a274;
-  --ll-hi: #8a7420;
+  --ll-hi: #5a4a14;
   --ll-hi-deep: #e3c35a;
-  --ll-focus: #9db8f0;
-  --ll-link-hover: #c3d4f7;
-  --ll-check-ink: #8cc79a;
-  --ll-check-no: #ef8a78;
-  --ll-tape: rgb(220 214 200 / 0.18);
-  --ll-tape-edge: rgb(220 214 200 / 0.25);
+  --ll-focus: #f08a5d;
+  --ll-link-hover: #f4a882;
+  --ll-check-ink: #7cc49d;
+  --ll-check-no: #f08a5d;
+  --ll-tape: rgb(220 214 200 / 0.12);
+  --ll-tape-edge: rgb(220 214 200 / 0.18);
   --ll-shade: 0 0 0;
 }
 
@@ -55,9 +55,9 @@ html[data-theme="night"] {
   }
 }
 
-/* Long-form reading uses a plain text face; the hand font stays for titles, labels and badges. */
+/* Long-form reading uses the serif face; the sans font stays for labels and badges. */
 .prose-text {
-  font-family: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1rem;
   line-height: 1.65;
 }
@@ -77,7 +77,7 @@ html[data-theme="night"] {
 
 /* ---------------------------------------------------------------- rendered lesson Markdown */
 .lesson-prose {
-  font-family: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1rem;
   line-height: 1.7;
   color: var(--ll-ink);
@@ -86,7 +86,7 @@ html[data-theme="night"] {
 .lesson-prose > * + * { margin-top: 1rem; }
 .lesson-prose h1 { display: none; } /* the page renders the title itself */
 .lesson-prose h2 {
-  font-family: var(--font-hand), cursive;
+  font-family: var(--font-serif), Georgia, serif;
   font-size: 1.6rem;
   font-weight: 700;
   margin-top: 2.5rem;
@@ -94,7 +94,7 @@ html[data-theme="night"] {
   border-bottom: 2px solid var(--ll-pencil-mark);
   scroll-margin-top: calc(var(--header-height, 3.5rem) + 1rem);
 }
-.lesson-prose h3 { font-family: var(--font-hand), cursive; font-size: 1.25rem; font-weight: 700; margin-top: 1.75rem; }
+.lesson-prose h3 { font-family: var(--font-serif), Georgia, serif; font-size: 1.25rem; font-weight: 700; margin-top: 1.75rem; }
 .lesson-prose h4 { font-weight: 600; margin-top: 1.25rem; }
 .lesson-prose ul { list-style: disc; padding-inline-start: 1.5rem; }
 .lesson-prose ol { list-style: decimal; padding-inline-start: 1.5rem; }

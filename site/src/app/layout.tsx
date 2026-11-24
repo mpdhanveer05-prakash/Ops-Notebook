@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google"
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google"
 
 import "./globals.css"
 import "@/styles/site.css"
@@ -14,7 +14,8 @@ import { cn } from "@/lib/utils"
 import { Providers } from "./providers"
 
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" })
-const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-text" })
+const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-text" })
+const sourceSerif4 = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-serif-var" })
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ""
 
@@ -45,11 +46,9 @@ const shellZones: ShellZone[] = [
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="notebook" suppressHydrationWarning className={cn("antialiased", plexMono.variable, plexSans.variable)}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={cn("antialiased", plexMono.variable, plexSans.variable, sourceSerif4.variable)}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        {/* Self-hosted Kevin Sans. data-ll-fonts stops the ink engine fetching it from the Looseleaf site. */}
-        <link rel="stylesheet" href={`${BASE}/fonts/kevin-sans/kevin-sans.css`} data-ll-fonts="" />
       </head>
       <body className="min-h-svh bg-background text-foreground">
         <Providers>
