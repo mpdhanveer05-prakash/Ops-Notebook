@@ -58,7 +58,7 @@
 | C19 Google Cloud | draft | **24/24 (draft)** | 0/24 | 0 | designed | Complete in draft; no GCP commands run; labs draft only; covers IAM/VPC/Compute/Cloud SQL/Cloud Run/GKE/BigQuery/SCC/KMS/HA capstone |
 | C20 Multi-Cloud | draft | **22/22 (draft)** | 0/20 | 0 | designed | Complete in draft; no cloud commands run; labs draft only; covers architecture, migration, networking, identity, portability, governance, observability, cost, resilience, DNS failover |
 | C21 DevSecOps | draft | **29/29 (draft)** | 0/28 | 0 | designed | Complete in draft; no security tool commands run; labs draft only; covers OWASP, SAST/DAST/SCA, container security, supply chain (SBOM/Sigstore/SLSA), policy-as-code, admission control, secrets management, Zero Trust, Falco, compliance, incident response |
-| C22 SRE | draft | 0/22 | 0/20 | 0 | designed | |
+| C22 SRE | draft | 22/22 | 0/22 | 0 | lessons written | |
 | C23 Platform Engineering | draft | 0/25 | 0/22 | 0 | designed | |
 | C24 Infrastructure Engineering | draft | 0/22 | 0/20 | 0 | designed | Q1 (32 GB), Q5 (AD CS) |
 | C25 Observability | draft | 0/23 | 0/22 | 0 | designed | R1 object store |
