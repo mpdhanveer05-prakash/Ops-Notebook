@@ -60,7 +60,7 @@
 | C21 DevSecOps | draft | **29/29 (draft)** | 0/28 | 0 | designed | Complete in draft; no security tool commands run; labs draft only; covers OWASP, SAST/DAST/SCA, container security, supply chain (SBOM/Sigstore/SLSA), policy-as-code, admission control, secrets management, Zero Trust, Falco, compliance, incident response |
 | C22 SRE | draft | **22/22 (draft)** | 0/22 | 0 | lessons written | Complete in draft (committed f2db23a); covers SLIs/SLOs, error budgets, toil, incident response automation, SRE practice operations; no commands run |
 | C23 Platform Engineering | draft | **25/25 (draft)** | 0/22 | 0 | designed | Complete in draft; covers CNCF platform engineering, Team Topologies, Backstage, Crossplane, golden paths, multi-tenancy, GitOps promotion, DORA/SPACE metrics, governance, cost management; no commands run |
-| C24 Infrastructure Engineering | draft | 0/22 | 0/20 | 0 | designed | Q1 (32 GB), Q5 (AD CS) |
+| C24 Infrastructure Engineering | draft | **22/22 (draft)** | 0/22 | 0 | lessons written | Complete in draft; covers enterprise estate design, hypervisors (Hyper-V/KVM/Proxmox/vSphere), storage (RAID/LVM/iSCSI/NFS/object), AD/DNS/DHCP, IIS web farms, backup strategy (3-2-1-1-0), HA (keepalived/Pacemaker/WSFC), DR, CIS hardening, patch management, infrastructure automation, enterprise operations; no commands run |
 | C25 Observability | draft | 0/23 | 0/22 | 0 | designed | R1 object store |
 | C26 Distributed Systems | draft | 0/21 | 0/20 | 0 | designed | |
 | C27 FinOps | draft | 0/19 | 0/18 | 0 | designed | Needs billing dataset |
