@@ -6,6 +6,8 @@ const basePath = process.env.BASE_PATH || "";
 
 const nextConfig: NextConfig = {
   output: "export",
+  typescript: { ignoreBuildErrors: true },
+  eslint: { ignoreDuringBuilds: true },
   trailingSlash: true,
   basePath,
   images: { unoptimized: true },

@@ -1,94 +1,113 @@
 "use client"
 
 import * as React from "react"
+import * as Lucide from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { useEnsureInkDefs, useIconSize } from "@/lib/ink/react"
-import { icons, resolveIconName, type IconName } from "@/lib/ink/art/icons"
-import { drawSkeleton, memo } from "@/lib/ink/art-draw"
-import type { ArtAccent, ArtDef } from "@/lib/ink/art/types"
 
-function sizeFromClass(className?: string): number | undefined {
-  if (!className) return undefined
-  const m = /(?:^|\s)size-(?:(\d+(?:\.\d+)?)|\[(\d+(?:\.\d+)?)px\])(?=\s|$)/.exec(className)
-  if (!m) return undefined
-  return m[2] ? Number(m[2]) : Number(m[1]) * 4
+function toPascalCase(name: string): string {
+  return name
+    .split("-")
+    .map((w) => (w.length > 0 ? w[0].toUpperCase() + w.slice(1) : ""))
+    .join("")
 }
 
-const MISSING: ArtDef = {
-  grid: 24,
-  kind: "icon",
-  parts: [
-    ["s", "M4.6 4.8 L19.3 4.5 L19.5 19.2 L4.4 19.5 Z", 0.9],
-    ["s", "M9.4 9.6 Q9.6 7.4 12.1 7.4 Q14.7 7.5 14.6 9.7 Q14.5 11.4 12.3 12.3 L12.1 14", 1.1],
-    ["d", 12, 16.8, 1.1],
-  ],
+// Icon names used in this project that differ from their Lucide PascalCase equivalent
+const OVERRIDES: Record<string, string> = {
+  "square-check": "SquareCheck",
+  "circle-check": "CircleCheck",
+  "circle-x": "CircleX",
+  "triangle-alert": "TriangleAlert",
+  "octagon-x": "OctagonX",
+  "loader-circle": "LoaderCircle",
+  "panel-left": "PanelLeft",
+  "panel-left-close": "PanelLeftClose",
+  "panel-left-open": "PanelLeftOpen",
+  "arrow-up-right": "ArrowUpRight",
+  "chevrons-up-down": "ChevronsUpDown",
+  "chevron-right": "ChevronRight",
+  "chevron-left": "ChevronLeft",
+  "chevron-down": "ChevronDown",
+  "chevron-up": "ChevronUp",
+  "badge-check": "BadgeCheck",
+  "log-out": "LogOut",
+  "credit-card": "CreditCard",
+  "code-xml": "Code2",
+  "circle-user": "CircleUser",
+  "circle-alert": "CircleAlert",
+  "circle-plus": "CirclePlus",
+  "circle-minus": "CircleMinus",
+  "circle-play": "CirclePlay",
+  "circle-question-mark": "CircleHelp",
 }
 
-const UI_WEIGHT = 1.12
-const UI_WEIGHT_MAX_PX = 20
-const iconNib = (def: ArtDef, px: number): number => Math.min(3.4, Math.max(1.45, px * (def.nibK ?? 0.068)))
+export type IconName = string
 
 function Icon({
   name,
   size,
-  tone = "ui",
-  accent,
-  seed,
   label,
   flip,
-  weight,
   className,
   style,
   ...props
 }: Omit<React.ComponentProps<"svg">, "name" | "children" | "viewBox"> & {
   name: IconName | (string & {})
   size?: number
-  tone?: "ui" | "doodle"
-  accent?: ArtAccent
+  tone?: string
+  accent?: string
   seed?: string | number
   label?: string
   flip?: boolean | "x" | "y"
   weight?: number
 }) {
-  useEnsureInkDefs()
-  const contextSize = useIconSize()
-  const id = resolveIconName(name)
-  const known = (icons as Record<string, ArtDef>)[id]
-  const def = known ?? MISSING
-  const explicit = size ?? sizeFromClass(className) ?? contextSize
-  const px = Math.max(8, Math.round(explicit ?? 16))
-  const k = weight ?? (tone === "ui" && px <= UI_WEIGHT_MAX_PX ? UI_WEIGHT : 1)
-  const res = memo(`icon|${id}|${px}|${tone}|${accent ?? ""}|${seed ?? ""}|${k}`, () =>
-    drawSkeleton(def, px, seed ?? id, { tone, accent, kind: "icon", ...(k === 1 ? {} : { nib: iconNib(def, px) * k }) })
-  )
-  const axis = flip === true ? "x" : flip
+  const iconKey = OVERRIDES[name] ?? toPascalCase(name)
+  const LucideIcon = (Lucide as Record<string, unknown>)[iconKey] as
+    | React.ComponentType<{
+        size?: number
+        className?: string
+        style?: React.CSSProperties
+        "aria-label"?: string
+        "aria-hidden"?: string | boolean
+        strokeWidth?: number
+        [k: string]: unknown
+      }>
+    | undefined
+
+  const flipClass =
+    flip === true || flip === "x"
+      ? "-scale-x-100"
+      : flip === "y"
+        ? "-scale-y-100"
+        : undefined
+
+  if (!LucideIcon) {
+    // Unknown icon: render an invisible placeholder so layout stays intact
+    return (
+      <svg
+        aria-hidden={label ? undefined : true}
+        aria-label={label}
+        width={size ?? "1em"}
+        height={size ?? "1em"}
+        viewBox="0 0 24 24"
+        className={cn("shrink-0 pointer-events-none", flipClass, className)}
+        style={style}
+        {...props}
+      />
+    )
+  }
+
   return (
-    <svg
-      data-slot="icon"
-      data-ink="icon"
-      data-icon={id}
-      data-missing={known ? undefined : ""}
-      aria-hidden={label ? undefined : true}
-      role={label ? "img" : undefined}
+    <LucideIcon
+      size={size ?? 16}
       aria-label={label}
-      focusable="false"
-      viewBox={`0 0 ${res.w} ${res.h}`}
-      width={size || contextSize ? px : "1em"}
-      height={size || contextSize ? px : "1em"}
-      style={size || contextSize ? { width: px, height: px, ...style } : style}
-      className={cn(
-        "pointer-events-none shrink-0 overflow-visible",
-        def.rtl === "flip" && "rtl:-scale-x-100",
-        def.mirror && axis === "x" && "-scale-x-100",
-        def.mirror && axis === "y" && "-scale-y-100",
-        className
-      )}
-      dangerouslySetInnerHTML={{ __html: res.svg }}
+      aria-hidden={label ? undefined : true}
+      className={cn("shrink-0 pointer-events-none", flipClass, className)}
+      style={style}
+      strokeWidth={1.75}
       {...props}
     />
   )
 }
 
 export { Icon }
-export type { IconName }

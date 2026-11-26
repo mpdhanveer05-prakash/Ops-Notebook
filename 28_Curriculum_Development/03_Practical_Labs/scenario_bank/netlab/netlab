@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# netlab: build and tear down practice networks made of Linux network namespaces.
+#
+#   sudo netlab up <topology>       build a topology (see: netlab list)
+#   sudo netlab down <topology>     delete everything that topology created
+#   sudo netlab reset               delete every netlab topology
+#   netlab list                     show available topologies
+#   netlab status                   show running topologies and their nodes
+#   sudo netlab exec <node> <cmd>   run a command inside a node, e.g. sudo netlab exec h1 ping -c 2 10.0.12.2
+#
+# Topologies live in ./topologies/<name>.sh next to this script, or in $NETLAB_TOPOLOGY_PATH (colon-separated),
+# so a lab can ship its own topology file. STATUS: draft, not yet executed (see lib.sh).
+
+set -euo pipefail
+NETLAB_HOME="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+# shellcheck source=lib.sh
+source "$NETLAB_HOME/lib.sh"
+
+find_topology() {
+  local name=$1 dir
+  local IFS=:
+  for dir in ${NETLAB_TOPOLOGY_PATH:-} "$NETLAB_HOME/topologies"; do
+    [[ -n $dir && -f "$dir/$name.sh" ]] && { echo "$dir/$name.sh"; return 0; }
+  done
+  nl_die "unknown topology '$name' (try: netlab list)"
+}
+
+cmd=${1:-help}
+shift || true
+case $cmd in
+  up)
+    [[ $# -eq 1 ]] || nl_die "usage: sudo netlab up <topology>"
+    nl_require_root up
+    file=$(find_topology "$1")
+    export NETLAB_TOPOLOGY=$1
+    [[ -f $(nl_state_file) ]] && nl_die "topology '$1' is already up (sudo netlab down $1 first)"
+    # If building fails half-way, remove what was created so the learner can simply retry.
+    trap 'echo "netlab: building $NETLAB_TOPOLOGY failed; cleaning up" >&2; nl_down_topology "$NETLAB_TOPOLOGY"' ERR
+    # shellcheck source=/dev/null
+    source "$file"
+    trap - ERR
+    echo "netlab: topology '$1' is up. Nodes: $(paste -sd' ' "$(nl_state_file)")"
+    ;;
+  down)
+    [[ $# -eq 1 ]] || nl_die "usage: sudo netlab down <topology>"
+    nl_require_root down
+    nl_down_topology "$1"
+    echo "netlab: topology '$1' is down"
+    ;;
+  reset)
+    nl_require_root reset
+    shopt -s nullglob
+    for f in "$NETLAB_STATE_DIR"/*.nodes; do
+      nl_down_topology "$(basename "$f" .nodes)"
+    done
+    echo "netlab: all topologies removed"
+    ;;
+  list)
+    for f in "$NETLAB_HOME"/topologies/*.sh; do
+      printf '%-12s %s\n' "$(basename "$f" .sh)" "$(sed -n 's/^# summary: //p' "$f")"
+    done
+    ;;
+  status)
+    shopt -s nullglob
+    found=0
+    for f in "$NETLAB_STATE_DIR"/*.nodes; do
+      found=1
+      echo "$(basename "$f" .nodes): $(paste -sd' ' "$f")"
+    done
+    [[ $found -eq 1 ]] || echo "no netlab topologies are running"
+    ;;
+  exec)
+    [[ $# -ge 2 ]] || nl_die "usage: sudo netlab exec <node> <command...>"
+    nl_require_root exec
+    node=$1; shift
+    exec ip netns exec "$node" "$@"
+    ;;
+  help|-h|--help)
+    sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+  *)
+    nl_die "unknown command '$cmd' (try: netlab help)"
+    ;;
+esac
