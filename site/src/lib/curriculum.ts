@@ -164,7 +164,8 @@ function stripFrontMatter(md: string): { meta: Record<string, string>; body: str
 
 /** Rewrite relative repository links (../exercises/L01_answers.md, ../labs/LAB01_x/README.md, ../../lessons/L01_x.md) to site routes. */
 function rewriteLinks(html: string, c: Course) {
-  const base = `/courses/${c.slug}`
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
+  const base = `${basePath}/courses/${c.slug}`
   return html
     .replace(/href="(?:\.\.\/)+exercises\/L(\d+)_(answers|hints|solution)\.md"/g, (_, n, k) => `href="${base}/l${n}/${k}/"`)
     .replace(/href="(?:\.\.\/)+labs\/LAB(\d+)_[^"/]*\/(?:README\.md)?"/g, (_, n) => `href="${base}/labs/lab${n}/"`)
