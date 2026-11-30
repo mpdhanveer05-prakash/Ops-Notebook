@@ -4,6 +4,23 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as React from "react"
 
+function useScrollToTop() {
+  const pathname = usePathname()
+  const isHistoryNav = React.useRef(false)
+
+  React.useEffect(() => {
+    const mark = () => { isHistoryNav.current = true }
+    window.addEventListener("popstate", mark)
+    return () => window.removeEventListener("popstate", mark)
+  }, [])
+
+  React.useEffect(() => {
+    if (isHistoryNav.current) { isHistoryNav.current = false; return }
+    if (window.location.hash) return
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }, [pathname])
+}
+
 import { SearchButton } from "@/components/site/search"
 import { NAV, SITE } from "@/lib/site"
 import { type Theme, updateSettings, useSettings } from "@/lib/settings"
@@ -164,6 +181,7 @@ function SiteHeader() {
 }
 
 export function AppShell({ children }: { zones?: ShellZone[]; children: React.ReactNode }) {
+  useScrollToTop()
   return (
     <div>
       <a
