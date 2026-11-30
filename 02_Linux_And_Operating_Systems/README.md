@@ -30,18 +30,17 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M02-005 | [The Linux Command Line (William Shotts)](https://linuxcommand.org/) | Book | Beginner | Combined | Free | Stage 1-2 | Classic beginner-friendly book, legally free to download under Creative Commons |
 | M02-004 | [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/) | Hands-on Lab / Platform | Beginner | Practical | Free | Stage 1-2 | Free, gamified, real-shell practice that builds the investigative mindset needed for troubleshooting |
 | M02-002 | [Linux Upskill Challenge](https://linuxupskillchallenge.org/) | Course / Structured Programme | Beginner | Practical | Free | Stage 2 | Month-long hands-on course built around operating your own VM server, mirroring real sysadmin work |
-| M02-006 | [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/) | Official Documentation | Beginner-Intermediate | Theoretical | Free | Stage 2-3 | The authoritative reference for Bash semantics, essential when scripts behave unexpectedly |
-| M02-007 | [Greg's Wiki BashGuide (with Bash FAQ & Pitfalls)](https://mywiki.wooledge.org/BashGuide) | Tutorial / Guide | Beginner-Intermediate | Combined | Free | Stage 2-3 | Community-standard guide that teaches correct Bash, complemented by the famous Bash Pitfalls and FAQ pages |
-| M02-012 | [Ubuntu Server documentation](https://ubuntu.com/server/docs/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Official docs for the most widely deployed Linux on public clouds, including tutorials and how-to guides |
-| M02-015 | [Windows Server documentation](https://learn.microsoft.com/en-us/windows-server/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-5 | Authoritative docs for the server OS that still dominates enterprise infrastructure |
-| M02-016 | [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Official docs and learning content for the automation shell used across Windows and Azure |
-| M02-008 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Practical | Free | Stage 2-5 | Industry-standard linter; every warning links to an explanation, so it teaches good scripting while you work |
-| M02-017 | [Under The Wire (PowerShell wargames)](https://underthewire.tech/) | Hands-on Lab / Platform | Beginner-Intermediate | Practical | Free | Stage 2-3 | Rare free hands-on PowerShell practice environment: the Windows counterpart to OverTheWire |
-| M02-010 | [systemd documentation (systemd.io and man pages)](https://systemd.io/) | Official Documentation | Intermediate | Theoretical | Free | Stage 2-4 | Authoritative source for the init and service manager used by virtually every modern distribution |
-| M02-009 | [ArchWiki](https://wiki.archlinux.org/) | Reference / Tool | Intermediate-Advanced | Combined | Free | Stage 3-6 | Widely regarded as the best Linux reference wiki; most pages apply to any distribution |
-| M02-011 | [Red Hat Enterprise Linux documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/) | Official Documentation | Intermediate-Advanced | Combined | Free | Stage 3-6 | Authoritative enterprise Linux documentation used across banks, telcos and IT services; maps to RHCSA/RHCE |
-| M02-014 | [SadServers: Linux troubleshooting scenarios](https://sadservers.com/) | Hands-on Lab / Platform | Intermediate-Advanced | Practical | Freemium | Stage 3-7 | Browser-accessible broken VMs (often called LeetCode for Linux) that mirror troubleshooting interviews and on-call work |
-| M02-013 | [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) | Reference / Tool | Advanced | Combined | Free | Stage 4-6 | The definitive free collection on Linux performance from the industry's best-known performance engineer |
+| M02-006 | [Greg's Wiki BashGuide (with Bash FAQ & Pitfalls)](https://mywiki.wooledge.org/BashGuide) | Tutorial / Guide | Beginner-Intermediate | Combined | Free | Stage 2-3 | Community-standard guide that teaches correct Bash, complemented by the famous Bash Pitfalls and FAQ pages |
+| M02-011 | [Ubuntu Server documentation](https://ubuntu.com/server/docs/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Official docs for the most widely deployed Linux on public clouds, including tutorials and how-to guides |
+| M02-014 | [Windows Server documentation](https://learn.microsoft.com/en-us/windows-server/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-5 | Authoritative docs for the server OS that still dominates enterprise infrastructure |
+| M02-015 | [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Official docs and learning content for the automation shell used across Windows and Azure |
+| M02-007 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Practical | Free | Stage 2-5 | Industry-standard linter; every warning links to an explanation, so it teaches good scripting while you work |
+| M02-016 | [Under The Wire (PowerShell wargames)](https://underthewire.tech/) | Hands-on Lab / Platform | Beginner-Intermediate | Practical | Free | Stage 2-3 | Rare free hands-on PowerShell practice environment: the Windows counterpart to OverTheWire |
+| M02-009 | [systemd documentation (systemd.io and man pages)](https://systemd.io/) | Official Documentation | Intermediate | Theoretical | Free | Stage 2-4 | Authoritative source for the init and service manager used by virtually every modern distribution |
+| M02-008 | [ArchWiki](https://wiki.archlinux.org/) | Reference / Tool | Intermediate-Advanced | Combined | Free | Stage 3-6 | Widely regarded as the best Linux reference wiki; most pages apply to any distribution |
+| M02-010 | [Red Hat Enterprise Linux documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/) | Official Documentation | Intermediate-Advanced | Combined | Free | Stage 3-6 | Authoritative enterprise Linux documentation used across banks, telcos and IT services; maps to RHCSA/RHCE |
+| M02-013 | [SadServers: Linux troubleshooting scenarios](https://sadservers.com/) | Hands-on Lab / Platform | Intermediate-Advanced | Practical | Freemium | Stage 3-7 | Browser-accessible broken VMs (often called LeetCode for Linux) that mirror troubleshooting interviews and on-call work |
+| M02-012 | [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) | Reference / Tool | Advanced | Combined | Free | Stage 4-6 | The definitive free collection on Linux performance from the industry's best-known performance engineer |
 
 ### Also relevant (primary home in another module)
 
@@ -58,7 +57,7 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M21-001 | [KodeKloud Engineer (real-world DevOps task simulator)](https://engineer.kodekloud.com/) | Hands-on Lab / Platform | Beginner-Intermediate | Freemium |
 | M07-008 | [Containers From Scratch (Liz Rice, GOTO 2018)](https://www.youtube.com/watch?v=8fi7uSYlOdc) | Video Course | Intermediate | Free |
 
-**Coverage:** 5 theoretical · 9 practical · 13 combined; 9 official docs/standards; 9 with hands-on practice.
+**Coverage:** 4 theoretical · 9 practical · 13 combined; 8 official docs/standards; 9 with hands-on practice.
 
 ## Practical exercises
 

@@ -32,12 +32,12 @@ Builds the internal developer platform: self-service infrastructure, golden path
 | M02-003 | [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/training/introduction-to-linux/) | Course / Structured Programme | Beginner | Free (registration required) |
 | M02-004 | [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/) | Hands-on Lab / Platform | Beginner | Free |
 | M02-005 | [The Linux Command Line (William Shotts)](https://linuxcommand.org/) | Book | Beginner | Free |
-| M02-007 | [Greg's Wiki BashGuide (with Bash FAQ & Pitfalls)](https://mywiki.wooledge.org/BashGuide) | Tutorial / Guide | Beginner-Intermediate | Free |
-| M02-008 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Free |
+| M02-006 | [Greg's Wiki BashGuide (with Bash FAQ & Pitfalls)](https://mywiki.wooledge.org/BashGuide) | Tutorial / Guide | Beginner-Intermediate | Free |
+| M02-007 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Free |
 | M03-002 | [Cisco Networking Academy: Networking Basics](https://www.netacad.com/courses/networking-basics) | Course / Structured Programme | Beginner | Free (registration required) |
-| M03-003 | [Professor Messer CompTIA Network+ (N10-009) Training Course](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/) | Video Course | Beginner | Free |
-| M03-004 | [Practical Networking: Subnetting Mastery](https://www.practicalnetworking.net/stand-alone/subnetting-mastery/) | Tutorial / Guide | Beginner | Free |
-| M03-005 | [Cloudflare Learning Center](https://www.cloudflare.com/learning/) | Tutorial / Guide | Beginner | Free |
+| M03-004 | [Professor Messer CompTIA Network+ (N10-009) Training Course](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/) | Video Course | Beginner | Free |
+| M03-005 | [Practical Networking: Subnetting Mastery](https://www.practicalnetworking.net/stand-alone/subnetting-mastery/) | Tutorial / Guide | Beginner | Free |
+| - | [Cloudflare Learning Center](https://www.cloudflare.com/learning/) | Tutorial / Guide | Beginner | Free |
 | M04-003 | [Python for Everybody (PY4E)](https://www.py4e.com/) | Course / Structured Programme | Beginner | Free |
 | M04-002 | [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/) | Book | Beginner | Free |
 | M05-001 | [Pro Git (book)](https://git-scm.com/book/en/v2) | Book | Beginner-Intermediate | Free |
@@ -96,8 +96,8 @@ Builds the internal developer platform: self-service infrastructure, golden path
 |---|---|---|---|---|
 | M16-003 | [Backstage documentation](https://backstage.io/docs/overview/what-is-backstage) | Official Documentation | Intermediate-Advanced | Free |
 | M16-007 | [Platform Engineering on Kubernetes: companion repository (Mauricio Salatino)](https://github.com/salaboy/platforms-on-k8s) | GitHub Repository / Project | Advanced | Free |
-| M08-020 | [podinfo (sample Go microservice for Kubernetes)](https://github.com/stefanprodan/podinfo) | GitHub Repository / Project | Intermediate | Free |
-| M08-021 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | GitHub Repository / Project | Intermediate-Advanced | Free |
+| M08-021 | [podinfo (sample Go microservice for Kubernetes)](https://github.com/stefanprodan/podinfo) | GitHub Repository / Project | Intermediate | Free |
+| M08-022 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | GitHub Repository / Project | Intermediate-Advanced | Free |
 | M24-003 | [How We Use Golden Paths to Solve Fragmentation in Our Software Ecosystem (Spotify)](https://engineering.atspotify.com/2020/08/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem/) | Engineering Blog / Case Study | Intermediate | Free |
 
 **Projects:** [A2](../22_GitHub_Projects/README.md#a2), [A6](../22_GitHub_Projects/README.md#a6)
@@ -112,7 +112,7 @@ Builds the internal developer platform: self-service infrastructure, golden path
 |---|---|---|---|---|
 | M16-002 | [CNCF Platform Engineering Maturity Model](https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/) | Standard / Framework | Intermediate-Advanced | Free |
 | M20-001 | [DORA capabilities catalog and metrics](https://dora.dev/capabilities/) | Standard / Framework | Intermediate | Free |
-| M08-018 | [Kubernetes Security Checklist (with Pod Security Standards)](https://kubernetes.io/docs/concepts/security/security-checklist/) | Official Documentation | Intermediate | Free |
+| M08-019 | [Kubernetes Security Checklist (with Pod Security Standards)](https://kubernetes.io/docs/concepts/security/security-checklist/) | Official Documentation | Intermediate | Free |
 | M08-014 | [Amazon EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html) | Official Documentation | Intermediate-Advanced | Free |
 | M19-003 | [OpenCost](https://opencost.io/) | Official Documentation | Intermediate-Advanced | Free |
 | M15-002 | [The Site Reliability Workbook](https://sre.google/workbook/table-of-contents/) | Book | Intermediate-Advanced | Free |
@@ -130,7 +130,7 @@ Builds the internal developer platform: self-service infrastructure, golden path
 | M18-005 | [The System Design Primer](https://github.com/donnemartin/system-design-primer) | GitHub Repository / Project | Intermediate-Advanced | Free |
 | M25-001 | [DevOps Exercises (interview questions and exercises)](https://github.com/bregman-arie/devops-exercises) | GitHub Repository / Project | All levels | Free |
 | M16-004 | [PlatformEngineering.org (community, blog and resources)](https://platformengineering.org/) | Community / Newsletter | Intermediate-Advanced | Freemium |
-| M24-012 | [CNCF YouTube channel (KubeCon + CloudNativeCon talks)](https://www.youtube.com/@cncf) | Conference Talks | Intermediate-Advanced | Free |
+| M24-011 | [CNCF YouTube channel (KubeCon + CloudNativeCon talks)](https://www.youtube.com/@cncf) | Conference Talks | Intermediate-Advanced | Free |
 | M27-001 | [CNCF certification curricula (KCNA, CKA, CKAD, CKS, KCSA and more)](https://github.com/cncf/curriculum) | Reference / Tool | Intermediate-Advanced | Free |
 
 **Exit criteria:** Can present a platform design, its trade-offs and how you would measure developer experience.

@@ -34,10 +34,11 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | ID | Resource | Type | Level | Cost |
 |---|---|---|---|---|
 | M19-001 | [FinOps Framework (FinOps Foundation)](https://www.finops.org/framework/) | Standard / Framework | Beginner-Intermediate | Free |
+| M08-017 | [Google Kubernetes Engine (GKE) documentation](https://docs.cloud.google.com/kubernetes-engine/docs) | Official Documentation | Intermediate-Advanced | Free |
 | M22-001 | [The Cloud Resume Challenge](https://cloudresumechallenge.dev/) | Project / Challenge | Beginner-Intermediate | Free |
 | M24-006 | [Google Cloud Blog (incl. SRE and DevOps posts)](https://cloud.google.com/blog) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
 
-**Coverage:** 3 theoretical · 4 practical · 1 combined; 4 official docs/standards; 3 with hands-on practice.
+**Coverage:** 3 theoretical · 4 practical · 2 combined; 5 official docs/standards; 3 with hands-on practice.
 
 ## Practical exercises
 

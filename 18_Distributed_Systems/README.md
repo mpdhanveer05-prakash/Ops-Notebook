@@ -45,9 +45,9 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M11-004 | [Azure Architecture Center (incl. Cloud Design Patterns)](https://learn.microsoft.com/en-us/azure/architecture/) | Official Documentation | Intermediate-Advanced | Free |
 | M12-003 | [Google Cloud Architecture Center (incl. Well-Architected Framework)](https://docs.cloud.google.com/architecture) | Official Documentation | Intermediate-Advanced | Free |
 | M24-001 | [Netflix TechBlog](https://netflixtechblog.com/) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
-| M24-009 | [Flipkart Tech Blog](https://blog.flipkart.tech/) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
+| M24-012 | [Uber Engineering Blog](https://www.uber.com/blog/engineering/) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
 | M10-005 | [The Amazon Builders' Library](https://builder.aws.com/learn/topics/builders-library) | Research Paper / Whitepaper | Advanced | Free |
-| M14-013 | [Dapper, a Large-Scale Distributed Systems Tracing Infrastructure](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) | Research Paper / Whitepaper | Advanced | Free |
+| M14-012 | [Dapper, a Large-Scale Distributed Systems Tracing Infrastructure](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) | Research Paper / Whitepaper | Advanced | Free |
 
 **Coverage:** 11 theoretical · 1 practical · 7 combined; 7 official docs/standards; 6 with hands-on practice.
 

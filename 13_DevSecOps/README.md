@@ -56,26 +56,25 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 
 | ID | Resource | Type | Level | Cost |
 |---|---|---|---|---|
-| M03-005 | [Cloudflare Learning Center](https://www.cloudflare.com/learning/) | Tutorial / Guide | Beginner | Free |
 | M05-004 | [GitHub Docs](https://docs.github.com/en) | Official Documentation | Beginner-Intermediate | Free |
 | M05-006 | [GitLab Docs](https://docs.gitlab.com/) | Official Documentation | Beginner-Intermediate | Free |
-| M14-010 | [Splunk free training (Splunk Education)](https://www.splunk.com/en_us/training/free-courses/overview.html) | Course / Structured Programme | Beginner-Intermediate | Free (registration required) |
+| M14-009 | [Splunk free training (Splunk Education)](https://www.splunk.com/en_us/training/free-courses/overview.html) | Course / Structured Programme | Beginner-Intermediate | Free (registration required) |
 | M03-007 | [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/) | Tutorial / Guide | Intermediate | Free |
 | M07-006 | [OWASP Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) | Reference / Tool | Intermediate | Free |
 | M03-011 | [nftables wiki (Linux firewalling)](https://wiki.nftables.org/) | Official Documentation | Intermediate | Free |
 | M14-007 | [Elastic documentation (Elasticsearch, Kibana, Elastic Stack)](https://www.elastic.co/docs) | Official Documentation | Intermediate | Freemium |
 | M14-008 | [OpenSearch documentation](https://docs.opensearch.org/latest/) | Official Documentation | Intermediate | Free |
 | M07-004 | [Docker: Building best practices](https://docs.docker.com/build/building/best-practices/) | Official Documentation | Intermediate | Free |
-| M08-018 | [Kubernetes Security Checklist (with Pod Security Standards)](https://kubernetes.io/docs/concepts/security/security-checklist/) | Official Documentation | Intermediate | Free |
+| M08-019 | [Kubernetes Security Checklist (with Pod Security Standards)](https://kubernetes.io/docs/concepts/security/security-checklist/) | Official Documentation | Intermediate | Free |
 | M06-010 | [OWASP Top 10 CI/CD Security Risks](https://owasp.org/projects/top-10-cicd-security-risks) | Standard / Framework | Intermediate-Advanced | Free |
 | M09-015 | [Open Policy Agent (OPA) documentation](https://www.openpolicyagent.org/docs/) | Official Documentation | Intermediate-Advanced | Free |
 | M06-011 | [GitHub Actions: Secure use reference (security hardening)](https://docs.github.com/en/actions/reference/security/secure-use) | Official Documentation | Intermediate-Advanced | Free |
 | M20-006 | [Prowler (open-source cloud security auditing)](https://github.com/prowler-cloud/prowler) | GitHub Repository / Project | Intermediate | Free |
 | M24-002 | [The Cloudflare Blog (incl. detailed outage postmortems)](https://blog.cloudflare.com/) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
-| M08-017 | [Kubernetes Goat](https://github.com/madhuakula/kubernetes-goat) | Hands-on Lab / Platform | Intermediate-Advanced | Free |
+| M08-018 | [Kubernetes Goat](https://github.com/madhuakula/kubernetes-goat) | Hands-on Lab / Platform | Intermediate-Advanced | Free |
 | M15-003 | [Building Secure and Reliable Systems](https://google.github.io/building-secure-and-reliable-systems/raw/toc.html) | Book | Advanced | Free |
 
-**Coverage:** 14 theoretical · 18 practical · 12 combined; 27 official docs/standards; 16 with hands-on practice.
+**Coverage:** 13 theoretical · 18 practical · 12 combined; 27 official docs/standards; 16 with hands-on practice.
 
 ## Practical exercises
 

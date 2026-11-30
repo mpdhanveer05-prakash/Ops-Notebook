@@ -42,13 +42,12 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 |---|---|---|---|---|
 | M01-001 | [CS50x: Introduction to Computer Science](https://cs50.harvard.edu/x/) | Course / Structured Programme | Beginner | Free |
 | M01-004 | [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/) | Course / Structured Programme | Beginner | Free |
-| M02-006 | [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/) | Official Documentation | Beginner-Intermediate | Free |
 | M03-006 | [MDN Web Docs: HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) | Official Documentation | Beginner-Intermediate | Free |
-| M02-007 | [Greg's Wiki BashGuide (with Bash FAQ & Pitfalls)](https://mywiki.wooledge.org/BashGuide) | Tutorial / Guide | Beginner-Intermediate | Free |
-| M02-016 | [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) | Official Documentation | Beginner-Intermediate | Free |
-| M02-008 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Free |
+| M02-006 | [Greg's Wiki BashGuide (with Bash FAQ & Pitfalls)](https://mywiki.wooledge.org/BashGuide) | Tutorial / Guide | Beginner-Intermediate | Free |
+| M02-015 | [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) | Official Documentation | Beginner-Intermediate | Free |
+| M02-007 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Free |
 
-**Coverage:** 3 theoretical · 6 practical · 9 combined; 7 official docs/standards; 10 with hands-on practice.
+**Coverage:** 2 theoretical · 6 practical · 9 combined; 6 official docs/standards; 10 with hands-on practice.
 
 ## Practical exercises
 

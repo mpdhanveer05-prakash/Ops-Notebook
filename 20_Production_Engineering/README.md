@@ -38,12 +38,12 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M06-006 | [BlueGreenDeployment and CanaryRelease (Martin Fowler bliki)](https://martinfowler.com/bliki/BlueGreenDeployment.html) | Tutorial / Guide | Beginner-Intermediate | Free |
 | M03-009 | [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/) | Official Documentation | Intermediate | Free |
 | M08-006 | [A visual guide on troubleshooting Kubernetes deployments](https://learnkube.com/troubleshooting-deployments) | Tutorial / Guide | Intermediate | Free |
-| M02-014 | [SadServers: Linux troubleshooting scenarios](https://sadservers.com/) | Hands-on Lab / Platform | Intermediate-Advanced | Freemium |
+| M02-013 | [SadServers: Linux troubleshooting scenarios](https://sadservers.com/) | Hands-on Lab / Platform | Intermediate-Advanced | Freemium |
 | M15-006 | [PagerDuty Incident Response Guide](https://docs.pagerduty.com/ops-guides/incident-response-guide) | Tutorial / Guide | Beginner-Intermediate | Free |
 | M13-006 | [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) | Standard / Framework | Intermediate | Free (registration required) |
 | M10-003 | [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) | Standard / Framework | Intermediate-Advanced | Free |
 | M15-001 | [Site Reliability Engineering (the Google SRE book)](https://sre.google/sre-book/table-of-contents/) | Book | Intermediate-Advanced | Free |
-| M02-013 | [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) | Reference / Tool | Advanced | Free |
+| M02-012 | [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) | Reference / Tool | Advanced | Free |
 | M11-006 | [Microsoft Cloud Adoption Framework for Azure](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/) | Standard / Framework | Intermediate-Advanced | Free |
 | M15-007 | [Post-mortems collection (Dan Luu)](https://github.com/danluu/post-mortems) | GitHub Repository / Project | Intermediate-Advanced | Free |
 | M15-008 | [How Complex Systems Fail (Richard I. Cook)](https://how.complexsystems.fail/) | Research Paper / Whitepaper | Intermediate-Advanced | Free |

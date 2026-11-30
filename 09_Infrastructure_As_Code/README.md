@@ -53,7 +53,7 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M21-001 | [KodeKloud Engineer (real-world DevOps task simulator)](https://engineer.kodekloud.com/) | Hands-on Lab / Platform | Beginner-Intermediate | Freemium |
 | M08-010 | [Helm documentation](https://helm.sh/docs/) | Official Documentation | Intermediate | Free |
 | M08-011 | [Kustomize: declarative management of Kubernetes objects](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) | Official Documentation | Intermediate | Free |
-| M08-020 | [podinfo (sample Go microservice for Kubernetes)](https://github.com/stefanprodan/podinfo) | GitHub Repository / Project | Intermediate | Free |
+| M08-021 | [podinfo (sample Go microservice for Kubernetes)](https://github.com/stefanprodan/podinfo) | GitHub Repository / Project | Intermediate | Free |
 | M19-004 | [Infracost](https://www.infracost.io/docs/) | Official Documentation | Intermediate | Freemium |
 | M13-017 | [Checkov documentation](https://www.checkov.io/) | Official Documentation | Intermediate | Free |
 | M13-023 | [HashiCorp Vault documentation and tutorials](https://developer.hashicorp.com/vault/docs) | Official Documentation | Intermediate-Advanced | Free |

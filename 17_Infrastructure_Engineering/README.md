@@ -36,12 +36,12 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 |---|---|---|---|---|
 | M01-005 | [Red Hat Topics (DevOps, virtualization, containers, storage and more)](https://www.redhat.com/en/topics) | Tutorial / Guide | Beginner | Free |
 | M01-009 | [Professor Messer CompTIA A+ Training Course (Core 1)](https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/) | Video Course | Beginner | Free |
-| M02-015 | [Windows Server documentation](https://learn.microsoft.com/en-us/windows-server/) | Official Documentation | Beginner-Intermediate | Free |
-| M02-016 | [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) | Official Documentation | Beginner-Intermediate | Free |
-| M02-010 | [systemd documentation (systemd.io and man pages)](https://systemd.io/) | Official Documentation | Intermediate | Free |
+| M02-014 | [Windows Server documentation](https://learn.microsoft.com/en-us/windows-server/) | Official Documentation | Beginner-Intermediate | Free |
+| M02-015 | [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) | Official Documentation | Beginner-Intermediate | Free |
+| M02-009 | [systemd documentation (systemd.io and man pages)](https://systemd.io/) | Official Documentation | Intermediate | Free |
 | M09-006 | [Ansible documentation](https://docs.ansible.com/) | Official Documentation | Beginner-Intermediate | Free |
-| M02-009 | [ArchWiki](https://wiki.archlinux.org/) | Reference / Tool | Intermediate-Advanced | Free |
-| M02-011 | [Red Hat Enterprise Linux documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/) | Official Documentation | Intermediate-Advanced | Free |
+| M02-008 | [ArchWiki](https://wiki.archlinux.org/) | Reference / Tool | Intermediate-Advanced | Free |
+| M02-010 | [Red Hat Enterprise Linux documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/) | Official Documentation | Intermediate-Advanced | Free |
 | M09-012 | [Chef Infra documentation](https://docs.chef.io/) | Official Documentation | Intermediate | Freemium |
 | M09-013 | [Puppet documentation](https://help.puppet.com/) | Official Documentation | Intermediate | Freemium |
 | M09-014 | [Salt Project documentation (Salt User Guide)](https://docs.saltproject.io/salt/user-guide/en/latest/index.html) | Official Documentation | Intermediate | Free |

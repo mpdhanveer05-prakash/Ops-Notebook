@@ -27,7 +27,7 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | ID | Resource | Type | Level | Nature | Cost | Stage | Why |
 |---|---|---|---|---|---|---|---|
 | M08-003 | [Introduction to Kubernetes (LFS158)](https://training.linuxfoundation.org/training/introduction-to-kubernetes/) | Course / Structured Programme | Beginner | Combined | Free (registration required) | Stage 3 | Free official course from the CNCF's parent organisation; the standard starting point before KCNA/CKA |
-| M08-019 | [Kubernetes Tutorial for Beginners: Full Course in 4 Hours (TechWorld with Nana)](https://www.youtube.com/watch?v=X48VuDVv0do) | Video Course | Beginner | Combined | Free | Stage 3 | Among the most-watched free Kubernetes courses; clear visual explanations for beginners |
+| M08-020 | [Kubernetes Tutorial for Beginners: Full Course in 4 Hours (TechWorld with Nana)](https://www.youtube.com/watch?v=X48VuDVv0do) | Video Course | Beginner | Combined | Free | Stage 3 | Among the most-watched free Kubernetes courses; clear visual explanations for beginners |
 | M08-002 | [Kubernetes Basics tutorial (kubernetes.io)](https://kubernetes.io/docs/tutorials/kubernetes-basics/) | Tutorial / Guide | Beginner | Practical | Free | Stage 3 | Official first hands-on walkthrough of the core Kubernetes workflow |
 | M08-001 | [Kubernetes documentation](https://kubernetes.io/docs/home/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 3-6 | The authoritative, continuously updated reference used in all CNCF exams (open during CKA/CKAD/CKS) |
 | M08-004 | [Killercoda interactive scenarios](https://killercoda.com/) | Hands-on Lab / Platform | Beginner-Intermediate | Practical | Freemium | Stage 3-5 | Successor to Katacoda; free Kubernetes and Linux playgrounds plus community exam-style scenarios |
@@ -35,17 +35,18 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M08-006 | [A visual guide on troubleshooting Kubernetes deployments](https://learnkube.com/troubleshooting-deployments) | Tutorial / Guide | Intermediate | Practical | Free | Stage 3-6 | Famous troubleshooting flowchart; excellent preparation for on-call and interview debugging rounds |
 | M08-010 | [Helm documentation](https://helm.sh/docs/) | Official Documentation | Intermediate | Practical | Free | Stage 3-5 | Helm is the de facto package manager for Kubernetes and appears in most Kubernetes job descriptions |
 | M08-011 | [Kustomize: declarative management of Kubernetes objects](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) | Official Documentation | Intermediate | Practical | Free | Stage 3-5 | Built into kubectl and widely used with Argo CD/Flux for template-free multi-environment configuration |
-| M08-018 | [Kubernetes Security Checklist (with Pod Security Standards)](https://kubernetes.io/docs/concepts/security/security-checklist/) | Official Documentation | Intermediate | Theoretical | Free | Stage 4-5 | Official checklist plus links to Pod Security Standards, the replacement for removed PodSecurityPolicy |
+| M08-019 | [Kubernetes Security Checklist (with Pod Security Standards)](https://kubernetes.io/docs/concepts/security/security-checklist/) | Official Documentation | Intermediate | Theoretical | Free | Stage 4-5 | Official checklist plus links to Pod Security Standards, the replacement for removed PodSecurityPolicy |
 | M08-015 | [EKS Workshop](https://www.eksworkshop.com/) | Hands-on Lab / Platform | Intermediate | Practical | Free content (cloud usage may cost) | Stage 4-5 | Official, regularly updated AWS lab content covering production EKS patterns |
-| M08-020 | [podinfo (sample Go microservice for Kubernetes)](https://github.com/stefanprodan/podinfo) | GitHub Repository / Project | Intermediate | Practical | Free | Stage 4-5 | Purpose-built demo app used in Flux, Flagger and many GitOps tutorials; ideal for portfolio projects |
+| M08-021 | [podinfo (sample Go microservice for Kubernetes)](https://github.com/stefanprodan/podinfo) | GitHub Repository / Project | Intermediate | Practical | Free | Stage 4-5 | Purpose-built demo app used in Flux, Flagger and many GitOps tutorials; ideal for portfolio projects |
 | M08-008 | [Kubernetes Patterns, 2nd Edition (free e-book)](https://www.redhat.com/rhdc/managed-files/cl-oreilly-kubernetes-patterns-ebook-399085-202306-en.pdf) | Book | Intermediate-Advanced | Theoretical | Free | Stage 4-5 | Respected O'Reilly book offered free by Red Hat; bridges Kubernetes objects and application architecture |
 | M08-014 | [Amazon EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html) | Official Documentation | Intermediate-Advanced | Theoretical | Free | Stage 4-6 | Official, opinionated production guidance used by AWS solution architects |
 | M08-016 | [AKS baseline architecture (Azure Architecture Center)](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) | Official Documentation | Intermediate-Advanced | Theoretical | Free | Stage 4-6 | Microsoft's reference architecture with an accompanying implementation repo; reflects real enterprise expectations |
 | M08-012 | [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/) | Official Documentation | Intermediate-Advanced | Combined | Free | Stage 4-5 | The official successor to Ingress; new platforms are standardising on it |
+| M08-017 | [Google Kubernetes Engine (GKE) documentation](https://docs.cloud.google.com/kubernetes-engine/docs) | Official Documentation | Intermediate-Advanced | Combined | Free | Stage 4-6 | Official docs for the managed Kubernetes service built by Kubernetes' creators |
 | M08-005 | [Kubernetes The Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) | GitHub Repository / Project | Advanced | Practical | Free | Stage 4-5 | The classic deep-learning exercise for engineers who must troubleshoot clusters, not just use them |
 | M08-007 | [Kubernetes Failure Stories](https://k8s.af/) | Engineering Blog / Case Study | Intermediate-Advanced | Theoretical | Free | Stage 5-6 | Curated real-world postmortems; the fastest way to learn what actually breaks in production clusters |
-| M08-017 | [Kubernetes Goat](https://github.com/madhuakula/kubernetes-goat) | Hands-on Lab / Platform | Intermediate-Advanced | Practical | Free | Stage 5 | Free, intentionally vulnerable cluster environment widely used in Kubernetes security training |
-| M08-021 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | Realistic polyglot microservices app maintained by Google; used for GitOps, mesh and observability portfolio projects |
+| M08-018 | [Kubernetes Goat](https://github.com/madhuakula/kubernetes-goat) | Hands-on Lab / Platform | Intermediate-Advanced | Practical | Free | Stage 5 | Free, intentionally vulnerable cluster environment widely used in Kubernetes security training |
+| M08-022 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | Realistic polyglot microservices app maintained by Google; used for GitOps, mesh and observability portfolio projects |
 | M08-013 | [The Kubebuilder Book (Operators and CRDs)](https://book.kubebuilder.io/) | Book | Advanced | Practical | Free | Stage 5 | Official tutorial-style book for extending Kubernetes, a core platform-engineering skill |
 
 ### Also relevant (primary home in another module)
@@ -62,17 +63,17 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M09-018 | [Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/) | Official Documentation | Intermediate | Free |
 | M09-019 | [Flux documentation](https://fluxcd.io/flux/) | Official Documentation | Intermediate | Free |
 | M13-024 | [Kyverno documentation and policy library](https://kyverno.io/docs/) | Official Documentation | Intermediate | Free |
-| M24-012 | [CNCF YouTube channel (KubeCon + CloudNativeCon talks)](https://www.youtube.com/@cncf) | Conference Talks | Intermediate-Advanced | Free |
+| M24-011 | [CNCF YouTube channel (KubeCon + CloudNativeCon talks)](https://www.youtube.com/@cncf) | Conference Talks | Intermediate-Advanced | Free |
 | M06-007 | [Argo Rollouts documentation](https://argo-rollouts.readthedocs.io/en/stable/) | Official Documentation | Intermediate-Advanced | Free |
 | M18-011 | [Linkerd documentation](https://linkerd.io/docs/overview/) | Official Documentation | Intermediate-Advanced | Free |
 | M19-003 | [OpenCost](https://opencost.io/) | Official Documentation | Intermediate-Advanced | Free |
 | M13-022 | [Falco documentation](https://falco.org/docs/) | Official Documentation | Intermediate-Advanced | Free |
-| M14-012 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | GitHub Repository / Project | Intermediate-Advanced | Free |
+| M14-011 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | GitHub Repository / Project | Intermediate-Advanced | Free |
 | M15-010 | [Chaos Mesh documentation](https://chaos-mesh.org/docs/) | Official Documentation | Intermediate-Advanced | Free |
 | M17-006 | [Velero documentation (Kubernetes backup and restore)](https://velero.io/docs/) | Official Documentation | Intermediate-Advanced | Free |
 | M18-010 | [Istio documentation](https://istio.io/latest/docs/) | Official Documentation | Advanced | Free |
 
-**Coverage:** 9 theoretical · 22 practical · 9 combined; 19 official docs/standards; 20 with hands-on practice.
+**Coverage:** 9 theoretical · 22 practical · 10 combined; 20 official docs/standards; 20 with hands-on practice.
 
 ## Practical exercises
 

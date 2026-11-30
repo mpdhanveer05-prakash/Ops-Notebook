@@ -116,7 +116,6 @@
     "tlcl",
     "overthewire_bandit",
     "linux_upskill",
-    "bash_manual",
     "bashguide",
     "ubuntu_server_docs",
     "windows_server_docs",
@@ -186,12 +185,12 @@
    ],
    "resources": [
     "messer_netplus",
-    "cloudflare_learning",
     "netacad_networking_basics",
     "practical_networking_subnetting",
     "cantrill_techfund",
     "messwithdns",
     "do_ssh_essentials",
+    "packet_tracer",
     "cn_systems_approach",
     "mdn_http",
     "nginx_docs",
@@ -253,7 +252,6 @@
    "alsoRelevant": [
     "cs50x",
     "missing_semester",
-    "bash_manual",
     "mdn_http",
     "bashguide",
     "powershell_docs",
@@ -491,6 +489,7 @@
     "eks_best_practices",
     "aks_baseline",
     "gateway_api",
+    "gke_docs",
     "k8s_hard_way",
     "k8s_failure_stories",
     "k8s_goat",
@@ -788,6 +787,7 @@
    ],
    "alsoRelevant": [
     "finops_framework",
+    "gke_docs",
     "cloud_resume_challenge",
     "google_cloud_blog"
    ],
@@ -865,7 +865,6 @@
     "falco_docs"
    ],
    "alsoRelevant": [
-    "cloudflare_learning",
     "github_docs",
     "gitlab_docs",
     "splunk_training",
@@ -930,7 +929,6 @@
    "resources": [
     "splunk_training",
     "grafana_docs",
-    "datadog_learning",
     "newrelic_docs",
     "prometheus_docs",
     "elastic_docs",
@@ -938,6 +936,7 @@
     "otel_docs",
     "loki_docs",
     "jaeger_docs",
+    "awesome_prom_alerts",
     "observability_eng_book",
     "otel_demo",
     "kube_prometheus",
@@ -1011,6 +1010,7 @@
     "prometheus_docs",
     "sadservers",
     "otel_docs",
+    "awesome_prom_alerts",
     "aws_well_architected",
     "azure_waf",
     "gregg_linuxperf",
@@ -1215,7 +1215,7 @@
     "azure_architecture_center",
     "gcp_architecture_center",
     "netflix_blog",
-    "flipkart_tech",
+    "uber_blog",
     "aws_builders_library",
     "dapper_paper"
    ],

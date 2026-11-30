@@ -7,13 +7,13 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 | Type | Count |
 |---|---|
 | Official Documentation | 91 |
-| Course / Structured Programme | 22 |
-| Tutorial / Guide | 20 |
-| Hands-on Lab / Platform | 19 |
+| Course / Structured Programme | 21 |
+| Hands-on Lab / Platform | 20 |
+| Tutorial / Guide | 19 |
 | GitHub Repository / Project | 19 |
 | Standard / Framework | 18 |
+| Reference / Tool | 15 |
 | Book | 14 |
-| Reference / Tool | 14 |
 | Engineering Blog / Case Study | 11 |
 | Research Paper / Whitepaper | 9 |
 | Video Course | 7 |
@@ -36,7 +36,7 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 | M01-008 | [Cloud Native Glossary](https://glossary.cncf.io/) | Reference / Tool | Beginner | Theoretical | Free | Stage 1-2 | Active |
 | M01-009 | [Professor Messer CompTIA A+ Training Course (Core 1)](https://www.professormesser.com/free-a-plus-training/220-1201/220-1201-video/220-1201-training-course/) | Video Course | Beginner | Theoretical | Free | Stage 1 | Active |
 
-## 02 - Linux & Operating Systems (17)
+## 02 - Linux & Operating Systems (16)
 
 | ID | Resource | Type | Level | Nature | Cost | Stage | Status |
 |---|---|---|---|---|---|---|---|
@@ -45,18 +45,17 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 | M02-003 | [Introduction to Linux (LFS101)](https://training.linuxfoundation.org/training/introduction-to-linux/) | Course / Structured Programme | Beginner | Combined | Free (registration required) | Stage 1-2 | Active |
 | M02-004 | [OverTheWire: Bandit](https://overthewire.org/wargames/bandit/) | Hands-on Lab / Platform | Beginner | Practical | Free | Stage 1-2 | Active |
 | M02-005 | [The Linux Command Line (William Shotts)](https://linuxcommand.org/) | Book | Beginner | Combined | Free | Stage 1-2 | Active |
-| M02-006 | [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/) | Official Documentation | Beginner-Intermediate | Theoretical | Free | Stage 2-3 | Active |
-| M02-007 | [Greg's Wiki BashGuide (with Bash FAQ & Pitfalls)](https://mywiki.wooledge.org/BashGuide) | Tutorial / Guide | Beginner-Intermediate | Combined | Free | Stage 2-3 | Active |
-| M02-008 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Practical | Free | Stage 2-5 | Active |
-| M02-009 | [ArchWiki](https://wiki.archlinux.org/) | Reference / Tool | Intermediate-Advanced | Combined | Free | Stage 3-6 | Active |
-| M02-010 | [systemd documentation (systemd.io and man pages)](https://systemd.io/) | Official Documentation | Intermediate | Theoretical | Free | Stage 2-4 | Active |
-| M02-011 | [Red Hat Enterprise Linux documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/) | Official Documentation | Intermediate-Advanced | Combined | Free | Stage 3-6 | Active |
-| M02-012 | [Ubuntu Server documentation](https://ubuntu.com/server/docs/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Active |
-| M02-013 | [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) | Reference / Tool | Advanced | Combined | Free | Stage 4-6 | Active |
-| M02-014 | [SadServers: Linux troubleshooting scenarios](https://sadservers.com/) | Hands-on Lab / Platform | Intermediate-Advanced | Practical | Freemium | Stage 3-7 | Active |
-| M02-015 | [Windows Server documentation](https://learn.microsoft.com/en-us/windows-server/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-5 | Active |
-| M02-016 | [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Active |
-| M02-017 | [Under The Wire (PowerShell wargames)](https://underthewire.tech/) | Hands-on Lab / Platform | Beginner-Intermediate | Practical | Free | Stage 2-3 | Active |
+| M02-006 | [Greg's Wiki BashGuide (with Bash FAQ & Pitfalls)](https://mywiki.wooledge.org/BashGuide) | Tutorial / Guide | Beginner-Intermediate | Combined | Free | Stage 2-3 | Active |
+| M02-007 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Practical | Free | Stage 2-5 | Active |
+| M02-008 | [ArchWiki](https://wiki.archlinux.org/) | Reference / Tool | Intermediate-Advanced | Combined | Free | Stage 3-6 | Active |
+| M02-009 | [systemd documentation (systemd.io and man pages)](https://systemd.io/) | Official Documentation | Intermediate | Theoretical | Free | Stage 2-4 | Active |
+| M02-010 | [Red Hat Enterprise Linux documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/) | Official Documentation | Intermediate-Advanced | Combined | Free | Stage 3-6 | Active |
+| M02-011 | [Ubuntu Server documentation](https://ubuntu.com/server/docs/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Active |
+| M02-012 | [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) | Reference / Tool | Advanced | Combined | Free | Stage 4-6 | Active |
+| M02-013 | [SadServers: Linux troubleshooting scenarios](https://sadservers.com/) | Hands-on Lab / Platform | Intermediate-Advanced | Practical | Freemium | Stage 3-7 | Active |
+| M02-014 | [Windows Server documentation](https://learn.microsoft.com/en-us/windows-server/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-5 | Active |
+| M02-015 | [PowerShell documentation](https://learn.microsoft.com/en-us/powershell/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Active |
+| M02-016 | [Under The Wire (PowerShell wargames)](https://underthewire.tech/) | Hands-on Lab / Platform | Beginner-Intermediate | Practical | Free | Stage 2-3 | Active |
 
 ## 03 - Networking (13)
 
@@ -64,9 +63,9 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 |---|---|---|---|---|---|---|---|
 | M03-001 | [Computer Networks: A Systems Approach](https://book.systemsapproach.org/) | Book | Beginner-Intermediate | Theoretical | Free | Stage 2-3 | Active |
 | M03-002 | [Cisco Networking Academy: Networking Basics](https://www.netacad.com/courses/networking-basics) | Course / Structured Programme | Beginner | Combined | Free (registration required) | Stage 1-2 | Active |
-| M03-003 | [Professor Messer CompTIA Network+ (N10-009) Training Course](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/) | Video Course | Beginner | Theoretical | Free | Stage 1-2 | Active |
-| M03-004 | [Practical Networking: Subnetting Mastery](https://www.practicalnetworking.net/stand-alone/subnetting-mastery/) | Tutorial / Guide | Beginner | Combined | Free | Stage 1-2 | Active |
-| M03-005 | [Cloudflare Learning Center](https://www.cloudflare.com/learning/) | Tutorial / Guide | Beginner | Theoretical | Free | Stage 1-3 | Active |
+| M03-003 | [Getting Started with Cisco Packet Tracer](https://www.netacad.com/courses/getting-started-cisco-packet-tracer) | Hands-on Lab / Platform | Beginner | Practical | Free (registration required) | Stage 2-3 | Active |
+| M03-004 | [Professor Messer CompTIA Network+ (N10-009) Training Course](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/) | Video Course | Beginner | Theoretical | Free | Stage 1-2 | Active |
+| M03-005 | [Practical Networking: Subnetting Mastery](https://www.practicalnetworking.net/stand-alone/subnetting-mastery/) | Tutorial / Guide | Beginner | Combined | Free | Stage 1-2 | Active |
 | M03-006 | [MDN Web Docs: HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) | Official Documentation | Beginner-Intermediate | Theoretical | Free | Stage 2-3 | Active |
 | M03-007 | [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/) | Tutorial / Guide | Intermediate | Theoretical | Free | Stage 3-4 | Active |
 | M03-008 | [Mess With DNS](https://messwithdns.net/) | Hands-on Lab / Platform | Beginner | Practical | Free | Stage 1-3 | Active |
@@ -138,7 +137,7 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 | M07-010 | [Docker Tutorial for Beginners: Full Course (TechWorld with Nana)](https://www.youtube.com/watch?v=3c-iBn73dDE) | Video Course | Beginner | Combined | Free | Stage 2 | Active |
 | M07-011 | [DevOps Directive Docker Course](https://github.com/sidpalas/devops-directive-docker-course) | GitHub Repository / Project | Beginner-Intermediate | Practical | Free | Stage 2-3 | Active |
 
-## 08 - Kubernetes & Orchestration (21)
+## 08 - Kubernetes & Orchestration (22)
 
 | ID | Resource | Type | Level | Nature | Cost | Stage | Status |
 |---|---|---|---|---|---|---|---|
@@ -158,11 +157,12 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 | M08-014 | [Amazon EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html) | Official Documentation | Intermediate-Advanced | Theoretical | Free | Stage 4-6 | Active |
 | M08-015 | [EKS Workshop](https://www.eksworkshop.com/) | Hands-on Lab / Platform | Intermediate | Practical | Free content (cloud usage may cost) | Stage 4-5 | Active |
 | M08-016 | [AKS baseline architecture (Azure Architecture Center)](https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/containers/aks/baseline-aks) | Official Documentation | Intermediate-Advanced | Theoretical | Free | Stage 4-6 | Active |
-| M08-017 | [Kubernetes Goat](https://github.com/madhuakula/kubernetes-goat) | Hands-on Lab / Platform | Intermediate-Advanced | Practical | Free | Stage 5 | Active |
-| M08-018 | [Kubernetes Security Checklist (with Pod Security Standards)](https://kubernetes.io/docs/concepts/security/security-checklist/) | Official Documentation | Intermediate | Theoretical | Free | Stage 4-5 | Active |
-| M08-019 | [Kubernetes Tutorial for Beginners: Full Course in 4 Hours (TechWorld with Nana)](https://www.youtube.com/watch?v=X48VuDVv0do) | Video Course | Beginner | Combined | Free | Stage 3 | Active |
-| M08-020 | [podinfo (sample Go microservice for Kubernetes)](https://github.com/stefanprodan/podinfo) | GitHub Repository / Project | Intermediate | Practical | Free | Stage 4-5 | Active |
-| M08-021 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | Active |
+| M08-017 | [Google Kubernetes Engine (GKE) documentation](https://docs.cloud.google.com/kubernetes-engine/docs) | Official Documentation | Intermediate-Advanced | Combined | Free | Stage 4-6 | Active |
+| M08-018 | [Kubernetes Goat](https://github.com/madhuakula/kubernetes-goat) | Hands-on Lab / Platform | Intermediate-Advanced | Practical | Free | Stage 5 | Active |
+| M08-019 | [Kubernetes Security Checklist (with Pod Security Standards)](https://kubernetes.io/docs/concepts/security/security-checklist/) | Official Documentation | Intermediate | Theoretical | Free | Stage 4-5 | Active |
+| M08-020 | [Kubernetes Tutorial for Beginners: Full Course in 4 Hours (TechWorld with Nana)](https://www.youtube.com/watch?v=X48VuDVv0do) | Video Course | Beginner | Combined | Free | Stage 3 | Active |
+| M08-021 | [podinfo (sample Go microservice for Kubernetes)](https://github.com/stefanprodan/podinfo) | GitHub Repository / Project | Intermediate | Practical | Free | Stage 4-5 | Active |
+| M08-022 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | Active |
 
 ## 09 - Infrastructure as Code, Config Mgmt & GitOps (20)
 
@@ -267,12 +267,12 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 | M14-006 | [Jaeger documentation](https://www.jaegertracing.io/docs/) | Official Documentation | Intermediate | Practical | Free | Stage 4-5 | Active |
 | M14-007 | [Elastic documentation (Elasticsearch, Kibana, Elastic Stack)](https://www.elastic.co/docs) | Official Documentation | Intermediate | Combined | Freemium | Stage 3-5 | Active |
 | M14-008 | [OpenSearch documentation](https://docs.opensearch.org/latest/) | Official Documentation | Intermediate | Combined | Free | Stage 3-5 | Active |
-| M14-009 | [Datadog Learning Center](https://learn.datadoghq.com/) | Course / Structured Programme | Beginner-Intermediate | Practical | Free (registration required) | Stage 3-5 | Active |
-| M14-010 | [Splunk free training (Splunk Education)](https://www.splunk.com/en_us/training/free-courses/overview.html) | Course / Structured Programme | Beginner-Intermediate | Combined | Free (registration required) | Stage 3-5 | Active |
-| M14-011 | [New Relic documentation](https://docs.newrelic.com/) | Official Documentation | Beginner-Intermediate | Practical | Freemium | Stage 3-5 | Active |
-| M14-012 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | Active |
-| M14-013 | [Dapper, a Large-Scale Distributed Systems Tracing Infrastructure](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) | Research Paper / Whitepaper | Advanced | Theoretical | Free | Stage 5-6 | Active |
-| M14-014 | [Observability Engineering, 2nd Edition (free e-book offered by Honeycomb)](https://www.honeycomb.io/observability-engineering-oreilly-book) | Book | Intermediate-Advanced | Theoretical | Free (registration required) | Stage 5-6 | Active |
+| M14-009 | [Splunk free training (Splunk Education)](https://www.splunk.com/en_us/training/free-courses/overview.html) | Course / Structured Programme | Beginner-Intermediate | Combined | Free (registration required) | Stage 3-5 | Active |
+| M14-010 | [New Relic documentation](https://docs.newrelic.com/) | Official Documentation | Beginner-Intermediate | Practical | Freemium | Stage 3-5 | Active |
+| M14-011 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | Active |
+| M14-012 | [Dapper, a Large-Scale Distributed Systems Tracing Infrastructure](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) | Research Paper / Whitepaper | Advanced | Theoretical | Free | Stage 5-6 | Active |
+| M14-013 | [Observability Engineering, 2nd Edition (free e-book offered by Honeycomb)](https://www.honeycomb.io/observability-engineering-oreilly-book) | Book | Intermediate-Advanced | Theoretical | Free (registration required) | Stage 5-6 | Active |
+| M14-014 | [Awesome Prometheus Alerts](https://samber.github.io/awesome-prometheus-alerts/) | Reference / Tool | Intermediate | Practical | Free | Stage 4-5 | Active |
 
 ## 15 - Site Reliability Engineering (12)
 
@@ -377,10 +377,10 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 | M24-006 | [Google Cloud Blog (incl. SRE and DevOps posts)](https://cloud.google.com/blog) | Engineering Blog / Case Study | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
 | M24-007 | [AWS Architecture Blog](https://aws.amazon.com/blogs/architecture/) | Engineering Blog / Case Study | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
 | M24-008 | [Zerodha Tech Blog](https://zerodha.tech/blog/) | Engineering Blog / Case Study | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
-| M24-009 | [Flipkart Tech Blog](https://blog.flipkart.tech/) | Engineering Blog / Case Study | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
-| M24-010 | [How They SRE](https://github.com/upgundecha/howtheysre) | GitHub Repository / Project | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
-| M24-011 | [USENIX SREcon conference talks](https://www.usenix.org/conference/srecon) | Conference Talks | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
-| M24-012 | [CNCF YouTube channel (KubeCon + CloudNativeCon talks)](https://www.youtube.com/@cncf) | Conference Talks | Intermediate-Advanced | Theoretical | Free | Stage 4-7 | Active |
+| M24-009 | [How They SRE](https://github.com/upgundecha/howtheysre) | GitHub Repository / Project | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
+| M24-010 | [USENIX SREcon conference talks](https://www.usenix.org/conference/srecon) | Conference Talks | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
+| M24-011 | [CNCF YouTube channel (KubeCon + CloudNativeCon talks)](https://www.youtube.com/@cncf) | Conference Talks | Intermediate-Advanced | Theoretical | Free | Stage 4-7 | Active |
+| M24-012 | [Uber Engineering Blog](https://www.uber.com/blog/engineering/) | Engineering Blog / Case Study | Intermediate-Advanced | Theoretical | Free | Stage 5-7 | Active |
 
 ## 25 - Interview Preparation (2)
 
@@ -406,13 +406,15 @@ Columns are abbreviated here; the full 21-field records are in `Complete_Resourc
 
 | Resource | Status | Reason |
 |---|---|---|
+| [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/) | Unverified | URLError: <urlopen error [Errno 101] Network is unreachable> |
+| [Cloudflare Learning Center](https://www.cloudflare.com/learning/) | Unverified | Forbidden |
 | [Application deployment and testing strategies (Google Cloud)](https://docs.cloud.google.com/architecture/application-deployment-and-testing-strategies) | Deprecated (Removed) | Google Cloud article URL now redirects to a generic 'Application development resources' index (checked 2026-11-11); replaced by Martin Fowler's blue-green/canary articles |
 | [Play with Docker](https://labs.play-with-docker.com/) | Deprecated (Shut down) | Site notice: Play with Docker unavailable from 2026-03-01 (deprecations report); use Docker docs, Killercoda or iximiuz Labs |
-| [Ivan Velichko's blog (iximiuz.com): containers, Kubernetes and networking](https://iximiuz.com/en/) | Unverified | URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)> |
 | [Play with Kubernetes](https://labs.play-with-k8s.com/) | Deprecated (Shut down) | Site notice: Play with Kubernetes unavailable from 2026-03-01 (deprecations report); use Killercoda, iximiuz Labs or kind |
 | [Borg, Omega, and Kubernetes (ACM Queue)](https://queue.acm.org/detail.cfm?id=2898444) | Unverified | Forbidden |
 | [Introduction to GitOps (LFS169)](https://training.linuxfoundation.org/training/introduction-to-gitops-lfs169/) | Deprecated (Inactive) | Linux Foundation course page redirects to 'Course Inactive' (checked 2026-11-11); use OpenGitOps, Argo CD and Flux docs instead |
 | [ISO/IEC 27001 Information security management systems](https://www.iso.org/standard/27001) | Unverified | Forbidden |
-| [Learning From Incidents in Software](https://www.learningfromincidents.io/) | Unverified | URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1032)> |
+| [Datadog Learning Center](https://learn.datadoghq.com/) | Unverified | Forbidden |
+| [Learning From Incidents in Software](https://www.learningfromincidents.io/) | Unverified | URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1035)> |
 | [The SPACE of Developer Productivity (ACM Queue)](https://queue.acm.org/detail.cfm?id=3454124) | Unverified | Forbidden |
-| [SRE Weekly newsletter](https://sreweekly.com/) | Unverified | URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1032)> |
+| [Flipkart Tech Blog](https://blog.flipkart.tech/) | Unverified | Forbidden |

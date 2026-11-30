@@ -24,20 +24,20 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 
 | ID | Resource | Type | Level | Nature | Cost | Stage | Why |
 |---|---|---|---|---|---|---|---|
-| M14-010 | [Splunk free training (Splunk Education)](https://www.splunk.com/en_us/training/free-courses/overview.html) | Course / Structured Programme | Beginner-Intermediate | Combined | Free (registration required) | Stage 3-5 | Splunk is common in enterprise, banking and security-operations job descriptions; the intro courses are free |
+| M14-009 | [Splunk free training (Splunk Education)](https://www.splunk.com/en_us/training/free-courses/overview.html) | Course / Structured Programme | Beginner-Intermediate | Combined | Free (registration required) | Stage 3-5 | Splunk is common in enterprise, banking and security-operations job descriptions; the intro courses are free |
 | M14-002 | [Grafana documentation and tutorials](https://grafana.com/docs/grafana/latest/) | Official Documentation | Beginner-Intermediate | Practical | Free | Stage 3-5 | The most widely used open-source dashboarding tool; dashboards-as-code is a common job requirement |
-| M14-009 | [Datadog Learning Center](https://learn.datadoghq.com/) | Course / Structured Programme | Beginner-Intermediate | Practical | Free (registration required) | Stage 3-5 | Free courses with temporary hands-on lab environments for a commercial tool common in job descriptions |
-| M14-011 | [New Relic documentation](https://docs.newrelic.com/) | Official Documentation | Beginner-Intermediate | Practical | Freemium | Stage 3-5 | Common commercial APM in job descriptions; perpetual free tier allows real practice |
+| M14-010 | [New Relic documentation](https://docs.newrelic.com/) | Official Documentation | Beginner-Intermediate | Practical | Freemium | Stage 3-5 | Common commercial APM in job descriptions; perpetual free tier allows real practice |
 | M14-001 | [Prometheus documentation](https://prometheus.io/docs/introduction/overview/) | Official Documentation | Intermediate | Combined | Free | Stage 3-5 | Prometheus is the default metrics system for Kubernetes and among the most-requested observability skills |
 | M14-007 | [Elastic documentation (Elasticsearch, Kibana, Elastic Stack)](https://www.elastic.co/docs) | Official Documentation | Intermediate | Combined | Freemium | Stage 3-5 | ELK remains one of the most frequently named logging stacks in job descriptions |
 | M14-008 | [OpenSearch documentation](https://docs.opensearch.org/latest/) | Official Documentation | Intermediate | Combined | Free | Stage 3-5 | Apache-licensed alternative to Elasticsearch, used by AWS OpenSearch Service and many platforms |
 | M14-004 | [OpenTelemetry documentation](https://opentelemetry.io/docs/) | Official Documentation | Intermediate | Combined | Free | Stage 4-5 | The vendor-neutral industry standard for telemetry, supported by every major observability vendor |
 | M14-003 | [Grafana Loki documentation](https://grafana.com/docs/loki/latest/) | Official Documentation | Intermediate | Practical | Free | Stage 4-5 | Lightweight, cost-efficient log aggregation that pairs naturally with Prometheus and Grafana |
 | M14-006 | [Jaeger documentation](https://www.jaegertracing.io/docs/) | Official Documentation | Intermediate | Practical | Free | Stage 4-5 | CNCF-graduated tracing backend commonly paired with OpenTelemetry |
-| M14-014 | [Observability Engineering, 2nd Edition (free e-book offered by Honeycomb)](https://www.honeycomb.io/observability-engineering-oreilly-book) | Book | Intermediate-Advanced | Theoretical | Free (registration required) | Stage 5-6 | Influential book that defines modern observability practice; free download sponsored by Honeycomb |
+| M14-014 | [Awesome Prometheus Alerts](https://samber.github.io/awesome-prometheus-alerts/) | Reference / Tool | Intermediate | Practical | Free | Stage 4-5 | Large curated collection of ready-to-adapt alert rules; teaches what is worth alerting on |
+| M14-013 | [Observability Engineering, 2nd Edition (free e-book offered by Honeycomb)](https://www.honeycomb.io/observability-engineering-oreilly-book) | Book | Intermediate-Advanced | Theoretical | Free (registration required) | Stage 5-6 | Influential book that defines modern observability practice; free download sponsored by Honeycomb |
 | M14-005 | [OpenTelemetry Demo (Astronomy Shop)](https://github.com/open-telemetry/opentelemetry-demo) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | Official, maintained demo for practising observability and incident debugging at zero cost |
-| M14-012 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | The reference way to monitor Kubernetes with Prometheus; its rules and dashboards teach what to monitor |
-| M14-013 | [Dapper, a Large-Scale Distributed Systems Tracing Infrastructure](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) | Research Paper / Whitepaper | Advanced | Theoretical | Free | Stage 5-6 | The foundational paper behind Zipkin, Jaeger and OpenTelemetry tracing |
+| M14-011 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | GitHub Repository / Project | Intermediate-Advanced | Practical | Free | Stage 5 | The reference way to monitor Kubernetes with Prometheus; its rules and dashboards teach what to monitor |
+| M14-012 | [Dapper, a Large-Scale Distributed Systems Tracing Infrastructure](https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/) | Research Paper / Whitepaper | Advanced | Theoretical | Free | Stage 5-6 | The foundational paper behind Zipkin, Jaeger and OpenTelemetry tracing |
 
 ### Also relevant (primary home in another module)
 
@@ -46,9 +46,9 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M15-005 | [The Art of SLOs (Google workshop materials)](https://sre.google/resources/practices-and-processes/art-of-slos/) | Course / Structured Programme | Intermediate | Free |
 | M13-026 | [Wazuh documentation (open-source SIEM/XDR)](https://documentation.wazuh.com/current/) | Official Documentation | Intermediate | Free |
 | M15-011 | [Grafana k6 documentation (load testing)](https://grafana.com/docs/k6/latest/) | Official Documentation | Intermediate | Free |
-| M08-021 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | GitHub Repository / Project | Intermediate-Advanced | Free |
+| M08-022 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | GitHub Repository / Project | Intermediate-Advanced | Free |
 
-**Coverage:** 2 theoretical · 10 practical · 6 combined; 10 official docs/standards; 8 with hands-on practice.
+**Coverage:** 2 theoretical · 10 practical · 6 combined; 10 official docs/standards; 7 with hands-on practice.
 
 ## Practical exercises
 

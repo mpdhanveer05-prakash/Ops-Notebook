@@ -51,7 +51,7 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M05-006 | [GitLab Docs](https://docs.gitlab.com/) | Official Documentation | Beginner-Intermediate | Free |
 | M05-008 | [Bitbucket Cloud documentation](https://support.atlassian.com/bitbucket-cloud/) | Official Documentation | Beginner-Intermediate | Free |
 | M11-007 | [Azure DevOps documentation](https://learn.microsoft.com/en-us/azure/devops/) | Official Documentation | Beginner-Intermediate | Freemium |
-| M02-008 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Free |
+| M02-007 | [ShellCheck (shell script linter)](https://www.shellcheck.net/) | Reference / Tool | Beginner-Intermediate | Free |
 | M13-015 | [Gitleaks (secret scanning)](https://github.com/gitleaks/gitleaks) | GitHub Repository / Project | Beginner-Intermediate | Free |
 | M05-007 | [Trunk Based Development](https://trunkbaseddevelopment.com/) | Standard / Framework | Intermediate | Free |
 | M13-014 | [SonarQube documentation (Server, Community Build, Cloud)](https://docs.sonarsource.com/) | Official Documentation | Intermediate | Freemium |

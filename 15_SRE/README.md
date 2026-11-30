@@ -43,26 +43,27 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | ID | Resource | Type | Level | Cost |
 |---|---|---|---|---|
 | M14-001 | [Prometheus documentation](https://prometheus.io/docs/introduction/overview/) | Official Documentation | Intermediate | Free |
-| M02-014 | [SadServers: Linux troubleshooting scenarios](https://sadservers.com/) | Hands-on Lab / Platform | Intermediate-Advanced | Freemium |
+| M02-013 | [SadServers: Linux troubleshooting scenarios](https://sadservers.com/) | Hands-on Lab / Platform | Intermediate-Advanced | Freemium |
 | M14-004 | [OpenTelemetry documentation](https://opentelemetry.io/docs/) | Official Documentation | Intermediate | Free |
+| M14-014 | [Awesome Prometheus Alerts](https://samber.github.io/awesome-prometheus-alerts/) | Reference / Tool | Intermediate | Free |
 | M10-003 | [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) | Standard / Framework | Intermediate-Advanced | Free |
 | M11-005 | [Azure Well-Architected Framework](https://learn.microsoft.com/en-us/azure/well-architected/) | Standard / Framework | Intermediate-Advanced | Free |
-| M02-013 | [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) | Reference / Tool | Advanced | Free |
+| M02-012 | [Brendan Gregg: Linux Performance](https://www.brendangregg.com/linuxperf.html) | Reference / Tool | Advanced | Free |
 | M17-005 | [ClusterLabs Pacemaker documentation (incl. Clusters from Scratch)](https://clusterlabs.org/projects/pacemaker/doc/) | Official Documentation | Advanced | Free |
 | M20-004 | [Run Book template (Skelton Thatcher)](https://github.com/SkeltonThatcher/run-book-template) | GitHub Repository / Project | Intermediate | Free |
-| M14-014 | [Observability Engineering, 2nd Edition (free e-book offered by Honeycomb)](https://www.honeycomb.io/observability-engineering-oreilly-book) | Book | Intermediate-Advanced | Free (registration required) |
+| M14-013 | [Observability Engineering, 2nd Edition (free e-book offered by Honeycomb)](https://www.honeycomb.io/observability-engineering-oreilly-book) | Book | Intermediate-Advanced | Free (registration required) |
 | M20-005 | [Disaster Recovery of Workloads on AWS: Recovery in the Cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html) | Research Paper / Whitepaper | Intermediate-Advanced | Free |
 | M24-001 | [Netflix TechBlog](https://netflixtechblog.com/) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
 | M24-004 | [The GitHub Blog: Engineering](https://github.blog/engineering/) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
 | M24-005 | [Engineering at Meta](https://engineering.fb.com/) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
 | M24-006 | [Google Cloud Blog (incl. SRE and DevOps posts)](https://cloud.google.com/blog) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
-| M24-010 | [How They SRE](https://github.com/upgundecha/howtheysre) | GitHub Repository / Project | Intermediate-Advanced | Free |
-| M24-011 | [USENIX SREcon conference talks](https://www.usenix.org/conference/srecon) | Conference Talks | Intermediate-Advanced | Free |
+| M24-009 | [How They SRE](https://github.com/upgundecha/howtheysre) | GitHub Repository / Project | Intermediate-Advanced | Free |
+| M24-010 | [USENIX SREcon conference talks](https://www.usenix.org/conference/srecon) | Conference Talks | Intermediate-Advanced | Free |
 | M13-022 | [Falco documentation](https://falco.org/docs/) | Official Documentation | Intermediate-Advanced | Free |
 | M10-005 | [The Amazon Builders' Library](https://builder.aws.com/learn/topics/builders-library) | Research Paper / Whitepaper | Advanced | Free |
 | M20-003 | [AWS Operational Readiness Reviews (ORR)](https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/wa-operational-readiness-reviews.html) | Standard / Framework | Intermediate-Advanced | Free |
 
-**Coverage:** 18 theoretical · 6 practical · 7 combined; 10 official docs/standards; 5 with hands-on practice.
+**Coverage:** 18 theoretical · 7 practical · 7 combined; 10 official docs/standards; 5 with hands-on practice.
 
 ## Practical exercises
 
