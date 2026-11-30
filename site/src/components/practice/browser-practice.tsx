@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { DRILLS, Drill } from "@/components/practice/drills"
 import { SqlPlayground } from "@/components/practice/sql-playground"
 import { UnitChecker } from "@/components/practice/unit-checker"
@@ -36,11 +35,9 @@ export function BrowserPractice({ runtime, mode, engine, summary, sqlSeed }: { r
     )
   }
   return (
-    <IndexCard className="max-w-none">
-      <IndexCardHeader>
-        <IndexCardTitle>{title}</IndexCardTitle>
-      </IndexCardHeader>
-      <IndexCardContent className="grid gap-3">
+    <div className="rounded-lg border bg-card p-5 shadow-sm">
+      <div className="mb-3 font-script text-[1.4rem] leading-tight font-bold">{title}</div>
+      <div className="grid gap-3">
         <p className="prose-text text-sm text-ink-soft">{summary}. Runs entirely in your browser.</p>
         {runtime === "sql" && sqlSeed ? (
           <SqlPlayground seed={sqlSeed} />
@@ -51,7 +48,7 @@ export function BrowserPractice({ runtime, mode, engine, summary, sqlSeed }: { r
         ) : (
           <Drill engine={engine!} />
         )}
-      </IndexCardContent>
-    </IndexCard>
+      </div>
+    </div>
   )
 }

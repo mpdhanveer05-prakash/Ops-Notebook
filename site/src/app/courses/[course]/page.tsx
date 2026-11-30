@@ -5,7 +5,6 @@ import { notFound } from "next/navigation"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
-import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { Lettering } from "@/components/ui/lettering"
 import { H2 } from "@/components/ui/typography"
 import { LessonDoneMark, LessonsProgress } from "@/components/site/curriculum-controls"
@@ -80,23 +79,19 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
         </header>
 
         <section aria-labelledby="who" className="grid gap-4 md:grid-cols-2">
-          <IndexCard className="max-w-none">
-            <IndexCardHeader>
-              <IndexCardTitle id="who">Who it is for</IndexCardTitle>
-            </IndexCardHeader>
-            <IndexCardContent>
+          <div className="rounded-lg border bg-card p-5 shadow-sm">
+            <div className="mb-2 font-script text-[1.4rem] leading-tight font-bold" id="who">Who it is for</div>
+            <div>
               <ul className="prose-text grid list-disc gap-1 ps-5 text-sm">
                 {s.audience.map((a) => (
                   <li key={a}>{a}</li>
                 ))}
               </ul>
-            </IndexCardContent>
-          </IndexCard>
-          <IndexCard className="max-w-none">
-            <IndexCardHeader>
-              <IndexCardTitle>Before you start</IndexCardTitle>
-            </IndexCardHeader>
-            <IndexCardContent className="prose-text grid gap-2 text-sm">
+            </div>
+          </div>
+          <div className="rounded-lg border bg-card p-5 shadow-sm">
+            <div className="mb-2 font-script text-[1.4rem] leading-tight font-bold">Before you start</div>
+            <div className="prose-text grid gap-2 text-sm">
               <p>
                 <strong>Required:</strong>{" "}
                 {(s.prerequisites.required ?? []).length
@@ -114,8 +109,8 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
               <p>
                 <strong>Cost:</strong> {s.environment.total_cost}
               </p>
-            </IndexCardContent>
-          </IndexCard>
+            </div>
+          </div>
         </section>
 
         <section aria-labelledby="outcomes" className="grid gap-3">

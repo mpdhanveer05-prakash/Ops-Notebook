@@ -4,28 +4,19 @@ import * as React from "react"
 
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
-import { Handwritten } from "@/components/ui/handwritten"
-import type { MascotPose } from "@/components/ui/mascot"
 import { Separator } from "@/components/ui/separator"
 import { SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
-import { InkTiles } from "@/lib/ink/react"
 import { cn } from "@/lib/utils"
-
-const SHEET = "ll-paper ll-stock-paper ll-tooth-cold"
-const SHEET_TILES = ["fibre", "relief", "cloud"] as const
-const STRIP = `${SHEET} [--ll-sheet-shadow:var(--ll-shadow-hair)]`
 
 export function PageSheet({ className, children, ...props }: React.ComponentProps<typeof SidebarInset>) {
   return (
     <SidebarInset
       className={cn(
-        SHEET,
         "before:block min-w-0 md:peer-data-[variant=floating]:m-2 md:peer-data-[variant=floating]:ms-0 md:peer-data-[variant=floating]:peer-data-[state=collapsed]:ms-2",
         className
       )}
       {...props}
     >
-      <InkTiles tiles={SHEET_TILES} />
       {children}
     </SidebarInset>
   )
@@ -54,7 +45,7 @@ export function PageHeader({
   const items = crumbs.map((c) => (typeof c === "string" ? { label: c } : c))
   const last = items.length - 1
   return (
-    <header data-slot="page-header" className={cn("flex h-16 shrink-0 items-center gap-2 px-4 compact:h-14 calm:h-12", (bordered || sticky) && "relative overflow-x-clip", sticky && cn("sticky top-0 z-10", STRIP), className)}>
+    <header data-slot="page-header" className={cn("flex h-16 shrink-0 items-center gap-2 px-4 compact:h-14 calm:h-12", (bordered || sticky) && "relative overflow-x-clip", className)}>
       {trigger === "start" ? (
         <>
           <SidebarTrigger className="-ms-1" />
@@ -100,13 +91,11 @@ export function PageBody({ title, kicker, className, children }: { title: string
 
 export function PageNote({
   title,
-  pose,
-  doodle,
   className,
   children,
 }: {
   title: string
-  pose?: MascotPose
+  pose?: string
   doodle?: string
   className?: string
   children?: React.ReactNode
@@ -115,11 +104,11 @@ export function PageNote({
     <div data-slot="page-note" className={cn("flex flex-1 items-center justify-center", className)}>
       <Empty className="max-w-sm p-4 md:p-6">
         <EmptyHeader>
-          {pose || doodle ? <EmptyMedia pose={pose} doodle={doodle} size={72} /> : null}
+          <EmptyMedia />
           <EmptyTitle className="text-2xl">{title}</EmptyTitle>
           {children ? (
             <EmptyDescription>
-              <Handwritten as="span">{children}</Handwritten>
+              <span className="font-serif italic">{children}</span>
             </EmptyDescription>
           ) : null}
         </EmptyHeader>

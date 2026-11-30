@@ -5,7 +5,6 @@ import { notFound } from "next/navigation"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { ItemGroup } from "@/components/ui/item"
 import { Lettering } from "@/components/ui/lettering"
 import { H2 } from "@/components/ui/typography"
@@ -65,14 +64,12 @@ export default async function ModulePage({ params }: PageProps<"/modules/[slug]"
           </div>
         </header>
 
-        <IndexCard className="max-w-none">
-          <IndexCardHeader>
-            <IndexCardTitle>Act on this module</IndexCardTitle>
-          </IndexCardHeader>
-          <IndexCardContent>
+        <div className="rounded-lg border bg-card p-5 shadow-sm">
+          <div className="mb-2 font-script text-[1.4rem] leading-tight font-bold">Act on this module</div>
+          <div>
             <CheckpointList moduleId={m.id} />
-          </IndexCardContent>
-        </IndexCard>
+          </div>
+        </div>
 
         <section aria-labelledby="concepts" className="grid gap-3 [&>*]:min-w-0">
           <H2 id="concepts">Important concepts</H2>

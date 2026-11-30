@@ -1,7 +1,6 @@
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
-import { Highlight } from "@/components/ui/highlight"
 import { paths as pathsData, stats, deprecations } from "@/lib/data"
 import { PARTS, careerPaths, courses, lessonHref, lessonsOf, totals } from "@/lib/curriculum"
 

@@ -3,29 +3,18 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { Doodle } from "@/components/ui/doodle"
-import { Mascot, type MascotPose } from "@/components/ui/mascot"
-import { useInk, useMergedRef } from "@/lib/ink/react"
-import { emptyFrameRecipe, emptyMediaRecipe } from "@/lib/ink/recipes/empty-ink"
 import { cn } from "@/lib/utils"
 
-const hasClass = (className: string | undefined, name: string) => !!className && className.split(/\s+/).includes(name)
-
-function Empty({ className, seed, ref, children, ...props }: React.ComponentProps<"div"> & { seed?: string | number }) {
-  const framed = hasClass(className, "border")
-  const { hostRef, hostProps, node } = useInk({ recipe: emptyFrameRecipe, params: {}, kind: "frame", seed, still: true })
+function Empty({ className, children, ...props }: React.ComponentProps<"div"> & { seed?: string | number }) {
   return (
     <div
       data-slot="empty"
-      ref={useMergedRef<HTMLDivElement>(framed ? hostRef : undefined, ref)}
-      {...(framed && node ? hostProps : {})}
       className={cn(
         "relative isolate flex min-w-0 flex-1 flex-col items-center justify-center gap-6 p-6 text-center text-balance md:p-12 [.border]:border-transparent",
         className
       )}
       {...props}
     >
-      {framed ? node : null}
       {children}
     </div>
   )
@@ -50,34 +39,22 @@ const emptyMediaVariants = cva("mb-2 flex shrink-0 items-center justify-center [
 function EmptyMedia({
   className,
   variant = "default",
-  pose,
-  doodle,
-  size,
-  seed,
-  ref,
   children,
   ...props
 }: React.ComponentProps<"div"> &
   VariantProps<typeof emptyMediaVariants> & {
-    pose?: MascotPose
+    pose?: string
     doodle?: string
     size?: number
     seed?: string | number
   }) {
-  const tile = variant === "icon"
-  const { hostRef, hostProps, node } = useInk({ recipe: emptyMediaRecipe, params: {}, kind: "tile", seed, still: true })
   return (
     <div
       data-slot="empty-icon"
       data-variant={variant}
-      ref={useMergedRef<HTMLDivElement>(tile ? hostRef : undefined, ref)}
-      {...(tile && node ? hostProps : {})}
       className={cn(emptyMediaVariants({ variant }), className)}
       {...props}
     >
-      {tile ? node : null}
-      {pose ? <Mascot pose={pose} size={size ?? 96} seed={seed} /> : null}
-      {doodle ? <Doodle name={doodle} size={size ?? 80} seed={seed} /> : null}
       {children}
     </div>
   )

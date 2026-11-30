@@ -6,7 +6,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
-import { IndexCard, IndexCardContent, IndexCardHeader, IndexCardTitle } from "@/components/ui/index-card"
 import { Lettering } from "@/components/ui/lettering"
 import { H2 } from "@/components/ui/typography"
 import { BrowserPractice } from "@/components/practice/browser-practice"
@@ -84,18 +83,16 @@ function Planned({ c, lesson }: { c: Course; lesson: Lesson }) {
         </ul>
       </section>
       {lesson.lab && (
-        <IndexCard className="max-w-none">
-          <IndexCardHeader>
-            <IndexCardTitle>Lab: {lesson.lab.title}</IndexCardTitle>
-          </IndexCardHeader>
-          <IndexCardContent className="prose-text grid gap-2 text-sm">
+        <div className="rounded-lg border bg-card p-5 shadow-sm">
+          <div className="mb-2 font-script text-[1.4rem] leading-tight font-bold">Lab: {lesson.lab.title}</div>
+          <div className="prose-text grid gap-2 text-sm">
             <p>{lesson.lab.summary}</p>
             <p className="font-mono text-xs text-pencil-text">
               {lesson.lab.tier} · {lesson.lab.cost}
               {lesson.troubleshooting_scenario ? " · starts from a broken environment" : ""}
             </p>
-          </IndexCardContent>
-        </IndexCard>
+          </div>
+        </div>
       )}
       <p className="prose-text text-sm text-ink-soft">
         Course: <Link href={`/courses/${c.slug}/`} className="text-link hover:underline">{c.syllabus.title}</Link>

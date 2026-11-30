@@ -3,84 +3,36 @@
 import * as React from "react"
 
 import { Paper, type PaperProps } from "@/components/ui/paper"
-import { usePaperDecor } from "@/hooks/use-paper-object"
-import type { EdgeSpec } from "@/lib/ink/paper/edges"
 import { useInk, useMergedRef } from "@/lib/ink/react"
-import { pageRecipe, type PageHoles } from "@/lib/ink/recipes/page-ink"
-import { titleMarkRecipe, type TitleMark } from "@/lib/ink/recipes/paper-set-ink"
+import { titleMarkRecipe } from "@/lib/ink/recipes/paper-set-ink"
 import { cn } from "@/lib/utils"
 
 type PageElement = "div" | "main" | "article" | "section" | "form"
 type PageWidth = "sm" | "md" | "lg" | "xl" | "full"
 
-type PageProps = Omit<PaperProps, "as" | "edge"> & {
+type PageProps = Omit<PaperProps, "as"> & {
   as?: PageElement
   width?: PageWidth
-  holes?: PageHoles | boolean
+  holes?: boolean | string
   reinforced?: boolean
   stain?: boolean
   torn?: boolean | "top" | "bottom" | "both"
-  edge?: EdgeSpec
 }
 
 const WIDTH: Record<PageWidth, string> = { sm: "max-w-lg", md: "max-w-2xl", lg: "max-w-4xl", xl: "max-w-6xl", full: "max-w-none" }
 
-function tornEdge(torn: PageProps["torn"]): EdgeSpec | undefined {
-  if (!torn) return undefined
-  if (torn === "both") return { top: "torn", bottom: "torn" }
-  if (torn === "bottom") return { bottom: "torn" }
-  return { top: "torn" }
-}
-
-function Page({
-  className,
-  children,
-  ref,
-  as = "div",
-  width = "md",
-  holes: holesProp = false,
-  reinforced = false,
-  stain = false,
-  torn,
-  edge,
-  tilt,
-  seed,
-  size,
-  style,
-  ...props
-}: PageProps) {
-  const holes: PageHoles = holesProp === true ? "start" : holesProp || "none"
-  const o = usePaperDecor({
-    recipe: pageRecipe,
-    params: { holes, reinforce: reinforced, stain },
-    kind: "page",
-    ref,
-    seed,
-    tilt,
-    tiltMax: 0.35,
-    size,
-    enabled: holes !== "none" || stain,
-  })
+function Page({ className, children, as = "div", width = "md", holes: _h, reinforced: _r, stain: _st, torn: _torn, tilt, seed, size, style, ...props }: PageProps) {
   return (
     <Paper
       data-slot="page"
-      data-holes={holes === "none" ? undefined : holes}
       as={as}
-      edge={edge ?? tornEdge(torn)}
       size={size}
-      {...o.paper}
+      tilt={tilt}
+      seed={seed}
       {...props}
-      className={cn(
-        o.paper.className,
-        "mx-auto flex w-full flex-col gap-6 px-6 py-8 text-foreground sm:px-10 sm:py-10 rtl:[&>[data-slot=paper-rules]]:-scale-x-100",
-        holes === "start" && "ps-14 sm:ps-[4.25rem]",
-        holes === "top" && "pt-14 sm:pt-16",
-        WIDTH[width],
-        className,
-      )}
-      style={{ ...o.paper.style, ...style }}
+      className={cn("mx-auto flex w-full flex-col gap-6 px-6 py-8 text-foreground sm:px-10 sm:py-10", WIDTH[width], className)}
+      style={style}
     >
-      {o.decor}
       {children}
     </Paper>
   )
@@ -92,7 +44,7 @@ function PageHeader({ className, ...props }: React.ComponentProps<"div">) {
 
 type PageTitleProps = React.ComponentProps<"h1"> & {
   as?: "h1" | "h2" | "h3" | "p" | "div"
-  underline?: TitleMark | "none"
+  underline?: string
   seed?: string | number
 }
 
