@@ -24,6 +24,15 @@ const contacts = [
     logoPosition: "center center",
   },
   {
+    id: "github",
+    label: "GitHub",
+    href: "https://github.com/mpdhanveer05-prakash",
+    description: "github.com/mpdhanveer05-prakash",
+    cta: "View repos",
+    logo: "/social-logos/github.svg",
+    logoPosition: "center center",
+  },
+  {
     id: "instagram",
     label: "Instagram",
     href: "https://www.instagram.com/aiwithdhanveer?hvrq=cmNnNXgyNnM2Zw%3D%3D&utm_source=qr",

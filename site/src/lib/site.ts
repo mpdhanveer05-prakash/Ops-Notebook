@@ -3,6 +3,7 @@ export const SITE = {
   name: "Ops Notebook",
   tagline: "Free, verified, in-order learning for DevOps, SRE, Cloud and Platform Engineering.",
   repoUrl: "https://github.com/mpdhanveer05-prakash/Ops-Notebook",
+  githubUrl: "https://github.com/mpdhanveer05-prakash",
 }
 
 export const NAV = [

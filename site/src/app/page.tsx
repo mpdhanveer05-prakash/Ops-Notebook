@@ -399,7 +399,11 @@ export default async function HomePage() {
       >
         <span>No account. No cookies. Your progress stays in this browser.</span>
         <span>
-          Lessons CC BY 4.0 · Code MIT · Last verified{" "}
+          Lessons CC BY 4.0 · Code MIT ·{" "}
+          <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
+            GitHub
+          </a>
+          {" "}· Last verified{" "}
           <Link href="/catalog/" style={{ color: "inherit", textDecoration: "underline" }}>
             {stats.lastVerified}
           </Link>
