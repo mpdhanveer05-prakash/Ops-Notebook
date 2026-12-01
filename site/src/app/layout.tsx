@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google"
+import { Bricolage_Grotesque, DM_Mono, IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google"
 
 import "./globals.css"
 import "@/styles/site.css"
@@ -12,10 +12,13 @@ import { SITE } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 import { Providers } from "./providers"
+import { DragDialTimerProvider } from "@/contexts/drag-dial-context"
 
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" })
 const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-text" })
 const sourceSerif4 = Source_Serif_4({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-serif-var" })
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-bricolage" })
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono" })
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ""
 
@@ -46,13 +49,15 @@ const shellZones: ShellZone[] = [
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={cn("antialiased", plexMono.variable, plexSans.variable, sourceSerif4.variable)}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={cn("antialiased", plexMono.variable, plexSans.variable, sourceSerif4.variable, bricolage.variable, dmMono.variable)}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-svh bg-background text-foreground">
         <Providers>
-          <AppShell zones={shellZones}>{children}</AppShell>
+          <DragDialTimerProvider>
+            <AppShell zones={shellZones}>{children}</AppShell>
+          </DragDialTimerProvider>
         </Providers>
       </body>
     </html>

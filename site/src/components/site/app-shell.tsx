@@ -25,6 +25,8 @@ import { SearchButton } from "@/components/site/search"
 import { NAV, SITE } from "@/lib/site"
 import { type Theme, updateSettings, useSettings } from "@/lib/settings"
 import { cn } from "@/lib/utils"
+import { CompactDragDial } from "@/components/site/compact-drag-dial"
+import { ExpandedDragDialModal } from "@/components/site/expanded-drag-dial-modal"
 
 export interface ShellModule { id: string; title: string; href: string; ids: string[]; kind: "lessons" | "resources" }
 export interface ShellZone { id: string; title: string; modules: ShellModule[] }
@@ -118,60 +120,61 @@ function SiteHeader() {
           padding: "0 20px",
         }}
       >
-        {/* Logo + wordmark */}
-        <Link
-          href="/"
-          style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", flexShrink: 0, marginRight: 4 }}
-          className="rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus"
-        >
-          <OpsLogo />
-          <span
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontWeight: 600,
-              fontSize: 19,
-              color: "var(--ll-ink)",
-              letterSpacing: "-0.01em",
-            }}
+        {/* Left: Logo + nav */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
+          <Link
+            href="/"
+            style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", flexShrink: 0, marginRight: 4 }}
+            className="rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus"
           >
-            {SITE.name}
-          </span>
-        </Link>
+            <OpsLogo />
+            <span
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontWeight: 600,
+                fontSize: 19,
+                color: "var(--ll-ink)",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {SITE.name}
+            </span>
+          </Link>
 
-        {/* Primary nav */}
-        <nav aria-label="Site" style={{ display: "flex", alignItems: "stretch", height: 56 }}>
-          {NAV.map((n) => {
-            const active = current === norm(n.href) || current.startsWith(norm(n.href))
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  padding: "0 12px",
-                  fontFamily: "var(--font-text)",
-                  fontSize: 14,
-                  fontWeight: 500,
-                  color: active ? "var(--ll-ink)" : "var(--ll-ink-soft)",
-                  textDecoration: "none",
-                  boxShadow: active ? "inset 0 -2px 0 var(--ll-marker)" : "none",
-                  transition: "color 0.1s",
-                }}
-                onMouseEnter={e => { if (!active) (e.currentTarget as HTMLElement).style.color = "var(--ll-ink)" }}
-                onMouseLeave={e => { if (!active) (e.currentTarget as HTMLElement).style.color = "var(--ll-ink-soft)" }}
-              >
-                {n.label}
-              </Link>
-            )
-          })}
-        </nav>
+          <nav aria-label="Site" style={{ display: "flex", alignItems: "stretch", height: 56 }}>
+            {NAV.map((n) => {
+              const active = current === norm(n.href) || current.startsWith(norm(n.href))
+              return (
+                <Link
+                  key={n.href}
+                  href={n.href}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "0 12px",
+                    fontFamily: "var(--font-text)",
+                    fontSize: 14,
+                    fontWeight: 500,
+                    color: active ? "var(--ll-ink)" : "var(--ll-ink-soft)",
+                    textDecoration: "none",
+                    boxShadow: active ? "inset 0 -2px 0 var(--ll-marker)" : "none",
+                    transition: "color 0.1s",
+                  }}
+                  onMouseEnter={e => { if (!active) (e.currentTarget as HTMLElement).style.color = "var(--ll-ink)" }}
+                  onMouseLeave={e => { if (!active) (e.currentTarget as HTMLElement).style.color = "var(--ll-ink-soft)" }}
+                >
+                  {n.label}
+                </Link>
+              )
+            })}
+          </nav>
+        </div>
 
-        {/* Spacer */}
-        <div style={{ flex: 1 }} />
+        {/* Center: Drag Dial */}
+        <CompactDragDial />
 
-        {/* Actions */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        {/* Right: Actions */}
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, justifyContent: "flex-end" }}>
           <SearchButton />
           <ThemeToggle />
         </div>
@@ -192,6 +195,7 @@ export function AppShell({ children }: { zones?: ShellZone[]; children: React.Re
         Skip to content
       </a>
       <SiteHeader />
+      <ExpandedDragDialModal />
       <main
         id="main"
         tabIndex={-1}
