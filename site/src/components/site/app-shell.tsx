@@ -38,11 +38,11 @@ function OpsLogo() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/mark-ink.svg"     className="logo-mark-ink"     alt="" aria-hidden="true" width={28} height={28} style={{ width: 28, height: 28, flexShrink: 0 }} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/mark-paper.svg"   className="logo-mark-paper"   alt="" aria-hidden="true" width={28} height={28} style={{ display: "none", width: 28, height: 28, flexShrink: 0 }} />
+      <img src="/mark-paper.svg"   className="logo-mark-paper"   alt="" aria-hidden="true" width={28} height={28} style={{ width: 28, height: 28, flexShrink: 0 }} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/lockup-light.svg" className="logo-lockup-light" alt="" aria-hidden="true" height={28} style={{ display: "none", height: 28, width: "auto", flexShrink: 0 }} />
+      <img src="/lockup-light.svg" className="logo-lockup-light" alt="" aria-hidden="true" height={28} style={{ height: 28, width: "auto", flexShrink: 0 }} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/lockup-dark.svg"  className="logo-lockup-dark"  alt="" aria-hidden="true" height={28} style={{ display: "none", height: 28, width: "auto", flexShrink: 0 }} />
+      <img src="/lockup-dark.svg"  className="logo-lockup-dark"  alt="" aria-hidden="true" height={28} style={{ height: 28, width: "auto", flexShrink: 0 }} />
     </>
   )
 }
