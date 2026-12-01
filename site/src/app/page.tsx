@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { paths as pathsData, stats, deprecations } from "@/lib/data"
 import { PARTS, careerPaths, courses, lessonHref, lessonsOf, totals } from "@/lib/curriculum"
 import { SITE } from "@/lib/site"
+import { YourWeekSection } from "@/components/site/your-week-section"
 
 const SKILLS = [
   { skill: "Linux",      india: 71, intl: 64 },
@@ -164,6 +165,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <YourWeekSection />
 
       {/* ── 01 — Career paths ───────────────────────────── */}
       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px,6cqi,96px) 20px" }}>

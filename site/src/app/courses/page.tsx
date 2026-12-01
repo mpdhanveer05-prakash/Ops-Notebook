@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Suspense } from "react"
 
 import { CourseProgress, ProgressTotal } from "@/components/site/curriculum-controls"
 import { PARTS, courses, lessonsOf, totals, writtenCount } from "@/lib/curriculum"
+import { CoursesViewToggle } from "@/components/site/courses-view-toggle"
 
 export const metadata: Metadata = {
   title: "Courses",
@@ -180,6 +182,13 @@ export default function CoursesPage() {
           })}
         </div>
         <style>{`.sticky-chip:hover{color:var(--ll-marker)!important;border-bottom-color:var(--ll-marker)!important}`}</style>
+      </div>
+
+      {/* ── View toggle (List / Map) ─────────────────────── */}
+      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "16px clamp(16px,3cqi,40px) 0" }}>
+        <Suspense fallback={null}>
+          <CoursesViewToggle />
+        </Suspense>
       </div>
 
       {/* ── Parts ───────────────────────────────────────── */}

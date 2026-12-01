@@ -4,6 +4,54 @@
    inside each [data-theme] / [data-ll-scope], so components follow automatically.
    STATUS: first pass. Contrast must still be checked component by component (plan §5A.4). */
 
+/* ── Engagement design tokens (Study Log, Weekly Plan, Skill Map) ── */
+/* These add aliases for tokens referenced by the engagement components */
+:root, [data-theme="light"], [data-theme="notebook"] {
+  /* from README token set */
+  --ont-bg: var(--ll-desk);
+  --ont-surface: var(--ll-paper);
+  --ont-raised: var(--ll-slip);
+  --ont-ink: var(--ll-ink);
+  --ont-ink-2: var(--ll-ink-soft);
+  --ont-ink-3: var(--ll-ink-muted);
+  --ont-rule: var(--ll-pencil-mark);
+  --ont-rule-2: #e6e1d5;
+  --ont-accent: var(--ll-marker);
+  --ont-accent-ink: var(--ll-slip);
+  --ont-accent-soft: #f4e1d6;
+  --ont-ok: var(--ll-green);
+  --ont-ok-ink: var(--ll-slip);
+  --ont-ok-soft: var(--ll-check);
+  /* heat map intensity scale (Study Log) */
+  --heat-0: var(--ont-rule-2);
+  --heat-1: color-mix(in oklab, var(--ont-ok) 28%, var(--ont-surface));
+  --heat-2: color-mix(in oklab, var(--ont-ok) 52%, var(--ont-surface));
+  --heat-3: color-mix(in oklab, var(--ont-ok) 76%, var(--ont-surface));
+  --heat-4: var(--ont-ok);
+}
+
+[data-theme="night"] {
+  --ont-bg: var(--ll-desk);
+  --ont-surface: var(--ll-paper);
+  --ont-raised: var(--ll-slip);
+  --ont-ink: var(--ll-ink);
+  --ont-ink-2: var(--ll-ink-soft);
+  --ont-ink-3: var(--ll-ink-muted);
+  --ont-rule: var(--ll-pencil-mark);
+  --ont-rule-2: #22272e;
+  --ont-accent: var(--ll-marker);
+  --ont-accent-ink: #1a0e08;
+  --ont-accent-soft: #3a2219;
+  --ont-ok: var(--ll-green);
+  --ont-ok-ink: #0f1a14;
+  --ont-ok-soft: var(--ll-check);
+  --heat-0: var(--ont-rule-2);
+  --heat-1: #3a5446;
+  --heat-2: #557a66;
+  --heat-3: #6aa086;
+  --heat-4: var(--ont-ok);
+}
+
 html[data-theme="night"] {
   color-scheme: dark;
   --ll-desk: #111418;

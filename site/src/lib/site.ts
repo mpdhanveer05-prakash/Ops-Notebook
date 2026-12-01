@@ -9,4 +9,5 @@ export const NAV = [
   { href: "/courses/", label: "Courses", icon: "list" },
   { href: "/paths/", label: "Paths", icon: "map" },
   { href: "/catalog/", label: "Catalog", icon: "table" },
+  { href: "/progress/", label: "Progress", icon: "chart" },
 ] as const
