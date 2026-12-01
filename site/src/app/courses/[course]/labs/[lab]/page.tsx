@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Lettering } from "@/components/ui/lettering"
 import { Density } from "@/components/site/density"
 import { MermaidDiagrams } from "@/components/site/mermaid-diagrams"
+import { AnalyticsEvent } from "@/components/site/analytics-event"
 import { courseBySlug, courses, labDir, lessonHref, lessonsOf, renderMarkdownFile } from "@/lib/curriculum"
 
 export function generateStaticParams() {
@@ -45,6 +46,7 @@ export default async function LabPage({ params }: PageProps<"/courses/[course]/l
   const lab = r.lesson.lab!
   return (
     <Density value="compact">
+      <AnalyticsEvent event="lab_opened" props={{ course_id: r.c.id, lab_id: lab.id }} />
       <article className="grid gap-6 [&>*]:min-w-0">
         <p className="font-mono text-sm text-pencil-text">
           <Link href={lessonHref(r.lesson.id)} className="hover:underline">

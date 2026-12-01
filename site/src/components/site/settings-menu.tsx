@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Icon } from "@/components/ui/icon"
 import { type Theme, updateSettings, useSettings } from "@/lib/settings"
+import { optIn, optOut } from "@/lib/analytics"
 
 export function SettingsMenu() {
   const settings = useSettings()
@@ -38,6 +39,16 @@ export function SettingsMenu() {
           onCheckedChange={(c) => updateSettings({ density: c ? "calm" : "auto" })}
         >
           Calm drawing everywhere
+        </DropdownMenuCheckboxItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuCheckboxItem
+          checked={settings.analyticsEnabled}
+          onCheckedChange={(c) => {
+            updateSettings({ analyticsEnabled: c })
+            if (c) optIn(); else optOut()
+          }}
+        >
+          Share usage analytics
         </DropdownMenuCheckboxItem>
       </DropdownMenuContent>
     </DropdownMenu>

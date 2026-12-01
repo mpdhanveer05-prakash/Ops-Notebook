@@ -24,6 +24,7 @@ function useScrollToTop() {
 import { SearchButton } from "@/components/site/search"
 import { NAV, SITE } from "@/lib/site"
 import { type Theme, updateSettings, useSettings } from "@/lib/settings"
+import { track, EVENTS } from "@/lib/analytics"
 import { cn } from "@/lib/utils"
 import { CompactDragDial } from "@/components/site/compact-drag-dial"
 import { ExpandedDragDialModal } from "@/components/site/expanded-drag-dial-modal"
@@ -60,7 +61,11 @@ function OpsLogo() {
 function ThemeToggle() {
   const { theme } = useSettings()
   const isDark = theme === "night"
-  const toggle = () => updateSettings({ theme: isDark ? "notebook" : "night" } as { theme: Theme })
+  const toggle = () => {
+    const nextTheme = isDark ? "notebook" : "night"
+    updateSettings({ theme: nextTheme } as { theme: Theme })
+    track(EVENTS.THEME_TOGGLED, { to_theme: nextTheme })
+  }
   return (
     <button
       onClick={toggle}

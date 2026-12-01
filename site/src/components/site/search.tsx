@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandLoading } from "@/components/ui/command"
 import { Icon } from "@/components/ui/icon"
 import { Kbd } from "@/components/ui/kbd"
+import { track, EVENTS } from "@/lib/analytics"
 
 // Pagefind builds its index into out/pagefind after `next build` (see package.json "postbuild").
 // It is loaded at runtime, so it does not exist under `next dev`.
@@ -79,8 +80,14 @@ export function SearchButton() {
       if (latest.current !== q) return
       setResults(data)
       setState("ready")
+      track(EVENTS.SEARCH_PERFORMED, { query_length: q.length, result_count: data.length })
     }, 150)
   }
+
+  // Track search_opened whenever the dialog opens
+  React.useEffect(() => {
+    if (open) track(EVENTS.SEARCH_OPENED)
+  }, [open])
 
   return (
     <>

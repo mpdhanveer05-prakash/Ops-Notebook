@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils"
 
 import { Providers } from "./providers"
 import { DragDialTimerProvider } from "@/contexts/drag-dial-context"
+import { PostHogPageview } from "@/components/site/posthog-pageview"
 
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" })
 const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-text" })
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-svh bg-background text-foreground">
         <Providers>
+          <PostHogPageview />
           <DragDialTimerProvider>
             <AppShell zones={shellZones}>{children}</AppShell>
           </DragDialTimerProvider>

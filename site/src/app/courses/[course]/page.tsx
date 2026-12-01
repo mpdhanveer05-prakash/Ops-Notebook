@@ -8,6 +8,7 @@ import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbP
 import { Lettering } from "@/components/ui/lettering"
 import { H2 } from "@/components/ui/typography"
 import { LessonDoneMark, LessonsProgress } from "@/components/site/curriculum-controls"
+import { AnalyticsEvent } from "@/components/site/analytics-event"
 import { Density } from "@/components/site/density"
 import { PARTS, careerPaths, courseById, courseBySlug, courses, isWritten, lessonHref, lessonsOf, projects } from "@/lib/curriculum"
 
@@ -43,6 +44,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
 
   return (
     <Density value="compact">
+      <AnalyticsEvent event="course_opened" props={{ course_id: c.id }} />
       <article className="grid gap-10 [&>*]:min-w-0">
         <header className="grid gap-4 [&>*]:min-w-0">
           <Breadcrumb>

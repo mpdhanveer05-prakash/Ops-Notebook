@@ -5,13 +5,13 @@ import { notFound } from "next/navigation"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
 import { Lettering } from "@/components/ui/lettering"
 import { H2 } from "@/components/ui/typography"
 import { BrowserPractice } from "@/components/practice/browser-practice"
 import { LessonDoneButton } from "@/components/site/curriculum-controls"
 import { Density } from "@/components/site/density"
 import { LessonJourneyBar } from "@/components/site/lesson-journey-bar"
+import { LessonNavButtons } from "@/components/site/lesson-nav-buttons"
 import { MermaidDiagrams } from "@/components/site/mermaid-diagrams"
 import {
   type Course,
@@ -196,20 +196,12 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
           <Planned c={c} lesson={lesson} />
         )}
 
-        <nav aria-label="Lesson navigation" className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-between">
-          {prev ? (
-            <Button variant="outline" asChild className="w-full whitespace-normal text-left sm:w-auto sm:whitespace-nowrap sm:text-center">
-              <Link href={lessonHref(prev.id)}>← {prev.title}</Link>
-            </Button>
-          ) : (
-            <span className="hidden sm:block" />
-          )}
-          {next && (
-            <Button asChild size="lg" className="w-full whitespace-normal text-right sm:w-auto sm:whitespace-nowrap sm:text-center sm:ml-auto">
-              <Link href={lessonHref(next.id)}>{next.title} →</Link>
-            </Button>
-          )}
-        </nav>
+        <LessonNavButtons
+          prev={prev ? { id: prev.id, title: prev.title, href: lessonHref(prev.id) } : undefined}
+          next={next ? { id: next.id, title: next.title, href: lessonHref(next.id) } : undefined}
+          currentId={lesson.id}
+          courseCode={c.id}
+        />
       </article>
     </Density>
   )

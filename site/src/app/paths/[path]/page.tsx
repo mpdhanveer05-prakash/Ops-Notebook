@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { H2 } from "@/components/ui/typography"
 import { LessonsProgress } from "@/components/site/curriculum-controls"
+import { AnalyticsEvent } from "@/components/site/analytics-event"
 import { Density } from "@/components/site/density"
 import { type Course, careerPaths, courseById, courses, lessonsOf } from "@/lib/curriculum"
 
@@ -60,6 +61,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[path]">) {
 
   return (
     <Density value="compact">
+      <AnalyticsEvent event="path_viewed" props={{ path_slug: key }} />
       <article className="grid gap-8 [&>*]:min-w-0">
         <header className="grid gap-3 [&>*]:min-w-0">
           <p className="font-mono text-sm text-pencil-text">

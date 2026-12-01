@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { useProgress } from "@/lib/progress"
+import { track, EVENTS } from "@/lib/analytics"
 
 export interface LessonDot {
   id: string
@@ -33,6 +34,18 @@ export interface LastLesson {
 export function LessonJourneyBar({ lessons, currentId, courseCode, courseTitle, courseSlug, lessonTitle }: Props) {
   const progress = useProgress()
   const currentIdx = lessons.findIndex((l) => l.id === currentId)
+
+  // lesson_started: fire once after 5 s of dwell — indicates intent to read
+  const startedFired = React.useRef(false)
+  React.useEffect(() => {
+    startedFired.current = false // reset on lesson change
+    const timer = setTimeout(() => {
+      if (startedFired.current) return
+      startedFired.current = true
+      track(EVENTS.LESSON_STARTED, { lesson_id: currentId, course_id: courseCode })
+    }, 5000)
+    return () => clearTimeout(timer)
+  }, [currentId, courseCode])
 
   // Persist last-visited lesson
   React.useEffect(() => {
@@ -121,6 +134,7 @@ export function LessonJourneyBar({ lessons, currentId, courseCode, courseTitle, 
               role="listitem"
               aria-current={isCurrent ? "page" : undefined}
               aria-label={`Lesson ${i + 1}${isDone ? " (done)" : ""}${isCurrent ? " (current)" : ""}`}
+              onClick={isCurrent ? undefined : () => track(EVENTS.LESSON_NAVIGATED, { from_lesson_id: currentId, to_lesson_id: l.id, direction: i < currentIdx ? "prev" : "next", course_id: courseCode })}
               style={{
                 display: "block",
                 flexShrink: 0,

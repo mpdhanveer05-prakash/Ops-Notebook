@@ -5,12 +5,20 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { countLessonsDone, setLessonDone, useProgress } from "@/lib/progress"
+import { track, EVENTS } from "@/lib/analytics"
 
-export function LessonDoneButton({ lessonId }: { lessonId: string }) {
+export function LessonDoneButton({ lessonId, courseId }: { lessonId: string; courseId?: string }) {
   const p = useProgress()
   const done = !!p.lessons?.[lessonId]?.done
   return (
-    <Button variant={done ? "outline" : "default"} onClick={() => setLessonDone(lessonId, !done)} aria-pressed={done}>
+    <Button
+      variant={done ? "outline" : "default"}
+      onClick={() => {
+        if (!done) track(EVENTS.LESSON_COMPLETED, { lesson_id: lessonId, course_id: courseId ?? lessonId.split("-")[0] })
+        setLessonDone(lessonId, !done)
+      }}
+      aria-pressed={done}
+    >
       {done ? "Completed ✓ (mark as not done)" : "Mark lesson complete"}
     </Button>
   )

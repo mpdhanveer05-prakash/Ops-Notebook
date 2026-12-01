@@ -9,10 +9,11 @@ export type DensityChoice = "auto" | "calm"
 export interface Settings {
   theme: Theme
   density: DensityChoice
+  analyticsEnabled: boolean
 }
 
 const KEY = "settings.v1"
-const DEFAULTS: Settings = { theme: "system", density: "auto" }
+const DEFAULTS: Settings = { theme: "system", density: "auto", analyticsEnabled: true }
 let state: Settings = DEFAULTS
 let loaded = false
 const listeners = new Set<() => void>()
