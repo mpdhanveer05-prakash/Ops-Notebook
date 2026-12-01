@@ -11,6 +11,7 @@ import { H2 } from "@/components/ui/typography"
 import { BrowserPractice } from "@/components/practice/browser-practice"
 import { LessonDoneButton } from "@/components/site/curriculum-controls"
 import { Density } from "@/components/site/density"
+import { LessonJourneyBar } from "@/components/site/lesson-journey-bar"
 import { MermaidDiagrams } from "@/components/site/mermaid-diagrams"
 import {
   type Course,
@@ -117,6 +118,14 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
   return (
     <Density value="compact">
       <article className="grid gap-8 [&>*]:min-w-0">
+        <LessonJourneyBar
+          lessons={all.map((l) => ({ id: l.id, href: lessonHref(l.id) }))}
+          currentId={lesson.id}
+          courseCode={c.id}
+          courseTitle={c.syllabus.title}
+          courseSlug={c.slug}
+          lessonTitle={lesson.title}
+        />
         <header className="grid gap-3 [&>*]:min-w-0">
           <Breadcrumb>
             <BreadcrumbList>
@@ -196,7 +205,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
             <span />
           )}
           {next && (
-            <Button asChild>
+            <Button asChild size="lg">
               <Link href={lessonHref(next.id)}>{next.title} →</Link>
             </Button>
           )}

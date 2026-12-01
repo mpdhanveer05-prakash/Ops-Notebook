@@ -5,6 +5,7 @@ import { paths as pathsData, stats, deprecations } from "@/lib/data"
 import { PARTS, careerPaths, courses, lessonHref, lessonsOf, totals } from "@/lib/curriculum"
 import { SITE } from "@/lib/site"
 import { YourWeekSection } from "@/components/site/your-week-section"
+import { ContinueLearning } from "@/components/site/continue-learning"
 
 const SKILLS = [
   { skill: "Linux",      india: 71, intl: 64 },
@@ -148,20 +149,11 @@ export default async function HomePage() {
                 <LedgerRow key={r.label} label={r.label} value={r.value} />
               ))}
             </div>
-            <div style={{ marginTop: 14, paddingTop: 14, borderTop: "1px solid var(--ll-pencil-mark)" }}>
-              <p style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--ll-marker)", margin: "0 0 6px" }}>
-                Pick up where you left off
-              </p>
-              <Link
-                href={lessonHref(first.syllabus.modules[0].lessons[0].id)}
-                style={{ display: "block", fontFamily: "var(--font-serif)", fontWeight: 600, fontSize: 17, color: "var(--ll-ink)", textDecoration: "none", lineHeight: 1.3 }}
-              >
-                {first.syllabus.title} →
-              </Link>
-              <p style={{ fontSize: 13, color: "var(--ll-ink-soft)", margin: "4px 0 0" }}>
-                {first.id} · Start from lesson 1
-              </p>
-            </div>
+            <ContinueLearning
+              defaultHref={lessonHref(first.syllabus.modules[0].lessons[0].id)}
+              defaultTitle={first.syllabus.title}
+              defaultId={first.id}
+            />
           </div>
         </div>
       </section>
