@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { Button } from "@/components/ui/button"
-import { paths as pathsData, stats, deprecations } from "@/lib/data"
+import { paths as pathsData, stats } from "@/lib/data"
 import { PARTS, careerPaths, courses, lessonHref, lessonsOf, totals } from "@/lib/curriculum"
 import { SITE } from "@/lib/site"
 import { YourWeekSection } from "@/components/site/your-week-section"
@@ -376,105 +376,6 @@ export default async function HomePage() {
             >
               % of postings naming the skill · collected Oct 2026
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 03 — What's changed ─────────────────────────── */}
-      <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(48px,6cqi,96px) 20px" }}>
-        <div style={{ display: "grid", gap: 32 }}>
-          <div style={{ display: "grid", gap: 12 }}>
-            {eyebrow("03 — What's changed")}
-            <h2
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontWeight: 600,
-                fontSize: "clamp(30px,4.6cqi,44px)",
-                lineHeight: 1.1,
-                letterSpacing: "-0.02em",
-                color: "var(--ll-ink)",
-                margin: 0,
-                textWrap: "balance",
-              }}
-            >
-              Retired since your tutorial was written
-            </h2>
-          </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill,minmax(260px,1fr))",
-              gap: 24,
-            }}
-          >
-            {deprecations.slice(0, 4).map((d) => (
-              <div
-                key={d.id}
-                style={{
-                  background: "var(--ll-slip)",
-                  border: "1px solid var(--ll-pencil-mark)",
-                  borderRadius: 8,
-                  padding: 24,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 10,
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 11.5,
-                      fontWeight: 500,
-                      letterSpacing: "0.04em",
-                      textTransform: "uppercase",
-                      color: "var(--ll-marker)",
-                      border: "1px solid var(--ll-marker)",
-                      borderRadius: 3,
-                      padding: "1px 6px",
-                    }}
-                  >
-                    {d.status}
-                  </span>
-                  {(d.effective || d.announced) && (
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 11.5, color: "var(--ll-pencil-text)" }}>
-                      {d.effective ?? d.announced}
-                    </span>
-                  )}
-                </div>
-                <h3
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontWeight: 600,
-                    fontSize: 20,
-                    color: "var(--ll-marker)",
-                    textDecoration: "line-through",
-                    textDecorationThickness: 2,
-                    margin: 0,
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {d.technology}
-                </h3>
-                <p style={{ fontFamily: "var(--font-text)", fontSize: 14.5, lineHeight: 1.5, color: "var(--ll-ink-soft)", margin: 0, flex: 1 }}>
-                  {d.change.length > 120 ? d.change.slice(0, 120) + "…" : d.change}
-                </p>
-                {d.replacement_or_action && (
-                  <div
-                    style={{
-                      paddingTop: 10,
-                      borderTop: "1px dashed var(--ll-pencil-mark)",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 11.5,
-                      color: "var(--ll-pencil-text)",
-                    }}
-                  >
-                    <span style={{ marginRight: 4 }}>USE INSTEAD ·</span>
-                    <strong style={{ color: "var(--ll-ink-soft)" }}>{d.replacement_or_action.slice(0, 60)}</strong>
-                  </div>
-                )}
-              </div>
-            ))}
           </div>
         </div>
       </section>
