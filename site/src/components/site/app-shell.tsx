@@ -34,27 +34,16 @@ export interface ShellZone { id: string; title: string; modules: ShellModule[] }
 
 function OpsLogo() {
   return (
-    <span
-      aria-hidden="true"
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: 28,
-        height: 28,
-        borderRadius: 5,
-        background: "var(--ll-ink)",
-        color: "var(--ll-desk)",
-        fontFamily: "var(--font-mono)",
-        fontSize: 12,
-        fontWeight: 600,
-        letterSpacing: "-0.02em",
-        flexShrink: 0,
-        userSelect: "none",
-      }}
-    >
-      ON
-    </span>
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/mark-ink.svg"     className="logo-mark-ink"     alt="" aria-hidden="true" width={28} height={28} style={{ width: 28, height: 28, flexShrink: 0 }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/mark-paper.svg"   className="logo-mark-paper"   alt="" aria-hidden="true" width={28} height={28} style={{ display: "none", width: 28, height: 28, flexShrink: 0 }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/lockup-light.svg" className="logo-lockup-light" alt="" aria-hidden="true" height={28} style={{ display: "none", height: 28, width: "auto", flexShrink: 0 }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/lockup-dark.svg"  className="logo-lockup-dark"  alt="" aria-hidden="true" height={28} style={{ display: "none", height: 28, width: "auto", flexShrink: 0 }} />
+    </>
   )
 }
 
@@ -144,9 +133,21 @@ function SiteHeader() {
         /* Mobile nav breakpoint ------------------------------------------------ */
         @media (max-width: 767px) {
           .site-nav-desktop { display: none !important; }
-          .site-name        { display: none !important; }
           .mobile-menu-btn  { display: inline-flex !important; }
           .theme-label      { display: none !important; }
+        }
+        /* Logo: theme + breakpoint switching ----------------------------------- */
+        .logo-mark-ink    { display: block; }
+        .logo-mark-paper  { display: none; }
+        .logo-lockup-light { display: none; }
+        .logo-lockup-dark  { display: none; }
+        [data-theme="night"] .logo-mark-ink   { display: none; }
+        [data-theme="night"] .logo-mark-paper { display: block; }
+        @media (min-width: 768px) {
+          .logo-mark-ink, .logo-mark-paper { display: none !important; }
+          .logo-lockup-light { display: block; }
+          [data-theme="night"] .logo-lockup-light { display: none; }
+          [data-theme="night"] .logo-lockup-dark  { display: block; }
         }
         @media (min-width: 768px) {
           .mobile-menu-btn  { display: none !important; }
@@ -221,19 +222,6 @@ function SiteHeader() {
             aria-label={SITE.name}
           >
             <OpsLogo />
-            <span
-              className="site-name"
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontWeight: 600,
-                fontSize: 19,
-                color: "var(--ll-ink)",
-                letterSpacing: "-0.01em",
-                marginRight: 4,
-              }}
-            >
-              {SITE.name}
-            </span>
           </Link>
 
           {/* Desktop nav */}

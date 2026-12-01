@@ -26,6 +26,22 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ""
 export const metadata: Metadata = {
   title: { default: SITE.name, template: `%s · ${SITE.name}` },
   description: SITE.tagline,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png" },
+  },
+  openGraph: {
+    title: SITE.name,
+    description: SITE.tagline,
+    images: [{ url: "/og-image.png", width: 1024, height: 1024, alt: SITE.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
+  },
 }
 
 export const viewport: Viewport = {
