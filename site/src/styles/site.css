@@ -103,6 +103,35 @@ html[data-theme="night"] {
   }
 }
 
+/* ── Mobile base fixes ───────────────────────────────────────────── */
+html {
+  /* Prevent horizontal scroll caused by any overflowing child */
+  overflow-x: clip;
+}
+body {
+  /* Smooth momentum scroll on iOS */
+  -webkit-overflow-scrolling: touch;
+  /* Respect iPhone notch / home-indicator safe areas */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Respect reduced-motion preference site-wide */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Minimum tap-target size for interactive elements */
+button, [role="button"], a {
+  touch-action: manipulation;
+}
+
+/* ── Long-form reading ───────────────────────────────────────────── */
 /* Long-form reading uses the serif face; the sans font stays for labels and badges. */
 .prose-text {
   font-family: var(--font-serif), Georgia, serif;

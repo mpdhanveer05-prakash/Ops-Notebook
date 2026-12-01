@@ -59,14 +59,12 @@ export function LessonJourneyBar({ lessons, currentId, courseCode, courseTitle, 
     <div
       style={{
         background: "var(--ll-desk)",
-        borderBottom: "1px solid color-mix(in srgb, var(--ll-pencil-mark) 70%, transparent)",
-        padding: "10px 20px",
+        border: "1px solid color-mix(in srgb, var(--ll-pencil-mark) 80%, transparent)",
+        borderRadius: 8,
+        padding: "8px 14px",
         display: "flex",
         alignItems: "center",
         gap: 12,
-        // Bleed edge-to-edge beyond the article's padding
-        marginInline: "calc(-1 * var(--article-px, 20px))",
-        marginTop: "calc(-1 * var(--article-gap, 32px))",
       }}
     >
       {/* Course label */}
@@ -99,9 +97,11 @@ export function LessonJourneyBar({ lessons, currentId, courseCode, courseTitle, 
           flex: 1,
           overflowX: "auto",
           overflowY: "visible",
-          scrollbarWidth: "none",
+          scrollbarWidth: "none",        // Firefox
+          msOverflowStyle: "none",        // IE/Edge legacy
+          WebkitOverflowScrolling: "touch",
           padding: "4px 0",
-        }}
+        } as React.CSSProperties}
       >
         {lessons.map((l, i) => {
           const isCurrent = l.id === currentId

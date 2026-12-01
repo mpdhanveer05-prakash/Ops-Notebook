@@ -196,16 +196,16 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
           <Planned c={c} lesson={lesson} />
         )}
 
-        <nav aria-label="Lesson navigation" className="flex flex-wrap justify-between gap-3">
+        <nav aria-label="Lesson navigation" className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-between">
           {prev ? (
-            <Button variant="outline" asChild>
+            <Button variant="outline" asChild className="w-full whitespace-normal text-left sm:w-auto sm:whitespace-nowrap sm:text-center">
               <Link href={lessonHref(prev.id)}>← {prev.title}</Link>
             </Button>
           ) : (
-            <span />
+            <span className="hidden sm:block" />
           )}
           {next && (
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="w-full whitespace-normal text-right sm:w-auto sm:whitespace-nowrap sm:text-center sm:ml-auto">
               <Link href={lessonHref(next.id)}>{next.title} →</Link>
             </Button>
           )}

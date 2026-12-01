@@ -69,7 +69,8 @@ function ThemeToggle() {
         display: "inline-flex",
         alignItems: "center",
         gap: "0.3rem",
-        height: 36,
+        height: 44,
+        minWidth: 44,
         padding: "0 10px",
         border: "1px solid var(--ll-pencil-mark)",
         borderRadius: 6,
@@ -81,11 +82,31 @@ function ThemeToggle() {
         color: "var(--ll-ink-soft)",
         letterSpacing: "0.01em",
         flexShrink: 0,
+        touchAction: "manipulation",
       }}
     >
       <span aria-hidden="true">{isDark ? "◑" : "◐"}</span>
-      {isDark ? "Dark" : "Light"}
+      <span className="theme-label">{isDark ? "Dark" : "Light"}</span>
     </button>
+  )
+}
+
+function HamburgerIcon({ open }: { open: boolean }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      {open ? (
+        <>
+          <line x1="4" y1="4" x2="16" y2="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="16" y1="4" x2="4" y2="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </>
+      ) : (
+        <>
+          <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
   )
 }
 
@@ -93,55 +114,125 @@ function SiteHeader() {
   const pathname = usePathname() || "/"
   const norm = (p: string) => (p.endsWith("/") ? p : `${p}/`)
   const current = norm(pathname)
+  const [menuOpen, setMenuOpen] = React.useState(false)
+
+  // Close mobile menu on route change
+  React.useEffect(() => { setMenuOpen(false) }, [pathname])
+
+  // Close on Escape
+  React.useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false) }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [menuOpen])
+
+  // Lock body scroll when menu is open
+  React.useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : ""
+    return () => { document.body.style.overflow = "" }
+  }, [menuOpen])
 
   return (
-    <header
-      data-slot="site-header"
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 40,
-        height: 56,
-        background: "var(--ll-desk)",
-        borderBottom: "1px solid var(--ll-pencil-mark)",
-        display: "flex",
-        alignItems: "center",
-        width: "100%",
-      }}
-    >
-      <div
+    <>
+      <style>{`
+        /* Mobile nav breakpoint ------------------------------------------------ */
+        @media (max-width: 767px) {
+          .site-nav-desktop { display: none !important; }
+          .site-name        { display: none !important; }
+          .mobile-menu-btn  { display: inline-flex !important; }
+          .theme-label      { display: none !important; }
+        }
+        @media (min-width: 768px) {
+          .mobile-menu-btn  { display: none !important; }
+          .mobile-nav-panel { display: none !important; }
+        }
+        /* Mobile nav panel */
+        .mobile-nav-panel {
+          position: fixed;
+          top: 56px;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 38;
+          background: var(--ll-desk);
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+          display: flex;
+          flex-direction: column;
+        }
+        .mobile-nav-link {
+          display: flex;
+          align-items: center;
+          padding: 16px 20px;
+          font-family: var(--font-serif);
+          font-size: 20px;
+          font-weight: 600;
+          color: var(--ll-ink);
+          text-decoration: none;
+          border-bottom: 1px solid var(--ll-pencil-mark);
+          -webkit-tap-highlight-color: transparent;
+          touch-action: manipulation;
+          min-height: 56px;
+        }
+        .mobile-nav-link.active-mobile {
+          color: var(--ll-marker);
+          box-shadow: inset 4px 0 0 var(--ll-marker);
+        }
+        /* Suppress tap flash on mobile */
+        button, a { -webkit-tap-highlight-color: transparent; }
+      `}</style>
+
+      <header
+        data-slot="site-header"
         style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 40,
+          height: 56,
+          background: "var(--ll-desk)",
+          borderBottom: "1px solid var(--ll-pencil-mark)",
           display: "flex",
           alignItems: "center",
-          gap: 12,
           width: "100%",
-          maxWidth: 1320,
-          margin: "0 auto",
-          padding: "0 20px",
         }}
       >
-        {/* Left: Logo + nav */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            width: "100%",
+            maxWidth: 1320,
+            margin: "0 auto",
+            padding: "0 16px",
+          }}
+        >
+          {/* Logo */}
           <Link
             href="/"
-            style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", flexShrink: 0, marginRight: 4 }}
+            style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", flexShrink: 0 }}
             className="rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-focus"
+            aria-label={SITE.name}
           >
             <OpsLogo />
             <span
+              className="site-name"
               style={{
                 fontFamily: "var(--font-serif)",
                 fontWeight: 600,
                 fontSize: 19,
                 color: "var(--ll-ink)",
                 letterSpacing: "-0.01em",
+                marginRight: 4,
               }}
             >
               {SITE.name}
             </span>
           </Link>
 
-          <nav aria-label="Site" style={{ display: "flex", alignItems: "stretch", height: 56 }}>
+          {/* Desktop nav */}
+          <nav aria-label="Site" className="site-nav-desktop" style={{ display: "flex", alignItems: "stretch", height: 56, flex: 1 }}>
             {NAV.map((n) => {
               const active = current === norm(n.href) || current.startsWith(norm(n.href))
               return (
@@ -151,7 +242,7 @@ function SiteHeader() {
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    padding: "0 12px",
+                    padding: "0 11px",
                     fontFamily: "var(--font-text)",
                     fontSize: 14,
                     fontWeight: 500,
@@ -159,6 +250,7 @@ function SiteHeader() {
                     textDecoration: "none",
                     boxShadow: active ? "inset 0 -2px 0 var(--ll-marker)" : "none",
                     transition: "color 0.1s",
+                    whiteSpace: "nowrap",
                   }}
                   onMouseEnter={e => { if (!active) (e.currentTarget as HTMLElement).style.color = "var(--ll-ink)" }}
                   onMouseLeave={e => { if (!active) (e.currentTarget as HTMLElement).style.color = "var(--ll-ink-soft)" }}
@@ -168,18 +260,67 @@ function SiteHeader() {
               )
             })}
           </nav>
-        </div>
 
-        {/* Center: Drag Dial */}
-        <CompactDragDial />
+          {/* Center: Drag Dial — takes flex space on mobile */}
+          <div style={{ flex: 1, display: "flex", justifyContent: "center" }}>
+            <CompactDragDial />
+          </div>
 
-        {/* Right: Actions */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, justifyContent: "flex-end" }}>
-          <SearchButton />
-          <ThemeToggle />
+          {/* Right: Actions */}
+          <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+            <SearchButton />
+            <ThemeToggle />
+            {/* Hamburger — mobile only (shown via CSS) */}
+            <button
+              className="mobile-menu-btn"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              style={{
+                display: "none", // overridden by CSS on mobile
+                alignItems: "center",
+                justifyContent: "center",
+                width: 44,
+                height: 44,
+                background: "transparent",
+                border: "1px solid var(--ll-pencil-mark)",
+                borderRadius: 6,
+                cursor: "pointer",
+                color: "var(--ll-ink)",
+                flexShrink: 0,
+                touchAction: "manipulation",
+              }}
+            >
+              <HamburgerIcon open={menuOpen} />
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Mobile nav panel */}
+      {menuOpen && (
+        <nav id="mobile-nav" aria-label="Site mobile" className="mobile-nav-panel">
+          {NAV.map((n) => {
+            const active = current === norm(n.href) || current.startsWith(norm(n.href))
+            return (
+              <Link
+                key={n.href}
+                href={n.href}
+                className={`mobile-nav-link${active ? " active-mobile" : ""}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {n.label}
+              </Link>
+            )
+          })}
+          {/* Theme toggle in drawer */}
+          <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--ll-pencil-mark)" }}>
+            <ThemeToggle />
+          </div>
+        </nav>
+      )}
+    </>
   )
 }
 

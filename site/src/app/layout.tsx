@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Bricolage_Grotesque, DM_Mono, IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google"
 
 import "./globals.css"
@@ -25,6 +25,16 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ""
 export const metadata: Metadata = {
   title: { default: SITE.name, template: `%s · ${SITE.name}` },
   description: SITE.tagline,
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover", // respect notch/safe areas on iPhone
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f0ece3" },
+    { media: "(prefers-color-scheme: dark)", color: "#111418" },
+  ],
 }
 
 const shellZones: ShellZone[] = [
