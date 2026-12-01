@@ -26,9 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: find
+        env:
+          FILTER: ${{ github.event.inputs.filter }}
         run: |
           labs=$(grep -lE '^automation:[[:space:]]*(full|partial)' 28_Curriculum_Development/02_Courses/*/labs/*/lab.yaml 2>/dev/null \
-            | xargs -r -n1 dirname | grep -F -- "${{ github.event.inputs.filter }}" | jq -R . | jq -cs .)
+            | xargs -r -n1 dirname | grep -F -- "$FILTER" | jq -R . | jq -cs .)
           echo "labs=${labs:-[]}" >> "$GITHUB_OUTPUT"
           echo "Found: $labs"
 
@@ -45,10 +47,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run lab
         timeout-minutes: 20
+        env:
+          LAB_PATH: ${{ matrix.lab }}
         run: |
-          name=$(basename "${{ matrix.lab }}")
+          name=$(basename "$LAB_PATH")
           echo "REPORT_NAME=$name" >> "$GITHUB_ENV"
-          bash 28_Curriculum_Development/_tools/run_lab.sh "${{ matrix.lab }}" "report-$name.json"
+          bash 28_Curriculum_Development/_tools/run_lab.sh "$LAB_PATH" "report-$name.json"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
