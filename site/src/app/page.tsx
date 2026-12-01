@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { paths as pathsData, stats, deprecations } from "@/lib/data"
 import { PARTS, careerPaths, courses, lessonHref, lessonsOf, totals } from "@/lib/curriculum"
+import { SITE } from "@/lib/site"
 
 const SKILLS = [
   { skill: "Linux",      india: 71, intl: 64 },
@@ -95,7 +96,7 @@ export default async function HomePage() {
                 textWrap: "balance",
               }}
             >
-              Ops <em style={{ fontStyle: "italic", fontWeight: 400 }}>Notebook</em>
+              {SITE.name}
             </h1>
             <p
               style={{

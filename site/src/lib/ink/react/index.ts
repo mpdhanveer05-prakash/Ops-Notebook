@@ -37,20 +37,20 @@ export function useInkContext(): Record<string, unknown> {
   return React.useContext(InkContext)
 }
 
-export function useInk(_opts?: unknown): {
-  hostRef: React.RefObject<HTMLElement | null>
+export function useInk<T extends HTMLElement = HTMLElement>(_opts?: unknown): {
+  hostRef: React.RefObject<T | null>
   hostProps: Record<string, unknown>
   node: null
 } {
-  const hostRef = React.useRef<HTMLElement | null>(null)
+  const hostRef = React.useRef<T | null>(null)
   return { hostRef, hostProps: {}, node: null }
 }
 
-export function useInkCore(_opts?: unknown): {
-  hostRef: React.RefObject<HTMLElement | null>
+export function useInkCore<T extends HTMLElement = HTMLElement>(_opts?: unknown): {
+  hostRef: React.RefObject<T | null>
   node: null
 } {
-  const hostRef = React.useRef<HTMLElement | null>(null)
+  const hostRef = React.useRef<T | null>(null)
   return { hostRef, node: null }
 }
 
@@ -161,8 +161,8 @@ export type InkHostProps = Record<string, unknown>
 export type InkScopeProps = Record<string, string>
 export type UseInkCore = unknown
 export type UseInkOptions = unknown
-export type UseInkResult = {
-  hostRef: React.RefObject<HTMLElement | null>
+export type UseInkResult<T extends HTMLElement = HTMLElement> = {
+  hostRef: React.RefObject<T | null>
   hostProps: Record<string, unknown>
   node: null
 }

@@ -141,7 +141,7 @@ function SiteHeader() {
         {/* Primary nav */}
         <nav aria-label="Site" style={{ display: "flex", alignItems: "stretch", height: 56 }}>
           {NAV.map((n) => {
-            const active = current === norm(n.href) || (n.href !== "/" && current.startsWith(norm(n.href)))
+            const active = current === norm(n.href) || current.startsWith(norm(n.href))
             return (
               <Link
                 key={n.href}
