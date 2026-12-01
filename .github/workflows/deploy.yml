@@ -1,4 +1,4 @@
-# Build the static site and deploy it to GitHub Pages on every push to main.
+# Build the static site and deploy it to Cloudflare Pages on every push to main.
 # Pull requests build and type-check but do not deploy.
 name: Build and deploy site
 
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -34,11 +34,6 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
 
-      - name: Configure Pages (base path for project sites)
-        id: pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-
       - run: npm ci
 
       - name: Export research data to JSON
@@ -52,26 +47,14 @@ jobs:
       - run: npm run typecheck
         continue-on-error: true
 
-      - name: Build static site and search index
+      - name: Build static site
         run: npm run build
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Deploy to Cloudflare Pages
         if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: site/out
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=ops-notebook --branch=main
+          workingDirectory: site
