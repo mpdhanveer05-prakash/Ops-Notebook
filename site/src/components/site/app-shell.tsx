@@ -131,7 +131,7 @@ function SiteHeader() {
     <>
       <style>{`
         /* Mobile nav breakpoint ------------------------------------------------ */
-        @media (max-width: 767px) {
+        @media (max-width: 1023px) {
           .site-nav-desktop { display: none !important; }
           .mobile-menu-btn  { display: inline-flex !important; }
           .theme-label      { display: none !important; }
@@ -143,13 +143,13 @@ function SiteHeader() {
         .logo-lockup-dark  { display: none; }
         [data-theme="night"] .logo-mark-ink   { display: none; }
         [data-theme="night"] .logo-mark-paper { display: block; }
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .logo-mark-ink, .logo-mark-paper { display: none !important; }
           .logo-lockup-light { display: block; }
           [data-theme="night"] .logo-lockup-light { display: none; }
           [data-theme="night"] .logo-lockup-dark  { display: block; }
         }
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
           .mobile-menu-btn  { display: none !important; }
           .mobile-nav-panel { display: none !important; }
         }
@@ -201,6 +201,7 @@ function SiteHeader() {
           display: "flex",
           alignItems: "center",
           width: "100%",
+          overflowX: "hidden",
         }}
       >
         <div
