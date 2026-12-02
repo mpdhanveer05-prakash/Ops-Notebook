@@ -221,7 +221,7 @@ export function Drill({ engine }: { engine: string }) {
   if (!drill) return null
   if (!q) {
     return (
-      <Button type="button" onClick={next}>
+      <Button type="button" onClick={next} className="w-full whitespace-normal">
         Start the {drill.title.toLowerCase()} drill
       </Button>
     )

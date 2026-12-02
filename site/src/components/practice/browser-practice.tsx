@@ -37,7 +37,7 @@ export function BrowserPractice({ runtime, mode, engine, summary, sqlSeed }: { r
   return (
     <div className="rounded-lg border bg-card p-5 shadow-sm">
       <div className="mb-3 font-script text-[1.4rem] leading-tight font-bold">{title}</div>
-      <div className="grid gap-3">
+      <div className="grid gap-3 min-w-0">
         <p className="prose-text text-sm text-ink-soft">{summary}. Runs entirely in your browser.</p>
         {runtime === "sql" && sqlSeed ? (
           <SqlPlayground seed={sqlSeed} />

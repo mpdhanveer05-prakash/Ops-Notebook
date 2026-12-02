@@ -13,7 +13,7 @@ function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
 }
 
 function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
-  return <ol data-slot="breadcrumb-list" className={cn("flex flex-wrap items-center gap-1.5 font-hand text-base leading-6 break-words text-muted-foreground sm:gap-2", className)} {...props} />
+  return <ol data-slot="breadcrumb-list" className={cn("flex flex-wrap items-center gap-1.5 font-hand text-base leading-6 break-words text-muted-foreground sm:gap-2 overflow-clip", className)} {...props} />
 }
 
 function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {

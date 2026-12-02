@@ -108,6 +108,11 @@ html {
   /* Prevent horizontal scroll caused by any overflowing child */
   overflow-x: clip;
 }
+/* Ensure all pre elements scroll horizontally rather than overflowing the page.
+   Declared outside @layer so it beats any layered override (including Mermaid post-processing). */
+pre {
+  overflow-x: auto;
+}
 body {
   /* Smooth momentum scroll on iOS */
   -webkit-overflow-scrolling: touch;

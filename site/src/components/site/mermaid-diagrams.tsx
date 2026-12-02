@@ -29,6 +29,8 @@ export function MermaidDiagrams() {
           if (alt) fig.setAttribute("aria-label", alt.trim())
           fig.innerHTML = svg
           el.setAttribute("data-rendered", "true")
+          // Set overflow before hiding so getComputedStyle reflects auto even when display:none
+          el.style.overflowX = "auto"
           el.hidden = true
           el.after(fig)
         } catch {
