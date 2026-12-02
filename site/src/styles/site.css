@@ -200,3 +200,12 @@ button, [role="button"], a {
 .lesson-prose details { border: 1px dashed var(--ll-pencil-mark); border-radius: 4px; padding: 0.5rem 0.85rem; }
 .lesson-prose summary { cursor: pointer; font-weight: 600; }
 .lesson-prose input[type="checkbox"] { margin-inline-end: 0.4rem; }
+
+/* ── Page-level content wrapper ─────────────────────────────────── */
+/* Consistent horizontal padding + max-width centering for all pages. */
+.page-content {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3cqi, 40px);
+}

@@ -44,6 +44,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
 
   return (
     <Density value="compact">
+      <div className="page-content" style={{ paddingTop: "clamp(40px,6cqi,72px)", paddingBottom: "clamp(40px,6cqi,72px)" }}>
       <AnalyticsEvent event="course_opened" props={{ course_id: c.id }} />
       <article className="grid gap-10 [&>*]:min-w-0">
         <header className="grid gap-4 [&>*]:min-w-0">
@@ -211,6 +212,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[course
           </div>
         </section>
       </article>
+      </div>
     </Density>
   )
 }

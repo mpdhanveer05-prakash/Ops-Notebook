@@ -12,6 +12,7 @@ export const metadata: Metadata = { title: "Modules", description: "Twenty modul
 export default function ModulesPage() {
   return (
     <Density value="compact">
+      <div className="page-content" style={{ paddingTop: "clamp(40px,6cqi,72px)", paddingBottom: "clamp(40px,6cqi,72px)" }}>
       <div className="grid gap-8 [&>*]:min-w-0">
         <header className="grid gap-3 [&>*]:min-w-0">
           <Lettering as="h1" size="md" className="break-words hyphens-auto">
@@ -61,6 +62,7 @@ export default function ModulesPage() {
             </Accordion>
           </section>
         ))}
+      </div>
       </div>
     </Density>
   )

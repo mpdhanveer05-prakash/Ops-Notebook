@@ -385,29 +385,35 @@ export default async function HomePage() {
         style={{
           borderTop: "1px solid var(--ll-pencil-mark)",
           background: "var(--ll-slip)",
-          padding: "28px 20px",
           fontFamily: "var(--font-mono)",
           fontSize: 12.5,
           lineHeight: 1.7,
           color: "var(--ll-ink-soft)",
-          display: "flex",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: 8,
-          maxWidth: "100%",
         }}
       >
-        <span>No account. No cookies. Your progress stays in this browser.</span>
-        <span>
-          Lessons CC BY 4.0 · Code MIT ·{" "}
-          <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
-            GitHub
-          </a>
-          {" "}· Last verified{" "}
-          <Link href="/catalog/" style={{ color: "inherit", textDecoration: "underline" }}>
-            {stats.lastVerified}
-          </Link>
-        </span>
+        <div
+          style={{
+            maxWidth: 1240,
+            margin: "0 auto",
+            padding: "28px clamp(16px,3cqi,40px)",
+            display: "flex",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 8,
+          }}
+        >
+          <span>No account. No cookies. Your progress stays in this browser.</span>
+          <span>
+            Lessons CC BY 4.0 · Code MIT ·{" "}
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>
+              GitHub
+            </a>
+            {" "}· Last verified{" "}
+            <Link href="/catalog/" style={{ color: "inherit", textDecoration: "underline" }}>
+              {stats.lastVerified}
+            </Link>
+          </span>
+        </div>
       </footer>
     </div>
   )

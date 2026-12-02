@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function ProgressPage() {
   return (
-    <main style={{ maxWidth: 1080, margin: "0 auto", padding: "40px 20px 60px" }}>
+    <main style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(40px,6cqi,72px) clamp(16px,3cqi,40px) clamp(48px,6cqi,80px)" }}>
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
         <div style={{

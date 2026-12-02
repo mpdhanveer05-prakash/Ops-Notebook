@@ -5,7 +5,7 @@ import { Lettering } from "@/components/ui/lettering"
 
 export default function NotFound() {
   return (
-    <div className="grid justify-items-start gap-4 py-10">
+    <div className="page-content grid justify-items-start gap-4 py-14">
       <Lettering as="h1" size="lg">
         404
       </Lettering>

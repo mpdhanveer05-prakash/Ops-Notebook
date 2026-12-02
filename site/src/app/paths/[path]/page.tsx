@@ -61,6 +61,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[path]">) {
 
   return (
     <Density value="compact">
+      <div className="page-content" style={{ paddingTop: "clamp(40px,6cqi,72px)", paddingBottom: "clamp(40px,6cqi,72px)" }}>
       <AnalyticsEvent event="path_viewed" props={{ path_slug: key }} />
       <article className="grid gap-8 [&>*]:min-w-0">
         <header className="grid gap-3 [&>*]:min-w-0">
@@ -115,6 +116,7 @@ export default async function PathPage({ params }: PageProps<"/paths/[path]">) {
           </section>
         )}
       </article>
+      </div>
     </Density>
   )
 }
