@@ -39,6 +39,7 @@ export default async function ExercisePage({ params }: PageProps<"/courses/[cour
   const rendered = renderMarkdownFile(r.file, r.c)
   return (
     <Density value="compact">
+      <div className="page-content" style={{ paddingTop: "clamp(40px,6cqi,72px)", paddingBottom: "clamp(40px,6cqi,72px)" }}>
       <article className="grid gap-6 [&>*]:min-w-0">
         <p className="font-mono text-sm text-pencil-text">
           <Link href={lessonHref(r.lesson.id)} className="hover:underline">
@@ -57,6 +58,7 @@ export default async function ExercisePage({ params }: PageProps<"/courses/[cour
         )}
         <div className="lesson-prose" dangerouslySetInnerHTML={{ __html: rendered.html }} />
       </article>
+      </div>
     </Density>
   )
 }

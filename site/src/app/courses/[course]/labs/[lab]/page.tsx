@@ -46,6 +46,7 @@ export default async function LabPage({ params }: PageProps<"/courses/[course]/l
   const lab = r.lesson.lab!
   return (
     <Density value="compact">
+      <div className="page-content" style={{ paddingTop: "clamp(40px,6cqi,72px)", paddingBottom: "clamp(40px,6cqi,72px)" }}>
       <AnalyticsEvent event="lab_opened" props={{ course_id: r.c.id, lab_id: lab.id }} />
       <article className="grid gap-6 [&>*]:min-w-0">
         <p className="font-mono text-sm text-pencil-text">
@@ -65,6 +66,7 @@ export default async function LabPage({ params }: PageProps<"/courses/[course]/l
         <div className="lesson-prose" dangerouslySetInnerHTML={{ __html: rendered.html }} />
         {rendered.hasDiagram && <MermaidDiagrams />}
       </article>
+      </div>
     </Density>
   )
 }

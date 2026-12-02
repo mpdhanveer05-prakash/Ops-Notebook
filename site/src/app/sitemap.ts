@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next"
 
+export const dynamic = "force-static"
+
 import { careerPaths, courses, lessonSlug, lessonsOf } from "@/lib/curriculum"
 import { modules } from "@/lib/data"
 
