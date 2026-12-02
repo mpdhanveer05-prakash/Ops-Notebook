@@ -10,6 +10,7 @@ let sheet: string | undefined
 function tableSheet(): string {
   if (sheet) return sheet
   const t = tableTiles()
+  if (!t) return (sheet = "")
   return (sheet = `@layer components {
 :root { --ll-tbl-rule: ${t.rule}; --ll-tbl-head: ${t.head}; --ll-tbl-cap-a: ${t.capStart}; --ll-tbl-cap-b: ${t.capEnd}; }
 [data-slot="table"] {

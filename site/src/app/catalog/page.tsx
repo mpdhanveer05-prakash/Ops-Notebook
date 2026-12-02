@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
-import { Suspense } from "react"
 
 import { Lettering } from "@/components/ui/lettering"
-import { Skeleton } from "@/components/ui/skeleton"
 import { CatalogTable } from "@/components/site/catalog-table"
 import { Density } from "@/components/site/density"
 import { catalogRows, modules, modulesData, stats } from "@/lib/data"
@@ -28,10 +26,7 @@ export default function CatalogPage() {
             Filters stay in the address bar, so you can share a filtered view.
           </p>
         </header>
-        {/* useSearchParams needs a Suspense boundary in a static export. */}
-        <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-          <CatalogTable rows={rows} moduleNames={modulesData.names} moduleSlugs={moduleSlugs} />
-        </Suspense>
+        <CatalogTable rows={rows} moduleNames={modulesData.names} moduleSlugs={moduleSlugs} />
       </div>
       </div>
     </Density>

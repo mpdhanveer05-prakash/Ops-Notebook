@@ -117,6 +117,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
 
   return (
     <Density value="compact">
+      <div className="page-content" style={{ paddingTop: "clamp(40px,6cqi,72px)", paddingBottom: "clamp(40px,6cqi,72px)" }}>
       <article className="grid gap-8 [&>*]:min-w-0">
         <LessonJourneyBar
           lessons={all.map((l) => ({ id: l.id, href: lessonHref(l.id) }))}
@@ -203,6 +204,7 @@ export default async function LessonPage({ params }: PageProps<"/courses/[course
           courseCode={c.id}
         />
       </article>
+      </div>
     </Density>
   )
 }

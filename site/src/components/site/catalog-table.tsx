@@ -1,7 +1,6 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import * as React from "react"
 
 import { Button } from "@/components/ui/button"
@@ -50,11 +49,13 @@ export function CatalogTable({
   moduleNames: Record<string, string>
   moduleSlugs: Record<string, string>
 }) {
-  const router = useRouter()
-  const pathname = usePathname()
-  const sp = useSearchParams()
-  const [f, setF] = React.useState<Filters>(() => readFilters(new URLSearchParams(sp.toString())))
+  const [f, setF] = React.useState<Filters>(() => readFilters(new URLSearchParams()))
   const progress = useProgress()
+
+  // Read initial filters from URL after mount (safe from hydration mismatches).
+  React.useEffect(() => {
+    setF(readFilters(new URLSearchParams(window.location.search)))
+  }, [])
 
   // Keep filters in the URL so a filtered view can be shared.
   const update = (patch: Partial<Filters>) => {
@@ -69,7 +70,7 @@ export function CatalogTable({
     if (next.labs) p.set("labs", "1")
     if (next.done !== ALL) p.set("done", next.done)
     const qs = p.toString()
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+    window.history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname)
   }
 
   const q = f.q.trim().toLowerCase()
