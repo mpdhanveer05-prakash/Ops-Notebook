@@ -20,11 +20,16 @@ NEXT_PUBLIC_POSTHOG_KEY=phc_... NEXT_PUBLIC_POSTHOG_DEBUG=true npm run dev
 
 ---
 
-## Cloudflare Pages setup
+## GitHub Actions setup
 
-1. Open **Cloudflare Pages > your project > Settings > Environment variables**
-2. Add `NEXT_PUBLIC_POSTHOG_KEY` and `NEXT_PUBLIC_POSTHOG_HOST` under **Production** environment
-3. Redeploy to apply
+`NEXT_PUBLIC_*` variables are baked into the JavaScript bundle **at build time** in GitHub Actions — Cloudflare Pages environment variables are never injected into the build, because the site is deployed as pre-built static files.
+
+1. Open **GitHub repository > Settings > Secrets and variables > Actions**
+2. Under **Secrets**, add `NEXT_PUBLIC_POSTHOG_KEY` (your `phc_...` key)
+3. Under **Variables**, add `NEXT_PUBLIC_POSTHOG_HOST` (e.g. `https://eu.i.posthog.com`)
+4. Push a commit to `main` to trigger a new build — the values are injected by the "Build static site" step in `.github/workflows/deploy.yml`
+
+> **Note:** Cloudflare Pages environment variables have no effect on analytics, because the Next.js build runs in GitHub Actions, not in Cloudflare.
 
 ---
 

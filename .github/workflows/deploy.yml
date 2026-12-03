@@ -43,11 +43,25 @@ jobs:
         run: git diff --exit-code -- src/data || (echo "::error::src/data is out of date. Run 'npm run data' in site/ and commit." && exit 1)
 
       - run: npm run lint
-        continue-on-error: true
       - run: npm run typecheck
-        continue-on-error: true
+
+      - name: Warn if PostHog env vars are absent
+        if: github.event_name != 'pull_request'
+        env:
+          POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
+        run: |
+          if [ -z "$POSTHOG_KEY" ]; then
+            echo "::warning::NEXT_PUBLIC_POSTHOG_KEY secret is not set. Analytics will be silently disabled in production."
+          fi
+          if [ -z "$POSTHOG_HOST" ]; then
+            echo "::warning::NEXT_PUBLIC_POSTHOG_HOST variable is not set. Analytics will be silently disabled in production."
+          fi
 
       - name: Build static site
+        env:
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.NEXT_PUBLIC_POSTHOG_KEY }}
+          NEXT_PUBLIC_POSTHOG_HOST: ${{ vars.NEXT_PUBLIC_POSTHOG_HOST }}
         run: npm run build
 
       - name: Deploy to Cloudflare Pages
