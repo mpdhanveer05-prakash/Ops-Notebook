@@ -394,7 +394,7 @@ export function WeeklyPlan({ remainingMin = 1200 }: { remainingMin?: number }) {
       <div style={CARD_STYLE}>
         <p style={LABEL_STYLE}>Weekly plan unavailable</p>
         <p style={{ fontFamily: "var(--font-text)", fontSize: 13.5, color: "var(--ont-ink-2)", margin: 0 }}>
-          This browser is blocking local storage, so plans can't be saved here.
+          This browser is blocking local storage, so plans can&apos;t be saved here.
         </p>
       </div>
     )

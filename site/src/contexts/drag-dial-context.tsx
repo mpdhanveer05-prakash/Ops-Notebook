@@ -95,8 +95,10 @@ export function DragDialTimerProvider({ children }: { children: React.ReactNode 
   React.useEffect(() => {
     const loaded = loadState()
     chimeFiredRef.current = loaded.status === "done"
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(loaded)
     stateRef.current = loaded
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDisplayRemainMs(loaded.status === "running"
       ? Math.max(0, loaded.totalMs - loaded.accMs)
       : Math.max(0, loaded.totalMs - loaded.accMs))

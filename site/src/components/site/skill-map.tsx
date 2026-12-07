@@ -126,6 +126,7 @@ export function SkillMap({ totalMap = {} }: {
           doneCounts[match[1]] = (doneCounts[match[1]] ?? 0) + 1
         }
       }
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setV1Done(doneCounts)
     } catch { /* storage unavailable */ }
   }, [])
@@ -433,6 +434,7 @@ export function SkillMapList({ totalMap = {} }: { totalMap?: Record<string, numb
         const match = lessonId.match(/^(C\d+)/)
         if (match) doneCounts[match[1]] = (doneCounts[match[1]] ?? 0) + 1
       }
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setV1Done(doneCounts)
     } catch { /* storage unavailable */ }
   }, [])

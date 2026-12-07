@@ -180,7 +180,7 @@ export function StudyLog() {
           Study log unavailable
         </p>
         <p style={{ fontFamily: "var(--font-text)", fontSize: 13.5, color: "var(--ont-ink-2)", margin: 0 }}>
-          This browser is blocking local storage, so progress can't be saved here.
+          This browser is blocking local storage, so progress can&apos;t be saved here.
         </p>
       </div>
     )
@@ -232,7 +232,6 @@ export function StudyLog() {
               <div key={wi} style={{ display: "grid", gridTemplateRows: "repeat(7,13px)", gap: 3 }}>
                 {week.map((day, di) => {
                   if (!day) {
-                    // future day placeholder
                     return <div key={di} style={{ width: 13, height: 13, borderRadius: 2, visibility: "hidden" }} />
                   }
                   const v = metric === "min" ? day.m : metric === "les" ? day.l : day.r
