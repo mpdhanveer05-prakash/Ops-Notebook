@@ -54,6 +54,7 @@ export function CatalogTable({
 
   // Read initial filters from URL after mount (safe from hydration mismatches).
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setF(readFilters(new URLSearchParams(window.location.search)))
   }, [])
 

@@ -6,16 +6,27 @@ import { PARTS, careerPaths, courses, lessonHref, lessonsOf, totals } from "@/li
 import { SITE } from "@/lib/site"
 import { YourWeekSection } from "@/components/site/your-week-section"
 import { ContinueLearning } from "@/components/site/continue-learning"
+import jobmarket from "@/data/jobmarket.json"
+
+type SkillEntry = { skill: string; pct: number }
+
+function findPct(skills: SkillEntry[], fragment: string): number {
+  const s = skills.find((e) => e.skill.toLowerCase().startsWith(fragment.toLowerCase()))
+  return s ? Math.round(s.pct) : 0
+}
+
+const indiaSkills = (jobmarket as { india: { totalPostings: number; skills: SkillEntry[] }; international: { totalPostings: number; skills: SkillEntry[] } }).india
+const intlSkills = (jobmarket as { india: { totalPostings: number; skills: SkillEntry[] }; international: { totalPostings: number; skills: SkillEntry[] } }).international
 
 const SKILLS = [
-  { skill: "Linux",      india: 71, intl: 64 },
-  { skill: "AWS",        india: 68, intl: 72 },
-  { skill: "Kubernetes", india: 62, intl: 70 },
-  { skill: "Docker",     india: 68, intl: 58 },
-  { skill: "CI/CD",      india: 58, intl: 61 },
-  { skill: "Terraform",  india: 47, intl: 59 },
-  { skill: "Python",     india: 44, intl: 52 },
-  { skill: "Monitoring", india: 39, intl: 48 },
+  { skill: "Monitoring", india: findPct(indiaSkills.skills, "Monitoring"), intl: findPct(intlSkills.skills, "Observability") },
+  { skill: "CI/CD",      india: findPct(indiaSkills.skills, "CI/CD"),       intl: findPct(intlSkills.skills, "CI/CD") },
+  { skill: "Kubernetes", india: findPct(indiaSkills.skills, "Kubernetes"),   intl: findPct(intlSkills.skills, "Kubernetes") },
+  { skill: "Python",     india: findPct(indiaSkills.skills, "Python"),       intl: findPct(intlSkills.skills, "Python") },
+  { skill: "Terraform",  india: findPct(indiaSkills.skills, "Terraform"),    intl: findPct(intlSkills.skills, "Terraform") },
+  { skill: "AWS",        india: findPct(indiaSkills.skills, "AWS"),          intl: findPct(intlSkills.skills, "AWS") },
+  { skill: "Docker",     india: findPct(indiaSkills.skills, "Docker"),       intl: findPct(intlSkills.skills, "Docker") },
+  { skill: "Linux",      india: findPct(indiaSkills.skills, "Linux"),        intl: 0 },
 ]
 
 const PATH_TAGLINES: Record<string, string> = {
@@ -303,11 +314,11 @@ export default async function HomePage() {
             <div style={{ display: "flex", gap: 12, alignItems: "center", fontFamily: "var(--font-mono)", fontSize: 13.5 }}>
               <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ width: 14, height: 10, background: "var(--ll-marker)", borderRadius: 2, flexShrink: 0 }} />
-                <span style={{ color: "var(--ll-ink-soft)" }}>India · 214</span>
+                <span style={{ color: "var(--ll-ink-soft)" }}>India · {indiaSkills.totalPostings}</span>
               </span>
               <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ width: 14, height: 10, background: "var(--ll-ink-soft)", borderRadius: 2, flexShrink: 0 }} />
-                <span style={{ color: "var(--ll-ink-soft)" }}>International · 167</span>
+                <span style={{ color: "var(--ll-ink-soft)" }}>International · {intlSkills.totalPostings}</span>
               </span>
             </div>
           </div>
@@ -402,7 +413,7 @@ export default async function HomePage() {
             gap: 8,
           }}
         >
-          <span>No account. No cookies. Your progress stays in this browser.</span>
+          <span>No account. No tracking by default. Your progress stays in this browser. <Link href="/privacy/" style={{ color: "inherit", textDecoration: "underline" }}>Privacy</Link> · <Link href="/terms/" style={{ color: "inherit", textDecoration: "underline" }}>Terms</Link></span>
           <span>
             Lessons CC BY 4.0 · Code MIT ·{" "}
             <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "underline" }}>

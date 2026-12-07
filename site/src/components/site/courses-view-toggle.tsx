@@ -47,6 +47,7 @@ export function CoursesViewToggle() {
   const view = (params.get("view") === "map" ? "map" : "list") as "list" | "map"
   const [isNarrow, setIsNarrow] = React.useState(false)
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsNarrow(window.innerWidth < 760)
     const handler = () => setIsNarrow(window.innerWidth < 760)
     window.addEventListener("resize", handler)

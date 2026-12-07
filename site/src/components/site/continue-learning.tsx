@@ -18,6 +18,7 @@ export function ContinueLearning({ defaultHref, defaultTitle, defaultId }: Props
   React.useEffect(() => {
     try {
       const raw = window.localStorage.getItem(LAST_LESSON_KEY)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (raw) setLast(JSON.parse(raw) as LastLesson)
     } catch {}
   }, [])

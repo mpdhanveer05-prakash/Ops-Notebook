@@ -22,6 +22,7 @@ function useScrollToTop() {
 }
 
 import { SearchButton } from "@/components/site/search"
+import { SettingsMenu } from "@/components/site/settings-menu"
 import { NAV, SITE } from "@/lib/site"
 import { type Theme, updateSettings, useSettings } from "@/lib/settings"
 import { track, EVENTS } from "@/lib/analytics"
@@ -111,6 +112,7 @@ function SiteHeader() {
   const [menuOpen, setMenuOpen] = React.useState(false)
 
   // Close mobile menu on route change
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   React.useEffect(() => { setMenuOpen(false) }, [pathname])
 
   // Close on Escape
@@ -263,6 +265,7 @@ function SiteHeader() {
           {/* Right: Actions */}
           <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
             <SearchButton />
+            <SettingsMenu />
             <ThemeToggle />
             {/* Hamburger — mobile only (shown via CSS) */}
             <button
@@ -308,9 +311,10 @@ function SiteHeader() {
               </Link>
             )
           })}
-          {/* Theme toggle in drawer */}
-          <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--ll-pencil-mark)" }}>
+          {/* Settings and theme in drawer */}
+          <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--ll-pencil-mark)", display: "flex", gap: 8, alignItems: "center" }}>
             <ThemeToggle />
+            <SettingsMenu />
           </div>
         </nav>
       )}

@@ -19,8 +19,7 @@ import { sidebarMarkRecipe, sidebarRuleRecipe } from "@/lib/ink/recipes/sidebar-
 import { hashSeed } from "@/lib/ink/rng"
 import { cn } from "@/lib/utils"
 
-const SIDEBAR_COOKIE_NAME = "sidebar_state"
-const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
+const SIDEBAR_STORAGE_KEY = "sidebar_state"
 const SIDEBAR_WIDTH = "16rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_WIDTH_ICON = "3rem"
@@ -74,11 +73,17 @@ function SidebarProvider({
       } else {
         _setOpen(openState)
       }
-
-      document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`
+      try { localStorage.setItem(SIDEBAR_STORAGE_KEY, String(openState)) } catch {}
     },
     [setOpenProp, open]
   )
+
+  React.useEffect(() => {
+    try {
+      const stored = localStorage.getItem(SIDEBAR_STORAGE_KEY)
+      if (stored !== null) _setOpen(stored === "true")
+    } catch {}
+  }, [])
 
   const toggleSidebar = React.useCallback(() => {
     return isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open)

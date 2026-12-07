@@ -25,11 +25,13 @@ export function BrowserPractice({ runtime, mode, engine, summary, sqlSeed }: { r
   const ready = (engine !== undefined && AVAILABLE.has(engine)) || (runtime === "sql" && Boolean(sqlSeed))
   const title = `${mode === "full" ? "Do this lab in your browser" : "Practise in your browser"} · ${RUNTIME[runtime] ?? runtime}`
   if (!ready) {
+    const runtimeLabel = RUNTIME[runtime] ?? runtime
     return (
       <Alert variant="info">
         <AlertTitle>{title}</AlertTitle>
         <AlertDescription className="prose-text text-sm">
-          {summary}. Nothing to install and nothing leaves your device. <em>Coming soon: this practice is being built.</em>
+          {summary}. This exercise uses {runtimeLabel} — that engine is under active development and not yet available in the browser.
+          It will run entirely on your device with nothing to install when it ships.
         </AlertDescription>
       </Alert>
     )

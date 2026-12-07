@@ -31,6 +31,19 @@ jobs:
         working-directory: 00_Master_Research/_build
         run: python build_all.py
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci
+        working-directory: site
+
+      - name: Validate regenerated data with Zod (typecheck only)
+        working-directory: site
+        run: npm run typecheck
+
       - uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676  # v7
         with:
           branch: chore/link-verification
