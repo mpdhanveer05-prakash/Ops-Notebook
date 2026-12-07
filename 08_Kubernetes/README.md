@@ -62,12 +62,12 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M09-018 | [Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/) | Official Documentation | Intermediate | Free |
 | M09-019 | [Flux documentation](https://fluxcd.io/flux/) | Official Documentation | Intermediate | Free |
 | M13-024 | [Kyverno documentation and policy library](https://kyverno.io/docs/) | Official Documentation | Intermediate | Free |
-| M24-012 | [CNCF YouTube channel (KubeCon + CloudNativeCon talks)](https://www.youtube.com/@cncf) | Conference Talks | Intermediate-Advanced | Free |
+| M24-011 | [CNCF YouTube channel (KubeCon + CloudNativeCon talks)](https://www.youtube.com/@cncf) | Conference Talks | Intermediate-Advanced | Free |
 | M06-007 | [Argo Rollouts documentation](https://argo-rollouts.readthedocs.io/en/stable/) | Official Documentation | Intermediate-Advanced | Free |
 | M18-011 | [Linkerd documentation](https://linkerd.io/docs/overview/) | Official Documentation | Intermediate-Advanced | Free |
 | M19-003 | [OpenCost](https://opencost.io/) | Official Documentation | Intermediate-Advanced | Free |
 | M13-022 | [Falco documentation](https://falco.org/docs/) | Official Documentation | Intermediate-Advanced | Free |
-| M14-012 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | GitHub Repository / Project | Intermediate-Advanced | Free |
+| M14-010 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | GitHub Repository / Project | Intermediate-Advanced | Free |
 | M15-010 | [Chaos Mesh documentation](https://chaos-mesh.org/docs/) | Official Documentation | Intermediate-Advanced | Free |
 | M17-006 | [Velero documentation (Kubernetes backup and restore)](https://velero.io/docs/) | Official Documentation | Intermediate-Advanced | Free |
 | M18-010 | [Istio documentation](https://istio.io/latest/docs/) | Official Documentation | Advanced | Free |

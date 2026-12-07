@@ -62,7 +62,7 @@
    "04"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "CS50x 2026",
@@ -134,7 +134,7 @@
   "module": "01",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "Computer Science",
@@ -209,7 +209,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Operating Systems: Three Easy Pieces",
@@ -283,7 +283,7 @@
    "05"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Missing Semester of Your CS Education",
@@ -360,7 +360,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Red Hat IT topics",
@@ -427,7 +427,7 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "What is DevOps? | Atlassian",
@@ -502,7 +502,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Twelve-Factor App",
@@ -573,7 +573,7 @@
    "08"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Cloud Native Glossary",
@@ -640,7 +640,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Free CompTIA A+ 220-1201 Training Course - Professor Messer IT Certification Training Courses",
@@ -713,7 +713,7 @@
   "module": "02",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Linux Journey Official Site | Learn Linux for Free",
@@ -788,10 +788,10 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "Linux Upskill Challenge - Linux Upskill Challenge",
+   "evidence": "Linux Upskill Challenge",
    "httpStatus": 200,
    "finalUrl": "https://linuxupskillchallenge.org/"
   },
@@ -861,7 +861,7 @@
   "module": "02",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction to Linux (LFS101) - Linux Foundation - Education",
@@ -934,12 +934,12 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
-   "method": "Search-index corroboration (automated TLS chain validation failed on this machine and in the fetch service)",
+   "method": "HTTP GET",
    "evidence": "OverTheWire: Bandit",
-   "httpStatus": null,
-   "finalUrl": null
+   "httpStatus": 200,
+   "finalUrl": "https://overthewire.org/wargames/bandit/"
   },
   "note": ""
  },
@@ -1010,7 +1010,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "LinuxCommand.org: Learn The Linux Command Line. Write Shell Scripts.",
@@ -1081,7 +1081,7 @@
    "04"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "GNU Bash manual - GNU Project - Free Software Foundation",
@@ -1150,7 +1150,7 @@
    "04"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "BashGuide - Greg's Wiki",
@@ -1216,7 +1216,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "ShellCheck – shell script analysis tool",
@@ -1288,7 +1288,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "ArchWiki",
@@ -1358,7 +1358,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "System and Service Manager",
@@ -1495,7 +1495,7 @@
   "module": "02",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Ubuntu Server documentation",
@@ -1562,12 +1562,12 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
-   "method": "Search-index corroboration (automated TLS chain validation failed)",
+   "method": "HTTP GET",
    "evidence": "Linux Performance",
-   "httpStatus": null,
-   "finalUrl": null
+   "httpStatus": 200,
+   "finalUrl": "https://www.brendangregg.com/linuxperf.html"
   },
   "note": ""
  },
@@ -1636,7 +1636,7 @@
    "25"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "SadServers: Linux, DevOps & SRE Labs | Interview & Hiring Assessment",
@@ -1705,7 +1705,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Windows Server documentation | Microsoft Learn",
@@ -1773,7 +1773,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "PowerShell Documentation - PowerShell | Microsoft Learn",
@@ -1835,7 +1835,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "underthewire-react",
@@ -1907,7 +1907,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Computer Networks: A Systems Approach (6th Edition) — Computer Networks: A Systems Approach Version 6.2-dev documentation",
@@ -1978,7 +1978,7 @@
   "module": "03",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Free Computer Networking Course by Cisco: Start Learning Now",
@@ -1988,8 +1988,73 @@
   "note": ""
  },
  {
-  "key": "messer_netplus",
+  "key": "packet_tracer",
   "id": "M03-003",
+  "inCore": true,
+  "name": "Getting Started with Cisco Packet Tracer",
+  "url": "https://www.netacad.com/courses/getting-started-cisco-packet-tracer",
+  "publisher": "Cisco Networking Academy",
+  "typeCode": "LAB",
+  "type": "Hands-on Lab / Platform",
+  "tech": "Network simulation",
+  "related": [
+   "Routing",
+   "switching",
+   "VLANs",
+   "IP addressing",
+   "troubleshooting"
+  ],
+  "careers": [
+   "Infrastructure",
+   "Cloud",
+   "DevOps",
+   "SRE"
+  ],
+  "levelCode": "B",
+  "level": "Beginner",
+  "levelOrder": 0,
+  "prerequisites": "Networking basics",
+  "natureCode": "P",
+  "nature": "Practical",
+  "costCode": "FR",
+  "cost": "Free (registration required)",
+  "free": true,
+  "registration": "Yes",
+  "handsOn": true,
+  "certification": "Yes - free certificate/badge",
+  "outcomes": "Build and troubleshoot simulated networks (routers, switches, VLANs, addressing) without hardware",
+  "why": "Free official simulator; the most practical way to experiment with routing and switching at zero cost",
+  "topics": [
+   "Packet Tracer interface",
+   "building topologies",
+   "device configuration",
+   "IP addressing",
+   "VLANs",
+   "simulation mode",
+   "troubleshooting"
+  ],
+  "stage": [
+   2,
+   3
+  ],
+  "stageLabel": "Stage 2-3: Core technical foundations to Intermediate technologies",
+  "module": "03",
+  "also": [
+   "21"
+  ],
+  "status": "Active",
+  "verifiedDate": "2026-12-07",
+  "verification": {
+   "method": "HTTP GET",
+   "evidence": "Cisco Packet Tracer: A Free and Fun Course for Beginners",
+   "httpStatus": 200,
+   "finalUrl": "https://www.netacad.com/courses/getting-started-cisco-packet-tracer"
+  },
+  "note": "Packet Tracer download requires NetAcad registration"
+ },
+ {
+  "key": "messer_netplus",
+  "id": "M03-004",
   "inCore": true,
   "name": "Professor Messer CompTIA Network+ (N10-009) Training Course",
   "url": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/",
@@ -2046,7 +2111,7 @@
   "module": "03",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Free Network+ Training - CompTIA N10-009 Training Course - Professor Messer IT Certification Training Courses",
@@ -2057,7 +2122,7 @@
  },
  {
   "key": "practical_networking_subnetting",
-  "id": "M03-004",
+  "id": "M03-005",
   "inCore": true,
   "name": "Practical Networking: Subnetting Mastery",
   "url": "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/",
@@ -2111,7 +2176,7 @@
   "module": "03",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Subnetting Mastery – Learn to Subnet like a Pro! – Practical Networking .net",
@@ -2119,81 +2184,6 @@
    "finalUrl": "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/"
   },
   "note": ""
- },
- {
-  "key": "cloudflare_learning",
-  "id": "M03-005",
-  "inCore": true,
-  "name": "Cloudflare Learning Center",
-  "url": "https://www.cloudflare.com/learning/",
-  "publisher": "Cloudflare",
-  "typeCode": "TUT",
-  "type": "Tutorial / Guide",
-  "tech": "Internet & web networking",
-  "related": [
-   "DNS",
-   "CDN",
-   "DDoS",
-   "TLS/SSL",
-   "HTTP",
-   "BGP",
-   "Zero Trust"
-  ],
-  "careers": [
-   "DevOps",
-   "SRE",
-   "Platform",
-   "Cloud",
-   "DevSecOps",
-   "Infrastructure",
-   "Cloud DevOps"
-  ],
-  "levelCode": "B",
-  "level": "Beginner",
-  "levelOrder": 0,
-  "prerequisites": "None",
-  "natureCode": "T",
-  "nature": "Theoretical",
-  "costCode": "F",
-  "cost": "Free",
-  "free": true,
-  "registration": "No",
-  "handsOn": false,
-  "certification": "No",
-  "outcomes": "Explain DNS, CDNs, TLS, DDoS, BGP, reverse proxies and Zero Trust in clear language",
-  "why": "Excellent free explainers from a company that runs a large share of internet traffic",
-  "topics": [
-   "What is DNS",
-   "CDN",
-   "load balancing",
-   "reverse proxy",
-   "TLS/SSL",
-   "HTTP",
-   "BGP",
-   "DDoS",
-   "WAF",
-   "Zero Trust",
-   "serverless"
-  ],
-  "stage": [
-   1,
-   3
-  ],
-  "stageLabel": "Stage 1-3: Absolute fundamentals to Intermediate technologies",
-  "module": "03",
-  "also": [
-   "13",
-   "24"
-  ],
-  "status": "Active",
-  "verifiedDate": "2026-11-11",
-  "verification": {
-   "method": "HTTP GET",
-   "evidence": "Learning Center | Cloudflare",
-   "httpStatus": 200,
-   "finalUrl": "https://www.cloudflare.com/learning/"
-  },
-  "note": "Vendor content; concepts are vendor-neutral"
  },
  {
   "key": "mdn_http",
@@ -2261,7 +2251,7 @@
    "04"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "HTTP: Hypertext Transfer Protocol | MDN",
@@ -2327,7 +2317,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Illustrated TLS 1.3 Connection: Every Byte Explained",
@@ -2393,7 +2383,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "mess with dns",
@@ -2456,7 +2446,7 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Wireshark User’s Guide",
@@ -2525,7 +2515,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "nginx documentation",
@@ -2589,7 +2579,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "nftables wiki",
@@ -2657,7 +2647,7 @@
    "02"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "SSH Essentials: Working with SSH Servers, Clients, and Keys | DigitalOcean",
@@ -2729,12 +2719,12 @@
    "10"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
-   "method": "Search-index corroboration (automated TLS chain validation failed)",
-   "evidence": "Tech Fundamentals",
-   "httpStatus": null,
-   "finalUrl": null
+   "method": "HTTP GET",
+   "evidence": "Tech Fundamentals | learn.cantrill.io",
+   "httpStatus": 200,
+   "finalUrl": "https://learn.cantrill.io/p/tech-fundamentals"
   },
   "note": "Free with account; his AWS certification courses are paid"
  },
@@ -2797,7 +2787,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Python Tutorial — Python 3.15.2 documentation",
@@ -2867,7 +2857,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Automate the Boring Stuff with Python - Automate the Boring Stuff with Python",
@@ -2939,7 +2929,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "PY4E - Python for Everybody",
@@ -3006,7 +2996,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Exercism",
@@ -3069,7 +3059,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "A Tour of Go",
@@ -3139,7 +3129,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Go by Example",
@@ -3203,7 +3193,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "JavaScript Guide - JavaScript | MDN",
@@ -3275,7 +3265,7 @@
    "02"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Learn X in Y Minutes: Scenic Programming Language Tours",
@@ -3343,7 +3333,7 @@
    "02"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "jq 1.8 Manual",
@@ -3408,7 +3398,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "regex101: Online Regex Tester, Builder, Converter & Debugger",
@@ -3476,7 +3466,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Postman Docs | Postman Docs",
@@ -3547,7 +3537,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Git",
@@ -3618,7 +3608,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Learn Git Branching",
@@ -3685,7 +3675,7 @@
   "module": "05",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Git Tutorials and Training | Atlassian Git Tutorial",
@@ -3757,7 +3747,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "GitHub Docs",
@@ -3826,7 +3816,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "GitHub Learn",
@@ -3895,7 +3885,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "GitLab Docs",
@@ -3958,7 +3948,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction",
@@ -4019,7 +4009,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Bitbucket Cloud support | Bitbucket Cloud | Atlassian Support",
@@ -4092,7 +4082,7 @@
    "05"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "GitHub Actions documentation - GitHub Docs",
@@ -4159,7 +4149,7 @@
   "module": "06",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Get started with GitLab CI/CD | GitLab Docs",
@@ -4224,7 +4214,7 @@
   "module": "06",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Jenkins User Documentation",
@@ -4291,7 +4281,7 @@
    "11"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Azure Pipelines documentation - Azure DevOps | Microsoft Learn",
@@ -4353,7 +4343,7 @@
   "module": "06",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Continuous Integration",
@@ -4413,7 +4403,7 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Blue Green Deployment",
@@ -4478,7 +4468,7 @@
    "08"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Argo Rollouts - Kubernetes Progressive Delivery Controller",
@@ -4537,7 +4527,7 @@
   "module": "06",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Sonatype Nexus Repository",
@@ -4598,7 +4588,7 @@
   "module": "06",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Get Started with Binary Management (DevOps)",
@@ -4667,7 +4657,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "OWASP Top 10 CI/CD Security Risks | OWASP Foundation",
@@ -4732,7 +4722,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Secure use reference - GitHub Docs",
@@ -4794,10 +4784,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "iam-veeramalla/Jenkins-Zero-To-Hero (last commit 2025-03-12, 10132 stars)",
+   "evidence": "iam-veeramalla/Jenkins-Zero-To-Hero (last commit 2025-03-12, 10167 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/iam-veeramalla/Jenkins-Zero-To-Hero"
   },
@@ -4864,7 +4854,7 @@
   "module": "07",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Docker Docs",
@@ -4934,12 +4924,12 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "Get started | Docker Docs",
+   "evidence": "Docker Learn",
    "httpStatus": 200,
-   "finalUrl": "https://docs.docker.com/get-started/"
+   "finalUrl": "https://docs.docker.com/learn/"
   },
   "note": ""
  },
@@ -4998,7 +4988,7 @@
   "module": "07",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Docker Compose | Docker Docs",
@@ -5065,7 +5055,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Building best practices | Docker Docs",
@@ -5130,7 +5120,7 @@
    "02"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "What is Podman? — Podman documentation",
@@ -5200,7 +5190,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Docker Security - OWASP Cheat Sheet Series",
@@ -5265,12 +5255,12 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
-   "method": "Search-index corroboration (automated TLS chain validation failed)",
+   "method": "HTTP GET",
    "evidence": "iximiuz Labs - A hands-on learning platform for Linux, Docker, Kubernetes, and Networking",
-   "httpStatus": null,
-   "finalUrl": null
+   "httpStatus": 200,
+   "finalUrl": "https://labs.iximiuz.com/"
   },
   "note": "Free tier with limits; paid plans for more"
  },
@@ -5326,7 +5316,7 @@
    "02"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "Containers From Scratch • Liz Rice • GOTO 2018",
@@ -5393,10 +5383,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "dockersamples/example-voting-app (last commit 2024-10-10, 5852 stars)",
+   "evidence": "dockersamples/example-voting-app (last commit 2024-10-10, 5872 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/dockersamples/example-voting-app"
   },
@@ -5461,7 +5451,7 @@
   "module": "07",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "Docker Tutorial for Beginners [FULL COURSE in 3 Hours]",
@@ -5529,10 +5519,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "sidpalas/devops-directive-docker-course (last commit 2025-08-13, 3389 stars)",
+   "evidence": "sidpalas/devops-directive-docker-course (last commit 2026-11-16, 3402 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/sidpalas/devops-directive-docker-course"
   },
@@ -5595,7 +5585,7 @@
   "module": "08",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Kubernetes Documentation | Kubernetes",
@@ -5662,7 +5652,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Learn Kubernetes Basics | Kubernetes",
@@ -5735,7 +5725,7 @@
   "module": "08",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction to Kubernetes (LFS158) - Linux Foundation - Training",
@@ -5803,7 +5793,7 @@
    "27"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Killercoda Interactive Environments",
@@ -5870,10 +5860,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "kelseyhightower/kubernetes-the-hard-way (last commit 2025-04-10, 50655 stars)",
+   "evidence": "kelseyhightower/kubernetes-the-hard-way (last commit 2025-04-10, 50956 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/kelseyhightower/kubernetes-the-hard-way"
   },
@@ -5937,7 +5927,7 @@
    "25"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "A visual guide on troubleshooting Kubernetes deployments",
@@ -6003,7 +5993,7 @@
    "24"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Kubernetes Failure Stories",
@@ -6069,7 +6059,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "(PDF document)",
@@ -6131,7 +6121,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "kind",
@@ -6198,7 +6188,7 @@
    "09"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Docs Home | Helm",
@@ -6260,7 +6250,7 @@
    "09"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Declarative Management of Kubernetes Objects Using Kustomize | Kubernetes",
@@ -6326,7 +6316,7 @@
    "03"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Gateway API",
@@ -6391,7 +6381,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction - The Kubebuilder Book",
@@ -6458,7 +6448,7 @@
    "10"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Amazon EKS Best Practices Guide - Amazon EKS",
@@ -6526,7 +6516,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Amazon EKS Workshop | Amazon EKS Workshop",
@@ -6593,7 +6583,7 @@
    "11"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Baseline Architecture for an AKS Cluster - Azure Architecture Center | Microsoft Learn",
@@ -6660,10 +6650,10 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "madhuakula/kubernetes-goat (last commit 2026-04-16, 5948 stars)",
+   "evidence": "madhuakula/kubernetes-goat (last commit 2026-04-16, 5970 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/madhuakula/kubernetes-goat"
   },
@@ -6727,7 +6717,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Security Checklist | Kubernetes",
@@ -6800,7 +6790,7 @@
   "module": "08",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]",
@@ -6868,10 +6858,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "stefanprodan/podinfo (last commit 2026-11-09, 6042 stars)",
+   "evidence": "stefanprodan/podinfo (last commit 2026-12-07, 6055 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/stefanprodan/podinfo"
   },
@@ -6937,10 +6927,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "GoogleCloudPlatform/microservices-demo (last commit 2026-10-27, 21177 stars)",
+   "evidence": "GoogleCloudPlatform/microservices-demo (last commit 2026-12-06, 21244 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/GoogleCloudPlatform/microservices-demo"
   },
@@ -7007,7 +6997,7 @@
   "module": "09",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Terraform overview | Terraform | HashiCorp Developer",
@@ -7076,7 +7066,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Tutorials | Terraform | HashiCorp Developer",
@@ -7138,7 +7128,7 @@
   "module": "09",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Welcome | Terraform Best Practices",
@@ -7208,7 +7198,7 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
    "evidence": "terraform-aws-modules",
@@ -7270,7 +7260,7 @@
   "module": "09",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Documentation | OpenTofu",
@@ -7342,7 +7332,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Ansible Community | Ansible documentation",
@@ -7408,10 +7398,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "geerlingguy/ansible-for-devops (last commit 2025-05-25, 9952 stars)",
+   "evidence": "geerlingguy/ansible-for-devops (last commit 2025-05-25, 9966 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/geerlingguy/ansible-for-devops"
   },
@@ -7471,7 +7461,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Interactive labs for hands-on practitioners | Red Hat",
@@ -7535,7 +7525,7 @@
   "module": "09",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Documentation | Pulumi Docs",
@@ -7600,7 +7590,7 @@
    "10"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "What is CloudFormation? - AWS CloudFormation",
@@ -7664,7 +7654,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Fundamentals of Bicep - Training | Microsoft Learn",
@@ -7728,7 +7718,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Chef Documentation",
@@ -7792,7 +7782,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Puppet Documentation | Puppet Help",
@@ -7856,7 +7846,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Salt User Guide — Salt user guide",
@@ -7922,7 +7912,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Open Policy Agent (OPA) | Open Policy Agent",
@@ -7981,7 +7971,7 @@
   "module": "09",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Terratest | Automated tests for your infrastructure code.",
@@ -8044,7 +8034,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Home | OpenGitOps",
@@ -8115,7 +8105,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Argo CD - Declarative GitOps CD for Kubernetes",
@@ -8177,7 +8167,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Flux Documentation | Flux",
@@ -8243,10 +8233,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "sidpalas/devops-directive-terraform-course (last commit 2024-06-14, 1500 stars)",
+   "evidence": "sidpalas/devops-directive-terraform-course (last commit 2024-06-14, 1506 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/sidpalas/devops-directive-terraform-course"
   },
@@ -8319,7 +8309,7 @@
   "module": "10",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "",
@@ -8384,7 +8374,7 @@
    "27"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "AWS Skill Builder",
@@ -8450,12 +8440,12 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "AWS Well-Architected Framework - AWS Well-Architected Framework",
    "httpStatus": 200,
-   "finalUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+   "finalUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
   },
   "note": ""
  },
@@ -8521,7 +8511,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Workshops | Build | AWS Builder Center",
@@ -8589,7 +8579,7 @@
    "18"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Builders Library | Topics | Learn | AWS Builder Center",
@@ -8650,7 +8640,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Free Cloud Computing Services - AWS Free Tier",
@@ -8721,7 +8711,7 @@
    "27"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "AWS Certified Cloud Practitioner Certification Course (CLF-C02) - Pass the Exam!",
@@ -8797,7 +8787,7 @@
   "module": "11",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Azure documentation | Microsoft Learn",
@@ -8868,7 +8858,7 @@
    "27"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction to Cloud Infrastructure: Describe Cloud Concepts - Training | Microsoft Learn",
@@ -8932,7 +8922,7 @@
    "27"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Microsoft Certified: Azure Administrator Associate - Certifications | Microsoft Learn",
@@ -8994,7 +8984,7 @@
    "18"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Azure Architecture Center",
@@ -9059,7 +9049,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Azure Well-Architected Framework - Microsoft Azure Well-Architected Framework | Microsoft Learn",
@@ -9127,10 +9117,10 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "Cloud Adoption Framework for Microsoft - Cloud Adoption Framework | Microsoft Learn",
+   "evidence": "Cloud Adoption Framework for Azure - Cloud Adoption Framework | Microsoft Learn",
    "httpStatus": 200,
    "finalUrl": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/"
   },
@@ -9192,7 +9182,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Azure DevOps documentation | Microsoft Learn",
@@ -9255,7 +9245,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Azure for Students | Microsoft Azure",
@@ -9332,7 +9322,7 @@
   "module": "12",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Google Cloud Documentation",
@@ -9395,7 +9385,7 @@
    "27"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Google Skills",
@@ -9459,7 +9449,7 @@
    "18"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Cloud Architecture Guidance and Topologies  |  Cloud Architecture Center  |  Google Cloud Documentation",
@@ -9518,7 +9508,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Free Trial and Free Tier Services and Products | Google Cloud",
@@ -9584,7 +9574,7 @@
    "07"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Cloud Run documentation  |  Google Cloud Documentation",
@@ -9650,7 +9640,7 @@
   "module": "13",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "OWASP Top 10",
@@ -9715,7 +9705,7 @@
   "module": "13",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "OWASP API Security Top 10 - OWASP API Security Top 10",
@@ -9787,7 +9777,7 @@
    "25"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction - OWASP Cheat Sheet Series",
@@ -9847,7 +9837,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Secure Software Development Framework | CSRC",
@@ -9912,7 +9902,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "SP 800-207, Zero Trust Architecture | CSRC",
@@ -9975,7 +9965,7 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "CIS Benchmarks®",
@@ -10037,7 +10027,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "SLSA • Supply-chain Levels for Software Artifacts",
@@ -10100,7 +10090,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Overview - Sigstore",
@@ -10162,7 +10152,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "CycloneDX Bill of Materials Standard | CycloneDX",
@@ -10225,7 +10215,7 @@
   "module": "13",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Developing Secure Software (LFD121) - Linux Foundation - Education",
@@ -10284,10 +10274,10 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "OWASP Foundation",
+   "evidence": "OWASP Juice Shop - Insecure Web Application for Security Training | OWASP Foundation",
    "httpStatus": 200,
    "finalUrl": "https://owasp.org/projects/juice-shop"
   },
@@ -10350,7 +10340,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Web Security Academy: Free Online Training from PortSwigger",
@@ -10415,7 +10405,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "flAWS",
@@ -10478,7 +10468,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Home | Sonar Documentation",
@@ -10542,10 +10532,10 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "gitleaks/gitleaks (last commit 2026-10-28, 30889 stars)",
+   "evidence": "gitleaks/gitleaks (last commit 2026-11-25, 31619 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/gitleaks/gitleaks"
   },
@@ -10608,7 +10598,7 @@
    "08"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Trivy",
@@ -10675,7 +10665,7 @@
    "09"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "checkov",
@@ -10736,7 +10726,7 @@
   "module": "13",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Semgrep Docs - Semgrep",
@@ -10799,7 +10789,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "ZAP – Documentation",
@@ -10860,7 +10850,7 @@
   "module": "13",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Snyk Learn | Interactive Secure Development Lessons",
@@ -10921,7 +10911,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "OWASP Dependency-Check | OWASP Foundation",
@@ -10986,7 +10976,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Falco Project | Falco",
@@ -11050,7 +11040,7 @@
    "09"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Vault product documentation | Vault | HashiCorp Developer",
@@ -11114,7 +11104,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction | Kyverno",
@@ -11182,7 +11172,7 @@
    "03"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Everything you should know about certificates and PKI but are too afraid to ask",
@@ -11247,7 +11237,7 @@
    "14"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Wazuh documentation",
@@ -11316,7 +11306,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Overview | Prometheus",
@@ -11380,7 +11370,7 @@
   "module": "14",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Grafana OSS and Enterprise | Grafana documentation",
@@ -11444,7 +11434,7 @@
   "module": "14",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Grafana Loki | Grafana Loki documentation",
@@ -11511,7 +11501,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Documentation | OpenTelemetry",
@@ -11579,10 +11569,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "open-telemetry/opentelemetry-demo (last commit 2026-11-10, 3447 stars)",
+   "evidence": "open-telemetry/opentelemetry-demo (last commit 2026-12-07, 3489 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/open-telemetry/opentelemetry-demo"
   },
@@ -11641,7 +11631,7 @@
   "module": "14",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Documentation | Jaeger",
@@ -11709,10 +11699,10 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "Elastic Docs | Elastic Docs",
+   "evidence": "Elastic Docs",
    "httpStatus": 200,
    "finalUrl": "https://www.elastic.co/docs"
   },
@@ -11775,7 +11765,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "OpenSearch documentation and user guides | OpenSearch Documentation",
@@ -11785,140 +11775,8 @@
   "note": ""
  },
  {
-  "key": "datadog_learning",
-  "id": "M14-009",
-  "inCore": true,
-  "name": "Datadog Learning Center",
-  "url": "https://learn.datadoghq.com/",
-  "publisher": "Datadog",
-  "typeCode": "COURSE",
-  "type": "Course / Structured Programme",
-  "tech": "Datadog",
-  "related": [
-   "APM",
-   "infrastructure monitoring",
-   "logs",
-   "dashboards",
-   "monitors",
-   "Kubernetes"
-  ],
-  "careers": [
-   "SRE",
-   "DevOps",
-   "Cloud DevOps",
-   "Cloud"
-  ],
-  "levelCode": "BI",
-  "level": "Beginner-Intermediate",
-  "levelOrder": 1,
-  "prerequisites": "Monitoring basics",
-  "natureCode": "P",
-  "nature": "Practical",
-  "costCode": "FR",
-  "cost": "Free (registration required)",
-  "free": true,
-  "registration": "Yes",
-  "handsOn": true,
-  "certification": "Yes - free certificate/badge",
-  "outcomes": "Use Datadog for infrastructure, APM, logs, dashboards and monitors in guided lab environments",
-  "why": "Free courses with temporary hands-on lab environments for a commercial tool common in job descriptions",
-  "topics": [
-   "Datadog foundations",
-   "agent",
-   "infrastructure",
-   "APM & tracing",
-   "log management",
-   "dashboards",
-   "monitors",
-   "Kubernetes",
-   "synthetics"
-  ],
-  "stage": [
-   3,
-   5
-  ],
-  "stageLabel": "Stage 3-5: Intermediate technologies to Real-world projects",
-  "module": "14",
-  "also": [
-   "21"
-  ],
-  "status": "Active",
-  "verifiedDate": "2026-11-11",
-  "verification": {
-   "method": "HTTP GET",
-   "evidence": "The Datadog Learning Center",
-   "httpStatus": 200,
-   "finalUrl": "https://learn.datadoghq.com/"
-  },
-  "note": "Datadog product is paid (free tier/trial); training is free"
- },
- {
-  "key": "splunk_training",
-  "id": "M14-010",
-  "inCore": true,
-  "name": "Splunk free training (Splunk Education)",
-  "url": "https://www.splunk.com/en_us/training/free-courses/overview.html",
-  "publisher": "Splunk (Cisco)",
-  "typeCode": "COURSE",
-  "type": "Course / Structured Programme",
-  "tech": "Splunk",
-  "related": [
-   "Search Processing Language",
-   "dashboards",
-   "alerts",
-   "SIEM basics",
-   "observability"
-  ],
-  "careers": [
-   "SRE",
-   "DevSecOps",
-   "Infrastructure",
-   "DevOps"
-  ],
-  "levelCode": "BI",
-  "level": "Beginner-Intermediate",
-  "levelOrder": 1,
-  "prerequisites": "Logging basics",
-  "natureCode": "C",
-  "nature": "Combined",
-  "costCode": "FR",
-  "cost": "Free (registration required)",
-  "free": true,
-  "registration": "Yes",
-  "handsOn": false,
-  "certification": "No",
-  "outcomes": "Search, report and alert on machine data with Splunk SPL",
-  "why": "Splunk is common in enterprise, banking and security-operations job descriptions; the intro courses are free",
-  "topics": [
-   "Intro to Splunk",
-   "using fields",
-   "search fundamentals",
-   "visualisations",
-   "alerts",
-   "security & observability overviews"
-  ],
-  "stage": [
-   3,
-   5
-  ],
-  "stageLabel": "Stage 3-5: Intermediate technologies to Real-world projects",
-  "module": "14",
-  "also": [
-   "13"
-  ],
-  "status": "Active",
-  "verifiedDate": "2026-11-11",
-  "verification": {
-   "method": "HTTP GET",
-   "evidence": "Free Training Courses | Splunk",
-   "httpStatus": 200,
-   "finalUrl": "https://www.splunk.com/en_us/training/free-courses/overview.html"
-  },
-  "note": "Splunk Enterprise is paid (free trial / limited free licence)"
- },
- {
   "key": "newrelic_docs",
-  "id": "M14-011",
+  "id": "M14-009",
   "inCore": true,
   "name": "New Relic documentation",
   "url": "https://docs.newrelic.com/",
@@ -11972,7 +11830,7 @@
   "module": "14",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "New Relic Documentation",
@@ -11983,7 +11841,7 @@
  },
  {
   "key": "kube_prometheus",
-  "id": "M14-012",
+  "id": "M14-010",
   "inCore": true,
   "name": "kube-prometheus (Prometheus Operator stack for Kubernetes)",
   "url": "https://github.com/prometheus-operator/kube-prometheus",
@@ -12038,10 +11896,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "prometheus-operator/kube-prometheus (last commit 2026-11-10, 7760 stars)",
+   "evidence": "prometheus-operator/kube-prometheus (last commit 2026-12-02, 7763 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/prometheus-operator/kube-prometheus"
   },
@@ -12049,7 +11907,7 @@
  },
  {
   "key": "dapper_paper",
-  "id": "M14-013",
+  "id": "M14-011",
   "inCore": true,
   "name": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
   "url": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
@@ -12100,7 +11958,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
@@ -12111,7 +11969,7 @@
  },
  {
   "key": "observability_eng_book",
-  "id": "M14-014",
+  "id": "M14-012",
   "inCore": true,
   "name": "Observability Engineering, 2nd Edition (free e-book offered by Honeycomb)",
   "url": "https://www.honeycomb.io/observability-engineering-oreilly-book",
@@ -12164,7 +12022,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Honeycomb’s O’Reilly Book Observability Engineering, 2nd Ed.",
@@ -12172,6 +12030,128 @@
    "finalUrl": "https://www.honeycomb.io/observability-engineering-oreilly-book"
   },
   "note": "Second edition (2026) was largely rewritten; free download with registration; vendor-sponsored copy"
+ },
+ {
+  "key": "awesome_prom_alerts",
+  "id": "M14-013",
+  "inCore": true,
+  "name": "Awesome Prometheus Alerts",
+  "url": "https://samber.github.io/awesome-prometheus-alerts/",
+  "publisher": "Samuel Berthe (community)",
+  "typeCode": "REF",
+  "type": "Reference / Tool",
+  "tech": "Alert rules",
+  "related": [
+   "Prometheus alerting rules for hosts, Kubernetes, databases, brokers and proxies"
+  ],
+  "careers": [
+   "SRE",
+   "DevOps",
+   "Cloud DevOps"
+  ],
+  "levelCode": "I",
+  "level": "Intermediate",
+  "levelOrder": 2,
+  "prerequisites": "Prometheus basics",
+  "natureCode": "P",
+  "nature": "Practical",
+  "costCode": "F",
+  "cost": "Free",
+  "free": true,
+  "registration": "No",
+  "handsOn": false,
+  "certification": "No",
+  "outcomes": "Bootstrap sensible alert rules for common infrastructure components",
+  "why": "Large curated collection of ready-to-adapt alert rules; teaches what is worth alerting on",
+  "topics": [
+   "Host & hardware",
+   "Docker",
+   "Kubernetes",
+   "databases",
+   "message brokers",
+   "proxies & load balancers",
+   "runtimes",
+   "Prometheus self-monitoring"
+  ],
+  "stage": [
+   4,
+   5
+  ],
+  "stageLabel": "Stage 4-5: Advanced technologies to Real-world projects",
+  "module": "14",
+  "also": [
+   "15"
+  ],
+  "status": "Active",
+  "verifiedDate": "2026-12-07",
+  "verification": {
+   "method": "HTTP GET",
+   "evidence": "Awesome Prometheus Alerts | Copy-pasteable Prometheus alerting rules",
+   "httpStatus": 200,
+   "finalUrl": "https://samber.github.io/awesome-prometheus-alerts/"
+  },
+  "note": "Tune thresholds before use; avoid alerting on causes rather than symptoms"
+ },
+ {
+  "key": "red_method",
+  "id": "M14-014",
+  "inCore": true,
+  "name": "The RED Method: how to instrument your services",
+  "url": "https://grafana.com/blog/the-red-method-how-to-instrument-your-services/",
+  "publisher": "Grafana Labs (Tom Wilkie)",
+  "typeCode": "BLOG",
+  "type": "Engineering Blog / Case Study",
+  "tech": "Monitoring methodology",
+  "related": [
+   "Rate",
+   "errors",
+   "duration",
+   "USE method",
+   "golden signals"
+  ],
+  "careers": [
+   "SRE",
+   "DevOps",
+   "Platform"
+  ],
+  "levelCode": "I",
+  "level": "Intermediate",
+  "levelOrder": 2,
+  "prerequisites": "Monitoring basics",
+  "natureCode": "T",
+  "nature": "Theoretical",
+  "costCode": "F",
+  "cost": "Free",
+  "free": true,
+  "registration": "No",
+  "handsOn": false,
+  "certification": "No",
+  "outcomes": "Choose service-level metrics using the RED method and relate it to USE and the four golden signals",
+  "why": "Short, practical framework that answers the common interview question of what to monitor",
+  "topics": [
+   "RED (rate, errors, duration)",
+   "USE (utilisation, saturation, errors)",
+   "four golden signals",
+   "dashboard design"
+  ],
+  "stage": [
+   3,
+   4
+  ],
+  "stageLabel": "Stage 3-4: Intermediate technologies to Advanced technologies",
+  "module": "14",
+  "also": [
+   "15"
+  ],
+  "status": "Active",
+  "verifiedDate": "2026-12-07",
+  "verification": {
+   "method": "HTTP GET",
+   "evidence": "The RED Method: How to Instrument Your Services | Grafana Labs",
+   "httpStatus": 200,
+   "finalUrl": "https://grafana.com/blog/the-red-method-how-to-instrument-your-services/"
+  },
+  "note": ""
  },
  {
   "key": "sre_book",
@@ -12242,7 +12222,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Google SRE - Site reliability engineering book Google index",
@@ -12315,7 +12295,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Google SRE - SRE workbook table of content",
@@ -12386,7 +12366,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Building Secure and Reliable Systems",
@@ -12456,7 +12436,7 @@
    "01"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction to DevOps and Site Reliability Engineering (LFS162) - Linux Foundation - Education",
@@ -12519,7 +12499,7 @@
    "14"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Google SRE - Art of slo | customer reliability engineering",
@@ -12585,7 +12565,7 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Incident Response Guide | PagerDuty Docs",
@@ -12650,10 +12630,10 @@
    "24"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "danluu/post-mortems (last commit 2026-08-31, 12705 stars)",
+   "evidence": "danluu/post-mortems (last commit 2026-08-31, 12798 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/danluu/post-mortems"
   },
@@ -12712,7 +12692,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "How Complex Systems Fail",
@@ -12771,7 +12751,7 @@
   "module": "15",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "PRINCIPLES OF CHAOS ENGINEERING - Principles of chaos engineering",
@@ -12838,7 +12818,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Chaos Mesh Overview | Chaos Mesh",
@@ -12903,7 +12883,7 @@
    "14"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Grafana k6 | Grafana k6 documentation",
@@ -12973,7 +12953,7 @@
    "26"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "School Of SRE",
@@ -13036,7 +13016,7 @@
   "module": "16",
   "also": [],
   "status": "Archived",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "CNCF Platforms White Paper | CNCF TAG App Delivery",
@@ -13096,7 +13076,7 @@
   "module": "16",
   "also": [],
   "status": "Archived",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Platform Engineering Maturity Model | CNCF TAG App Delivery",
@@ -13160,7 +13140,7 @@
   "module": "16",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "What is Backstage? | Backstage Software Catalog and Developer Platform",
@@ -13223,7 +13203,7 @@
    "26"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The global home for Platform Engineers",
@@ -13284,7 +13264,7 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Key concepts and practices for applying a Team Topologies approach to team-of-teams org design — Team Topologies - Organizing for fast flow of value",
@@ -13342,7 +13322,7 @@
   "module": "16",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "What I Talk About When I Talk About Platforms",
@@ -13409,7 +13389,7 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
    "evidence": "salaboy/platforms-on-k8s (last commit 2026-04-02, 344 stars)",
@@ -13472,10 +13452,10 @@
    "09"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "Welcome · Crossplane v2.4",
+   "evidence": "Welcome · Crossplane v2.5",
    "httpStatus": 200,
    "finalUrl": "https://docs.crossplane.io/latest/"
   },
@@ -13538,7 +13518,7 @@
    "02"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Active Directory Domain Services overview | Microsoft Learn",
@@ -13600,7 +13580,7 @@
   "module": "17",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Hyper-V documentation | Microsoft Learn",
@@ -13661,7 +13641,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "VMware Lab Platform",
@@ -13727,7 +13707,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Proxmox VE",
@@ -13791,7 +13771,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Pacemaker documentation · ClusterLabs",
@@ -13858,7 +13838,7 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Velero Docs - Overview",
@@ -13923,7 +13903,7 @@
   "module": "18",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "6.5840 Home Page: Spring 2026",
@@ -13991,7 +13971,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "(PDF document)",
@@ -14054,7 +14034,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "(PDF document)",
@@ -14116,7 +14096,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Raft Consensus Algorithm",
@@ -14192,10 +14172,10 @@
    "25"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "donnemartin/system-design-primer (last commit 2026-09-15, 377605 stars)",
+   "evidence": "donnemartin/system-design-primer (last commit 2026-09-15, 379578 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/donnemartin/system-design-primer"
   },
@@ -14260,7 +14240,7 @@
   "module": "18",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "A pattern language for microservices",
@@ -14326,7 +14306,7 @@
   "module": "18",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Documentation Redirect | Apache Kafka",
@@ -14391,7 +14371,7 @@
   "module": "18",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "RabbitMQ Tutorials | RabbitMQ",
@@ -14455,7 +14435,7 @@
   "module": "18",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Docs",
@@ -14521,7 +14501,7 @@
    "08"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Istio / Documentation",
@@ -14586,7 +14566,7 @@
    "08"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Overview | Linkerd",
@@ -14657,10 +14637,10 @@
   "module": "18",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "PostgreSQL: Documentation: 18: PostgreSQL 18.6 Documentation",
+   "evidence": "PostgreSQL: Documentation: 19: PostgreSQL 19.0 Documentation",
    "httpStatus": 200,
    "finalUrl": "https://www.postgresql.org/docs/current/"
   },
@@ -14721,7 +14701,7 @@
   "module": "18",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "MongoDB Courses and Trainings | MongoDB University",
@@ -14787,7 +14767,7 @@
    "12"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "FinOps Framework Overview",
@@ -14849,7 +14829,7 @@
   "module": "19",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction to FinOps",
@@ -14914,7 +14894,7 @@
    "08"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "OpenCost — open source cost monitoring for cloud native environments",
@@ -14976,7 +14956,7 @@
    "09"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Get started | Infracost",
@@ -15044,7 +15024,7 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "DORA | Capabilities: Catalog",
@@ -15107,7 +15087,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "DORA | Research",
@@ -15171,7 +15151,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Operational Readiness Reviews (ORR) - Operational Readiness Reviews (ORR)",
@@ -15238,10 +15218,10 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "SkeltonThatcher/run-book-template (last commit 2019-08-21, 744 stars)",
+   "evidence": "SkeltonThatcher/run-book-template (last commit 2019-08-21, 743 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/SkeltonThatcher/run-book-template"
   },
@@ -15303,7 +15283,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Disaster Recovery of Workloads on AWS: Recovery in the Cloud - Disaster Recovery of Workloads on AWS: Recovery in the Cloud",
@@ -15367,10 +15347,10 @@
    "10"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "prowler-cloud/prowler (last commit 2026-11-10, 15215 stars)",
+   "evidence": "prowler-cloud/prowler (last commit 2026-12-07, 15403 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/prowler-cloud/prowler"
   },
@@ -15440,7 +15420,7 @@
    "09"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "KodeKloud Engineer | Real Project Tasks on Real Systems",
@@ -15517,7 +15497,7 @@
    "26"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Cloud Resume Challenge",
@@ -15649,7 +15629,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Cloudflare Blog",
@@ -15710,12 +15690,12 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
-   "method": "Search-index corroboration (automated TLS chain validation failed)",
-   "evidence": "How We Use Golden Paths to Solve Fragmentation in Our Software Ecosystem",
-   "httpStatus": null,
-   "finalUrl": null
+   "method": "HTTP GET",
+   "evidence": "How We Use Golden Paths to Solve Fragmentation in Our Software Ecosystem | Spotify Engineering",
+   "httpStatus": 200,
+   "finalUrl": "https://engineering.atspotify.com/2020/08/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem"
   },
   "note": "Spotify Engineering blog: https://engineering.atspotify.com/"
  },
@@ -15775,12 +15755,12 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The latest from GitHub's engineering team - The GitHub Blog",
    "httpStatus": 200,
-   "finalUrl": "https://github.blog/engineering/"
+   "finalUrl": "https://blog.github.com/engineering/"
   },
   "note": ""
  },
@@ -15838,7 +15818,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Engineering at Meta - Engineering at Meta Blog",
@@ -15904,7 +15884,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Google Cloud Blog | News, Features and Announcements",
@@ -15968,7 +15948,7 @@
    "10"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "AWS Architecture Blog",
@@ -16032,7 +16012,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Blogs - Zerodha Tech Blog",
@@ -16042,69 +16022,8 @@
   "note": ""
  },
  {
-  "key": "flipkart_tech",
-  "id": "M24-009",
-  "inCore": true,
-  "name": "Flipkart Tech Blog",
-  "url": "https://blog.flipkart.tech/",
-  "publisher": "Flipkart",
-  "typeCode": "BLOG",
-  "type": "Engineering Blog / Case Study",
-  "tech": "Indian e-commerce engineering at scale",
-  "related": [
-   "Scalability",
-   "sale-event readiness",
-   "data platforms",
-   "infrastructure"
-  ],
-  "careers": [
-   "SRE",
-   "Platform",
-   "DevOps"
-  ],
-  "levelCode": "IA",
-  "level": "Intermediate-Advanced",
-  "levelOrder": 3,
-  "prerequisites": "Industry basics",
-  "natureCode": "T",
-  "nature": "Theoretical",
-  "costCode": "F",
-  "cost": "Free",
-  "free": true,
-  "registration": "No",
-  "handsOn": false,
-  "certification": "No",
-  "outcomes": "Study how India's largest e-commerce platform scales for peak sale events",
-  "why": "Indian case studies of scale and reliability engineering relevant to local product-company interviews",
-  "topics": [
-   "Scalability",
-   "capacity planning for sale events",
-   "data platforms",
-   "infrastructure",
-   "mobile & backend engineering"
-  ],
-  "stage": [
-   5,
-   7
-  ],
-  "stageLabel": "Stage 5-7: Real-world projects to Job readiness",
-  "module": "24",
-  "also": [
-   "18"
-  ],
-  "status": "Active",
-  "verifiedDate": "2026-11-11",
-  "verification": {
-   "method": "HTTP GET",
-   "evidence": "Medium",
-   "httpStatus": 200,
-   "finalUrl": "https://blog.flipkart.tech/?gi=0db26c956beb"
-  },
-  "note": ""
- },
- {
   "key": "howtheysre",
-  "id": "M24-010",
+  "id": "M24-009",
   "inCore": true,
   "name": "How They SRE",
   "url": "https://github.com/upgundecha/howtheysre",
@@ -16152,10 +16071,10 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "upgundecha/howtheysre (last commit 2026-09-30, 9833 stars)",
+   "evidence": "upgundecha/howtheysre (last commit 2026-09-30, 9856 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/upgundecha/howtheysre"
   },
@@ -16163,7 +16082,7 @@
  },
  {
   "key": "srecon",
-  "id": "M24-011",
+  "id": "M24-010",
   "inCore": true,
   "name": "USENIX SREcon conference talks",
   "url": "https://www.usenix.org/conference/srecon",
@@ -16215,7 +16134,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "SREcon | USENIX",
@@ -16226,7 +16145,7 @@
  },
  {
   "key": "cncf_youtube",
-  "id": "M24-012",
+  "id": "M24-011",
   "inCore": true,
   "name": "CNCF YouTube channel (KubeCon + CloudNativeCon talks)",
   "url": "https://www.youtube.com/@cncf",
@@ -16281,12 +16200,73 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET (YouTube channel)",
    "evidence": "CNCF [Cloud Native Computing Foundation] - YouTube",
    "httpStatus": 200,
    "finalUrl": "https://www.youtube.com/@cncf"
+  },
+  "note": ""
+ },
+ {
+  "key": "uber_blog",
+  "id": "M24-012",
+  "inCore": true,
+  "name": "Uber Engineering Blog",
+  "url": "https://www.uber.com/blog/engineering/",
+  "publisher": "Uber",
+  "typeCode": "BLOG",
+  "type": "Engineering Blog / Case Study",
+  "tech": "Engineering at scale",
+  "related": [
+   "Microservices",
+   "observability",
+   "data infrastructure",
+   "reliability"
+  ],
+  "careers": [
+   "SRE",
+   "Platform",
+   "DevOps"
+  ],
+  "levelCode": "IA",
+  "level": "Intermediate-Advanced",
+  "levelOrder": 3,
+  "prerequisites": "Industry basics",
+  "natureCode": "T",
+  "nature": "Theoretical",
+  "costCode": "F",
+  "cost": "Free",
+  "free": true,
+  "registration": "No",
+  "handsOn": false,
+  "certification": "No",
+  "outcomes": "Study microservices, observability and infrastructure lessons from Uber",
+  "why": "Origin of tools such as Jaeger; detailed posts on running thousands of microservices",
+  "topics": [
+   "Microservices",
+   "observability",
+   "data infrastructure",
+   "reliability",
+   "developer platforms"
+  ],
+  "stage": [
+   5,
+   7
+  ],
+  "stageLabel": "Stage 5-7: Real-world projects to Job readiness",
+  "module": "24",
+  "also": [
+   "18"
+  ],
+  "status": "Active",
+  "verifiedDate": "2026-12-07",
+  "verification": {
+   "method": "HTTP GET",
+   "evidence": "Engineering | Uber Blog",
+   "httpStatus": 200,
+   "finalUrl": "https://www.uber.com/us/en/blog/engineering/"
   },
   "note": ""
  },
@@ -16361,10 +16341,10 @@
    "26"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "bregman-arie/devops-exercises (last commit 2025-12-27, 86717 stars)",
+   "evidence": "bregman-arie/devops-exercises (last commit 2025-12-27, 87088 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/bregman-arie/devops-exercises"
   },
@@ -16426,7 +16406,7 @@
   "module": "25",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Technical Interview Guide for Busy Engineers | Tech Interview Handbook",
@@ -16505,7 +16485,7 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "DevOps Roadmap: Learn to become a DevOps Engineer or SRE",
@@ -16585,10 +16565,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "MichaelCade/90DaysOfDevOps (last commit 2026-06-24, 30886 stars)",
+   "evidence": "MichaelCade/90DaysOfDevOps (last commit 2026-06-24, 30992 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/MichaelCade/90DaysOfDevOps"
   },
@@ -16648,10 +16628,10 @@
    "08"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "cncf/curriculum (last commit 2026-11-03, 6879 stars)",
+   "evidence": "cncf/curriculum (last commit 2026-11-12, 6901 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/cncf/curriculum"
   },
@@ -16719,7 +16699,7 @@
    "18"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Home | nand2tetris",
@@ -16791,7 +16771,7 @@
    "26"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Teach Yourself Computer Science",
@@ -16860,10 +16840,10 @@
    "26"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "ossu/computer-science (last commit 2026-11-09, 211089 stars)",
+   "evidence": "ossu/computer-science (last commit 2026-11-09, 212331 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/ossu/computer-science"
   },
@@ -16923,7 +16903,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Google IT Support Professional Certificate | Coursera",
@@ -16984,7 +16964,7 @@
   "module": "02",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "explainshell.com - match command-line arguments to their help text",
@@ -17050,7 +17030,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Debian Administrator's Handbook",
@@ -17113,7 +17093,7 @@
   "module": "02",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Linux Kernel documentation — The Linux Kernel documentation",
@@ -17179,10 +17159,10 @@
    "25"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "jlevy/the-art-of-command-line (last commit 2024-06-25, 162734 stars)",
+   "evidence": "jlevy/the-art-of-command-line (last commit 2024-06-25, 162908 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/jlevy/the-art-of-command-line"
   },
@@ -17245,7 +17225,7 @@
    "04"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Introduction - PowerShell 101 | Microsoft Learn",
@@ -17309,7 +17289,7 @@
    "01"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Red Hat Enterprise Linux Technical Overview | RH024",
@@ -17317,71 +17297,6 @@
    "finalUrl": "https://www.redhat.com/en/services/training/rh024-red-hat-linux-technical-overview"
   },
   "note": "Free with a Red Hat account"
- },
- {
-  "key": "packet_tracer",
-  "id": null,
-  "inCore": false,
-  "name": "Getting Started with Cisco Packet Tracer",
-  "url": "https://www.netacad.com/courses/getting-started-cisco-packet-tracer",
-  "publisher": "Cisco Networking Academy",
-  "typeCode": "LAB",
-  "type": "Hands-on Lab / Platform",
-  "tech": "Network simulation",
-  "related": [
-   "Routing",
-   "switching",
-   "VLANs",
-   "IP addressing",
-   "troubleshooting"
-  ],
-  "careers": [
-   "Infrastructure",
-   "Cloud",
-   "DevOps",
-   "SRE"
-  ],
-  "levelCode": "B",
-  "level": "Beginner",
-  "levelOrder": 0,
-  "prerequisites": "Networking basics",
-  "natureCode": "P",
-  "nature": "Practical",
-  "costCode": "FR",
-  "cost": "Free (registration required)",
-  "free": true,
-  "registration": "Yes",
-  "handsOn": true,
-  "certification": "Yes - free certificate/badge",
-  "outcomes": "Build and troubleshoot simulated networks (routers, switches, VLANs, addressing) without hardware",
-  "why": "Free official simulator; the most practical way to experiment with routing and switching at zero cost",
-  "topics": [
-   "Packet Tracer interface",
-   "building topologies",
-   "device configuration",
-   "IP addressing",
-   "VLANs",
-   "simulation mode",
-   "troubleshooting"
-  ],
-  "stage": [
-   2,
-   3
-  ],
-  "stageLabel": "Stage 2-3: Core technical foundations to Intermediate technologies",
-  "module": "03",
-  "also": [
-   "21"
-  ],
-  "status": "Active",
-  "verifiedDate": "2026-11-11",
-  "verification": {
-   "method": "HTTP GET",
-   "evidence": "Cisco Packet Tracer: A Free and Fun Course for Beginners",
-   "httpStatus": 200,
-   "finalUrl": "https://www.netacad.com/courses/getting-started-cisco-packet-tracer"
-  },
-  "note": "Packet Tracer download requires NetAcad registration"
  },
  {
   "key": "subnettingpractice",
@@ -17438,7 +17353,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Subnetting Questions - subnettingpractice.com",
@@ -17510,7 +17425,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "High Performance Browser Networking (O'Reilly)",
@@ -17575,12 +17490,12 @@
   "module": "03",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
-   "method": "PowerShell Invoke-WebRequest (Windows TLS stack)",
+   "method": "HTTP GET",
    "evidence": "Computer Networking: a Top Down Approach",
-   "httpStatus": null,
-   "finalUrl": null
+   "httpStatus": 200,
+   "finalUrl": "https://gaia.cs.umass.edu/kurose_ross/online_lectures.htm"
   },
   "note": "Lectures and problems free; the textbook itself is paid"
  },
@@ -17636,7 +17551,7 @@
    "18"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "CS 144: Introduction to Computer Networking",
@@ -17699,7 +17614,7 @@
   "module": "03",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "HAProxy Documentation Converter",
@@ -17762,7 +17677,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Quick Start - WireGuard",
@@ -17826,7 +17741,7 @@
    "24"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "How NAT traversal works",
@@ -17890,7 +17805,7 @@
   "module": "03",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "IP Addresses, Subnets, and CIDR Notation Explained | DigitalOcean",
@@ -17953,7 +17868,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "How It Works - Let's Encrypt",
@@ -18025,7 +17940,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "Learn Python - Full Course for Beginners [Tutorial]",
@@ -18087,7 +18002,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Learn Go with Tests | Learn Go with tests",
@@ -18152,7 +18067,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Effective Go - The Go Programming Language",
@@ -18216,7 +18131,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Modern JavaScript Tutorial",
@@ -18281,7 +18196,7 @@
   "module": "04",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "RegexOne - Learn Regular Expressions - Lesson 1: An Introduction, and the ABCs",
@@ -18344,10 +18259,10 @@
    "16"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "microsoft/api-guidelines (last commit 2026-10-30, 23345 stars)",
+   "evidence": "microsoft/api-guidelines (last commit 2026-10-30, 23361 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/microsoft/api-guidelines"
   },
@@ -18410,10 +18325,10 @@
    "10"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "Boto3 1.44.0 documentation",
+   "evidence": "Boto3 1.44.19 documentation",
    "httpStatus": 200,
    "finalUrl": "https://docs.aws.amazon.com/boto3/latest/"
   },
@@ -18473,7 +18388,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Webhooks documentation - GitHub Docs",
@@ -18541,10 +18456,10 @@
   "module": "05",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "k88hudson/git-flight-rules (last commit 2026-10-29, 42578 stars)",
+   "evidence": "k88hudson/git-flight-rules (last commit 2026-11-24, 42566 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/k88hudson/git-flight-rules"
   },
@@ -18602,7 +18517,7 @@
    "06"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Conventional Commits",
@@ -18669,7 +18584,7 @@
   "module": "05",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "Git and GitHub for Beginners - Crash Course",
@@ -18732,7 +18647,7 @@
   "module": "06",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "What is Continuous Delivery? - Continuous Delivery",
@@ -18798,7 +18713,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "DevOps Guidance - DevOps Guidance",
@@ -18865,7 +18780,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Harbor docs | Harbor v2.16.0 Documentation",
@@ -18926,10 +18841,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "actions/starter-workflows (last commit 2026-08-03, 12266 stars)",
+   "evidence": "actions/starter-workflows (last commit 2026-08-03, 12344 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/actions/starter-workflows"
   },
@@ -18987,7 +18902,7 @@
    "05"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Semantic Versioning 2.0.0 | Semantic Versioning",
@@ -19053,7 +18968,7 @@
   "module": "07",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Docker Curriculum | Docker Curriculum",
@@ -19113,10 +19028,10 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "wagoodman/dive (last commit 2026-11-02, 54718 stars)",
+   "evidence": "wagoodman/dive (last commit 2026-11-30, 54797 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/wagoodman/dive"
   },
@@ -19175,12 +19090,79 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "GoogleContainerTools/distroless (last commit 2026-11-10, 23218 stars)",
+   "evidence": "GoogleContainerTools/distroless (last commit 2026-12-05, 23346 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/GoogleContainerTools/distroless"
+  },
+  "note": ""
+ },
+ {
+  "key": "iximiuz_blog",
+  "id": null,
+  "inCore": false,
+  "name": "Ivan Velichko's blog (iximiuz.com): containers, Kubernetes and networking",
+  "url": "https://iximiuz.com/en/",
+  "publisher": "Ivan Velichko",
+  "typeCode": "BLOG",
+  "type": "Engineering Blog / Case Study",
+  "tech": "Container internals",
+  "related": [
+   "Namespaces",
+   "cgroups",
+   "container runtimes",
+   "OCI",
+   "Linux networking",
+   "Kubernetes"
+  ],
+  "careers": [
+   "DevOps",
+   "SRE",
+   "Platform",
+   "Infrastructure"
+  ],
+  "levelCode": "IA",
+  "level": "Intermediate-Advanced",
+  "levelOrder": 3,
+  "prerequisites": "Linux & Docker basics",
+  "natureCode": "T",
+  "nature": "Theoretical",
+  "costCode": "F",
+  "cost": "Free",
+  "free": true,
+  "registration": "No",
+  "handsOn": false,
+  "certification": "No",
+  "outcomes": "Understand how containers, runtimes, images and container networking really work",
+  "why": "Some of the best free deep-dive explanations of container and networking internals, with diagrams",
+  "topics": [
+   "Container runtimes",
+   "OCI images",
+   "namespaces",
+   "cgroups",
+   "container networking",
+   "Kubernetes internals",
+   "learning paths"
+  ],
+  "stage": [
+   3,
+   5
+  ],
+  "stageLabel": "Stage 3-5: Intermediate technologies to Real-world projects",
+  "module": "07",
+  "also": [
+   "03",
+   "08"
+  ],
+  "status": "Active",
+  "verifiedDate": "2026-12-07",
+  "verification": {
+   "method": "HTTP GET",
+   "evidence": "iximiuz Labs - A hands-on learning platform for Linux, Docker, Kubernetes, and Networking",
+   "httpStatus": 200,
+   "finalUrl": "https://labs.iximiuz.com/"
   },
   "note": ""
  },
@@ -19236,10 +19218,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "docker/awesome-compose (last commit 2026-11-10, 46680 stars)",
+   "evidence": "docker/awesome-compose (last commit 2026-12-05, 46808 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/docker/awesome-compose"
   },
@@ -19297,7 +19279,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "SP 800-190, Application Container Security Guide | CSRC",
@@ -19368,7 +19350,7 @@
   "module": "07",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "Docker Tutorial for Beginners - A Full DevOps Course on How to Run Applications in Containers",
@@ -19432,7 +19414,7 @@
    "17"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "K3s - Lightweight Kubernetes | K3s",
@@ -19495,10 +19477,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "ahmetb/kubernetes-network-policy-recipes (last commit 2025-02-07, 6193 stars)",
+   "evidence": "ahmetb/kubernetes-network-policy-recipes (last commit 2025-02-07, 6195 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/ahmetb/kubernetes-network-policy-recipes"
   },
@@ -19565,10 +19547,10 @@
    "27"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "dgkanatsios/CKAD-exercises (last commit 2026-10-01, 10190 stars)",
+   "evidence": "dgkanatsios/CKAD-exercises (last commit 2026-10-01, 10217 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/dgkanatsios/CKAD-exercises"
   },
@@ -19632,7 +19614,7 @@
    "12"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Google Kubernetes Engine documentation  |  Google Kubernetes Engine (GKE)  |  Google Cloud Documentation",
@@ -19695,7 +19677,7 @@
    "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Getting Started | KEDA",
@@ -19759,7 +19741,7 @@
    "19"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Documentation | Karpenter",
@@ -19825,10 +19807,10 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "Welcome to Cilium’s documentation! — Cilium 1.20.4 documentation",
+   "evidence": "Welcome to Cilium’s documentation! — Cilium 1.20.5 documentation",
    "httpStatus": 200,
    "finalUrl": "https://docs.cilium.io/en/stable/"
   },
@@ -19901,10 +19883,10 @@
    "26"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "techiescamp/kubernetes-learning-path (last commit 2026-11-04, 7700 stars)",
+   "evidence": "techiescamp/kubernetes-learning-path (last commit 2026-11-27, 7703 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/techiescamp/kubernetes-learning-path"
   },
@@ -19962,7 +19944,7 @@
    "24"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Kubernetes Blog | Kubernetes",
@@ -20024,7 +20006,7 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Azure Verified Modules | AVM",
@@ -20091,10 +20073,10 @@
    "22"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
-   "evidence": "terraform-google-modules/terraform-example-foundation (last commit 2026-11-11, 1565 stars)",
+   "evidence": "terraform-google-modules/terraform-example-foundation (last commit 2026-12-07, 1570 stars)",
    "httpStatus": 200,
    "finalUrl": "https://github.com/terraform-google-modules/terraform-example-foundation"
   },
@@ -20158,7 +20140,7 @@
    "27"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "YouTube oEmbed",
    "evidence": "Google Cloud Associate Cloud Engineer Course - Pass the Exam!",
@@ -20221,7 +20203,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "GitHub API",
    "evidence": "cider-security-research/cicd-goat (last commit 2024-07-14, 2335 stars)",
@@ -20288,7 +20270,7 @@
   "module": "13",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "OWASP DevSecOps Guideline | OWASP Foundation",
@@ -20350,134 +20332,12 @@
    "20"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "MITRE ATT&CK®",
    "httpStatus": 200,
    "finalUrl": "https://attack.mitre.org/"
-  },
-  "note": ""
- },
- {
-  "key": "awesome_prom_alerts",
-  "id": null,
-  "inCore": false,
-  "name": "Awesome Prometheus Alerts",
-  "url": "https://samber.github.io/awesome-prometheus-alerts/",
-  "publisher": "Samuel Berthe (community)",
-  "typeCode": "REF",
-  "type": "Reference / Tool",
-  "tech": "Alert rules",
-  "related": [
-   "Prometheus alerting rules for hosts, Kubernetes, databases, brokers and proxies"
-  ],
-  "careers": [
-   "SRE",
-   "DevOps",
-   "Cloud DevOps"
-  ],
-  "levelCode": "I",
-  "level": "Intermediate",
-  "levelOrder": 2,
-  "prerequisites": "Prometheus basics",
-  "natureCode": "P",
-  "nature": "Practical",
-  "costCode": "F",
-  "cost": "Free",
-  "free": true,
-  "registration": "No",
-  "handsOn": false,
-  "certification": "No",
-  "outcomes": "Bootstrap sensible alert rules for common infrastructure components",
-  "why": "Large curated collection of ready-to-adapt alert rules; teaches what is worth alerting on",
-  "topics": [
-   "Host & hardware",
-   "Docker",
-   "Kubernetes",
-   "databases",
-   "message brokers",
-   "proxies & load balancers",
-   "runtimes",
-   "Prometheus self-monitoring"
-  ],
-  "stage": [
-   4,
-   5
-  ],
-  "stageLabel": "Stage 4-5: Advanced technologies to Real-world projects",
-  "module": "14",
-  "also": [
-   "15"
-  ],
-  "status": "Active",
-  "verifiedDate": "2026-11-11",
-  "verification": {
-   "method": "HTTP GET",
-   "evidence": "Awesome Prometheus Alerts | Copy-pasteable Prometheus alerting rules",
-   "httpStatus": 200,
-   "finalUrl": "https://samber.github.io/awesome-prometheus-alerts/"
-  },
-  "note": "Tune thresholds before use; avoid alerting on causes rather than symptoms"
- },
- {
-  "key": "red_method",
-  "id": null,
-  "inCore": false,
-  "name": "The RED Method: how to instrument your services",
-  "url": "https://grafana.com/blog/the-red-method-how-to-instrument-your-services/",
-  "publisher": "Grafana Labs (Tom Wilkie)",
-  "typeCode": "BLOG",
-  "type": "Engineering Blog / Case Study",
-  "tech": "Monitoring methodology",
-  "related": [
-   "Rate",
-   "errors",
-   "duration",
-   "USE method",
-   "golden signals"
-  ],
-  "careers": [
-   "SRE",
-   "DevOps",
-   "Platform"
-  ],
-  "levelCode": "I",
-  "level": "Intermediate",
-  "levelOrder": 2,
-  "prerequisites": "Monitoring basics",
-  "natureCode": "T",
-  "nature": "Theoretical",
-  "costCode": "F",
-  "cost": "Free",
-  "free": true,
-  "registration": "No",
-  "handsOn": false,
-  "certification": "No",
-  "outcomes": "Choose service-level metrics using the RED method and relate it to USE and the four golden signals",
-  "why": "Short, practical framework that answers the common interview question of what to monitor",
-  "topics": [
-   "RED (rate, errors, duration)",
-   "USE (utilisation, saturation, errors)",
-   "four golden signals",
-   "dashboard design"
-  ],
-  "stage": [
-   3,
-   4
-  ],
-  "stageLabel": "Stage 3-4: Intermediate technologies to Advanced technologies",
-  "module": "14",
-  "also": [
-   "15"
-  ],
-  "status": "Active",
-  "verifiedDate": "2026-11-11",
-  "verification": {
-   "method": "HTTP GET",
-   "evidence": "The RED Method: How to Instrument Your Services | Grafana Labs",
-   "httpStatus": 200,
-   "finalUrl": "https://grafana.com/blog/the-red-method-how-to-instrument-your-services/"
   },
   "note": ""
  },
@@ -20537,7 +20397,7 @@
    "08"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Multi-tenancy | Kubernetes",
@@ -20597,7 +20457,7 @@
   "module": "17",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "IIS documentation | Microsoft Learn",
@@ -20660,7 +20520,7 @@
    "13"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Security + DevOps – DevSec Hardening Framework",
@@ -20731,7 +20591,7 @@
    "21"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "SQLBolt - Learn SQL - Introduction to SQL",
@@ -20797,7 +20657,7 @@
   "module": "18",
   "also": [],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Catalog of Patterns of Distributed Systems",
@@ -20865,7 +20725,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Designing Data-Intensive Applications (DDIA) — an O’Reilly book by Martin Kleppmann (The Wild Boar Book)",
@@ -20922,7 +20782,7 @@
    "24"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "Analyses",
@@ -20991,7 +20851,7 @@
    "23"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "The Phoenix Project: A Novel About IT and DevOps | Gene Kim",
@@ -21001,20 +20861,19 @@
   "note": "PAID book"
  },
  {
-  "key": "uber_blog",
+  "key": "sre_weekly",
   "id": null,
   "inCore": false,
-  "name": "Uber Engineering Blog",
-  "url": "https://www.uber.com/blog/engineering/",
-  "publisher": "Uber",
-  "typeCode": "BLOG",
-  "type": "Engineering Blog / Case Study",
-  "tech": "Engineering at scale",
+  "name": "SRE Weekly newsletter",
+  "url": "https://sreweekly.com/",
+  "publisher": "Lex Neva",
+  "typeCode": "COMM",
+  "type": "Community / Newsletter",
+  "tech": "SRE news and incidents",
   "related": [
-   "Microservices",
-   "observability",
-   "data infrastructure",
-   "reliability"
+   "Incident reports",
+   "reliability articles",
+   "outages"
   ],
   "careers": [
    "SRE",
@@ -21024,7 +20883,7 @@
   "levelCode": "IA",
   "level": "Intermediate-Advanced",
   "levelOrder": 3,
-  "prerequisites": "Industry basics",
+  "prerequisites": "SRE basics",
   "natureCode": "T",
   "nature": "Theoretical",
   "costCode": "F",
@@ -21033,14 +20892,15 @@
   "registration": "No",
   "handsOn": false,
   "certification": "No",
-  "outcomes": "Study microservices, observability and infrastructure lessons from Uber",
-  "why": "Origin of tools such as Jaeger; detailed posts on running thousands of microservices",
+  "outcomes": "Stay current with reliability articles and public incident reports each week",
+  "why": "Long-running curated newsletter that surfaces the best reliability writing",
   "topics": [
-   "Microservices",
+   "Outage reports",
+   "incident analysis",
+   "SLOs",
    "observability",
-   "data infrastructure",
-   "reliability",
-   "developer platforms"
+   "culture",
+   "tooling"
   ],
   "stage": [
    5,
@@ -21049,15 +20909,15 @@
   "stageLabel": "Stage 5-7: Real-world projects to Job readiness",
   "module": "24",
   "also": [
-   "18"
+   "15"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
-   "evidence": "Engineering | Uber Blog",
+   "evidence": "SRE WEEKLY – scalability, availability, incident response, automation",
    "httpStatus": 200,
-   "finalUrl": "https://www.uber.com/in/en/blog/engineering/"
+   "finalUrl": "https://sreweekly.com/"
   },
   "note": ""
  },
@@ -21116,7 +20976,7 @@
    "18"
   ],
   "status": "Active",
-  "verifiedDate": "2026-11-11",
+  "verifiedDate": "2026-12-07",
   "verification": {
    "method": "HTTP GET",
    "evidence": "InfoQ: Software Development News, Trends & Best Practices - InfoQ",

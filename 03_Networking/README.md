@@ -25,13 +25,13 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 
 | ID | Resource | Type | Level | Nature | Cost | Stage | Why |
 |---|---|---|---|---|---|---|---|
-| M03-003 | [Professor Messer CompTIA Network+ (N10-009) Training Course](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/) | Video Course | Beginner | Theoretical | Free | Stage 1-2 | Complete free exam-aligned video course; the most popular free structured networking course for beginners |
-| M03-005 | [Cloudflare Learning Center](https://www.cloudflare.com/learning/) | Tutorial / Guide | Beginner | Theoretical | Free | Stage 1-3 | Excellent free explainers from a company that runs a large share of internet traffic |
+| M03-004 | [Professor Messer CompTIA Network+ (N10-009) Training Course](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/) | Video Course | Beginner | Theoretical | Free | Stage 1-2 | Complete free exam-aligned video course; the most popular free structured networking course for beginners |
 | M03-002 | [Cisco Networking Academy: Networking Basics](https://www.netacad.com/courses/networking-basics) | Course / Structured Programme | Beginner | Combined | Free (registration required) | Stage 1-2 | Free, self-paced official Cisco course with simulated labs and a digital badge; widely recognised by Indian and global employers |
-| M03-004 | [Practical Networking: Subnetting Mastery](https://www.practicalnetworking.net/stand-alone/subnetting-mastery/) | Tutorial / Guide | Beginner | Combined | Free | Stage 1-2 | Clear, practical method for subnetting that many learners find easier than textbook approaches |
+| M03-005 | [Practical Networking: Subnetting Mastery](https://www.practicalnetworking.net/stand-alone/subnetting-mastery/) | Tutorial / Guide | Beginner | Combined | Free | Stage 1-2 | Clear, practical method for subnetting that many learners find easier than textbook approaches |
 | M03-013 | [Tech Fundamentals (Adrian Cantrill)](https://learn.cantrill.io/p/tech-fundamentals) | Course / Structured Programme | Beginner | Combined | Free (registration required) | Stage 1-2 | Free course from a highly rated AWS instructor; teaches the fundamentals his paid AWS courses assume |
 | M03-008 | [Mess With DNS](https://messwithdns.net/) | Hands-on Lab / Platform | Beginner | Practical | Free | Stage 1-3 | Free, safe playground that makes DNS concrete; DNS problems cause a large share of real outages |
 | M03-012 | [SSH Essentials: Working with SSH Servers, Clients, and Keys](https://www.digitalocean.com/community/tutorials/ssh-essentials-working-with-ssh-servers-clients-and-keys) | Tutorial / Guide | Beginner | Practical | Free | Stage 1-2 | Practical reference for the protocol DevOps engineers use every day |
+| M03-003 | [Getting Started with Cisco Packet Tracer](https://www.netacad.com/courses/getting-started-cisco-packet-tracer) | Hands-on Lab / Platform | Beginner | Practical | Free (registration required) | Stage 2-3 | Free official simulator; the most practical way to experiment with routing and switching at zero cost |
 | M03-001 | [Computer Networks: A Systems Approach](https://book.systemsapproach.org/) | Book | Beginner-Intermediate | Theoretical | Free | Stage 2-3 | Free, open-source edition of a classic networking textbook, continually updated by its authors |
 | M03-006 | [MDN Web Docs: HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) | Official Documentation | Beginner-Intermediate | Theoretical | Free | Stage 2-3 | The authoritative open reference for HTTP, used daily when debugging APIs, ingress and load balancers |
 | M03-010 | [NGINX documentation](https://nginx.org/en/docs/) | Official Documentation | Beginner-Intermediate | Combined | Free | Stage 2-4 | Official reference for one of the most deployed web servers and reverse proxies |
@@ -47,7 +47,7 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M08-012 | [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/) | Official Documentation | Intermediate-Advanced | Free |
 | M24-002 | [The Cloudflare Blog (incl. detailed outage postmortems)](https://blog.cloudflare.com/) | Engineering Blog / Case Study | Intermediate-Advanced | Free |
 
-**Coverage:** 7 theoretical · 2 practical · 7 combined; 5 official docs/standards; 2 with hands-on practice.
+**Coverage:** 6 theoretical · 3 practical · 7 combined; 5 official docs/standards; 3 with hands-on practice.
 
 ## Practical exercises
 

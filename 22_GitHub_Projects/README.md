@@ -327,14 +327,14 @@ All projects can be built with free tools; cloud costs are noted - always set a 
 | M09-020 | [DevOps Directive Terraform Course](https://github.com/sidpalas/devops-directive-terraform-course) | Beginner-Intermediate | Practical | AWS usage may incur small costs |
 | M13-015 | [Gitleaks (secret scanning)](https://github.com/gitleaks/gitleaks) | Beginner-Intermediate | Practical |  |
 | M14-005 | [OpenTelemetry Demo (Astronomy Shop)](https://github.com/open-telemetry/opentelemetry-demo) | Intermediate-Advanced | Practical |  |
-| M14-012 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | Intermediate-Advanced | Practical | Helm alternative: https://github.com/prometheus-community/helm-charts (kube-prometheus-stack) |
+| M14-010 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | Intermediate-Advanced | Practical | Helm alternative: https://github.com/prometheus-community/helm-charts (kube-prometheus-stack) |
 | M15-007 | [Post-mortems collection (Dan Luu)](https://github.com/danluu/post-mortems) | Intermediate-Advanced | Theoretical |  |
 | M16-007 | [Platform Engineering on Kubernetes: companion repository (Mauricio Salatino)](https://github.com/salaboy/platforms-on-k8s) | Advanced | Practical | Companion book (Manning) is paid; the tutorials repository is free |
 | M18-005 | [The System Design Primer](https://github.com/donnemartin/system-design-primer) | Intermediate-Advanced | Theoretical |  |
 | M20-004 | [Run Book template (Skelton Thatcher)](https://github.com/SkeltonThatcher/run-book-template) | Intermediate | Practical | Template unchanged since 2019 but still applicable; adapt sections to your service |
 | M20-006 | [Prowler (open-source cloud security auditing)](https://github.com/prowler-cloud/prowler) | Intermediate | Practical |  |
 | M22-001 | [The Cloud Resume Challenge](https://cloudresumechallenge.dev/) | Beginner-Intermediate | Practical | Challenge steps free; guidebooks are paid; cloud usage usually within free tiers |
-| M24-010 | [How They SRE](https://github.com/upgundecha/howtheysre) | Intermediate-Advanced | Theoretical |  |
+| M24-009 | [How They SRE](https://github.com/upgundecha/howtheysre) | Intermediate-Advanced | Theoretical |  |
 | M25-001 | [DevOps Exercises (interview questions and exercises)](https://github.com/bregman-arie/devops-exercises) | All levels | Combined | Answers are community-written; verify against official docs |
 | M26-002 | [90DaysOfDevOps](https://github.com/MichaelCade/90DaysOfDevOps) | Beginner-Intermediate | Combined | Several yearly editions (2022-2024); check dates per lesson |
 | M27-001 | [CNCF certification curricula (KCNA, CKA, CKAD, CKS, KCSA and more)](https://github.com/cncf/curriculum) | Intermediate-Advanced | Theoretical | Exams are paid (see certifications guide) |
