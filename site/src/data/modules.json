@@ -186,12 +186,12 @@
    ],
    "resources": [
     "messer_netplus",
-    "cloudflare_learning",
     "netacad_networking_basics",
     "practical_networking_subnetting",
     "cantrill_techfund",
     "messwithdns",
     "do_ssh_essentials",
+    "packet_tracer",
     "cn_systems_approach",
     "mdn_http",
     "nginx_docs",
@@ -865,10 +865,8 @@
     "falco_docs"
    ],
    "alsoRelevant": [
-    "cloudflare_learning",
     "github_docs",
     "gitlab_docs",
-    "splunk_training",
     "tls13_xargs",
     "owasp_docker_cheatsheet",
     "nftables_wiki",
@@ -928,16 +926,16 @@
     "Commercial platforms: Datadog, New Relic, Splunk"
    ],
    "resources": [
-    "splunk_training",
     "grafana_docs",
-    "datadog_learning",
     "newrelic_docs",
+    "red_method",
     "prometheus_docs",
     "elastic_docs",
     "opensearch_docs",
     "otel_docs",
     "loki_docs",
     "jaeger_docs",
+    "awesome_prom_alerts",
     "observability_eng_book",
     "otel_demo",
     "kube_prometheus",
@@ -1008,9 +1006,11 @@
     "bsrs"
    ],
    "alsoRelevant": [
+    "red_method",
     "prometheus_docs",
     "sadservers",
     "otel_docs",
+    "awesome_prom_alerts",
     "aws_well_architected",
     "azure_waf",
     "gregg_linuxperf",
@@ -1215,7 +1215,7 @@
     "azure_architecture_center",
     "gcp_architecture_center",
     "netflix_blog",
-    "flipkart_tech",
+    "uber_blog",
     "aws_builders_library",
     "dapper_paper"
    ],

@@ -56,10 +56,8 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 
 | ID | Resource | Type | Level | Cost |
 |---|---|---|---|---|
-| M03-005 | [Cloudflare Learning Center](https://www.cloudflare.com/learning/) | Tutorial / Guide | Beginner | Free |
 | M05-004 | [GitHub Docs](https://docs.github.com/en) | Official Documentation | Beginner-Intermediate | Free |
 | M05-006 | [GitLab Docs](https://docs.gitlab.com/) | Official Documentation | Beginner-Intermediate | Free |
-| M14-010 | [Splunk free training (Splunk Education)](https://www.splunk.com/en_us/training/free-courses/overview.html) | Course / Structured Programme | Beginner-Intermediate | Free (registration required) |
 | M03-007 | [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/) | Tutorial / Guide | Intermediate | Free |
 | M07-006 | [OWASP Docker Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) | Reference / Tool | Intermediate | Free |
 | M03-011 | [nftables wiki (Linux firewalling)](https://wiki.nftables.org/) | Official Documentation | Intermediate | Free |
@@ -75,7 +73,7 @@ Work through these in order (sorted by learning stage, then difficulty, theory b
 | M08-017 | [Kubernetes Goat](https://github.com/madhuakula/kubernetes-goat) | Hands-on Lab / Platform | Intermediate-Advanced | Free |
 | M15-003 | [Building Secure and Reliable Systems](https://google.github.io/building-secure-and-reliable-systems/raw/toc.html) | Book | Advanced | Free |
 
-**Coverage:** 14 theoretical · 18 practical · 12 combined; 27 official docs/standards; 16 with hands-on practice.
+**Coverage:** 13 theoretical · 18 practical · 11 combined; 27 official docs/standards; 16 with hands-on practice.
 
 ## Practical exercises
 

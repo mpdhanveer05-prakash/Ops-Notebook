@@ -13,6 +13,7 @@ Reading documentation is not practical experience. Use these environments to pra
 | M05-002 | [Learn Git Branching](https://learngitbranching.js.org/) | Beginner | Free | All |  |
 | M05-005 | [GitHub Learn (incl. GitHub Skills interactive courses)](https://learn.github.com/skills) | Beginner | Free (registration required) | All | skills.github.com now redirects to GitHub Learn; free GitHub account required |
 | M04-004 | [Exercism (Python, Go, Bash and 70+ language tracks)](https://exercism.org/) | Beginner-Intermediate | Free (registration required) | All |  |
+| M03-003 | [Getting Started with Cisco Packet Tracer](https://www.netacad.com/courses/getting-started-cisco-packet-tracer) | Beginner | Free (registration required) | Infrastructure, Cloud, DevOps, SRE | Packet Tracer download requires NetAcad registration |
 | M02-017 | [Under The Wire (PowerShell wargames)](https://underthewire.tech/) | Beginner-Intermediate | Free | Infrastructure, Cloud, DevSecOps | Check server availability before relying on it |
 | M07-007 | [iximiuz Labs](https://labs.iximiuz.com/) | Beginner-Intermediate | Freemium | DevOps, SRE, Platform, Infrastructure, DevSecOps | Free tier with limits; paid plans for more |
 | M09-008 | [Red Hat Interactive Labs (Ansible, RHEL, OpenShift)](https://www.redhat.com/en/interactive-labs) | Beginner-Intermediate | Free (registration required) | Infrastructure, DevOps, Cloud DevOps, Cloud | Free with a Red Hat account |
@@ -59,7 +60,6 @@ Reading documentation is not practical experience. Use these environments to pra
 | M09-020 | [DevOps Directive Terraform Course](https://github.com/sidpalas/devops-directive-terraform-course) | Beginner-Intermediate | Free | DevOps, Cloud, Cloud DevOps | AWS usage may incur small costs |
 | M13-015 | [Gitleaks (secret scanning)](https://github.com/gitleaks/gitleaks) | Beginner-Intermediate | Free | DevSecOps, DevOps, Cloud DevOps, Platform |  |
 | M14-002 | [Grafana documentation and tutorials](https://grafana.com/docs/grafana/latest/) | Beginner-Intermediate | Free | SRE, DevOps, Platform, Cloud DevOps | Tutorials: https://grafana.com/tutorials/ ; live demo: https://play.grafana.org/ |
-| M14-009 | [Datadog Learning Center](https://learn.datadoghq.com/) | Beginner-Intermediate | Free (registration required) | SRE, DevOps, Cloud DevOps, Cloud | Datadog product is paid (free tier/trial); training is free |
 | M17-004 | [Proxmox VE documentation](https://pve.proxmox.com/wiki/Main_Page) | Beginner-Intermediate | Freemium | Infrastructure, DevOps | Free and open source; paid subscriptions for enterprise repositories and support |
 | M09-007 | [Ansible for DevOps examples (Jeff Geerling)](https://github.com/geerlingguy/ansible-for-devops) | Intermediate | Free | DevOps, Infrastructure, Cloud DevOps | Companion book is paid; examples repository is free |
 | M13-016 | [Trivy documentation](https://trivy.dev/) | Intermediate | Free | DevSecOps, DevOps, Platform, Cloud DevOps | tfsec functionality has been merged into Trivy |
@@ -85,7 +85,7 @@ Reading documentation is not practical experience. Use these environments to pra
 | M08-021 | [Online Boutique (microservices-demo)](https://github.com/GoogleCloudPlatform/microservices-demo) | Intermediate-Advanced | Free | DevOps, SRE, Platform, Cloud DevOps, Cloud | Runs on kind/minikube or any cloud cluster |
 | M19-003 | [OpenCost](https://opencost.io/) | Intermediate-Advanced | Free | Cloud, Cloud DevOps, Platform, SRE |  |
 | M14-005 | [OpenTelemetry Demo (Astronomy Shop)](https://github.com/open-telemetry/opentelemetry-demo) | Intermediate-Advanced | Free | SRE, DevOps, Platform, Cloud DevOps |  |
-| M14-012 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | Intermediate-Advanced | Free | SRE, DevOps, Platform, Cloud DevOps | Helm alternative: https://github.com/prometheus-community/helm-charts (kube-prometheus-stack) |
+| M14-010 | [kube-prometheus (Prometheus Operator stack for Kubernetes)](https://github.com/prometheus-operator/kube-prometheus) | Intermediate-Advanced | Free | SRE, DevOps, Platform, Cloud DevOps | Helm alternative: https://github.com/prometheus-community/helm-charts (kube-prometheus-stack) |
 | M15-010 | [Chaos Mesh documentation](https://chaos-mesh.org/docs/) | Intermediate-Advanced | Free | SRE, Platform |  |
 | M17-006 | [Velero documentation (Kubernetes backup and restore)](https://velero.io/docs/) | Intermediate-Advanced | Free | Infrastructure, SRE, Platform, Cloud DevOps |  |
 | M18-004 | [The Raft Consensus Algorithm (paper, visualisation and resources)](https://raft.github.io/) | Advanced | Free | SRE, Platform |  |
